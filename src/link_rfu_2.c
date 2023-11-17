@@ -12,7 +12,6 @@
 #include "constants/union_room.h"
 
 #include "sloopsvc.h"
-#include "help_system.h"
 #include "reset_save_heap.h"
 #include "m4a.h"
 #include "gba/m4a_internal.h"
@@ -3143,7 +3142,6 @@ static inline void RfuReloadCommon(void) {
     m4aMPlayStop(&gMPlayInfo_SE3);
     StopMapMusic();
     gMain.callback1 = NULL;
-    HelpSystem_Enable();
 }
 
 void RfuReloadSave(void) {
