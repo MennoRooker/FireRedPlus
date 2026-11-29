@@ -5030,4 +5030,3658 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 337,
         .trainerOffset = 2,
     },
+
+    [NATIONAL_DEX_TURTWIG] =
+    {
+        .categoryName = _("TINY LEAF"),
+        .height = 4,
+        .weight = 102,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 20,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GROTLE] =
+    {
+        .categoryName = _("GROVE"),
+        .height = 11,
+        .weight = 970,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 9,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_TORTERRA] =
+    {
+        .categoryName = _("CONTINENT"),
+        .height = 22,
+        .weight = 3100,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
+    },
+
+    [NATIONAL_DEX_CHIMCHAR] =
+    {
+        .categoryName = _("CHIMP"),
+        .height = 5,
+        .weight = 62,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MONFERNO] =
+    {
+        .categoryName = _("PLAYFUL"),
+        .height = 9,
+        .weight = 220,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 9,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_INFERNAPE] =
+    {
+        .categoryName = _("FLAME"),
+        .height = 12,
+        .weight = 550,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PIPLUP] =
+    {
+        .categoryName = _("PENGUIN"),
+        .height = 4,
+        .weight = 52,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PRINPLUP] =
+    {
+        .categoryName = _("PENGUIN"),
+        .height = 8,
+        .weight = 230,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 10,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_EMPOLEON] =
+    {
+        .categoryName = _("EMPEROR"),
+        .height = 17,
+        .weight = 845,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_STARLY] =
+    {
+        .categoryName = _("STARLING"),
+        .height = 3,
+        .weight = 20,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_STARAVIA] =
+    {
+        .categoryName = _("STARLING"),
+        .height = 6,
+        .weight = 155,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_STARAPTOR] =
+    {
+        .categoryName = _("PREDATOR"),
+        .height = 12,
+        .weight = 249,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BIDOOF] =
+    {
+        .categoryName = _("PLUMP MOUSE"),
+        .height = 5,
+        .weight = 200,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BIBAREL] =
+    {
+        .categoryName = _("BEAVER"),
+        .height = 10,
+        .weight = 315,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 8,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KRICKETOT] =
+    {
+        .categoryName = _("CRICKET"),
+        .height = 3,
+        .weight = 22,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KRICKETUNE] =
+    {
+        .categoryName = _("CRICKET"),
+        .height = 10,
+        .weight = 255,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 8,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SHINX] =
+    {
+        .categoryName = _("FLASH"),
+        .height = 5,
+        .weight = 95,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LUXIO] =
+    {
+        .categoryName = _("SPARK"),
+        .height = 9,
+        .weight = 305,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 10,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LUXRAY] =
+    {
+        .categoryName = _("GLEAM EYES"),
+        .height = 14,
+        .weight = 420,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BUDEW] =
+    {
+        .categoryName = _("BUD"),
+        .height = 2,
+        .weight = 12,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 682,
+        .pokemonOffset = 24,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ROSERADE] =
+    {
+        .categoryName = _("BOUQUET"),
+        .height = 9,
+        .weight = 145,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 10,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CRANIDOS] =
+    {
+        .categoryName = _("HEAD BUTT"),
+        .height = 9,
+        .weight = 315,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 10,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_RAMPARDOS] =
+    {
+        .categoryName = _("HEAD BUTT"),
+        .height = 16,
+        .weight = 1025,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_SHIELDON] =
+    {
+        .categoryName = _("SHIELD"),
+        .height = 5,
+        .weight = 570,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BASTIODON] =
+    {
+        .categoryName = _("SHIELD"),
+        .height = 13,
+        .weight = 1495,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BURMY] =
+    {
+        .categoryName = _("BAGWORM"),
+        .height = 2,
+        .weight = 34,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 682,
+        .pokemonOffset = 24,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_WORMADAM] =
+    {
+        .categoryName = _("BAGWORM"),
+        .height = 5,
+        .weight = 65,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MOTHIM] =
+    {
+        .categoryName = _("MOTH"),
+        .height = 9,
+        .weight = 233,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_COMBEE] =
+    {
+        .categoryName = _("TINY BEE"),
+        .height = 3,
+        .weight = 55,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_VESPIQUEN] =
+    {
+        .categoryName = _("BEEHIVE"),
+        .height = 12,
+        .weight = 385,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PACHIRISU] =
+    {
+        .categoryName = _("ELESQUIRREL"),
+        .height = 4,
+        .weight = 39,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BUIZEL] =
+    {
+        .categoryName = _("SEA WEASEL"),
+        .height = 7,
+        .weight = 295,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_FLOATZEL] =
+    {
+        .categoryName = _("SEA WEASEL"),
+        .height = 11,
+        .weight = 335,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CHERUBI] =
+    {
+        .categoryName = _("CHERRY"),
+        .height = 4,
+        .weight = 33,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CHERRIM] =
+    {
+        .categoryName = _("BLOSSOM"),
+        .height = 5,
+        .weight = 93,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SHELLOS] =
+    {
+        .categoryName = _("SEA SLUG"),
+        .height = 3,
+        .weight = 63,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GASTRODON] =
+    {
+        .categoryName = _("SEA SLUG"),
+        .height = 9,
+        .weight = 299,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_AMBIPOM] =
+    {
+        .categoryName = _("LONG TAIL"),
+        .height = 12,
+        .weight = 203,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DRIFLOON] =
+    {
+        .categoryName = _("BALLOON"),
+        .height = 4,
+        .weight = 12,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DRIFBLIM] =
+    {
+        .categoryName = _("BLIMP"),
+        .height = 12,
+        .weight = 150,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BUNEARY] =
+    {
+        .categoryName = _("RABBIT"),
+        .height = 4,
+        .weight = 55,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LOPUNNY] =
+    {
+        .categoryName = _("RABBIT"),
+        .height = 12,
+        .weight = 333,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MISMAGIUS] =
+    {
+        .categoryName = _("MAGICAL"),
+        .height = 9,
+        .weight = 44,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_HONCHKROW] =
+    {
+        .categoryName = _("BIG BOSS"),
+        .height = 9,
+        .weight = 273,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GLAMEOW] =
+    {
+        .categoryName = _("CATTY"),
+        .height = 5,
+        .weight = 39,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PURUGLY] =
+    {
+        .categoryName = _("TIGER CAT"),
+        .height = 10,
+        .weight = 438,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CHINGLING] =
+    {
+        .categoryName = _("BELL"),
+        .height = 2,
+        .weight = 6,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 682,
+        .pokemonOffset = 24,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_STUNKY] =
+    {
+        .categoryName = _("SKUNK"),
+        .height = 4,
+        .weight = 192,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SKUNTANK] =
+    {
+        .categoryName = _("SKUNK"),
+        .height = 10,
+        .weight = 380,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 9,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BRONZOR] =
+    {
+        .categoryName = _("BRONZE"),
+        .height = 5,
+        .weight = 605,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BRONZONG] =
+    {
+        .categoryName = _("BRONZE BELL"),
+        .height = 13,
+        .weight = 1870,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BONSLY] =
+    {
+        .categoryName = _("BONSAI"),
+        .height = 5,
+        .weight = 150,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MIME_JR] =
+    {
+        .categoryName = _("MIME"),
+        .height = 6,
+        .weight = 130,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_HAPPINY] =
+    {
+        .categoryName = _("PLAYHOUSE"),
+        .height = 6,
+        .weight = 244,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CHATOT] =
+    {
+        .categoryName = _("MUSIC NOTE"),
+        .height = 5,
+        .weight = 19,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SPIRITOMB] =
+    {
+        .categoryName = _("FORBIDDEN"),
+        .height = 10,
+        .weight = 1080,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GIBLE] =
+    {
+        .categoryName = _("LAND SHARK"),
+        .height = 7,
+        .weight = 205,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GABITE] =
+    {
+        .categoryName = _("CAVE"),
+        .height = 14,
+        .weight = 560,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GARCHOMP] =
+    {
+        .categoryName = _("MACH"),
+        .height = 19,
+        .weight = 950,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 326,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_MUNCHLAX] =
+    {
+        .categoryName = _("BIG EATER"),
+        .height = 6,
+        .weight = 1050,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_RIOLU] =
+    {
+        .categoryName = _("EMANATION"),
+        .height = 7,
+        .weight = 202,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LUCARIO] =
+    {
+        .categoryName = _("AURA"),
+        .height = 12,
+        .weight = 540,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_HIPPOPOTAS] =
+    {
+        .categoryName = _("HIPPO"),
+        .height = 8,
+        .weight = 495,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 11,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_HIPPOWDON] =
+    {
+        .categoryName = _("HEAVYWEIGHT"),
+        .height = 20,
+        .weight = 3000,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 261,
+        .pokemonOffset = 2,
+        .trainerScale = 334,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_SKORUPI] =
+    {
+        .categoryName = _("SCORPION"),
+        .height = 8,
+        .weight = 120,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 12,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DRAPION] =
+    {
+        .categoryName = _("OGRE SCORP"),
+        .height = 13,
+        .weight = 615,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 5,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CROAGUNK] =
+    {
+        .categoryName = _("TOXIC MOUTH"),
+        .height = 7,
+        .weight = 230,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_TOXICROAK] =
+    {
+        .categoryName = _("TOXIC MOUTH"),
+        .height = 13,
+        .weight = 444,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CARNIVINE] =
+    {
+        .categoryName = _("BUG CATCHER"),
+        .height = 14,
+        .weight = 270,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_FINNEON] =
+    {
+        .categoryName = _("WING FISH"),
+        .height = 4,
+        .weight = 70,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LUMINEON] =
+    {
+        .categoryName = _("NEON"),
+        .height = 12,
+        .weight = 240,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MANTYKE] =
+    {
+        .categoryName = _("KITE"),
+        .height = 10,
+        .weight = 650,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SNOVER] =
+    {
+        .categoryName = _("FROST TREE"),
+        .height = 10,
+        .weight = 505,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ABOMASNOW] =
+    {
+        .categoryName = _("FROST TREE"),
+        .height = 22,
+        .weight = 1355,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
+    },
+
+    [NATIONAL_DEX_WEAVILE] =
+    {
+        .categoryName = _("SHARP CLAW"),
+        .height = 11,
+        .weight = 340,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MAGNEZONE] =
+    {
+        .categoryName = _("MAGNET AREA"),
+        .height = 12,
+        .weight = 1800,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LICKILICKY] =
+    {
+        .categoryName = _("LICKING"),
+        .height = 17,
+        .weight = 1400,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_RHYPERIOR] =
+    {
+        .categoryName = _("DRILL"),
+        .height = 24,
+        .weight = 2828,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 3,
+        .trainerScale = 369,
+        .trainerOffset = 7,
+    },
+
+    [NATIONAL_DEX_TANGROWTH] =
+    {
+        .categoryName = _("VINE"),
+        .height = 20,
+        .weight = 1286,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 261,
+        .pokemonOffset = 1,
+        .trainerScale = 334,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_ELECTIVIRE] =
+    {
+        .categoryName = _("THUNDERBOLT"),
+        .height = 18,
+        .weight = 1386,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_MAGMORTAR] =
+    {
+        .categoryName = _("BLAST"),
+        .height = 16,
+        .weight = 680,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_TOGEKISS] =
+    {
+        .categoryName = _("JUBILEE"),
+        .height = 15,
+        .weight = 380,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_YANMEGA] =
+    {
+        .categoryName = _("OGRE DARNER"),
+        .height = 19,
+        .weight = 515,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 326,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_LEAFEON] =
+    {
+        .categoryName = _("VERDANT"),
+        .height = 10,
+        .weight = 255,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 8,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GLACEON] =
+    {
+        .categoryName = _("FRESH SNOW"),
+        .height = 8,
+        .weight = 259,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 10,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GLISCOR] =
+    {
+        .categoryName = _("FANG SCORP"),
+        .height = 20,
+        .weight = 425,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 261,
+        .pokemonOffset = 1,
+        .trainerScale = 334,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_MAMOSWINE] =
+    {
+        .categoryName = _("TWIN TUSK"),
+        .height = 25,
+        .weight = 2910,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 257,
+        .pokemonOffset = 6,
+        .trainerScale = 423,
+        .trainerOffset = 8,
+    },
+
+    [NATIONAL_DEX_PORYGON_Z] =
+    {
+        .categoryName = _("VIRTUAL"),
+        .height = 9,
+        .weight = 340,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GALLADE] =
+    {
+        .categoryName = _("BLADE"),
+        .height = 16,
+        .weight = 520,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_PROBOPASS] =
+    {
+        .categoryName = _("COMPASS"),
+        .height = 14,
+        .weight = 3400,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DUSKNOIR] =
+    {
+        .categoryName = _("GRIPPER"),
+        .height = 22,
+        .weight = 1066,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
+    },
+
+    [NATIONAL_DEX_FROSLASS] =
+    {
+        .categoryName = _("SNOW LAND"),
+        .height = 13,
+        .weight = 266,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ROTOM] =
+    {
+        .categoryName = _("PLASMA"),
+        .height = 3,
+        .weight = 3,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_UXIE] =
+    {
+        .categoryName = _("KNOWLEDGE"),
+        .height = 3,
+        .weight = 3,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MESPRIT] =
+    {
+        .categoryName = _("EMOTION"),
+        .height = 3,
+        .weight = 3,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_AZELF] =
+    {
+        .categoryName = _("WILLPOWER"),
+        .height = 3,
+        .weight = 3,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DIALGA] =
+    {
+        .categoryName = _("TEMPORAL"),
+        .height = 54,
+        .weight = 6830,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 721,
+        .trainerOffset = 19,
+    },
+
+    [NATIONAL_DEX_PALKIA] =
+    {
+        .categoryName = _("SPATIAL"),
+        .height = 42,
+        .weight = 3360,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 650,
+        .trainerOffset = 16,
+    },
+
+    [NATIONAL_DEX_HEATRAN] =
+    {
+        .categoryName = _("LAVA DOME"),
+        .height = 17,
+        .weight = 4300,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_REGIGIGAS] =
+    {
+        .categoryName = _("COLOSSAL"),
+        .height = 37,
+        .weight = 4200,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 610,
+        .trainerOffset = 17,
+    },
+
+    [NATIONAL_DEX_GIRATINA] =
+    {
+        .categoryName = _("RENEGADE"),
+        .height = 45,
+        .weight = 7500,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 614,
+        .trainerOffset = 13,
+    },
+
+    [NATIONAL_DEX_CRESSELIA] =
+    {
+        .categoryName = _("LUNAR"),
+        .height = 15,
+        .weight = 856,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PHIONE] =
+    {
+        .categoryName = _("SEA DRIFTER"),
+        .height = 4,
+        .weight = 31,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MANAPHY] =
+    {
+        .categoryName = _("SEAFARING"),
+        .height = 3,
+        .weight = 14,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DARKRAI] =
+    {
+        .categoryName = _("PITCH-BLACK"),
+        .height = 15,
+        .weight = 505,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SHAYMIN] =
+    {
+        .categoryName = _("GRATITUDE"),
+        .height = 2,
+        .weight = 21,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 682,
+        .pokemonOffset = 24,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ARCEUS] =
+    {
+        .categoryName = _("ALPHA"),
+        .height = 32,
+        .weight = 3200,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 495,
+        .trainerOffset = 10,
+    },
+
+    [NATIONAL_DEX_VICTINI] =
+    {
+        .categoryName = _("VICTORY"),
+        .height = 4,
+        .weight = 40,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SNIVY] =
+    {
+        .categoryName = _("GRASS SNAKE"),
+        .height = 6,
+        .weight = 81,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SERVINE] =
+    {
+        .categoryName = _("GRASS SNAKE"),
+        .height = 8,
+        .weight = 160,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 9,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SERPERIOR] =
+    {
+        .categoryName = _("REGAL"),
+        .height = 33,
+        .weight = 630,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 405,
+        .trainerOffset = 8,
+    },
+
+    [NATIONAL_DEX_TEPIG] =
+    {
+        .categoryName = _("FIRE PIG"),
+        .height = 5,
+        .weight = 99,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PIGNITE] =
+    {
+        .categoryName = _("FIRE PIG"),
+        .height = 10,
+        .weight = 555,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 8,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_EMBOAR] =
+    {
+        .categoryName = _("FIRE PIG"),
+        .height = 16,
+        .weight = 1500,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_OSHAWOTT] =
+    {
+        .categoryName = _("SEA OTTER"),
+        .height = 5,
+        .weight = 59,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DEWOTT] =
+    {
+        .categoryName = _("DISCIPLINE"),
+        .height = 8,
+        .weight = 245,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 9,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SAMUROTT] =
+    {
+        .categoryName = _("FORMIDABLE"),
+        .height = 15,
+        .weight = 946,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PATRAT] =
+    {
+        .categoryName = _("SCOUT"),
+        .height = 5,
+        .weight = 116,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_WATCHOG] =
+    {
+        .categoryName = _("LOOKOUT"),
+        .height = 11,
+        .weight = 270,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LILLIPUP] =
+    {
+        .categoryName = _("PUPPY"),
+        .height = 4,
+        .weight = 41,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_HERDIER] =
+    {
+        .categoryName = _("LOYAL DOG"),
+        .height = 9,
+        .weight = 147,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 9,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_STOUTLAND] =
+    {
+        .categoryName = _("BIG-HEARTED"),
+        .height = 12,
+        .weight = 610,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PURRLOIN] =
+    {
+        .categoryName = _("DEVIOUS"),
+        .height = 4,
+        .weight = 101,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LIEPARD] =
+    {
+        .categoryName = _("CRUEL"),
+        .height = 11,
+        .weight = 375,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PANSAGE] =
+    {
+        .categoryName = _("GRASSMONKEY"),
+        .height = 6,
+        .weight = 105,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SIMISAGE] =
+    {
+        .categoryName = _("THORNMONKEY"),
+        .height = 11,
+        .weight = 305,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PANSEAR] =
+    {
+        .categoryName = _("HIGH TEMP"),
+        .height = 6,
+        .weight = 110,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SIMISEAR] =
+    {
+        .categoryName = _("EMBER"),
+        .height = 10,
+        .weight = 280,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PANPOUR] =
+    {
+        .categoryName = _("SPRAY"),
+        .height = 6,
+        .weight = 135,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SIMIPOUR] =
+    {
+        .categoryName = _("GEYSER"),
+        .height = 10,
+        .weight = 290,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MUNNA] =
+    {
+        .categoryName = _("DREAM EATER"),
+        .height = 6,
+        .weight = 233,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MUSHARNA] =
+    {
+        .categoryName = _("DROWSING"),
+        .height = 11,
+        .weight = 605,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PIDOVE] =
+    {
+        .categoryName = _("TINY PIGEON"),
+        .height = 3,
+        .weight = 21,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_TRANQUILL] =
+    {
+        .categoryName = _("WILD PIGEON"),
+        .height = 6,
+        .weight = 150,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_UNFEZANT] =
+    {
+        .categoryName = _("PROUD"),
+        .height = 12,
+        .weight = 290,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BLITZLE] =
+    {
+        .categoryName = _("ELECTRIFIED"),
+        .height = 8,
+        .weight = 298,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 8,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ZEBSTRIKA] =
+    {
+        .categoryName = _("THUNDERBOLT"),
+        .height = 16,
+        .weight = 795,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_ROGGENROLA] =
+    {
+        .categoryName = _("MANTLE"),
+        .height = 4,
+        .weight = 180,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BOLDORE] =
+    {
+        .categoryName = _("ORE"),
+        .height = 9,
+        .weight = 1020,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GIGALITH] =
+    {
+        .categoryName = _("COMPRESSED"),
+        .height = 17,
+        .weight = 2600,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_WOOBAT] =
+    {
+        .categoryName = _("BAT"),
+        .height = 4,
+        .weight = 21,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SWOOBAT] =
+    {
+        .categoryName = _("COURTING"),
+        .height = 9,
+        .weight = 105,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DRILBUR] =
+    {
+        .categoryName = _("MOLE"),
+        .height = 3,
+        .weight = 85,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_EXCADRILL] =
+    {
+        .categoryName = _("SUBTERRENE"),
+        .height = 7,
+        .weight = 404,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_AUDINO] =
+    {
+        .categoryName = _("HEARING"),
+        .height = 11,
+        .weight = 310,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_TIMBURR] =
+    {
+        .categoryName = _("MUSCULAR"),
+        .height = 6,
+        .weight = 125,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GURDURR] =
+    {
+        .categoryName = _("MUSCULAR"),
+        .height = 12,
+        .weight = 400,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CONKELDURR] =
+    {
+        .categoryName = _("MUSCULAR"),
+        .height = 14,
+        .weight = 870,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 3,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_TYMPOLE] =
+    {
+        .categoryName = _("TADPOLE"),
+        .height = 5,
+        .weight = 45,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PALPITOAD] =
+    {
+        .categoryName = _("VIBRATION"),
+        .height = 8,
+        .weight = 170,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 10,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SEISMITOAD] =
+    {
+        .categoryName = _("VIBRATION"),
+        .height = 15,
+        .weight = 620,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_THROH] =
+    {
+        .categoryName = _("JUDO"),
+        .height = 13,
+        .weight = 555,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SAWK] =
+    {
+        .categoryName = _("KARATE"),
+        .height = 14,
+        .weight = 510,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 4,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SEWADDLE] =
+    {
+        .categoryName = _("SEWING"),
+        .height = 3,
+        .weight = 25,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SWADLOON] =
+    {
+        .categoryName = _("LEAFWRAPPED"),
+        .height = 5,
+        .weight = 73,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LEAVANNY] =
+    {
+        .categoryName = _("NURTURING"),
+        .height = 12,
+        .weight = 205,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_VENIPEDE] =
+    {
+        .categoryName = _("CENTIPEDE"),
+        .height = 4,
+        .weight = 53,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_WHIRLIPEDE] =
+    {
+        .categoryName = _("CURLIPEDE"),
+        .height = 12,
+        .weight = 585,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SCOLIPEDE] =
+    {
+        .categoryName = _("MEGAPEDE"),
+        .height = 25,
+        .weight = 2005,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 257,
+        .pokemonOffset = 2,
+        .trainerScale = 423,
+        .trainerOffset = 8,
+    },
+
+    [NATIONAL_DEX_COTTONEE] =
+    {
+        .categoryName = _("COTTON PUFF"),
+        .height = 3,
+        .weight = 6,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_WHIMSICOTT] =
+    {
+        .categoryName = _("WINDVEILED"),
+        .height = 7,
+        .weight = 66,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PETILIL] =
+    {
+        .categoryName = _("BULB"),
+        .height = 5,
+        .weight = 66,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LILLIGANT] =
+    {
+        .categoryName = _("FLOWERING"),
+        .height = 11,
+        .weight = 163,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BASCULIN] =
+    {
+        .categoryName = _("HOSTILE"),
+        .height = 10,
+        .weight = 180,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 316,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SANDILE] =
+    {
+        .categoryName = _("DESERT CROC"),
+        .height = 7,
+        .weight = 152,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KROKOROK] =
+    {
+        .categoryName = _("DESERT CROC"),
+        .height = 10,
+        .weight = 334,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KROOKODILE] =
+    {
+        .categoryName = _("INTIMIDATE"),
+        .height = 15,
+        .weight = 963,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DARUMAKA] =
+    {
+        .categoryName = _("ZEN CHARM"),
+        .height = 6,
+        .weight = 375,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DARMANITAN] =
+    {
+        .categoryName = _("BLAZING"),
+        .height = 13,
+        .weight = 929,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MARACTUS] =
+    {
+        .categoryName = _("CACTUS"),
+        .height = 10,
+        .weight = 280,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 6,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DWEBBLE] =
+    {
+        .categoryName = _("ROCK INN"),
+        .height = 3,
+        .weight = 145,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CRUSTLE] =
+    {
+        .categoryName = _("STONE HOME"),
+        .height = 14,
+        .weight = 2000,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SCRAGGY] =
+    {
+        .categoryName = _("SHEDDING"),
+        .height = 6,
+        .weight = 118,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SCRAFTY] =
+    {
+        .categoryName = _("HOODLUM"),
+        .height = 11,
+        .weight = 300,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SIGILYPH] =
+    {
+        .categoryName = _("AVIANOID"),
+        .height = 14,
+        .weight = 140,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_YAMASK] =
+    {
+        .categoryName = _("SPIRIT"),
+        .height = 5,
+        .weight = 15,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_COFAGRIGUS] =
+    {
+        .categoryName = _("COFFIN"),
+        .height = 17,
+        .weight = 765,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_TIRTOUGA] =
+    {
+        .categoryName = _("PROTOTURTLE"),
+        .height = 7,
+        .weight = 165,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CARRACOSTA] =
+    {
+        .categoryName = _("PROTOTURTLE"),
+        .height = 12,
+        .weight = 810,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ARCHEN] =
+    {
+        .categoryName = _("FIRST BIRD"),
+        .height = 5,
+        .weight = 95,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ARCHEOPS] =
+    {
+        .categoryName = _("FIRST BIRD"),
+        .height = 14,
+        .weight = 320,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_TRUBBISH] =
+    {
+        .categoryName = _("TRASH BAG"),
+        .height = 6,
+        .weight = 310,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GARBODOR] =
+    {
+        .categoryName = _("TRASH HEAP"),
+        .height = 19,
+        .weight = 1073,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 326,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_ZORUA] =
+    {
+        .categoryName = _("TRICKY FOX"),
+        .height = 7,
+        .weight = 125,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ZOROARK] =
+    {
+        .categoryName = _("ILLUSIONFOX"),
+        .height = 16,
+        .weight = 811,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_MINCCINO] =
+    {
+        .categoryName = _("CHINCHILLA"),
+        .height = 4,
+        .weight = 58,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CINCCINO] =
+    {
+        .categoryName = _("SCARF"),
+        .height = 5,
+        .weight = 75,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GOTHITA] =
+    {
+        .categoryName = _("FIXATION"),
+        .height = 4,
+        .weight = 58,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GOTHORITA] =
+    {
+        .categoryName = _("MANIPULATE"),
+        .height = 7,
+        .weight = 180,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GOTHITELLE] =
+    {
+        .categoryName = _("ASTRAL BODY"),
+        .height = 15,
+        .weight = 440,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SOLOSIS] =
+    {
+        .categoryName = _("CELL"),
+        .height = 3,
+        .weight = 10,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DUOSION] =
+    {
+        .categoryName = _("MITOSIS"),
+        .height = 6,
+        .weight = 80,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_REUNICLUS] =
+    {
+        .categoryName = _("MULTIPLYING"),
+        .height = 10,
+        .weight = 201,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DUCKLETT] =
+    {
+        .categoryName = _("WATER BIRD"),
+        .height = 5,
+        .weight = 55,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SWANNA] =
+    {
+        .categoryName = _("WHITE BIRD"),
+        .height = 13,
+        .weight = 242,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_VANILLITE] =
+    {
+        .categoryName = _("FRESH SNOW"),
+        .height = 4,
+        .weight = 57,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_VANILLISH] =
+    {
+        .categoryName = _("ICY SNOW"),
+        .height = 11,
+        .weight = 410,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_VANILLUXE] =
+    {
+        .categoryName = _("SNOWSTORM"),
+        .height = 13,
+        .weight = 575,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DEERLING] =
+    {
+        .categoryName = _("SEASON"),
+        .height = 6,
+        .weight = 195,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SAWSBUCK] =
+    {
+        .categoryName = _("SEASON"),
+        .height = 19,
+        .weight = 925,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 326,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_EMOLGA] =
+    {
+        .categoryName = _("SKYSQUIRREL"),
+        .height = 4,
+        .weight = 50,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KARRABLAST] =
+    {
+        .categoryName = _("CLAMPING"),
+        .height = 5,
+        .weight = 59,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ESCAVALIER] =
+    {
+        .categoryName = _("CAVALRY"),
+        .height = 10,
+        .weight = 330,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_FOONGUS] =
+    {
+        .categoryName = _("MUSHROOM"),
+        .height = 2,
+        .weight = 10,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 682,
+        .pokemonOffset = 24,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_AMOONGUSS] =
+    {
+        .categoryName = _("MUSHROOM"),
+        .height = 6,
+        .weight = 105,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_FRILLISH] =
+    {
+        .categoryName = _("FLOATING"),
+        .height = 12,
+        .weight = 330,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_JELLICENT] =
+    {
+        .categoryName = _("FLOATING"),
+        .height = 22,
+        .weight = 1350,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
+    },
+
+    [NATIONAL_DEX_ALOMOMOLA] =
+    {
+        .categoryName = _("CARING"),
+        .height = 12,
+        .weight = 316,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_JOLTIK] =
+    {
+        .categoryName = _("ATTACHING"),
+        .height = 1,
+        .weight = 6,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 682,
+        .pokemonOffset = 24,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GALVANTULA] =
+    {
+        .categoryName = _("ELESPIDER"),
+        .height = 8,
+        .weight = 143,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 10,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_FERROSEED] =
+    {
+        .categoryName = _("THORN SEED"),
+        .height = 6,
+        .weight = 188,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_FERROTHORN] =
+    {
+        .categoryName = _("THORN POD"),
+        .height = 10,
+        .weight = 1100,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KLINK] =
+    {
+        .categoryName = _("GEAR"),
+        .height = 3,
+        .weight = 210,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KLANG] =
+    {
+        .categoryName = _("GEAR"),
+        .height = 6,
+        .weight = 510,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KLINKLANG] =
+    {
+        .categoryName = _("GEAR"),
+        .height = 6,
+        .weight = 810,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_TYNAMO] =
+    {
+        .categoryName = _("ELEFISH"),
+        .height = 2,
+        .weight = 3,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 682,
+        .pokemonOffset = 24,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_EELEKTRIK] =
+    {
+        .categoryName = _("ELEFISH"),
+        .height = 12,
+        .weight = 220,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_EELEKTROSS] =
+    {
+        .categoryName = _("ELEFISH"),
+        .height = 21,
+        .weight = 805,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 365,
+        .trainerOffset = 7,
+    },
+
+    [NATIONAL_DEX_ELGYEM] =
+    {
+        .categoryName = _("CEREBRAL"),
+        .height = 5,
+        .weight = 90,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BEHEEYEM] =
+    {
+        .categoryName = _("CEREBRAL"),
+        .height = 10,
+        .weight = 345,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LITWICK] =
+    {
+        .categoryName = _("CANDLE"),
+        .height = 3,
+        .weight = 31,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_LAMPENT] =
+    {
+        .categoryName = _("LAMP"),
+        .height = 6,
+        .weight = 130,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CHANDELURE] =
+    {
+        .categoryName = _("LURING"),
+        .height = 10,
+        .weight = 343,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_AXEW] =
+    {
+        .categoryName = _("TUSK"),
+        .height = 6,
+        .weight = 180,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_FRAXURE] =
+    {
+        .categoryName = _("AXE JAW"),
+        .height = 10,
+        .weight = 360,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_HAXORUS] =
+    {
+        .categoryName = _("AXE JAW"),
+        .height = 18,
+        .weight = 1055,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_CUBCHOO] =
+    {
+        .categoryName = _("CHILL"),
+        .height = 5,
+        .weight = 85,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BEARTIC] =
+    {
+        .categoryName = _("FREEZING"),
+        .height = 26,
+        .weight = 2600,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 266,
+        .pokemonOffset = 3,
+        .trainerScale = 399,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_CRYOGONAL] =
+    {
+        .categoryName = _("CRYSTALLIZE"),
+        .height = 11,
+        .weight = 1480,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SHELMET] =
+    {
+        .categoryName = _("SNAIL"),
+        .height = 4,
+        .weight = 77,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 491,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ACCELGOR] =
+    {
+        .categoryName = _("SHELL OUT"),
+        .height = 8,
+        .weight = 253,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 9,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_STUNFISK] =
+    {
+        .categoryName = _("TRAP"),
+        .height = 7,
+        .weight = 110,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 365,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MIENFOO] =
+    {
+        .categoryName = _("MARTIALART"),
+        .height = 9,
+        .weight = 200,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 338,
+        .pokemonOffset = 10,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MIENSHAO] =
+    {
+        .categoryName = _("MARTIALART"),
+        .height = 14,
+        .weight = 355,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DRUDDIGON] =
+    {
+        .categoryName = _("CAVE"),
+        .height = 16,
+        .weight = 1390,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_GOLETT] =
+    {
+        .categoryName = _("AUTOMATON"),
+        .height = 10,
+        .weight = 920,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GOLURK] =
+    {
+        .categoryName = _("AUTOMATON"),
+        .height = 28,
+        .weight = 3300,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 275,
+        .pokemonOffset = 3,
+        .trainerScale = 300,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_PAWNIARD] =
+    {
+        .categoryName = _("SHARP BLADE"),
+        .height = 5,
+        .weight = 102,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BISHARP] =
+    {
+        .categoryName = _("SWORD BLADE"),
+        .height = 16,
+        .weight = 700,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_BOUFFALANT] =
+    {
+        .categoryName = _("BASHBUFFALO"),
+        .height = 16,
+        .weight = 946,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_RUFFLET] =
+    {
+        .categoryName = _("EAGLET"),
+        .height = 5,
+        .weight = 105,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_BRAVIARY] =
+    {
+        .categoryName = _("VALIANT"),
+        .height = 15,
+        .weight = 410,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_VULLABY] =
+    {
+        .categoryName = _("DIAPERED"),
+        .height = 5,
+        .weight = 90,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MANDIBUZZ] =
+    {
+        .categoryName = _("BONEVULTURE"),
+        .height = 12,
+        .weight = 395,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_HEATMOR] =
+    {
+        .categoryName = _("ANTEATER"),
+        .height = 14,
+        .weight = 580,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DURANT] =
+    {
+        .categoryName = _("IRON ANT"),
+        .height = 3,
+        .weight = 330,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 530,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DEINO] =
+    {
+        .categoryName = _("IRATE"),
+        .height = 8,
+        .weight = 173,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 12,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_ZWEILOUS] =
+    {
+        .categoryName = _("HOSTILE"),
+        .height = 14,
+        .weight = 500,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 3,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_HYDREIGON] =
+    {
+        .categoryName = _("BRUTAL"),
+        .height = 18,
+        .weight = 1600,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_LARVESTA] =
+    {
+        .categoryName = _("TORCH"),
+        .height = 11,
+        .weight = 288,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 320,
+        .pokemonOffset = 10,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_VOLCARONA] =
+    {
+        .categoryName = _("SUN"),
+        .height = 16,
+        .weight = 460,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_COBALION] =
+    {
+        .categoryName = _("IRON WILL"),
+        .height = 21,
+        .weight = 2500,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 365,
+        .trainerOffset = 7,
+    },
+
+    [NATIONAL_DEX_TERRAKION] =
+    {
+        .categoryName = _("CAVERN"),
+        .height = 19,
+        .weight = 2600,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 336,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_VIRIZION] =
+    {
+        .categoryName = _("GRASSLAND"),
+        .height = 20,
+        .weight = 2000,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 261,
+        .pokemonOffset = 1,
+        .trainerScale = 344,
+        .trainerOffset = 4,
+    },
+
+    [NATIONAL_DEX_TORNADUS] =
+    {
+        .categoryName = _("CYCLONE"),
+        .height = 15,
+        .weight = 630,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_THUNDURUS] =
+    {
+        .categoryName = _("BOLT STRIKE"),
+        .height = 15,
+        .weight = 610,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_RESHIRAM] =
+    {
+        .categoryName = _("VAST WHITE"),
+        .height = 32,
+        .weight = 3300,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 445,
+        .trainerOffset = 8,
+    },
+
+    [NATIONAL_DEX_ZEKROM] =
+    {
+        .categoryName = _("DEEP BLACK"),
+        .height = 29,
+        .weight = 3450,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 275,
+        .pokemonOffset = 2,
+        .trainerScale = 412,
+        .trainerOffset = 10,
+    },
+
+    [NATIONAL_DEX_LANDORUS] =
+    {
+        .categoryName = _("ABUNDANCE"),
+        .height = 15,
+        .weight = 680,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KYUREM] =
+    {
+        .categoryName = _("BOUNDARY"),
+        .height = 30,
+        .weight = 3250,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 275,
+        .pokemonOffset = 7,
+        .trainerScale = 356,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KELDEO] =
+    {
+        .categoryName = _("COLT"),
+        .height = 14,
+        .weight = 485,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MELOETTA] =
+    {
+        .categoryName = _("MELODY"),
+        .height = 6,
+        .weight = 65,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_GENESECT] =
+    {
+        .categoryName = _("PALEOZOIC"),
+        .height = 15,
+        .weight = 825,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SYLVEON] =
+    {
+        .categoryName = _("INTERTWINE"),
+        .height = 10,
+        .weight = 235,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_OBSTAGOON] =
+    {
+        .categoryName = _("BLOCKING"),
+        .height = 16,
+        .weight = 460,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_PERRSERKER] =
+    {
+        .categoryName = _("VIKING"),
+        .height = 8,
+        .weight = 280,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CURSOLA] =
+    {
+        .categoryName = _("CORAL"),
+        .height = 10,
+        .weight = 4,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SIRFETCHD] =
+    {
+        .categoryName = _("WILD DUCK"),
+        .height = 8,
+        .weight = 1170,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 366,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_MR_RIME] =
+    {
+        .categoryName = _("COMEDIAN"),
+        .height = 15,
+        .weight = 582,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_RUNERIGUS] =
+    {
+        .categoryName = _("GRUDGE"),
+        .height = 16,
+        .weight = 666,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_WYRDEER] =
+    {
+        .categoryName = _("BIG HORN"),
+        .height = 18,
+        .weight = 951,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_KLEAVOR] =
+    {
+        .categoryName = _("AXE"),
+        .height = 18,
+        .weight = 890,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+    },
+
+    [NATIONAL_DEX_URSALUNA] =
+    {
+        .categoryName = _("PEAT"),
+        .height = 24,
+        .weight = 2900,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 256,
+        .pokemonOffset = 3,
+        .trainerScale = 369,
+        .trainerOffset = 7,
+    },
+
+    [NATIONAL_DEX_BASCULEGION] =
+    {
+        .categoryName = _("BIG FISH"),
+        .height = 30,
+        .weight = 1100,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 275,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_SNEASLER] =
+    {
+        .categoryName = _("FREE CLIMB"),
+        .height = 13,
+        .weight = 430,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_OVERQWIL] =
+    {
+        .categoryName = _("PIN CLUSTER"),
+        .height = 25,
+        .weight = 605,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 257,
+        .pokemonOffset = 10,
+        .trainerScale = 423,
+        .trainerOffset = 8,
+    },
+
+    [NATIONAL_DEX_ANNIHILAPE] =
+    {
+        .categoryName = _("RAGE MONKEY"),
+        .height = 12,
+        .weight = 560,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 356,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_CLODSIRE] =
+    {
+        .categoryName = _("SPINY FISH"),
+        .height = 18,
+        .weight = 2230,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 356,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_FARIGIRAF] =
+    {
+        .categoryName = _("LONG NECK"),
+        .height = 32,
+        .weight = 1600,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 356,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_DUDUNSPARCE] =
+    {
+        .categoryName = _("LAND SNAKE"),
+        .height = 36,
+        .weight = 392,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 356,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
+    [NATIONAL_DEX_KINGAMBIT] =
+    {
+        .categoryName = _("BIG BLADE"),
+        .height = 20,
+        .weight = 1200,
+        .description = gDummyPokedexText,
+        .unusedDescription = gDummyPokedexTextUnused,
+        .pokemonScale = 356,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
+
 };
