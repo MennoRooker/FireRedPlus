@@ -82,6 +82,7 @@ static void Task_WaitFadeOutOfBagMenu(u8 taskId);
 static void NullBagMenuBufferPtrs(void);
 static bool8 BagMenuInitBgsAndAllocTilemapBuffer(void);
 static bool8 DoLoadBagGraphics(void);
+static void LoadCompressedSpritePaletteUntinted(const struct CompressedSpritePalette *spritePalette);
 static u8 CreateBagInputHandlerTask(u8 location);
 static bool8 TryAllocListMenuBuffers(void);
 static void Bag_BuildListMenuTemplate(u8 pocket);
@@ -601,7 +602,7 @@ static bool8 DoLoadBagGraphics(void)
         sBagMenuDisplay->data[0]++;
         break;
     case 4:
-        LoadCompressedSpritePalette(&gSpritePalette_Bag);
+        LoadCompressedSpritePaletteUntinted(&gSpritePalette_Bag);
         sBagMenuDisplay->data[0]++;
         break;
     case 5:
@@ -609,12 +610,26 @@ static bool8 DoLoadBagGraphics(void)
         sBagMenuDisplay->data[0]++;
         break;
     default:
-        LoadCompressedSpritePalette(&gBagSwapSpritePalette);
+        LoadCompressedSpritePaletteUntinted(&gBagSwapSpritePalette);
         sBagMenuDisplay->data[0] = 0;
         return TRUE;
     }
 
     return FALSE;
+}
+
+static void LoadCompressedSpritePaletteUntinted(const struct CompressedSpritePalette *spritePalette)
+{
+    u16 rawPalette[16];
+    u8 paletteNum;
+
+    LoadCompressedSpritePalette(spritePalette);
+    paletteNum = IndexOfSpritePaletteTag(spritePalette->tag);
+    if (paletteNum != 0xFF)
+    {
+        LZDecompressWram(spritePalette->data, rawPalette);
+        LoadPalette(rawPalette, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+    }
 }
 
 static u8 CreateBagInputHandlerTask(u8 location)
