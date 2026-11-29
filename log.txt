@@ -1913,7 +1913,11 @@ and trainer parties with the new gen 4+ mons.
 Improvements I want to make:
 - Ordering of species in learnset files and others
 - TUTOR_LEARNSET offsets
-- Rename battle_moves.h to moves_info.h
+- Renamed the move attributes header to moves_info.h
+
+Orders of species based on alphabetical naming and height/
+weight are present in the pokedex. The expansion needs to
+take these into account and add to them.
 
 
 TO DO:

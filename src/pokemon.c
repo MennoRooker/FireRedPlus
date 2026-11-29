@@ -92,7 +92,7 @@ static u8 CalcHiddenPowerTypeFromIVs(u8 hpIv, u8 attackIv, u8 defenseIv, u8 spee
 static u8 GetMonDataIdFromStatIndexForIv(u8 statIndex);
 static u8 GetMonDataIdFromStatIndexForEv(u8 statIndex);
 
-#include "data/battle_moves.h"
+#include "data/moves_info.h"
 
 static u8 CalcHiddenPowerTypeFromIVs(u8 hpIv, u8 attackIv, u8 defenseIv, u8 speedIv, u8 spAttackIv, u8 spDefenseIv)
 {

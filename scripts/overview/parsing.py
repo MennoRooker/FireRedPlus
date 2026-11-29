@@ -247,7 +247,7 @@ def parse_trainer_class_names() -> Dict[str, str]:
 
 
 def parse_move_types() -> Dict[str, str]:
-    text = read_text("src/data/battle_moves.h")
+    text = read_text("src/data/moves_info.h")
     out: Dict[str, str] = {}
     entry_re = re.compile(r"\[(MOVE_[A-Z0-9_]+)\]\s*=\s*\{(.*?)\n\s*\},", re.S)
     for move, body in entry_re.findall(text):
