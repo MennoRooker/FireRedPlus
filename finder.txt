@@ -2,7 +2,7 @@
 include/battle.h
 
 - Move attributes:
-src/data/battle_moves.h
+src/data/moves_info.h
 
 - Trainers
 src/data/trainers.h
