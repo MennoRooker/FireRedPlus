@@ -1915,6 +1915,10 @@ Improvements I want to make:
 - TUTOR_LEARNSET offsets
 - Rename battle_moves.h to moves_info.h
 
+Orders of species based on alphabetical naming and height/
+weight are present in the pokedex. The expansion needs to
+take these into account and add to them.
+
 
 TO DO:
 x Force SET mode
