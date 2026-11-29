@@ -1902,6 +1902,19 @@ at all.
 Gens 1-3 learnsets are implemented for level up, TMs and for
 tutors. All that is left for these mons is egg moves.
 
+I changed some of the texts of the non-volatile status con-
+ditions in the school in Viridian City. 
+
+The next step is to do some more small codebase improvements
+on the dedicated branch and to then finalize the day-night
+cycle. Then we can start on redistributing wild encounters
+and trainer parties with the new gen 4+ mons.
+
+Improvements I want to make:
+- Ordering of species in learnset files and others
+- TUTOR_LEARNSET offsets
+- Rename battle_moves.h to moves_info.h
+
 
 TO DO:
 x Force SET mode
@@ -1952,7 +1965,7 @@ x Documentation
 x Reorder stats
 / Improved AI
 / Gens 4 & 5 + AltForms
-- Add Fairy type
+x Add Fairy type
 - Agatha's Flutter Mane
 - Submission trapping
 - Max rematch

@@ -58,8 +58,8 @@ ViridianCity_School_Text_ReadWhichTopic::
     .string "Which topic do you want to read?$"
 
 ViridianCity_School_Text_ExplainSleep::
-    .string "A POKéMON can't attack if it's\n"
-    .string "asleep.\p"
+    .string "A POKéMON can't attack for 1 to 3\n"
+    .string "turns when it is asleep.\p"
     .string "POKéMON will stay asleep even\n"
     .string "after battles.\p"
     .string "Use AWAKENING to awaken one\n"
@@ -74,6 +74,8 @@ ViridianCity_School_Text_ExplainBurn::
 ViridianCity_School_Text_ExplainPoison::
     .string "When poisoned, a POKéMON's health\n"
     .string "steadily drops.\p"
+    .string "The damge taken each turn increases\n"
+    .string "the longer a POKéMON is battling.\p"
     .string "Poison lingers after battles.\n"
     .string "Use an ANTIDOTE to cure poison!$"
 
