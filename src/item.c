@@ -59,18 +59,18 @@ void ApplyNewEncryptionKeyToBagItems_(u32 key)
 
 void SetBagPocketsPointers(void)
 {
-    gBagPockets[POCKET_MEDICINE - 1].itemSlots = gSaveBlock1Ptr->bagPocket_Medicine;
+    gBagPockets[POCKET_MEDICINE - 1].itemSlots = SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->bagPocket_Medicine;
     gBagPockets[POCKET_MEDICINE - 1].capacity = BAG_MEDICINE_COUNT;
     gBagPockets[POCKET_ITEMS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_Items;
-    gBagPockets[POCKET_ITEMS - 1].capacity = BAG_ITEMS_COUNT;
+    gBagPockets[POCKET_ITEMS - 1].capacity = BAG_ITEMS_CAPACITY;
     gBagPockets[POCKET_KEY_ITEMS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_KeyItems;
     gBagPockets[POCKET_KEY_ITEMS - 1].capacity = BAG_KEYITEMS_COUNT;
     gBagPockets[POCKET_POKE_BALLS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_PokeBalls;
     gBagPockets[POCKET_POKE_BALLS - 1].capacity = BAG_POKEBALLS_COUNT;
     gBagPockets[POCKET_TM_CASE - 1].itemSlots = gSaveBlock1Ptr->bagPocket_TMHM;
     gBagPockets[POCKET_TM_CASE - 1].capacity = BAG_TMHM_COUNT;
-    gBagPockets[POCKET_BERRY_POUCH - 1].itemSlots = gSaveBlock1Ptr->bagPocket_Berries;
-    gBagPockets[POCKET_BERRY_POUCH - 1].capacity = BAG_BERRIES_COUNT;
+    gBagPockets[POCKET_BERRY_POUCH - 1].itemSlots = SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->bagPocket_Berries;
+    gBagPockets[POCKET_BERRY_POUCH - 1].capacity = BAG_BERRIES_CAPACITY;
 }
 
 void CopyItemName(u16 itemId, u8 * dest)

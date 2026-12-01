@@ -2526,12 +2526,23 @@ static void DexScreen_PrintMonDexNo(u8 windowId, u8 fontId, u16 species, u8 x, u
     DexScreen_PrintNum3LeadingZeroes(windowId, fontId, dexNum, x + 9, y, 0);
 }
 
+static u8 *GetDexFlagPointer(u8 *vanillaFlags, u8 *extraFlags, u8 index)
+{
+    if (index < DEX_FLAGS_VANILLA_NO)
+        return &vanillaFlags[index];
+    return &extraFlags[index - DEX_FLAGS_VANILLA_NO];
+}
+
 s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecies)
 {
     u8 index;
     u8 bit;
     u8 mask;
     s8 retVal;
+    u8 *pokedexSeen;
+    u8 *pokedexOwned;
+    u8 *seen1;
+    u8 *seen2;
 
     if (indexIsSpecies)
         nationalDexNo = SpeciesToNationalPokedexNum(nationalDexNo);
@@ -2540,36 +2551,40 @@ s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecie
     index = nationalDexNo / 8;
     bit = nationalDexNo % 8;
     mask = 1 << bit;
+    pokedexSeen = GetDexFlagPointer(gSaveBlock2Ptr->pokedex.seen, SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->pokedexSeenExtra, index);
+    pokedexOwned = GetDexFlagPointer(gSaveBlock2Ptr->pokedex.owned, SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->pokedexOwnedExtra, index);
+    seen1 = GetDexFlagPointer(gSaveBlock1Ptr->seen1, SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->seen1Extra, index);
+    seen2 = GetDexFlagPointer(gSaveBlock1Ptr->seen2, SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->seen2Extra, index);
     retVal = 0;
     switch (caseId)
     {
     case FLAG_GET_SEEN:
-        if (gSaveBlock2Ptr->pokedex.seen[index] & mask)
+        if (*pokedexSeen & mask)
         {
             // Anticheat
-            if ((gSaveBlock2Ptr->pokedex.seen[index] & mask) == (gSaveBlock1Ptr->seen1[index] & mask)
-                && (gSaveBlock2Ptr->pokedex.seen[index] & mask) == (gSaveBlock1Ptr->seen2[index] & mask))
+            if ((*pokedexSeen & mask) == (*seen1 & mask)
+                && (*pokedexSeen & mask) == (*seen2 & mask))
                 retVal = 1;
         }
         break;
     case FLAG_GET_CAUGHT:
-        if (gSaveBlock2Ptr->pokedex.owned[index] & mask)
+        if (*pokedexOwned & mask)
         {
             // Anticheat
-            if ((gSaveBlock2Ptr->pokedex.owned[index] & mask) == (gSaveBlock2Ptr->pokedex.seen[index] & mask)
-                && (gSaveBlock2Ptr->pokedex.owned[index] & mask) == (gSaveBlock1Ptr->seen1[index] & mask)
-                && (gSaveBlock2Ptr->pokedex.owned[index] & mask) == (gSaveBlock1Ptr->seen2[index] & mask))
+            if ((*pokedexOwned & mask) == (*pokedexSeen & mask)
+                && (*pokedexOwned & mask) == (*seen1 & mask)
+                && (*pokedexOwned & mask) == (*seen2 & mask))
                 retVal = 1;
         }
         break;
     case FLAG_SET_SEEN:
-        gSaveBlock2Ptr->pokedex.seen[index] |= mask;
+        *pokedexSeen |= mask;
         // Anticheat
-        gSaveBlock1Ptr->seen1[index] |= mask;
-        gSaveBlock1Ptr->seen2[index] |= mask;
+        *seen1 |= mask;
+        *seen2 |= mask;
         break;
     case FLAG_SET_CAUGHT:
-        gSaveBlock2Ptr->pokedex.owned[index] |= mask;
+        *pokedexOwned |= mask;
         break;
     }
     return retVal;
