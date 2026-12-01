@@ -17,12 +17,12 @@
 struct LoadedSaveData
 {
  /*0x0000*/ struct ItemSlot medicine[BAG_MEDICINE_COUNT];
- /*0x0040*/ struct ItemSlot items[BAG_ITEMS_COUNT];
- /*0x00A8*/ struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
- /*0x0120*/ struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
- /*0x0154*/ struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
- /*0x023C*/ struct ItemSlot berries[BAG_BERRIES_COUNT];
- /*0x02E8*/ struct Mail mail[MAIL_COUNT];
+ /*0x0068*/ struct ItemSlot items[BAG_ITEMS_CAPACITY];
+ /*0x0108*/ struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
+ /*0x0180*/ struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
+ /*0x01B4*/ struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
+ /*0x029C*/ struct ItemSlot berries[BAG_BERRIES_CAPACITY];
+ /*0x03B8*/ struct Mail mail[MAIL_COUNT];
 };
 
 // EWRAM DATA
@@ -212,10 +212,10 @@ void LoadPlayerBag(void)
 
     // load player medicine.
     for (i = 0; i < BAG_MEDICINE_COUNT; i++)
-        gLoadedSaveData.medicine[i] = gSaveBlock1Ptr->bagPocket_Medicine[i];
+        gLoadedSaveData.medicine[i] = SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->bagPocket_Medicine[i];
 
     // load player items.
-    for (i = 0; i < BAG_ITEMS_COUNT; i++)
+    for (i = 0; i < BAG_ITEMS_CAPACITY; i++)
         gLoadedSaveData.items[i] = gSaveBlock1Ptr->bagPocket_Items[i];
 
     // load player key items.
@@ -231,8 +231,8 @@ void LoadPlayerBag(void)
         gLoadedSaveData.TMsHMs[i] = gSaveBlock1Ptr->bagPocket_TMHM[i];
 
     // load player berries.
-    for (i = 0; i < BAG_BERRIES_COUNT; i++)
-        gLoadedSaveData.berries[i] = gSaveBlock1Ptr->bagPocket_Berries[i];
+    for (i = 0; i < BAG_BERRIES_CAPACITY; i++)
+        gLoadedSaveData.berries[i] = SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->bagPocket_Berries[i];
 
     // load mail.
     for (i = 0; i < MAIL_COUNT; i++)
@@ -248,10 +248,10 @@ void SavePlayerBag(void)
 
     // save player medicine.
     for (i = 0; i < BAG_MEDICINE_COUNT; i++)
-        gSaveBlock1Ptr->bagPocket_Medicine[i] = gLoadedSaveData.medicine[i];
+        SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->bagPocket_Medicine[i] = gLoadedSaveData.medicine[i];
 
     // save player items.
-    for (i = 0; i < BAG_ITEMS_COUNT; i++)
+    for (i = 0; i < BAG_ITEMS_CAPACITY; i++)
         gSaveBlock1Ptr->bagPocket_Items[i] = gLoadedSaveData.items[i];
 
     // save player key items.
@@ -267,8 +267,8 @@ void SavePlayerBag(void)
         gSaveBlock1Ptr->bagPocket_TMHM[i] = gLoadedSaveData.TMsHMs[i];
 
     // save player berries.
-    for (i = 0; i < BAG_BERRIES_COUNT; i++)
-        gSaveBlock1Ptr->bagPocket_Berries[i] = gLoadedSaveData.berries[i];
+    for (i = 0; i < BAG_BERRIES_CAPACITY; i++)
+        SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->bagPocket_Berries[i] = gLoadedSaveData.berries[i];
 
     // save mail.
     for (i = 0; i < MAIL_COUNT; i++)

@@ -117,7 +117,7 @@ static EWRAM_DATA struct VsSeekerStruct *sVsSeeker = NULL;
 
 static struct VsSeekerRematchSaveData *GetVsSeekerRematchSaveData(void)
 {
-   return &gSaveBlock1Ptr->vsSeekerRematches;
+   return &SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->vsSeekerRematches;
 }
 
 static void VsSeekerResetInBagStepCounter(void);

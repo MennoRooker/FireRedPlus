@@ -128,10 +128,12 @@ extern u8 gStringVar3[];
 extern u8 gStringVar4[];
 
 #define DIV_ROUND_UP(val, roundBy)(((val) / (roundBy)) + (((val) % (roundBy)) ? 1 : 0))
-
 #define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
 
 #define DEX_FLAGS_NO ROUND_BITS_TO_BYTES(NUM_SPECIES)
+// Keep the vanilla-sized arrays in their original saveblock positions.
+#define DEX_FLAGS_VANILLA_NO 52
+#define DEX_FLAGS_EXTRA_NO (DEX_FLAGS_NO - DEX_FLAGS_VANILLA_NO)
 #define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
 #define NUM_ADDITIONAL_PHRASE_BYTES ROUND_BITS_TO_BYTES(NUM_ADDITIONAL_PHRASES)
 
@@ -199,8 +201,8 @@ struct Pokedex
     /*0x04*/ u32 unownPersonality; // set when you first see Unown
     /*0x08*/ u32 spindaPersonality; // set when you first see Spinda
     /*0x0C*/ u32 unknown3;
-    /*0x10*/ u8 owned[DEX_FLAGS_NO];
-    /*0x44*/ u8 seen[DEX_FLAGS_NO];
+    /*0x10*/ u8 owned[DEX_FLAGS_VANILLA_NO];
+    /*0x44*/ u8 seen[DEX_FLAGS_VANILLA_NO];
 };
 
 struct PokemonJumpRecords
@@ -330,6 +332,14 @@ struct VsSeekerRematchSaveData
     u16 cooldowns[MAX_VS_SEEKER_REMATCHES];
 }; // size: 0x1BE
 
+struct SaveBlock2ExtraStorage // overlays filler_B20
+{
+    u8 pokedexOwnedExtra[DEX_FLAGS_EXTRA_NO];
+    u8 pokedexSeenExtra[DEX_FLAGS_EXTRA_NO];
+    struct VsSeekerRematchSaveData vsSeekerRematches;
+    u8 unused[0x400 - 2 * DEX_FLAGS_EXTRA_NO - sizeof(struct VsSeekerRematchSaveData)];
+};
+
 struct SaveBlock2
 {
     /*0x000*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
@@ -363,7 +373,8 @@ struct SaveBlock2
     /*0xB20*/ u8 filler_B20[0x400];
     /*0xF20*/ u32 encryptionKey;
 }; // size: 0xF24
-
+STATIC_ASSERT(offsetof(struct SaveBlock2, filler_B20) == 0xB20, SaveBlock2FillerOffset);
+STATIC_ASSERT(sizeof(struct SaveBlock2) == 0xF24, SaveBlock2Size);
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 
 struct SecretBaseParty
@@ -626,11 +637,12 @@ struct QuestLogScene
     /*0x0006*/ s16 y;
     /*0x0008*/ struct QuestLogObjectEvent objectEvents[OBJECT_EVENTS_COUNT];
     /*0x0148*/ u8 flags[NUM_FLAG_BYTES];
-    /*0x02c8*/ u16 vars[VARS_COUNT];
+    /*0x0268*/ u16 vars[VARS_COUNT];
     /*0x0468*/ struct QuestLogObjectEventTemplate objectEventTemplates[OBJECT_EVENT_TEMPLATES_COUNT];
     /*0x0568*/ u16 script[128];
     /*0x0668*/ u16 end[0];
 };
+STATIC_ASSERT(sizeof(struct QuestLogScene) == 0x668, QuestLogSceneSize);
 
 #include "fame_checker.h"
 
@@ -762,6 +774,17 @@ struct ExternalEventFlags
 
 } __attribute__((packed));/*size = 0x15*/
 
+struct SaveBlock1ExtraStorage // overlays unused_348C
+{
+    u8 seen1Extra[DEX_FLAGS_EXTRA_NO];
+    u8 seen2Extra[DEX_FLAGS_EXTRA_NO];
+    struct ItemSlot bagPocket_Medicine[BAG_MEDICINE_COUNT];
+    struct ItemSlot bagPocket_Berries[BAG_BERRIES_CAPACITY];
+    u8 unused[44];
+};
+STATIC_ASSERT(sizeof(struct SaveBlock1ExtraStorage) == 400, SaveBlock1ExtraStorageSize);
+STATIC_ASSERT(sizeof(struct SaveBlock2ExtraStorage) == 0x400, SaveBlock2ExtraStorageSize);
+
 struct SaveBlock1
 {
     /*0x0000*/ struct Coords16 pos;
@@ -781,51 +804,69 @@ struct SaveBlock1
     /*0x0294*/ u16 coins;
     /*0x0296*/ u16 registeredItem; // registered for use with SELECT button
     /*0x0298*/ struct ItemSlot pcItems[PC_ITEMS_COUNT];
-    /*0x0310*/ struct ItemSlot bagPocket_Medicine[BAG_MEDICINE_COUNT];
-    /*0x0378*/ struct ItemSlot bagPocket_Items[BAG_ITEMS_COUNT];
-    /*0x0418*/ struct ItemSlot bagPocket_KeyItems[BAG_KEYITEMS_COUNT];
-    /*0x0490*/ struct ItemSlot bagPocket_PokeBalls[BAG_POKEBALLS_COUNT];
-    /*0x04C4*/ struct ItemSlot bagPocket_TMHM[BAG_TMHM_COUNT];
-    /*0x05AC*/ struct ItemSlot bagPocket_Berries[BAG_BERRIES_COUNT];
-    /*0x0668*/ u8 seen1[DEX_FLAGS_NO];
-    /*0x069C*/ u16 trainerRematchStepCounter;
-    /*0x069E*/ u8 ALIGNED(2) trainerRematches[MAX_REMATCH_ENTRIES];
-    /*0x0704*/ struct ObjectEvent objectEvents[OBJECT_EVENTS_COUNT];
-    /*0x0944*/ struct ObjectEventTemplate objectEventTemplates[OBJECT_EVENT_TEMPLATES_COUNT];
-    /*0x0F44*/ u8 flags[NUM_FLAG_BYTES];
-    /*0x1064*/ u16 vars[VARS_COUNT];
-    /*0x1264*/ u32 gameStats[NUM_GAME_STATS];
-    /*0x1364*/ struct QuestLogScene questLog[QUEST_LOG_SCENE_COUNT];
-    /*0x2D04*/ u16 easyChatProfile[EASY_CHAT_BATTLE_WORDS_COUNT];
-    /*0x2D10*/ u16 easyChatBattleStart[EASY_CHAT_BATTLE_WORDS_COUNT];
-    /*0x2D1C*/ u16 easyChatBattleWon[EASY_CHAT_BATTLE_WORDS_COUNT];
-    /*0x2D28*/ u16 easyChatBattleLost[EASY_CHAT_BATTLE_WORDS_COUNT];
-    /*0x2D34*/ struct Mail mail[MAIL_COUNT];
-    /*0x2F74*/ u8 additionalPhrases[NUM_ADDITIONAL_PHRASE_BYTES];
-    /*0x2F7C*/ struct DayCare daycare;
-    /*0x3098*/ u8 giftRibbons[GIFT_RIBBONS_COUNT];
-    /*0x30A3*/ struct ExternalEventData externalEventData;
-    /*0x30B7*/ struct ExternalEventFlags externalEventFlags;
-    /*0x30CC*/ struct Roamer roamer;
-    /*0x30E8*/ struct EnigmaBerry enigmaBerry;
-    /*0x311C*/ struct MysteryGiftSave mysteryGift;
-    // VsSeeker rematch data lives here, in the space vanilla used for unused_348C,
-    // so the struct size and all late fields (0x3AD4 onwards) align with vanilla.
-    /*0x3488*/ struct VsSeekerRematchSaveData vsSeekerRematches;
-    /*0x3646*/ u8 vsSeekerFiller[2]; // alignment pad to keep RamScript 4-byte aligned
-    /*0x3648*/ struct RamScript ramScript;
-    /*0x3A34*/ struct RecordMixingGift recordMixingGift; // unused (vanilla leftover)
-    /*0x3A44*/ u8 seen2[DEX_FLAGS_NO];
-    /*0x3A78*/ u8 rivalName[PLAYER_NAME_LENGTH + 1];
-    /*0x3A80*/ struct FameCheckerSaveData fameChecker[NUM_FAMECHECKER_PERSONS];
-    /*0x3AC0*/ u8 unused_3AC0[20]; // unused pad; vanilla had unused_3A94[64] here
+    /*0x0310*/ struct ItemSlot bagPocket_Items[BAG_ITEMS_COUNT];
+    /*0x03B8*/ struct ItemSlot bagPocket_KeyItems[BAG_KEYITEMS_COUNT];
+    /*0x0430*/ struct ItemSlot bagPocket_PokeBalls[BAG_POKEBALLS_COUNT];
+    /*0x0464*/ struct ItemSlot bagPocket_TMHM[BAG_TMHM_COUNT];
+    /*0x054C*/ struct ItemSlot bagPocket_Berries[BAG_BERRIES_COUNT];
+    /*0x05F8*/ u8 seen1[DEX_FLAGS_VANILLA_NO];
+    /*0x062C*/ u16 berryBlenderRecords[3]; // unused
+    /*0x0632*/ u8 unused_632[6];
+    /*0x0638*/ u16 trainerRematchStepCounter;
+    /*0x063A*/ u8 ALIGNED(2) trainerRematches[MAX_REMATCH_ENTRIES];
+    /*0x06A0*/ struct ObjectEvent objectEvents[OBJECT_EVENTS_COUNT];
+    /*0x08E0*/ struct ObjectEventTemplate objectEventTemplates[OBJECT_EVENT_TEMPLATES_COUNT];
+    /*0x0EE0*/ u8 flags[NUM_FLAG_BYTES];
+    /*0x1000*/ u16 vars[VARS_COUNT];
+    /*0x1200*/ u32 gameStats[NUM_GAME_STATS];
+    /*0x1300*/ struct QuestLogScene questLog[QUEST_LOG_SCENE_COUNT];
+    /*0x2CA0*/ u16 easyChatProfile[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2CAC*/ u16 easyChatBattleStart[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2CB8*/ u16 easyChatBattleWon[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2CC4*/ u16 easyChatBattleLost[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2CD0*/ struct Mail mail[MAIL_COUNT];
+    /*0x2F10*/ u8 additionalPhrases[NUM_ADDITIONAL_PHRASE_BYTES];
+    /*0x2F18*/ OldMan oldMan; // unused
+    /*0x2F54*/ struct DewfordTrend dewfordTrends[5]; // unused
+    /*0x2F80*/ struct DayCare daycare;
+    /*0x309C*/ u8 giftRibbons[GIFT_RIBBONS_COUNT];
+    /*0x30A7*/ struct ExternalEventData externalEventData;
+    /*0x30BB*/ struct ExternalEventFlags externalEventFlags;
+    /*0x30D0*/ struct Roamer roamer;
+    /*0x30EC*/ struct EnigmaBerry enigmaBerry;
+    /*0x3120*/ struct MysteryGiftSave mysteryGift;
+    /*0x348C*/ u8 unused_348C[400];
+    /*0x361C*/ struct RamScript ramScript;
+    /*0x3A08*/ struct RecordMixingGift recordMixingGift; // unused
+    /*0x3A18*/ u8 seen2[DEX_FLAGS_VANILLA_NO];
+    /*0x3A4C*/ u8 rivalName[PLAYER_NAME_LENGTH + 1];
+    /*0x3A54*/ struct FameCheckerSaveData fameChecker[NUM_FAMECHECKER_PERSONS];
+    /*0x3A94*/ u8 unused_3A94[64];
     /*0x3AD4*/ u8 registeredTexts[UNION_ROOM_KB_ROW_COUNT][21];
     /*0x3BA8*/ struct TrainerNameRecord trainerNameRecords[20];
     /*0x3C98*/ struct DaycareMon route5DayCareMon;
-    /*0x3D24*/ u8 unused_3D24[16]; // unused (vanilla leftover)
+    /*0x3D24*/ u8 unused_3D24[16];
     /*0x3D34*/ u32 towerChallengeId;
     /*0x3D38*/ struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
 }; // size: 0x3D68
+STATIC_ASSERT(offsetof(struct SaveBlock1, bagPocket_KeyItems) == 0x3B8, SaveBlock1BagOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, seen1) == 0x5F8, SaveBlock1SeenOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, berryBlenderRecords) == 0x62C, SaveBlock1BerryBlenderOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, trainerRematchStepCounter) == 0x638, SaveBlock1RematchStepOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, trainerRematches) == 0x63A, SaveBlock1RematchesOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, objectEvents) == 0x6A0, SaveBlock1ObjectEventsOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, objectEventTemplates) == 0x8E0, SaveBlock1ObjectEventTemplatesOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, flags) == 0xEE0, SaveBlock1FlagsOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, vars) == 0x1000, SaveBlock1VarsOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, gameStats) == 0x1200, SaveBlock1GameStatsOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, questLog) == 0x1300, SaveBlock1QuestLogOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, oldMan) == 0x2F18, SaveBlock1OldManOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, unused_348C) == 0x348C, SaveBlock1FillerOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, ramScript) == 0x361C, SaveBlock1RamScriptOffset);
+STATIC_ASSERT(sizeof(struct SaveBlock1) == 0x3D68, SaveBlock1Size);
+
+#define SAVE_BLOCK1_EXTRA_STORAGE(saveBlock1) ((struct SaveBlock1ExtraStorage *)(void *)(saveBlock1)->unused_348C)
+#define SAVE_BLOCK2_EXTRA_STORAGE(saveBlock2) ((struct SaveBlock2ExtraStorage *)(void *)(saveBlock2)->filler_B20)
 
 struct MapPosition
 {

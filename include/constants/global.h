@@ -34,11 +34,13 @@
 #define DAYCARE_MON_COUNT   2
 #define PC_ITEMS_COUNT      30
 #define BAG_MEDICINE_COUNT  26
-#define BAG_ITEMS_COUNT     40
+#define BAG_ITEMS_COUNT     42 // Vanilla SaveBlock1 backing-array size
+#define BAG_ITEMS_CAPACITY  40
 #define BAG_KEYITEMS_COUNT  30
 #define BAG_POKEBALLS_COUNT 13
-#define BAG_TMHM_COUNT      60
-#define BAG_BERRIES_COUNT   47
+#define BAG_TMHM_COUNT      58
+#define BAG_BERRIES_COUNT   43 // Vanilla SaveBlock1 backing-array size
+#define BAG_BERRIES_CAPACITY 47
 #define OBJECT_EVENTS_COUNT 16
 #define OBJECT_EVENT_TEMPLATES_COUNT 64
 #define MAIL_COUNT         (PARTY_SIZE + 10)
