@@ -80,6 +80,7 @@ struct PokedexScreenData
     u16 numOwnedKanto;
     u16 numSeenNational;
     u16 numOwnedNational;
+    u16 dexRegionalVariantSpecies;
 };
 
 enum
@@ -124,6 +125,9 @@ static void DexScreen_PrintNum3RightAlign(u8 windowId, u8 fontId, u16 num, u8 x,
 static void DexScreen_PrintMonDexNo(u8 windowId, u8 fontId, u16 species, u8 x, u8 y);
 static u16 DexScreen_GetDexCount(u8 caseId, bool8 whichDex);
 static void DexScreen_PrintControlInfo(const u8 *src);
+static u16 DexScreen_GetRegionalVariantTarget(u16 species, bool8 next);
+static bool8 DexScreen_TrySwitchRegionalVariant(bool8 next);
+static void DexScreen_DrawDataPageHeader(bool8 showVariantHints);
 static void DexScreen_DestroyCategoryPageMonIconAndInfoWindows(void);
 static void DexScreen_UpdateCategoryPageHeader(void);
 static bool8 DexScreen_CreateCategoryListGfx(bool8 justRegistered);
@@ -2110,6 +2114,20 @@ static void Task_DexScreen_ShowMonPage(u8 taskId)
             BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
             sPokedexScreenData->state = 6;
         }
+        else if (JOY_NEW(R_BUTTON) && DexScreen_TrySwitchRegionalVariant(TRUE))
+        {
+            sPokedexScreenData->characteristicMenuInput = sPokedexScreenData->dexSpecies;
+            RemoveDexPageWindows();
+            BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+            sPokedexScreenData->state = 6;
+        }
+        else if (JOY_NEW(L_BUTTON) && DexScreen_TrySwitchRegionalVariant(FALSE))
+        {
+            sPokedexScreenData->characteristicMenuInput = sPokedexScreenData->dexSpecies;
+            RemoveDexPageWindows();
+            BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+            sPokedexScreenData->state = 6;
+        }
         else
         {
             DexScreen_InputHandler_StartToCry();
@@ -2173,6 +2191,16 @@ static void Task_DexScreen_ShowMonPage(u8 taskId)
             sPokedexScreenData->dexSpecies = sPokedexScreenData->characteristicMenuInput;
             sPokedexScreenData->state = 7;
         }
+        else if (JOY_NEW(R_BUTTON) && DexScreen_TrySwitchRegionalVariant(TRUE))
+        {
+            RemoveDexPageWindows();
+            sPokedexScreenData->state = 7;
+        }
+        else if (JOY_NEW(L_BUTTON) && DexScreen_TrySwitchRegionalVariant(FALSE))
+        {
+            RemoveDexPageWindows();
+            sPokedexScreenData->state = 7;
+        }
         else
         {
             DexScreen_InputHandler_StartToCry();
@@ -2214,6 +2242,16 @@ static void Task_DexScreen_ShowMonPage(u8 taskId)
         else if (JOY_NEW(DPAD_DOWN) && DexScreen_TryScrollMonsVertical(0))
         {
             sPokedexScreenData->state = 18;
+        }
+        else if (JOY_NEW(R_BUTTON) && DexScreen_TrySwitchRegionalVariant(TRUE))
+        {
+            DexScreen_DestroyAreaScreenResources();
+            sPokedexScreenData->state = 10;
+        }
+        else if (JOY_NEW(L_BUTTON) && DexScreen_TrySwitchRegionalVariant(FALSE))
+        {
+            DexScreen_DestroyAreaScreenResources();
+            sPokedexScreenData->state = 10;
         }
         else
         {
@@ -2619,6 +2657,59 @@ static u16 DexScreen_GetDexCount(u8 caseId, bool8 whichDex)
 static void DexScreen_PrintControlInfo(const u8 *src)
 {
     DexScreen_AddTextPrinterParameterized(1, FONT_SMALL, src, 236 - GetStringWidth(FONT_SMALL, src, 0), 2, 4);
+}
+
+static u16 DexScreen_GetRegionalVariantTarget(u16 species, bool8 next)
+{
+    u16 target = next ? GetRegionalVariantSpecies(species) : GetPreviousRegionalVariantSpecies(species);
+
+    while (target != SPECIES_NONE)
+    {
+        if (DexScreen_GetSetPokedexFlag(target, FLAG_GET_SEEN, TRUE))
+            return target;
+        species = target;
+        target = next ? GetRegionalVariantSpecies(species) : GetPreviousRegionalVariantSpecies(species);
+    }
+
+    return SPECIES_NONE;
+}
+
+static bool8 DexScreen_TrySwitchRegionalVariant(bool8 next)
+{
+    u16 target = DexScreen_GetRegionalVariantTarget(sPokedexScreenData->dexSpecies, next);
+
+    if (target == SPECIES_NONE)
+        return FALSE;
+
+    sPokedexScreenData->dexSpecies = target;
+    return TRUE;
+}
+
+static void DexScreen_DrawDataPageHeader(bool8 showVariantHints)
+{
+    u16 leftVariant = SPECIES_NONE;
+    u16 rightVariant = SPECIES_NONE;
+    u16 titleWidth;
+    u16 hintWidth;
+
+    if (showVariantHints)
+    {
+        leftVariant = DexScreen_GetRegionalVariantTarget(sPokedexScreenData->dexSpecies, FALSE);
+        rightVariant = DexScreen_GetRegionalVariantTarget(sPokedexScreenData->dexSpecies, TRUE);
+    }
+
+    FillWindowPixelBuffer(0, PIXEL_FILL(15));
+    DexScreen_PrintStringWithAlignment(gText_PokemonListNoColor, TEXT_CENTER);
+
+    titleWidth = GetStringWidth(FONT_NORMAL, gText_PokemonListNoColor, 0);
+    hintWidth = GetStringWidth(FONT_SMALL, gText_LVariant, 0);
+    if (leftVariant != SPECIES_NONE && hintWidth + 8 < (240 - titleWidth) / 2)
+        DexScreen_AddTextPrinterParameterized(0, FONT_SMALL, gText_LVariant, 4, 4, 4);
+
+    if (rightVariant != SPECIES_NONE && hintWidth + 8 < (240 - titleWidth) / 2)
+        DexScreen_AddTextPrinterParameterized(0, FONT_SMALL, gText_RVariant, 236 - hintWidth, 4, 4);
+
+    CopyWindowToVram(0, COPYWIN_GFX);
 }
 
 bool8 DexScreen_DrawMonPicInCategoryPage(u16 species, u8 slot, u8 numSlots)
@@ -3343,6 +3434,7 @@ static u8 DexScreen_DrawMonBaseStatsPage(void)
     FillBgTilemapBufferRect_Palette0(2, 0, 0, 0, 30, 20);
     FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 30, 20);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 2, 30, 16);
+    DexScreen_DrawDataPageHeader(TRUE);
 
     sPokedexScreenData->windowIds[0] = AddWindow(&sWindowTemplate_DexEntry_BaseStatsMonPic);
     sPokedexScreenData->windowIds[1] = AddWindow(&sWindowTemplate_DexEntry_BaseStatsText);
@@ -3455,6 +3547,7 @@ static u8 DexScreen_DrawMonDexPage(bool8 justRegistered)
     FillBgTilemapBufferRect_Palette0(2, 0, 0, 0, 30, 20);
     FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 30, 20);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 2, 30, 16);
+    DexScreen_DrawDataPageHeader(!justRegistered);
 
     sPokedexScreenData->windowIds[0] = AddWindow(&sWindowTemplate_DexEntry_MonPic);
     sPokedexScreenData->windowIds[1] = AddWindow(&sWindowTemplate_DexEntry_SpeciesStats);
@@ -3515,10 +3608,13 @@ u8 DexScreen_DrawMonAreaPage(void)
     u8 width, height;
     bool8 monIsCaught;
     s16 left, top;
-    u16 speciesId, species;
+    u16 speciesId, species, habitatSpecies;
     u16 kantoMapVoff;
 
     species = sPokedexScreenData->dexSpecies;
+    habitatSpecies = GetRegionalBaseSpecies(species);
+    if (habitatSpecies == SPECIES_NONE)
+        habitatSpecies = species;
     speciesId = SpeciesToNationalPokedexNum(species);
     monIsCaught = DexScreen_GetSetPokedexFlag(species, FLAG_GET_SEEN, TRUE);
     width = 28;
@@ -3536,6 +3632,7 @@ u8 DexScreen_DrawMonAreaPage(void)
     FillBgTilemapBufferRect_Palette0(3, BG_TILE_H_FLIP(6), left + 1 + width, top + 1, 1, height);
     FillBgTilemapBufferRect_Palette0(3, 1, left + 1, top + 1, width, height);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 2, 30, 16);
+    DexScreen_DrawDataPageHeader(TRUE);
 
     width = 10;
     height = 6;
@@ -3655,7 +3752,7 @@ u8 DexScreen_DrawMonAreaPage(void)
     }
 
     // Create the area markers
-    sPokedexScreenData->areaMarkersTaskId = CreatePokedexAreaMarkers(species, TAG_AREA_MARKERS, 3, kantoMapVoff * 8);
+    sPokedexScreenData->areaMarkersTaskId = CreatePokedexAreaMarkers(habitatSpecies, TAG_AREA_MARKERS, 3, kantoMapVoff * 8);
     if (GetNumPokedexAreaMarkers(sPokedexScreenData->areaMarkersTaskId) == 0)
     {
         // No markers, display "Area Unknown"
@@ -3790,6 +3887,10 @@ static u8 DexScreen_LookUpCategoryBySpecies(u16 species)
 {
     int i, j, k, categoryCount, categoryPageCount, posInPage;
     u16 dexSpecies;
+    u16 baseSpecies = GetRegionalBaseSpecies(species);
+
+    if (baseSpecies != SPECIES_NONE)
+        species = baseSpecies;
 
     for (i = 0; i < NELEMS(gDexCategories); i++)
     {
