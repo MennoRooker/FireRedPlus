@@ -9159,6 +9159,16 @@ const struct PokedexFormEntry gPokedexFormEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [SPECIES_DARMANITAN_GALAR_STANDARD] =
+    {
+        .categoryName = _("ZEN CHARM"),
+        .height = 17,
+        .weight = 1200,
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+    },
     [SPECIES_YAMASK_GALAR] =
     {
         .categoryName = _("SPIRIT"),
@@ -9209,4 +9219,167 @@ const struct PokedexFormEntry gPokedexFormEntries[] =
         .trainerScale = 271,
         .trainerOffset = 0,
     },
+};
+
+const u8 *const gPokedexFormDescriptions[] =
+{
+    [SPECIES_RATTATA_ALOLA] = (const u8[])_("It forages after sunset, using its sharp\n"
+                                "whiskers to find food in places other\n"
+                                "POKéMON cannot reach."),
+    [SPECIES_RATICATE_ALOLA] = (const u8[])_("It leads groups of RATTATA through the\n"
+                                 "city. The stores it finds become a safe\n"
+                                 "source of food for its crew."),
+    [SPECIES_RAICHU_ALOLA] = (const u8[])_("It rides its tail through the air, guiding\n"
+                               "electric energy with steady control as it\n"
+                               "glides over the ground."),
+    [SPECIES_SANDSHREW_ALOLA] = (const u8[])_("Its body is covered by a hard layer of\n"
+                                  "ice. It curls into a ball to slide across\n"
+                                  "the snow at high speed."),
+    [SPECIES_SANDSLASH_ALOLA] = (const u8[])_("Its icy spines protect it from attacks.\n"
+                                  "It moves across frozen slopes with its\n"
+                                  "claws firmly dug in."),
+    [SPECIES_VULPIX_ALOLA] = (const u8[])_("It lives among cold mountain peaks. Its\n"
+                               "breath chills the air, and it seeks shelter\n"
+                               "beside warm companions."),
+    [SPECIES_NINETALES_ALOLA] = (const u8[])_("It is said to guard snowy peaks. Its\n"
+                                  "shimmering coat blends into the frost as\n"
+                                  "it watches over the mountains."),
+    [SPECIES_DIGLETT_ALOLA] = (const u8[])_("Metal-rich earth gives its whiskers a\n"
+                                "shining coat. It feels vibrations through\n"
+                                "the soil as it tunnels."),
+    [SPECIES_DUGTRIO_ALOLA] = (const u8[])_("Its three heads work together beneath the\n"
+                                "earth. Their metallic whiskers sense nearby\n"
+                                "movement through the ground."),
+    [SPECIES_MEOWTH_ALOLA] = (const u8[])_("It is raised in comfort and guards its\n"
+                               "polished coat with pride. A small sound can\n"
+                               "quickly draw its attention."),
+    [SPECIES_MEOWTH_GALAR] = (const u8[])_("Its rugged coat is tough like metal. It\n"
+                               "values strength and prefers to prove itself\n"
+                               "in a direct contest."),
+    [SPECIES_PERSIAN_ALOLA] = (const u8[])_("A smooth jewel rests on its forehead. It\n"
+                                "keeps its coat immaculate and expects its\n"
+                                "companions to do the same."),
+    [SPECIES_GROWLITHE_HISUI] = (const u8[])_("Its rocky fur helps it endure harsh\n"
+                                  "weather. It stays close to its partner\n"
+                                  "while watching for danger."),
+    [SPECIES_ARCANINE_HISUI] = (const u8[])_("Its heavy stone coat shields it in battle.\n"
+                                 "It charges with great force, then guards\n"
+                                 "its territory without fear."),
+    [SPECIES_GEODUDE_ALOLA] = (const u8[])_("Iron-rich dust clings to its body. Its\n"
+                                "magnetic pull can make small metal objects\n"
+                                "stick to it."),
+    [SPECIES_GRAVELER_ALOLA] = (const u8[])_("Its mineral-coated body conducts current.\n"
+                                 "It rolls along rocky ground, leaving brief\n"
+                                 "sparks in its wake."),
+    [SPECIES_GOLEM_ALOLA] = (const u8[])_("Its shell channels electricity through its\n"
+                              "body. It launches a charged stone when it\n"
+                              "needs to keep foes at a distance."),
+    [SPECIES_PONYTA_GALAR] = (const u8[])_("It senses the feelings of nearby creatures.\n"
+                               "Its horn glows when it gathers energy from\n"
+                               "the forest around it."),
+    [SPECIES_RAPIDASH_GALAR] = (const u8[])_("It races through open country, its mane\n"
+                                 "brightening as it builds speed. Its horn\n"
+                                 "can pierce tough obstacles."),
+    [SPECIES_SLOWPOKE_GALAR] = (const u8[])_("It nibbles on a plant that gives it a\n"
+                                 "distinctive aroma. The effect leaves it\n"
+                                 "relaxed and slow to react."),
+    [SPECIES_SLOWBRO_GALAR] = (const u8[])_("The shell on its arm releases a potent\n"
+                                 "venom. Its sudden bursts of energy can\n"
+                                 "surprise even its trainer."),
+    [SPECIES_FARFETCHD_GALAR] = (const u8[])_("It carries a sturdy leek into battle.\n"
+                                  "After years of training, it can strike\n"
+                                  "with remarkable precision."),
+    [SPECIES_GRIMER_ALOLA] = (const u8[])_("It feeds on discarded matter and stores\n"
+                               "energy in its colorful body. Its diet keeps\n"
+                               "nearby waste under control."),
+    [SPECIES_MUK_ALOLA] = (const u8[])_("Its body holds many dangerous substances.\n"
+                            "Bright colors warn others to keep a safe\n"
+                            "distance from its trail."),
+    [SPECIES_VOLTORB_HISUI] = (const u8[])_("Its wooden-looking shell resembles a seed.\n"
+                                "Stored energy escapes in sudden flashes\n"
+                                "when it becomes startled."),
+    [SPECIES_ELECTRODE_HISUI] = (const u8[])_("It absorbs energy from its surroundings.\n"
+                                  "When the charge grows too strong, it\n"
+                                  "releases it in a powerful burst."),
+    [SPECIES_EXEGGUTOR_ALOLA] = (const u8[])_("Sunlight helps it grow far taller than\n"
+                                  "other forms. Its long neck lets it reach\n"
+                                  "fruit high above the ground."),
+    [SPECIES_MAROWAK_ALOLA] = (const u8[])_("It swings a bone wreathed in ghostly flame.\n"
+                                "The fire follows its movements as it dances\n"
+                                "through the night."),
+    [SPECIES_WEEZING_GALAR] = (const u8[])_("It draws polluted air into its body and\n"
+                                "releases cleaner air above its heads. Its\n"
+                                "smokestacks carry a mild scent."),
+    [SPECIES_MR_MIME_GALAR] = (const u8[])_("It forms a slick floor of ice beneath its\n"
+                                "feet. Its rhythmic steps make it a skilled\n"
+                                "and tireless performer."),
+    [SPECIES_TAUROS_PALDEA_COMBAT] = (const u8[])_("It trains by charging at obstacles.\n"
+                                       "Its thick neck absorbs the impact as\n"
+                                       "it drives forward."),
+    [SPECIES_TAUROS_PALDEA_BLAZE] = (const u8[])_("Its heated breath rises when it is\n"
+                                      "excited. It meets opponents with quick\n"
+                                      "charges and fiery strikes."),
+    [SPECIES_TAUROS_PALDEA_AQUA] = (const u8[])_("It uses its powerful body to force a\n"
+                                     "path through water. Its horns help it\n"
+                                     "deflect attacks while charging."),
+    [SPECIES_ARTICUNO_GALAR] = (const u8[])_("Its wings shimmer with psychic energy.\n"
+                                 "A chilling aura surrounds it as it moves\n"
+                                 "silently through the sky."),
+    [SPECIES_ZAPDOS_GALAR] = (const u8[])_("It sprints over rugged ground on powerful\n"
+                               "legs. Its sharp cries echo far ahead of its\n"
+                               "rapid approach."),
+    [SPECIES_MOLTRES_GALAR] = (const u8[])_("Dark flames ripple around its wings. Its\n"
+                                "presence can unsettle foes before it makes\n"
+                                "a single move."),
+    [SPECIES_TYPHLOSION_HISUI] = (const u8[])_("It sends wandering spirits onward with\n"
+                                   "gentle flames. When angered, those flames\n"
+                                   "can surge with great force."),
+    [SPECIES_WOOPER_PALDEA] = (const u8[])_("It left the water and now lives on land.\n"
+                                "The poisonous gills on its head keep\n"
+                                "predators at a distance."),
+    [SPECIES_SLOWKING_GALAR] = (const u8[])_("A toxic shell rests on its head. It can\n"
+                                 "draw on the shell's venom to produce\n"
+                                 "strange, potent effects."),
+    [SPECIES_QWILFISH_HISUI] = (const u8[])_("Its long quills carry a potent toxin. It\n"
+                                 "inflates its body to protect itself from\n"
+                                 "approaching threats."),
+    [SPECIES_SNEASEL_HISUI] = (const u8[])_("Its hooked claws grip steep rock faces.\n"
+                                "It uses them to climb swiftly and strike\n"
+                                "with precise blows."),
+    [SPECIES_CORSOLA_GALAR] = (const u8[])_("Its pale branches are remnants of coral.\n"
+                                "It drifts quietly through the sea, trailing\n"
+                                "a faint ghostly light."),
+    [SPECIES_ZIGZAGOON_GALAR] = (const u8[])_("It zigzags through the countryside and\n"
+                                  "rarely follows a straight path. Its lively\n"
+                                  "nature makes it hard to tire."),
+    [SPECIES_LINOONE_GALAR] = (const u8[])_("It charges in a straight line at great\n"
+                                "speed. Turning sharply is difficult, so it\n"
+                                "chooses its path with care."),
+    [SPECIES_SAMUROTT_HISUI] = (const u8[])_("It uses curved blades in a swift fighting\n"
+                                 "style. Each movement is designed to end a\n"
+                                 "battle before it can drag on."),
+    [SPECIES_LILLIGANT_HISUI] = (const u8[])_("It practices graceful steps on mountain\n"
+                                  "slopes. Its strong legs deliver powerful\n"
+                                  "kicks when it is challenged."),
+    [SPECIES_DARUMAKA_GALAR] = (const u8[])_("It stores warmth in its round body and\n"
+                                 "rolls through the snow. It enjoys playful\n"
+                                 "races with its companions."),
+    [SPECIES_DARMANITAN_GALAR_STANDARD] = (const u8[])_("It keeps a powerful flame inside\n"
+                                            "its body. In cold weather, it uses\n"
+                                            "that heat to protect its friends."),
+    [SPECIES_YAMASK_GALAR] = (const u8[])_("It carries an old stone tablet that holds\n"
+                               "memories of its past. The markings change\n"
+                               "as it wanders."),
+    [SPECIES_ZORUA_HISUI] = (const u8[])_("It creates illusions to hide from danger.\n"
+                              "Its pale fur and red markings help it blend\n"
+                              "into snowy surroundings."),
+    [SPECIES_ZOROARK_HISUI] = (const u8[])_("It twists fear into powerful illusions.\n"
+                                "Despite its fierce appearance, it will\n"
+                                "protect those it trusts."),
+    [SPECIES_STUNFISK_GALAR] = (const u8[])_("It lies flat on the ground like a trap.\n"
+                                 "When something steps nearby, its jaws\n"
+                                 "snap shut with great force."),
+    [SPECIES_BRAVIARY_HISUI] = (const u8[])_("It rides cold air currents across the\n"
+                                 "mountains. Its piercing cry can unsettle\n"
+                                 "foes before it dives."),
 };

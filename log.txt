@@ -1969,11 +1969,37 @@ and its subsequent expansion I should implement a god-
 mode first. God-mode will include the following:
 
 - Game complete flag in new_game
-- Repel
 - All species seen and caught
-- All species level 100
-- Infinite money
+- All species level 50 with movesets
+- Maximum money
 - All FLY locations
+- All flags flipped so no cutscenes play
+- All badges
+- All items (part BAG, part PC)
+
+
+I want to add per-variant gating for pokedex entries. 
+- If a player has only seen Kantonian Rattata they should 
+  not register its Alolan variant as 'seen'. The LR button 
+  hints at the top left and right should only appear if 
+  BOTH variants have been seen. 
+- The button hints themselves should display [L] PREV VARIANT
+  and [R] NEXT VARIANT instead of just VARIANT.
+- For more than 2 variants (Tauros) there should be a standard
+  order (Kanto, Combat, Blaze, Aqua). If only Combat has been 
+  seen the pokedex SHOULD mark pokedex nr 128 as seen, but when 
+  TAUROS is selected you are taken to its Combat form data page 
+  and no LR buttons should be hinted at until another form is 
+  seen.
+- Catching a variant counts towards catching just 1 species at 
+  that specific pokedex nr and thus regional variants are not 
+  necessary for completing the pokedex and a player can also 
+  complete the pokedex if they never catch the Kanto variant.
+
+When redistributing wild mons I need to take into account their
+POKEDEX CATEGORIES. Charmander is a 'Mountain Pokemon', so I 
+should move it into a mountainous region.
+
 
 
 TO DO:

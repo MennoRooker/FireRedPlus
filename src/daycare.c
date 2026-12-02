@@ -16,6 +16,7 @@
 #include "list_menu.h"
 #include "overworld.h"
 #include "pokedex.h"
+#include "pokedex_screen.h"
 #include "decompress.h"
 #include "constants/songs.h"
 #include "text_window.h"
@@ -1782,9 +1783,8 @@ static void AddHatchedMonToParty(u8 id)
     GetSpeciesName(name, pokeNum);
     SetMonData(mon, MON_DATA_NICKNAME, name);
 
-    pokeNum = SpeciesToNationalPokedexNum(pokeNum);
-    GetSetPokedexFlag(pokeNum, FLAG_SET_SEEN);
-    GetSetPokedexFlag(pokeNum, FLAG_SET_CAUGHT);
+    DexScreen_GetSetPokedexFlag(pokeNum, FLAG_SET_SEEN, TRUE);
+    DexScreen_GetSetPokedexFlag(pokeNum, FLAG_SET_CAUGHT, TRUE);
 
     DayCare_GetMonNickname(mon, gStringVar1);
 

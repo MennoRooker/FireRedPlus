@@ -125,6 +125,9 @@ struct PokedexFormEntry
     u16 trainerOffset;
 };
 
+extern const struct PokedexFormEntry gPokedexFormEntries[];
+extern const u8 *const gPokedexFormDescriptions[];
+
 void ResetPokedex(void);
 void CopyMonCategoryText(u16 species, u8 *dst);
 u16 GetPokedexHeightWeight(u16 dexNum, u8 data);

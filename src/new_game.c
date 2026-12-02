@@ -74,6 +74,7 @@ static void ClearPokedexFlags(void)
     memset(&gSaveBlock2Ptr->pokedex.seen, 0, sizeof(gSaveBlock2Ptr->pokedex.seen));
     memset(SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->pokedexOwnedExtra, 0, sizeof(SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->pokedexOwnedExtra));
     memset(SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->pokedexSeenExtra, 0, sizeof(SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->pokedexSeenExtra));
+    memset(SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->pokedexRegionalFormsSeen, 0, sizeof(SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->pokedexRegionalFormsSeen));
 }
 
 static void ClearBattleTower(void)

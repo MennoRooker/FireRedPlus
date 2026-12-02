@@ -20,6 +20,7 @@
 #include "link.h"
 #include "m4a.h"
 #include "pokedex.h"
+#include "pokedex_screen.h"
 #include "strings.h"
 #include "overworld.h"
 #include "party_menu.h"
@@ -8127,16 +8128,16 @@ void CreateEnemyEventMon(void)
     }
 }
 
-void HandleSetPokedexFlag(u16 nationalNum, u8 caseId, u32 personality)
+void HandleSetPokedexFlag(u16 species, u8 caseId, u32 personality)
 {
     u8 getFlagCaseId = (caseId == FLAG_SET_SEEN) ? FLAG_GET_SEEN : FLAG_GET_CAUGHT;
     
-    if (!GetSetPokedexFlag(nationalNum, getFlagCaseId))
+    if (!DexScreen_GetSetPokedexFlag(species, getFlagCaseId, TRUE))
     {
-        GetSetPokedexFlag(nationalNum, caseId);
-        if (NationalPokedexNumToSpecies(nationalNum) == SPECIES_UNOWN)
+        DexScreen_GetSetPokedexFlag(species, caseId, TRUE);
+        if (SpeciesToNationalPokedexNum(species) == NATIONAL_DEX_UNOWN)
             gSaveBlock2Ptr->pokedex.unownPersonality = personality;
-        if (NationalPokedexNumToSpecies(nationalNum) == SPECIES_SPINDA)
+        if (SpeciesToNationalPokedexNum(species) == NATIONAL_DEX_SPINDA)
             gSaveBlock2Ptr->pokedex.spindaPersonality = personality;
     }
 }
