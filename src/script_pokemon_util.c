@@ -7,6 +7,7 @@
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokedex.h"
+#include "pokedex_screen.h"
 #include "script_pokemon_util.h"
 #include "constants/items.h"
 #include "constants/pokemon.h"
@@ -63,7 +64,7 @@ u8 ScriptGiveMon(u16 species, u8 level, u16 item, u32 unused1, u32 unused2, u8 u
     {
     case MON_GIVEN_TO_PARTY:
     case MON_GIVEN_TO_PC:
-        GetSetPokedexFlag(nationalDexNum, FLAG_SET_SEEN);
+        DexScreen_GetSetPokedexFlag(species, FLAG_SET_SEEN, TRUE);
         GetSetPokedexFlag(nationalDexNum, FLAG_SET_CAUGHT);
         break;
     }

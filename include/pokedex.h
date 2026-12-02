@@ -111,7 +111,22 @@ struct PokedexEntry
     /*0x1C*/ u16 pokemonOffset;
     /*0x1E*/ u16 trainerScale;
     /*0x20*/ u16 trainerOffset;
+    /*0x22*/ u8 hasRegionalVariant;
 };  /*size = 0x24*/
+
+struct PokedexFormEntry
+{
+    u8 categoryName[12];
+    u16 height;
+    u16 weight;
+    u16 pokemonScale;
+    u16 pokemonOffset;
+    u16 trainerScale;
+    u16 trainerOffset;
+};
+
+extern const struct PokedexFormEntry gPokedexFormEntries[];
+extern const u8 *const gPokedexFormDescriptions[];
 
 void ResetPokedex(void);
 void CopyMonCategoryText(u16 species, u8 *dst);

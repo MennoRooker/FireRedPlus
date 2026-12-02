@@ -131,6 +131,7 @@ extern u8 gStringVar4[];
 #define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
 
 #define DEX_FLAGS_NO ROUND_BITS_TO_BYTES(NUM_SPECIES)
+#define REGIONAL_FORM_FLAG_BYTES ROUND_BITS_TO_BYTES(NUM_SPECIES_WITH_FORMS - NUM_SPECIES)
 // Keep the vanilla-sized arrays in their original saveblock positions.
 #define DEX_FLAGS_VANILLA_NO 52
 #define DEX_FLAGS_EXTRA_NO (DEX_FLAGS_NO - DEX_FLAGS_VANILLA_NO)
@@ -780,7 +781,8 @@ struct SaveBlock1ExtraStorage // overlays unused_348C
     u8 seen2Extra[DEX_FLAGS_EXTRA_NO];
     struct ItemSlot bagPocket_Medicine[BAG_MEDICINE_COUNT];
     struct ItemSlot bagPocket_Berries[BAG_BERRIES_CAPACITY];
-    u8 unused[44];
+    u8 pokedexRegionalFormsSeen[REGIONAL_FORM_FLAG_BYTES];
+    u8 unused[44 - REGIONAL_FORM_FLAG_BYTES];
 };
 STATIC_ASSERT(sizeof(struct SaveBlock1ExtraStorage) == 400, SaveBlock1ExtraStorageSize);
 STATIC_ASSERT(sizeof(struct SaveBlock2ExtraStorage) == 0x400, SaveBlock2ExtraStorageSize);

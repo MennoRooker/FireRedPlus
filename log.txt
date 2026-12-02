@@ -1919,6 +1919,88 @@ Orders of species based on alphabetical naming and height/
 weight are present in the pokedex. The expansion needs to
 take these into account and add to them.
 
+Viridian Forest glitch came bug but is finally fixed now. 
+I don't want to spend anymore timing cleaning things up,
+I just want to focus on expanding the pokedex more and
+getting the new species into the game. Then I can work on
+more mon changes, ability changes and move changes.
+
+I am thinking of adding most of the regional variants to
+the Sevii islands, but I also have to add things like 
+Galarian Zigzagoon to the first couple of routes at night
+since it makes sense to have a dark variant for things at
+night. 
+
+DAY			NIGHT
+Rattata 		Alolan Rattata
+Raticate		Alolan Raticate
+Zigzagoon		Galarian Zigzagoon
+Linoone			Galarian Linoone
+Meowth			Alolan Meowth
+Persian			Alolan Persian
+Hisuian Sneasel		Sneasel
+Corsola			Galarian Corsola
+
+ICE CAVES
+Alolan Vulpix
+Alolan Ninetales
+Alolan Sandshrew
+Alolan Sandslash
+
+POKEMON MANSION
+Hisuian Growlithe
+
+DUNSPARCE CAVE
+Alolan Diglett
+Alolan Dugtrio
+
+POKEMON TOWER
+Alolan Marowak
+
+MT EMBER
+Paldean Tauros Blaze
+
+WEST			EAST
+Shellos West		Shellos East
+Gastrodon West		Gastrodon East
+
+I order to test the full functionality of the pokedex
+and its subsequent expansion I should implement a god-
+mode first. God-mode will include the following:
+
+- Game complete flag in new_game
+- All species seen and caught
+- All species level 50 with movesets
+- Maximum money
+- All FLY locations
+- All flags flipped so no cutscenes play
+- All badges
+- All items (part BAG, part PC)
+
+
+I want to add per-variant gating for pokedex entries. 
+- If a player has only seen Kantonian Rattata they should 
+  not register its Alolan variant as 'seen'. The LR button 
+  hints at the top left and right should only appear if 
+  BOTH variants have been seen. 
+- The button hints themselves should display [L] PREV VARIANT
+  and [R] NEXT VARIANT instead of just VARIANT.
+- For more than 2 variants (Tauros) there should be a standard
+  order (Kanto, Combat, Blaze, Aqua). If only Combat has been 
+  seen the pokedex SHOULD mark pokedex nr 128 as seen, but when 
+  TAUROS is selected you are taken to its Combat form data page 
+  and no LR buttons should be hinted at until another form is 
+  seen.
+- Catching a variant counts towards catching just 1 species at 
+  that specific pokedex nr and thus regional variants are not 
+  necessary for completing the pokedex and a player can also 
+  complete the pokedex if they never catch the Kanto variant.
+
+When redistributing wild mons I need to take into account their
+POKEDEX CATEGORIES. Charmander is a 'Mountain Pokemon', so I 
+should move it into a mountainous region.
+
+
 
 TO DO:
 x Force SET mode

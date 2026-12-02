@@ -7,6 +7,7 @@
 #include "mail_data.h"
 #include "mystery_event_script.h"
 #include "pokedex.h"
+#include "pokedex_screen.h"
 #include "pokemon_size_record.h"
 #include "script.h"
 #include "strings.h"
@@ -262,7 +263,7 @@ bool8 MEScrCmd_givepokemon(struct ScriptContext *ctx)
         if (species != SPECIES_EGG)
         {
             u16 pokedexNum = SpeciesToNationalPokedexNum(species);
-            GetSetPokedexFlag(pokedexNum, FLAG_SET_SEEN);
+            DexScreen_GetSetPokedexFlag(species, FLAG_SET_SEEN, TRUE);
             GetSetPokedexFlag(pokedexNum, FLAG_SET_CAUGHT);
         }
 
