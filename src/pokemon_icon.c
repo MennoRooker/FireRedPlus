@@ -2,6 +2,7 @@
 #include "gflib.h"
 #include "mail_data.h"
 #include "pokemon_icon.h"
+#include "pokemon.h"
 #include "graphics.h"
 
 #define POKE_ICON_BASE_PAL_TAG 56000
@@ -1730,7 +1731,7 @@ u8 CreateMonIcon(u16 species, SpriteCallback callback, s16 x, s16 y, u8 subprior
             .paletteTag = POKE_ICON_BASE_PAL_TAG + gMonIconPaletteIndices[species],
         };
 
-    if (species > NUM_SPECIES)
+    if (species > NUM_SPECIES && GetRegionalBaseSpecies(species) == SPECIES_NONE)
         iconTemplate.paletteTag = POKE_ICON_BASE_PAL_TAG;
 
     spriteId = CreateMonIconSprite(&iconTemplate, x, y, subpriority);
@@ -1776,7 +1777,7 @@ u16 GetIconSpecies(u16 species, u32 personality)
     }
     else
     {
-        if (species > NUM_SPECIES)
+        if (species > NUM_SPECIES && GetRegionalBaseSpecies(species) == SPECIES_NONE)
             result = SPECIES_NONE;
         else
             result = species;
