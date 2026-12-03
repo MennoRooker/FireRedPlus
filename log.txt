@@ -2000,6 +2000,20 @@ When redistributing wild mons I need to take into account their
 POKEDEX CATEGORIES. Charmander is a 'Mountain Pokemon', so I 
 should move it into a mountainous region.
 
+Thing that still need to be implemented in expand-pokedex:
+- Up the height on LR button hints
+- Gen 4+ descriptions
+- Per-variant cries, map data and descriptions
+- Variant distinctions on habitat pages
+- Gen 6+ evos in habitat pages (if relevant)
+- LR flip page in habitat pages
+- Extra PC boxes for 667 species total
+
+Regional variants cycle through after 1.5 seconds in the 
+habitat pages. I want the same for forms like Burmy and
+Basculegion and Gastrodon etc. Perhaps even if I eventually
+do count Paradox forms as regional forms I might want those
+cycling like that as well.
 
 
 TO DO:
@@ -2067,6 +2081,7 @@ x Add Fairy type
   • Arrow navigation
   • Edit titles
 - Add Fairy type
+- Fairy type color
 - Port gens 4/5 moves
 - Agatha's Flutter Mane
 - Max rematch
