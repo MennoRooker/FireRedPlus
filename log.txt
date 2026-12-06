@@ -2015,6 +2015,9 @@ Basculegion and Gastrodon etc. Perhaps even if I eventually
 do count Paradox forms as regional forms I might want those
 cycling like that as well.
 
+I need to still change Defeatist and Slow Start and get the
+Zoroark line to function properly.
+
 
 TO DO:
 x Force SET mode
@@ -2179,7 +2182,7 @@ x Sap Sipper
 - Sniper
 - Tinted Lens
 - Multiscale
-
+- Seviper reduced psn dmg
 
 
 LR BUTTONS:
