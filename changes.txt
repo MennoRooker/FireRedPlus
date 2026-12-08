@@ -46,6 +46,7 @@ Dark and Dragon are now physical, Ghost is special
 Changed global exp curve from /7 to /6 (~17% increase)
 *Added newer abilities into the game
 *Gen 8 weather effects
+PC has 16 boxes (14 -> 16)
 
 
 For additional documentation, look at:
