@@ -338,7 +338,10 @@ struct SaveBlock2ExtraStorage // overlays filler_B20
     u8 pokedexOwnedExtra[DEX_FLAGS_EXTRA_NO];
     u8 pokedexSeenExtra[DEX_FLAGS_EXTRA_NO];
     struct VsSeekerRematchSaveData vsSeekerRematches;
-    u8 unused[0x400 - 2 * DEX_FLAGS_EXTRA_NO - sizeof(struct VsSeekerRematchSaveData)];
+    u8 extraBoxNames[EXTRA_BOXES_COUNT][BOX_NAME_LENGTH + 1];
+    u8 extraBoxWallpapers[EXTRA_BOXES_COUNT];
+    u8 unused[0x400 - 2 * DEX_FLAGS_EXTRA_NO - sizeof(struct VsSeekerRematchSaveData)
+              - EXTRA_BOXES_COUNT * (BOX_NAME_LENGTH + 1) - EXTRA_BOXES_COUNT];
 };
 
 struct SaveBlock2
@@ -821,7 +824,7 @@ struct SaveBlock1
     /*0x0EE0*/ u8 flags[NUM_FLAG_BYTES];
     /*0x1000*/ u16 vars[VARS_COUNT];
     /*0x1200*/ u32 gameStats[NUM_GAME_STATS];
-    /*0x1300*/ struct QuestLogScene questLog[QUEST_LOG_SCENE_COUNT];
+    /*0x1300*/ struct QuestLogScene questLog[QUEST_LOG_SCENE_COUNT]; // Quest Log is stubbed; overlaid by extra PC boxes (see GetBoxMonSlot)
     /*0x2CA0*/ u16 easyChatProfile[EASY_CHAT_BATTLE_WORDS_COUNT];
     /*0x2CAC*/ u16 easyChatBattleStart[EASY_CHAT_BATTLE_WORDS_COUNT];
     /*0x2CB8*/ u16 easyChatBattleWon[EASY_CHAT_BATTLE_WORDS_COUNT];

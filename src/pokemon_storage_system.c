@@ -24,18 +24,37 @@ void SetCurrentBox(u8 boxId)
         gPokemonStoragePtr->currentBox = boxId;
 }
 
+// Extra boxes overlay the SaveBlock1 Quest Log region, which is unused since the Quest Log was stubbed.
+// Each extra box occupies IN_BOX_COUNT contiguous slots there, so code indexing from
+// GetBoxedMonPtr(boxId, 0) (e.g. the summary screen) keeps working.
+STATIC_ASSERT(EXTRA_BOXES_COUNT * IN_BOX_COUNT <= sizeof(((struct SaveBlock1 *)0)->questLog) / sizeof(struct BoxPokemon), ExtraBoxesFitInQuestLog);
+STATIC_ASSERT(offsetof(struct SaveBlock1, questLog) % 4 == 0, ExtraBoxesQuestLogAligned);
+
+static struct BoxPokemon *GetBoxMonSlot(u8 boxId, u8 boxPosition)
+{
+    if (boxId >= TOTAL_BOXES_COUNT || boxPosition >= IN_BOX_COUNT)
+        return NULL;
+    if (boxId < VANILLA_BOXES_COUNT)
+        return &gPokemonStoragePtr->boxes[boxId][boxPosition];
+    return &((struct BoxPokemon *)(void *)gSaveBlock1Ptr->questLog)[(boxId - VANILLA_BOXES_COUNT) * IN_BOX_COUNT + boxPosition];
+}
+
 u32 GetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        return GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], request);
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        return GetBoxMonData(boxMon, request);
     else
         return 0;
 }
 
 void SetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request, const void *value)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        SetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], request, value);
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        SetBoxMonData(boxMon, request, value);
 }
 
 u32 GetCurrentBoxMonData(u8 boxPosition, s32 request)
@@ -50,43 +69,55 @@ void SetCurrentBoxMonData(u8 boxPosition, s32 request, const void *value)
 
 void GetBoxMonNickAt(u8 boxId, u8 boxPosition, u8 *dst)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], MON_DATA_NICKNAME, dst);
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        GetBoxMonData(boxMon, MON_DATA_NICKNAME, dst);
     else
         *dst = EOS;
 }
 
 void SetBoxMonNickAt(u8 boxId, u8 boxPosition, const u8 *nick)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        SetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], MON_DATA_NICKNAME, nick);
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        SetBoxMonData(boxMon, MON_DATA_NICKNAME, nick);
 }
 
 u32 GetAndCopyBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request, void *dst)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        return GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], request, dst);
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        return GetBoxMonData(boxMon, request, dst);
     else
         return 0;
 }
 
 void SetBoxMonAt(u8 boxId, u8 boxPosition, struct BoxPokemon * src)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        gPokemonStoragePtr->boxes[boxId][boxPosition] = *src;
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        *boxMon = *src;
 }
 
 void CopyBoxMonAt(u8 boxId, u8 boxPosition, struct BoxPokemon * dst)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        *dst = gPokemonStoragePtr->boxes[boxId][boxPosition];
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        *dst = *boxMon;
 }
 
 void CreateBoxMonAt(u8 boxId, u8 boxPosition, u16 species, u8 level, u8 fixedIV, u8 hasFixedPersonality, u32 personality, u8 otIDType, u32 otID)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
     {
-        CreateBoxMon(&gPokemonStoragePtr->boxes[boxId][boxPosition],
+        CreateBoxMon(boxMon,
                      species,
                      level,
                      fixedIV,
@@ -97,44 +128,53 @@ void CreateBoxMonAt(u8 boxId, u8 boxPosition, u16 species, u8 level, u8 fixedIV,
 
 void ZeroBoxMonAt(u8 boxId, u8 boxPosition)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        ZeroBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition]);
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        ZeroBoxMonData(boxMon);
 }
 
 void BoxMonAtToMon(u8 boxId, u8 boxPosition, struct Pokemon * dst)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        BoxMonToMon(&gPokemonStoragePtr->boxes[boxId][boxPosition], dst);
+    struct BoxPokemon *boxMon = GetBoxMonSlot(boxId, boxPosition);
+
+    if (boxMon != NULL)
+        BoxMonToMon(boxMon, dst);
 }
 
 struct BoxPokemon * GetBoxedMonPtr(u8 boxId, u8 boxPosition)
 {
-    if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
-        return &gPokemonStoragePtr->boxes[boxId][boxPosition];
-    else
-        return NULL;
+    return GetBoxMonSlot(boxId, boxPosition);
 }
 
 u8 *GetBoxNamePtr(u8 boxId)
 {
-    if (boxId < TOTAL_BOXES_COUNT)
+    if (boxId < VANILLA_BOXES_COUNT)
         return gPokemonStoragePtr->boxNames[boxId];
+    else if (boxId < TOTAL_BOXES_COUNT)
+        return SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->extraBoxNames[boxId - VANILLA_BOXES_COUNT];
     else
         return NULL;
 }
 
 u8 GetBoxWallpaper(u8 boxId)
 {
-    if (boxId < TOTAL_BOXES_COUNT)
+    if (boxId < VANILLA_BOXES_COUNT)
         return gPokemonStoragePtr->boxWallpapers[boxId];
+    else if (boxId < TOTAL_BOXES_COUNT)
+        return SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->extraBoxWallpapers[boxId - VANILLA_BOXES_COUNT];
     else
         return 0;
 }
 
 void SetBoxWallpaper(u8 boxId, u8 wallpaperId)
 {
-    if (boxId < TOTAL_BOXES_COUNT && wallpaperId < WALLPAPER_COUNT)
+    if (wallpaperId >= WALLPAPER_COUNT)
+        return;
+    if (boxId < VANILLA_BOXES_COUNT)
         gPokemonStoragePtr->boxWallpapers[boxId] = wallpaperId;
+    else if (boxId < TOTAL_BOXES_COUNT)
+        SAVE_BLOCK2_EXTRA_STORAGE(gSaveBlock2Ptr)->extraBoxWallpapers[boxId - VANILLA_BOXES_COUNT] = wallpaperId;
 }
 
 s16 SeekToNextMonInBox(struct BoxPokemon * boxMons, s8 curIndex, u8 maxIndex, u8 flags)

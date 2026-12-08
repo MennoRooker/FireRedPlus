@@ -49,6 +49,9 @@
 #define MAX_REMATCH_ENTRIES 100
 #define MAX_VS_SEEKER_REMATCHES 221
 #define QUEST_LOG_SCENE_COUNT 4
+#define VANILLA_BOXES_COUNT 14 // Boxes stored in the PC flash sectors (struct PokemonStorage)
+#define EXTRA_BOXES_COUNT 2    // Boxes overlaying the unused SaveBlock1 questLog region
+#define BOX_NAME_LENGTH 8
 #define UNION_ROOM_KB_ROW_COUNT 10
 #define GIFT_RIBBONS_COUNT 11
 
