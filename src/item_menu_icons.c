@@ -40,6 +40,7 @@ static EWRAM_DATA void *sItemIconTilesBufferPadded = NULL;
 
 static void SpriteCB_BagVisualSwitchingPockets(struct Sprite *sprite);
 static void SpriteCB_ShakeBagSprite(struct Sprite *sprite);
+static void LoadCompressedSpritePaletteUntinted(const struct CompressedSpritePalette *spritePalette);
 
 static const struct OamData sOamData_Bag = {
     .affineMode = ST_OAM_AFFINE_NORMAL,
@@ -337,7 +338,7 @@ u8 AddItemIconObject(u16 tilesTag, u16 paletteTag, u16 itemId)
 
     spritePalette.data = GetItemIconGfxPtr(itemId, ITEMICON_PAL);
     spritePalette.tag = paletteTag;
-    LoadCompressedSpritePalette(&spritePalette);
+    LoadCompressedSpritePaletteUntinted(&spritePalette);
 
     CpuCopy16(&sSpriteTemplate_ItemIcon, &template, sizeof(struct SpriteTemplate));
     template.tileTag = tilesTag;
@@ -368,7 +369,7 @@ u8 AddItemIconObjectWithCustomObjectTemplate(const struct SpriteTemplate * origT
 
     spritePalette.data = GetItemIconGfxPtr(itemId, ITEMICON_PAL);
     spritePalette.tag = paletteTag;
-    LoadCompressedSpritePalette(&spritePalette);
+    LoadCompressedSpritePaletteUntinted(&spritePalette);
 
     CpuCopy16(origTemplate, &template, sizeof(struct SpriteTemplate));
     template.tileTag = tilesTag;
@@ -378,6 +379,20 @@ u8 AddItemIconObjectWithCustomObjectTemplate(const struct SpriteTemplate * origT
     Free(sItemIconTilesBuffer);
     Free(sItemIconTilesBufferPadded);
     return spriteId;
+}
+
+static void LoadCompressedSpritePaletteUntinted(const struct CompressedSpritePalette *spritePalette)
+{
+    u16 rawPalette[16];
+    u8 paletteNum;
+
+    LoadCompressedSpritePalette(spritePalette);
+    paletteNum = IndexOfSpritePaletteTag(spritePalette->tag);
+    if (paletteNum != 0xFF)
+    {
+        LZDecompressWram(spritePalette->data, rawPalette);
+        LoadPalette(rawPalette, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+    }
 }
 
 void CreateItemMenuIcon(u16 itemId, u8 idx)
