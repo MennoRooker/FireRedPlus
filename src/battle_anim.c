@@ -9,6 +9,7 @@
 #include "graphics.h"
 #include "m4a.h"
 #include "task.h"
+#include "day_night.h"
 #include "constants/battle_anim.h"
 
 /*
@@ -1104,6 +1105,7 @@ static void LoadMoveBg(u16 bgId)
     LZDecompressVram(gBattleAnimBackgroundTable[bgId].tilemap, (void *)(BG_SCREEN_ADDR(26)));
     LZDecompressVram(gBattleAnimBackgroundTable[bgId].image, (void *)(BG_CHAR_ADDR(2)));
     LoadCompressedPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+    ApplyDayNightTintToBattlePaletteRange(BG_PLTT_ID(2), 16);
 }
 
 static void LoadDefaultBg(void)

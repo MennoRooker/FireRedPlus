@@ -4,6 +4,7 @@
 #include "battle_anim.h"
 #include "strings.h"
 #include "battle_message.h"
+#include "day_night.h"
 #include "link.h"
 #include "event_scripts.h"
 #include "event_data.h"
@@ -2940,6 +2941,10 @@ void SetPpNumbersPaletteInMoveSelection(void)
 
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 12], &gPlttBufferFaded[BG_PLTT_ID(5) + 12], PLTT_SIZEOF(1));
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 11], &gPlttBufferFaded[BG_PLTT_ID(5) + 11], PLTT_SIZEOF(1));
+
+    // Entries 11-12 are rewritten with raw day colours every time the PP box is
+    // redrawn, so apply the night tint to them here (no-op during the day).
+    ApplyDayNightTintToBattlePaletteRange(BG_PLTT_ID(5) + 11, 2);
 }
 
 u8 GetCurrentPpToMaxPpState(u8 currentPp, u8 maxPp)

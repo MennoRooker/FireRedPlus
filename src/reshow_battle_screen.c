@@ -28,6 +28,11 @@ void ReshowBattleScreenAfterMenu(void)
     SetMainCallback2(CB2_ReshowBattleScreenAfterMenu);
 }
 
+bool8 IsReshowBattleScreenCallbackActive(void)
+{
+    return gMain.callback2 == CB2_ReshowBattleScreenAfterMenu;
+}
+
 static void CB2_ReshowBattleScreenAfterMenu(void)
 {
     u8 opponentBattler;

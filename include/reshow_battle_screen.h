@@ -5,5 +5,6 @@
 
 void ReshowBattleScreenDummy(void);
 void ReshowBattleScreenAfterMenu(void);
+bool8 IsReshowBattleScreenCallbackActive(void);
 
 #endif // GUARD_RESHOW_BATTLE_SCREEN_H

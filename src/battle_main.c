@@ -6,6 +6,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "reshow_battle_screen.h"
 #include "battle_message.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
@@ -1448,6 +1449,25 @@ static void CB2_HandleStartMultiBattle(void)
             ++gBattleCommunication[0];
         break;
     }
+}
+
+// TRUE while the battle scene itself owns the main callback (start-up, main loop,
+// reshow after a menu, link end). FALSE while a menu (party, summary, bag, ...)
+// is opened on top of the battle.
+bool8 IsBattleSceneCallbackActive(void)
+{
+    MainCallback callback = gMain.callback2;
+
+    return callback == BattleMainCB2
+        || callback == CB2_InitBattle
+        || callback == CB2_InitBattleInternal
+        || callback == CB2_PreInitMultiBattle
+        || callback == CB2_HandleStartMultiBattle
+        || callback == CB2_HandleStartBattle
+        || callback == CB2_QuitPokedudeBattle
+        || callback == CB2_InitEndLinkBattle
+        || callback == CB2_EndLinkBattle
+        || IsReshowBattleScreenCallbackActive();
 }
 
 void BattleMainCB2(void)

@@ -650,6 +650,8 @@ static void LoadBattleTerrainGfx(u16 terrain)
     LZDecompressVram(sBattleTerrainTable[terrain].tileset, (void *)BG_CHAR_ADDR(2));
     LZDecompressVram(sBattleTerrainTable[terrain].tilemap, (void *)BG_SCREEN_ADDR(26));
     LoadCompressedPalette(sBattleTerrainTable[terrain].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    // Tint here so every reload (e.g. restorebg after move animations) stays night-tinted.
+    ApplyDayNightTintToBattlePaletteRange(BG_PLTT_ID(2), 3 * 16);
 }
 
 static void LoadBattleTerrainEntryGfx(u16 terrain)
@@ -722,8 +724,9 @@ void LoadBattleTextboxAndBackground(void)
     CopyBgTilemapBufferToVram(0);
     LoadCompressedPalette(gBattleInterface_Textbox_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     LoadBattleMenuWindowGfx();
-    DrawMainBattleBackground();
-    ApplyDayNightTintToBattlePaletteRange(BG_PLTT_ID(0), 16 * 16);
+    DrawMainBattleBackground(); // Tints palettes 2-4 itself
+    ApplyDayNightTintToBattlePaletteRange(BG_PLTT_ID(0), 2 * 16);
+    ApplyDayNightTintToBattlePaletteRange(BG_PLTT_ID(5), 11 * 16);
 }
 
 static void DrawLinkBattleParticipantPokeballs(u8 taskId, u8 multiplayerId, u8 bgId, u8 destX, u8 destY)

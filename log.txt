@@ -2030,6 +2030,8 @@ but there's a few things:
 (- Chimchar's box sprite)
 (- God mode loading could be shortened with EWRAM headroom)
 (- Terrain moves)
+(- Regional Pokedex is at 667)
+(- Power Gem animation takes forever)
 
 Cause of the above: 257 gen 4+ moves had no name or description.
 An empty gMoveNames entry has no EOS, so copying it overflowed
@@ -2038,8 +2040,8 @@ victory music; summary struct got trashed). Imported them with
 scripts/import_move_text_from_expansion.py (--check verifies all
 moves have text). Forms were also treated as invalid species
 (species > NUM_SPECIES) for names, sprite coords, icons and
-elevation; now bounded by NUM_SPECIES_WITH_FORMS. Forms use their
-base cry; gen 4+ mons have no cry until cries are ported.
+elevation; now bounded by NUM_SPECIES_WITH_FORMS. Forms use 
+their base cry; gen 4+ mons have no cry until cries are ported.
 
 
 TO DO:
