@@ -2,9 +2,11 @@
 #include "gba/m4a_internal.h"
 #include "gflib.h"
 #include "battle.h"
+#include "pokemon.h"
 #include "quest_log.h"
 #include "m4a.h"
 #include "constants/songs.h"
+#include "constants/species.h"
 #include "constants/sound.h"
 #include "task.h"
 
@@ -369,6 +371,28 @@ void PlayCry_Script(u16 species, u8 mode)
     RestoreBGMVolumeAfterPokemonCry();
 }
 
+// The cry tables only hold the Gen 1-3 species (in National Dex order).
+// Forms use their base species' cry; species without a cry sample play nothing.
+static u16 GetCrySpecies(u16 species)
+{
+    u16 baseSpecies;
+
+    if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QMARK)
+        return SPECIES_UNOWN;
+
+    if (species > NUM_SPECIES)
+    {
+        baseSpecies = GetRegionalBaseSpecies(species);
+        if (baseSpecies != SPECIES_NONE)
+            species = baseSpecies;
+    }
+
+    if (species > SPECIES_DEOXYS)
+        return SPECIES_NONE;
+
+    return species;
+}
+
 void PlayCryInternal(u16 species, s8 pan, s8 volume, u8 priority, u8 mode)
 {
     bool32 reverse;
@@ -378,6 +402,10 @@ void PlayCryInternal(u16 species, s8 pan, s8 volume, u8 priority, u8 mode)
     u32 chorus;
     u32 index;
     u8 table;
+
+    species = GetCrySpecies(species);
+    if (species == SPECIES_NONE)
+        return;
 
     species--;
     
