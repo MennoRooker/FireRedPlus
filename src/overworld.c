@@ -1556,6 +1556,7 @@ void CB2_NewGame(void)
     gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
+    NewGame_StartGodModeBoxMonGeneration();
     SetFieldVBlankCallback();
     SetMainCallback1(CB1_Overworld);
     SetMainCallback2(CB2_Overworld);

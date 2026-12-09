@@ -3018,11 +3018,25 @@ static void GiveMonInitialMoveset(struct Pokemon *mon)
     GiveBoxMonInitialMoveset(&mon->box);
 }
 
+// Same result as calling GiveMoveToBoxMon / DeleteFirstMoveAndGiveMoveToBoxMon per learnset
+// entry, but works on local copies and writes the moveset once, since every Get/SetBoxMonData
+// call decrypts, re-checksums and re-encrypts the whole mon.
 static void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon)
 {
     u16 species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
     s32 level = GetLevelFromBoxMonExp(boxMon);
-    s32 i;
+    u16 moves[MAX_MON_MOVES];
+    u8 pp[MAX_MON_MOVES];
+    u8 ppBonuses;
+    bool8 changed = FALSE;
+    s32 i, j;
+
+    for (j = 0; j < MAX_MON_MOVES; j++)
+    {
+        moves[j] = GetBoxMonData(boxMon, MON_DATA_MOVE1 + j, NULL);
+        pp[j] = GetBoxMonData(boxMon, MON_DATA_PP1 + j, NULL);
+    }
+    ppBonuses = GetBoxMonData(boxMon, MON_DATA_PP_BONUSES, NULL);
 
     for (i = 0; gLevelUpLearnsets[species][i] != LEVEL_UP_END; i++)
     {
@@ -3036,9 +3050,44 @@ static void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon)
 
         move = (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID);
 
-        if (GiveMoveToBoxMon(boxMon, move) == MON_HAS_MAX_MOVES)
-            DeleteFirstMoveAndGiveMoveToBoxMon(boxMon, move);
+        // GiveMoveToBoxMon: first empty slot, unless the move is already known
+        for (j = 0; j < MAX_MON_MOVES; j++)
+        {
+            if (moves[j] == MOVE_NONE)
+            {
+                moves[j] = move;
+                pp[j] = gBattleMoves[move].pp;
+                changed = TRUE;
+                break;
+            }
+            if (moves[j] == move)
+                break;
+        }
+
+        // DeleteFirstMoveAndGiveMoveToBoxMon: moveset full, drop the first move
+        if (j == MAX_MON_MOVES)
+        {
+            for (j = 0; j < MAX_MON_MOVES - 1; j++)
+            {
+                moves[j] = moves[j + 1];
+                pp[j] = pp[j + 1];
+            }
+            moves[MAX_MON_MOVES - 1] = move;
+            pp[MAX_MON_MOVES - 1] = gBattleMoves[move].pp;
+            ppBonuses >>= 2;
+            changed = TRUE;
+        }
     }
+
+    if (!changed)
+        return;
+
+    for (j = 0; j < MAX_MON_MOVES; j++)
+    {
+        SetBoxMonData(boxMon, MON_DATA_MOVE1 + j, &moves[j]);
+        SetBoxMonData(boxMon, MON_DATA_PP1 + j, &pp[j]);
+    }
+    SetBoxMonData(boxMon, MON_DATA_PP_BONUSES, &ppBonuses);
 }
 
 u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firstMove)
