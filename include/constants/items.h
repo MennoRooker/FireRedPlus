@@ -287,9 +287,9 @@
 #define ITEM_REAPER_CLOTH 253
 #define ITEM_RAZOR_CLAW 254
 #define ITEM_RAZOR_FANG 255
+#define ITEM_HONEY 256
 
 // ????????
-#define ITEM_100 256
 #define ITEM_101 257
 #define ITEM_102 258
 

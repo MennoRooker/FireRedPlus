@@ -544,10 +544,35 @@ u8 TrySetCantSelectMoveBattleScript(void)
         limitations++;
     }
 
-    if (gBattleMons[gActiveBattler].item == ITEM_ENIGMA_BERRY)
-        holdEffect = gEnigmaBerries[gActiveBattler].holdEffect;
-    else
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[gActiveBattler].item);
+    if (GetBattlerHoldEffect(gActiveBattler) == HOLD_EFFECT_ASSAULT_VEST && gBattleMoves[move].power == 0)
+    {
+        gCurrentMove = move;
+        gLastUsedItem = gBattleMons[gActiveBattler].item;
+        gSelectionBattleScripts[gActiveBattler] = BattleScript_SelectingNotAllowedMoveAssaultVest;
+        limitations++;
+    }
+
+    if (IsMoveBlockedByGravity(move))
+    {
+        gCurrentMove = move;
+        gSelectionBattleScripts[gActiveBattler] = BattleScript_SelectingNotAllowedMoveGravity;
+        limitations++;
+    }
+
+    if (gBattleMoves[move].effect == EFFECT_BELCH && !HasBattlerEatenBerry(gActiveBattler))
+    {
+        gSelectionBattleScripts[gActiveBattler] = BattleScript_SelectingNotAllowedBelch;
+        limitations++;
+    }
+
+    if (IsBattlerHealBlocked(gActiveBattler) && IsMoveBlockedByHealBlock(move))
+    {
+        gCurrentMove = move;
+        gSelectionBattleScripts[gActiveBattler] = BattleScript_SelectingNotAllowedMoveHealBlock;
+        limitations++;
+    }
+
+    holdEffect = GetBattlerHoldEffect(gActiveBattler);
 
     gPotentialItemEffectBattler = gActiveBattler;
 
@@ -573,10 +598,7 @@ u8 CheckMoveLimitations(u8 battlerId, u8 unusableMoves, u8 check)
     u16 *choicedMove = &gBattleStruct->choicedMove[battlerId];
     s32 i;
 
-    if (gBattleMons[battlerId].item == ITEM_ENIGMA_BERRY)
-        holdEffect = gEnigmaBerries[battlerId].holdEffect;
-    else
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[battlerId].item);
+    holdEffect = GetBattlerHoldEffect(battlerId);
 
     gPotentialItemEffectBattler = battlerId;
 
@@ -599,6 +621,16 @@ u8 CheckMoveLimitations(u8 battlerId, u8 unusableMoves, u8 check)
             unusableMoves |= gBitTable[i];
         // Imprison
         if (GetImprisonedMovesCount(battlerId, gBattleMons[battlerId].moves[i]) && check & MOVE_LIMITATION_IMPRISON)
+            unusableMoves |= gBitTable[i];
+        // Assault Vest
+        if (GetBattlerHoldEffect(battlerId) == HOLD_EFFECT_ASSAULT_VEST && gBattleMoves[gBattleMons[battlerId].moves[i]].power == 0)
+            unusableMoves |= gBitTable[i];
+        // Gravity / Heal Block
+        if (IsMoveBlockedByGravity(gBattleMons[battlerId].moves[i]))
+            unusableMoves |= gBitTable[i];
+        if (gBattleMoves[gBattleMons[battlerId].moves[i]].effect == EFFECT_BELCH && !HasBattlerEatenBerry(battlerId))
+            unusableMoves |= gBitTable[i];
+        if (IsBattlerHealBlocked(battlerId) && IsMoveBlockedByHealBlock(gBattleMons[battlerId].moves[i]))
             unusableMoves |= gBitTable[i];
         // Encore
         if (gDisableStructs[battlerId].encoreTimer && gDisableStructs[battlerId].encoredMove != gBattleMons[battlerId].moves[i])
@@ -680,6 +712,7 @@ enum
     ENDTURN_TERRAIN,
     ENDTURN_FAIRY_LOCK,
     ENDTURN_ION_DELUGE,
+    ENDTURN_PLEDGES,
     ENDTURN_FIELD_COUNT,
 };
 
@@ -829,7 +862,11 @@ u8 DoFieldEndTurnEffects(void)
                  && gBattleMons[gActiveBattler].hp != 0)
                 {
                     gBattlerTarget = gActiveBattler;
-                    BattleScriptExecute(BattleScript_WishComesTrue);
+                    gBattleScripting.battler = gActiveBattler;
+                    if (IsBattlerHealBlocked(gActiveBattler))
+                        BattleScriptExecute(BattleScript_HealBlockPreventsHealEnd2);
+                    else
+                        BattleScriptExecute(BattleScript_WishComesTrue);
                     effect++;
                 }
                 gBattleStruct->turnSideTracker++;
@@ -1059,6 +1096,44 @@ u8 DoFieldEndTurnEffects(void)
             }
             gBattleStruct->turnCountersTracker++;
             break;
+        case ENDTURN_PLEDGES: // Rainbow, Sea of Fire and Swamp (combined Pledges) last 4 turns
+            while (gBattleStruct->turnSideTracker < 6)
+            {
+                u8 *timer;
+                const u8 *endScript;
+
+                side = gBattleStruct->turnSideTracker % 2;
+                switch (gBattleStruct->turnSideTracker / 2)
+                {
+                case 0:
+                    timer = &gRainbowTimers(side);
+                    endScript = BattleScript_RainbowEnds;
+                    break;
+                case 1:
+                    timer = &gSeaOfFireTimers(side);
+                    endScript = BattleScript_SeaOfFireEnds;
+                    break;
+                default:
+                    timer = &gSwampTimers(side);
+                    endScript = BattleScript_SwampEnds;
+                    break;
+                }
+                if (*timer != 0 && --(*timer) == 0)
+                {
+                    gActiveBattler = gBattlerAttacker = GetBattlerAtPosition(side == B_SIDE_PLAYER ? B_POSITION_PLAYER_LEFT : B_POSITION_OPPONENT_LEFT);
+                    BattleScriptExecute(endScript);
+                    effect++;
+                }
+                gBattleStruct->turnSideTracker++;
+                if (effect != 0)
+                    break;
+            }
+            if (effect == 0)
+            {
+                gBattleStruct->turnCountersTracker++;
+                gBattleStruct->turnSideTracker = 0;
+            }
+            break;
         case ENDTURN_ION_DELUGE:
             // Ion Deluge lasts only for the rest of the current turn; clear it at turn end
             gFieldStatuses &= ~STATUS_FIELD_ION_DELUGE;
@@ -1095,6 +1170,8 @@ enum
     ENDTURN_AQUA_RING,
     ENDTURN_MAGNET_RISE,
     ENDTURN_EMBARGO,
+    ENDTURN_HEAL_BLOCK,
+    ENDTURN_SEA_OF_FIRE,
     ENDTURN_ROOST,
     // Gen 5 per-battler volatile effects
     ENDTURN_TELEKINESIS,
@@ -1158,8 +1235,12 @@ u8 DoBattlerEndTurnEffects(void)
                     gBattleMoveDamage = gBattleMons[gActiveBattler].maxHP / 16;
                     if (gBattleMoveDamage == 0)
                         gBattleMoveDamage = 1;
-                    gBattleMoveDamage *= -1;
-                    BattleScriptExecute(BattleScript_IngrainTurnHeal);
+                    gBattleMoveDamage = ApplyBigRootBoost(gActiveBattler, gBattleMoveDamage) * -1;
+                    gBattleScripting.battler = gActiveBattler;
+                    if (IsBattlerHealBlocked(gActiveBattler))
+                        BattleScriptExecute(BattleScript_HealBlockPreventsHealEnd2);
+                    else
+                        BattleScriptExecute(BattleScript_IngrainTurnHeal);
                     effect++;
                 }
                 gBattleStruct->turnEffectsTracker++;
@@ -1549,8 +1630,12 @@ u8 DoBattlerEndTurnEffects(void)
                     gBattleMoveDamage = gBattleMons[gActiveBattler].maxHP / 16;
                     if (gBattleMoveDamage == 0)
                         gBattleMoveDamage = 1;
-                    gBattleMoveDamage *= -1;
-                    BattleScriptExecute(BattleScript_AquaRingHeal);
+                    gBattleMoveDamage = ApplyBigRootBoost(gActiveBattler, gBattleMoveDamage) * -1;
+                    gBattleScripting.battler = gActiveBattler;
+                    if (IsBattlerHealBlocked(gActiveBattler))
+                        BattleScriptExecute(BattleScript_HealBlockPreventsHealEnd2);
+                    else
+                        BattleScriptExecute(BattleScript_AquaRingHeal);
                     effect++;
                 }
                 gBattleStruct->turnEffectsTracker++;
@@ -1576,6 +1661,32 @@ u8 DoBattlerEndTurnEffects(void)
                         BattleScriptExecute(BattleScript_EmbargoEnds);
                         effect++;
                     }
+                }
+                gBattleStruct->turnEffectsTracker++;
+                break;
+            case ENDTURN_HEAL_BLOCK:
+                if (gStatuses3[gActiveBattler] & STATUS3_HEAL_BLOCK)
+                {
+                    if (gHealBlockTimers(gActiveBattler) == 0 || --gHealBlockTimers(gActiveBattler) == 0)
+                    {
+                        gStatuses3[gActiveBattler] &= ~STATUS3_HEAL_BLOCK;
+                        BattleScriptExecute(BattleScript_HealBlockEnds);
+                        effect++;
+                    }
+                }
+                gBattleStruct->turnEffectsTracker++;
+                break;
+            case ENDTURN_SEA_OF_FIRE: // 1/8 max HP to non-Fire types each turn
+                if (gSeaOfFireTimers(GetBattlerSide(gActiveBattler)) != 0
+                 && gBattleMons[gActiveBattler].hp != 0
+                 && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_FIRE)
+                 && gBattleMons[gActiveBattler].ability != ABILITY_MAGIC_GUARD)
+                {
+                    gBattleMoveDamage = gBattleMons[gActiveBattler].maxHP / 8;
+                    if (gBattleMoveDamage == 0)
+                        gBattleMoveDamage = 1;
+                    BattleScriptExecute(BattleScript_HurtBySeaOfFire);
+                    effect++;
                 }
                 gBattleStruct->turnEffectsTracker++;
                 break;
@@ -1780,6 +1891,8 @@ enum
     CANCELLER_FLINCH,
     CANCELLER_DISABLED,
     CANCELLER_TAUNTED,
+    CANCELLER_GRAVITY,
+    CANCELLER_HEAL_BLOCKED,
     CANCELLER_IMPRISONED,
     CANCELLER_CONFUSED,
     CANCELLER_PARALYSED,
@@ -1940,6 +2053,28 @@ u8 AtkCanceller_UnableToUseMove(void)
                 gProtectStructs[gBattlerAttacker].usedTauntedMove = 1;
                 CancelMultiTurnMoves(gBattlerAttacker);
                 gBattlescriptCurrInstr = BattleScript_MoveUsedIsTaunted;
+                gHitMarker |= HITMARKER_UNABLE_TO_USE_MOVE;
+                effect = 1;
+            }
+            gBattleStruct->atkCancellerTracker++;
+            break;
+        case CANCELLER_GRAVITY: // pokeplatinum: Fly, Bounce, Hi Jump Kick, etc. fail under Gravity
+            if (IsMoveBlockedByGravity(gCurrentMove))
+            {
+                gActiveBattler = gBattlerAttacker;
+                CancelMultiTurnMoves(gBattlerAttacker);
+                gBattlescriptCurrInstr = BattleScript_MoveUsedGravityPrevents;
+                gHitMarker |= HITMARKER_UNABLE_TO_USE_MOVE;
+                effect = 1;
+            }
+            gBattleStruct->atkCancellerTracker++;
+            break;
+        case CANCELLER_HEAL_BLOCKED: // pokeplatinum: healing moves fail under Heal Block
+            if (IsBattlerHealBlocked(gBattlerAttacker) && IsMoveBlockedByHealBlock(gCurrentMove))
+            {
+                gActiveBattler = gBattlerAttacker;
+                CancelMultiTurnMoves(gBattlerAttacker);
+                gBattlescriptCurrInstr = BattleScript_MoveUsedHealBlockPrevents;
                 gHitMarker |= HITMARKER_UNABLE_TO_USE_MOVE;
                 effect = 1;
             }
@@ -2391,7 +2526,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
             case ABILITY_DRIZZLE:
                 if (!(gBattleWeather & B_WEATHER_RAIN))
                 {
-                    u8 holdEffect = ItemId_GetHoldEffect(gBattleMons[battler].item);
+                    u8 holdEffect = GetBattlerHoldEffect(battler);
                     gBattleWeather = B_WEATHER_RAIN_TEMPORARY;
                     gWishFutureKnock.weatherDuration = (holdEffect == HOLD_EFFECT_DAMP_ROCK) ? 8 : 5;
                     BattleScriptPushCursorAndCallback(BattleScript_DrizzleActivates);
@@ -2402,7 +2537,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
             case ABILITY_SAND_STREAM:
                 if (!(gBattleWeather & B_WEATHER_SANDSTORM))
                 {
-                    u8 holdEffect = ItemId_GetHoldEffect(gBattleMons[battler].item);
+                    u8 holdEffect = GetBattlerHoldEffect(battler);
                     gBattleWeather = B_WEATHER_SANDSTORM_TEMPORARY;
                     gWishFutureKnock.weatherDuration = (holdEffect == HOLD_EFFECT_SMOOTH_ROCK) ? 8 : 5;
                     BattleScriptPushCursorAndCallback(BattleScript_SandstreamActivates);
@@ -2413,7 +2548,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
             case ABILITY_DROUGHT:
                 if (!(gBattleWeather & B_WEATHER_SUN))
                 {
-                    u8 holdEffect = ItemId_GetHoldEffect(gBattleMons[battler].item);
+                    u8 holdEffect = GetBattlerHoldEffect(battler);
                     gBattleWeather = B_WEATHER_SUN_TEMPORARY;
                     gWishFutureKnock.weatherDuration = (holdEffect == HOLD_EFFECT_HEAT_ROCK) ? 8 : 5;
                     BattleScriptPushCursorAndCallback(BattleScript_DroughtActivates);
@@ -2424,7 +2559,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
             case ABILITY_SNOW_WARNING:
                 if (!(gBattleWeather & B_WEATHER_HAIL))
                 {
-                    u8 holdEffect = ItemId_GetHoldEffect(gBattleMons[battler].item);
+                    u8 holdEffect = GetBattlerHoldEffect(battler);
                     gBattleWeather = B_WEATHER_HAIL_TEMPORARY;
                     gWishFutureKnock.weatherDuration = (holdEffect == HOLD_EFFECT_ICY_ROCK) ? 8 : 5;
                     BattleScriptPushCursorAndCallback(BattleScript_SnowWarningActivates);
@@ -2828,8 +2963,18 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                 }
 
                 hpPercent = (gBattleMons[battler].maxHP == 0) ? 0 : (100 * gBattleMons[battler].hp) / gBattleMons[battler].maxHP;
-                if (TryBattleFormChange(battler, FORM_CHANGE_BATTLE_HP_PERCENT_TURN_END, gBattleMons[battler].ability, hpPercent, 0))
+                if (effect == 0 && TryBattleFormChange(battler, FORM_CHANGE_BATTLE_HP_PERCENT_TURN_END, gBattleMons[battler].ability, hpPercent, 0))
+                {
+                    // Zen Mode etc.: redraw the sprite and announce the change
+                    gBattleScripting.battler = battler;
+                    if (gBattleMons[battler].ability != ABILITY_ZEN_MODE)
+                        BattleScriptPushCursorAndCallback(BattleScript_BattlerFormChangeEnd3);
+                    else if (gBattleMons[battler].species == SPECIES_DARMANITAN_ZEN || gBattleMons[battler].species == SPECIES_DARMANITAN_GALAR_ZEN)
+                        BattleScriptPushCursorAndCallback(BattleScript_ZenModeTriggered);
+                    else
+                        BattleScriptPushCursorAndCallback(BattleScript_ZenModeEnded);
                     effect++;
+                }
             }
             break;
         case ABILITYEFFECT_MOVES_BLOCK: // 2
@@ -3701,6 +3846,116 @@ enum
         effect = ITEM_STATS_CHANGE;                                                         \
     }
 
+// Embargo, Klutz and Magic Room stop a battler's held item from having any effect.
+bool8 IsBattlerItemSuppressed(u8 battlerId)
+{
+    return (gStatuses3[battlerId] & STATUS3_EMBARGO)
+        || gBattleMons[battlerId].ability == ABILITY_KLUTZ
+        || (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM);
+}
+
+// Hold effect of a battler's item, or HOLD_EFFECT_NONE while it is suppressed.
+u8 GetBattlerHoldEffect(u8 battlerId)
+{
+    if (IsBattlerItemSuppressed(battlerId))
+        return HOLD_EFFECT_NONE;
+    if (gBattleMons[battlerId].item == ITEM_ENIGMA_BERRY)
+        return gEnigmaBerries[battlerId].holdEffect;
+    return ItemId_GetHoldEffect(gBattleMons[battlerId].item);
+}
+
+u8 GetBattlerHoldEffectParam(u8 battlerId)
+{
+    if (gBattleMons[battlerId].item == ITEM_ENIGMA_BERRY)
+        return gEnigmaBerries[battlerId].holdEffectParam;
+    return ItemId_GetHoldEffectParam(gBattleMons[battlerId].item);
+}
+
+bool8 IsBattlerFloatingOnAirBalloon(u8 battlerId)
+{
+    return GetBattlerHoldEffect(battlerId) == HOLD_EFFECT_AIR_BALLOON;
+}
+
+// pokeplatinum sMovesAffectedByGravity, plus expansion's Gen 5+ gravityBanned moves
+static const u16 sMovesBlockedByGravity[] =
+{
+    MOVE_FLY, MOVE_BOUNCE, MOVE_JUMP_KICK, MOVE_HI_JUMP_KICK, MOVE_SPLASH, MOVE_MAGNET_RISE,
+    MOVE_TELEKINESIS, MOVE_SKY_DROP, MOVE_FLYING_PRESS,
+    MOVE_NONE
+};
+
+// pokeplatinum sMovesAffectedByHealBlock, plus Heal Pulse (Gen 5+)
+static const u16 sMovesBlockedByHealBlock[] =
+{
+    MOVE_RECOVER, MOVE_SOFT_BOILED, MOVE_REST, MOVE_MILK_DRINK, MOVE_MORNING_SUN, MOVE_SYNTHESIS,
+    MOVE_MOONLIGHT, MOVE_SWALLOW, MOVE_HEAL_ORDER, MOVE_SLACK_OFF, MOVE_ROOST, MOVE_LUNAR_DANCE,
+    MOVE_HEALING_WISH, MOVE_WISH, MOVE_HEAL_PULSE,
+    MOVE_NONE
+};
+
+static bool8 IsMoveInTable(const u16 *table, u16 move)
+{
+    s32 i;
+
+    for (i = 0; table[i] != MOVE_NONE; i++)
+    {
+        if (table[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+bool8 HasBattlerEatenBerry(u8 battlerId)
+{
+    return (gAteBerryFlags(GetBattlerSide(battlerId)) & gBitTable[gBattlerPartyIndexes[battlerId]]) != 0;
+}
+
+bool8 IsMoveBlockedByGravity(u16 move)
+{
+    return (gFieldStatuses & STATUS_FIELD_GRAVITY) && IsMoveInTable(sMovesBlockedByGravity, move);
+}
+
+bool8 IsMoveBlockedByHealBlock(u16 move)
+{
+    return IsMoveInTable(sMovesBlockedByHealBlock, move);
+}
+
+// Gravity, Ingrain and Smack Down pin a battler to the ground, overriding Flying type, Levitate,
+// Magnet Rise, Telekinesis and Air Balloon (pokeplatinum BattlerIsGrounded).
+bool8 IsBattlerForcedGrounded(u8 battlerId)
+{
+    return (gFieldStatuses & STATUS_FIELD_GRAVITY) || (gStatuses3[battlerId] & (STATUS3_ROOTED | STATUS3_SMACKED_DOWN));
+}
+
+bool8 IsBattlerGrounded(u8 battlerId)
+{
+    if (IsBattlerForcedGrounded(battlerId))
+        return TRUE;
+    if (IS_BATTLER_OF_TYPE(battlerId, TYPE_FLYING) && !(gStatuses3[battlerId] & STATUS3_ROOST))
+        return FALSE;
+    if (gBattleMons[battlerId].ability == ABILITY_LEVITATE)
+        return FALSE;
+    if (gStatuses3[battlerId] & (STATUS3_MAGNET_RISE | STATUS3_TELEKINESIS))
+        return FALSE;
+    if (IsBattlerFloatingOnAirBalloon(battlerId))
+        return FALSE;
+    return TRUE;
+}
+
+bool8 IsBattlerHealBlocked(u8 battlerId)
+{
+    return (gStatuses3[battlerId] & STATUS3_HEAL_BLOCK) != 0;
+}
+
+// Big Root: HP drained / restored by the holder is boosted by the item's param (30%).
+// hpChange follows gBattleMoveDamage sign conventions (negative = heal).
+s32 ApplyBigRootBoost(u8 battlerId, s32 hpChange)
+{
+    if (GetBattlerHoldEffect(battlerId) == HOLD_EFFECT_BIG_ROOT)
+        hpChange = hpChange * (100 + GetBattlerHoldEffectParam(battlerId)) / 100;
+    return hpChange;
+}
+
 u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
 {
     int i = 0;
@@ -3710,9 +3965,17 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
     u8 battlerHoldEffectParam, atkHoldEffectParam, defHoldEffectParam;
     u16 atkItem, defItem;
 
-    // Embargo: suppress all held item effects for the battler
-    if ((gStatuses3[battlerId] & STATUS3_EMBARGO) || gBattleMons[battlerId].ability == ABILITY_KLUTZ)
+    // Embargo/Klutz/Magic Room: suppress held item effects. The King's Rock/Shell Bell case is called with
+    // battlerId 0 but acts on the attacker's item, so check the attacker there.
+    if (caseID == ITEMEFFECT_KINGSROCK_SHELLBELL)
+    {
+        if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_NONE)
+            return ITEM_NO_EFFECT;
+    }
+    else if (IsBattlerItemSuppressed(battlerId))
+    {
         return ITEM_NO_EFFECT;
+    }
 
     gLastUsedItem = gBattleMons[battlerId].item;
     if (gLastUsedItem == ITEM_ENIGMA_BERRY)
@@ -3758,6 +4021,16 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
         {
         case HOLD_EFFECT_DOUBLE_PRIZE:
             gBattleStruct->moneyMultiplier = 2;
+            break;
+        case HOLD_EFFECT_AIR_BALLOON:
+            if (!gSpecialStatuses[battlerId].airBalloonAnnounced)
+            {
+                gSpecialStatuses[battlerId].airBalloonAnnounced = TRUE;
+                gBattleScripting.battler = battlerId;
+                gPotentialItemEffectBattler = battlerId;
+                BattleScriptExecute(BattleScript_AirBalloonMsgIn);
+                effect = ITEM_EFFECT_OTHER;
+            }
             break;
         case HOLD_EFFECT_RESTORE_STATS:
             for (i = 0; i < NUM_BATTLE_STATS; i++)
@@ -4467,6 +4740,38 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                     gBattlescriptCurrInstr = BattleScript_LifeOrbRecoil;
                     effect++;
                 }
+                break;
+            }
+        }
+        break;
+    case ITEMEFFECT_ON_DAMAGE_TARGET: // battlerId = target
+        if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+         && TARGET_TURN_DAMAGED
+         && !gProtectStructs[gBattlerAttacker].confusionSelfDmg
+         && gBattlerAttacker != battlerId)
+        {
+            switch (battlerHoldEffect)
+            {
+            case HOLD_EFFECT_ROCKY_HELMET:
+                if (gBattleMons[gBattlerAttacker].hp != 0
+                 && (gBattleMoves[gCurrentMove].flags & FLAG_MAKES_CONTACT)
+                 && gBattleMons[gBattlerAttacker].ability != ABILITY_MAGIC_GUARD)
+                {
+                    gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / 6;
+                    if (gBattleMoveDamage == 0)
+                        gBattleMoveDamage = 1;
+                    gPotentialItemEffectBattler = battlerId;
+                    BattleScriptPushCursor();
+                    gBattlescriptCurrInstr = BattleScript_RockyHelmetActivates;
+                    effect = ITEM_EFFECT_OTHER;
+                }
+                break;
+            case HOLD_EFFECT_AIR_BALLOON:
+                gPotentialItemEffectBattler = battlerId;
+                gBattleScripting.battler = battlerId;
+                BattleScriptPushCursor();
+                gBattlescriptCurrInstr = BattleScript_AirBalloonPop;
+                effect = ITEM_EFFECT_OTHER;
                 break;
             }
         }

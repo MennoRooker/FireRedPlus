@@ -395,6 +395,7 @@ const u8 *Battle_PrintStatBoosterEffectMessage(u16 itemId);
 u8 GetNature(struct Pokemon *mon);
 s8 GetNatureStatModifier(u8 nature, u8 statIndex);
 u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 type, u16 evolutionItem);
+bool8 CanSpeciesEvolve(u16 species);
 u16 GetBattleSpecialEvolutionTargetSpecies(struct Pokemon *mon, u8 partySlot);
 u16 GetScriptTriggeredEvolutionTargetSpecies(struct Pokemon *mon, u16 triggerId);
 bool8 CanItemUseFormChange(struct Pokemon *mon, u16 itemId);

@@ -300,6 +300,7 @@
 #define ANIM_TAG_WATER_GUN                  (ANIM_SPRITES_START + 290)
 #define ANIM_TAG_SEED_BROWN                 (ANIM_SPRITES_START + 291)
 #define ANIM_TAG_FEINT                      (ANIM_SPRITES_START + 292)
+#define ANIM_TAG_POWER_GEM                  (ANIM_SPRITES_START + 293)
 
 // battlers
 #define ANIM_ATTACKER    0
@@ -379,6 +380,7 @@
 #define B_ANIM_SILPH_SCOPED             25
 #define B_ANIM_ROCK_THROW               26
 #define B_ANIM_SAFARI_REACTION          27
+#define B_ANIM_FORM_CHANGE              28
 
 // special animations table (gBattleAnims_Special)
 #define B_ANIM_LVL_UP                   0

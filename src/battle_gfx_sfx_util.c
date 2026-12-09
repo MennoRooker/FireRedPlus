@@ -709,6 +709,38 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, u8 transformType)
         UpdateNickInHealthbox(gHealthboxSpriteIds[battlerAtk], &gEnemyParty[gBattlerPartyIndexes[battlerAtk]]);
         TryAddPokeballIconToHealthbox(gHealthboxSpriteIds[battlerAtk], 1);
     }
+    else if (transformType == TRANSFORM_TYPE_FORM_CHANGE) // Battler changed form (Zen Mode, Illusion breaking, ...)
+    {
+        const void *src;
+        void *dst;
+        struct Pokemon *mon;
+
+        position = GetBattlerPosition(battlerAtk);
+        targetSpecies = gBattleMons[battlerAtk].species;
+        if (GetBattlerSide(battlerAtk) == B_SIDE_PLAYER)
+            mon = &gPlayerParty[gBattlerPartyIndexes[battlerAtk]];
+        else
+            mon = &gEnemyParty[gBattlerPartyIndexes[battlerAtk]];
+        personalityValue = GetMonData(mon, MON_DATA_PERSONALITY);
+        otId = GetMonData(mon, MON_DATA_OT_ID);
+        if (GetBattlerSide(battlerAtk) == B_SIDE_PLAYER)
+            HandleLoadSpecialPokePic_DontHandleDeoxys(&gMonBackPicTable[targetSpecies], gMonSpritesGfxPtr->sprites[position], targetSpecies, personalityValue);
+        else
+            HandleLoadSpecialPokePic_DontHandleDeoxys(&gMonFrontPicTable[targetSpecies], gMonSpritesGfxPtr->sprites[position], targetSpecies, personalityValue);
+        src = gMonSpritesGfxPtr->sprites[position];
+        dst = (void *)(VRAM + 0x10000 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
+        DmaCopy32(3, src, dst, 0x800);
+        paletteOffset = OBJ_PLTT_ID(battlerAtk);
+        lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, otId, personalityValue);
+        buffer = AllocZeroed(0x400);
+        LZDecompressWram(lzPaletteData, buffer);
+        LoadPalette(buffer, paletteOffset, PLTT_SIZE_4BPP);
+        Free(buffer);
+        ApplyDayNightTintToBattlePaletteRange(paletteOffset, 16);
+        gBattleMonForms[battlerAtk] = 0;
+        gSprites[gBattlerSpriteIds[battlerAtk]].y = GetBattlerSpriteDefault_Y(battlerAtk);
+        StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], 0);
+    }
     else if (transformType) // Castform form change
     {
         StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], gBattleSpritesDataPtr->animationData->animArg);

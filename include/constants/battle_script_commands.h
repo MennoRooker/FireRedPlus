@@ -132,12 +132,27 @@
 #define VARIOUS_SET_FAIRY_LOCK                  51
 #define VARIOUS_BESTOW                          52
 #define VARIOUS_SET_ION_DELUGE                  53
+#define VARIOUS_TRY_SUCKER_PUNCH                54
+#define VARIOUS_TRY_ME_FIRST                    55
+#define VARIOUS_TRY_COPYCAT                     56
+#define VARIOUS_TRY_GRAVITY_GROUND              57
+#define VARIOUS_CHECK_HEAL_BLOCKED              58
+#define VARIOUS_TRY_FLING                       59
+#define VARIOUS_CHECK_BELCH                     60
+#define VARIOUS_TRY_LAST_RESORT                 61
+#define VARIOUS_TRY_SMACK_DOWN                  62
+#define VARIOUS_TRY_ROUND                       63
+#define VARIOUS_TRY_PLEDGE                      64
+#define VARIOUS_SET_PLEDGE_EFFECT               65
+#define VARIOUS_SET_ITEM_MOVE_TYPE              66
+#define VARIOUS_TRY_METAL_BURST                 67
 
 // Cmd_manipulatedmg
 #define DMG_CHANGE_SIGN            0
 #define DMG_RECOIL_FROM_MISS       1
 #define DMG_DOUBLED                2
 #define DMG_1_5_TIMES              3
+#define DMG_BIG_ROOT               4
 
 // Cmd_jumpifcantswitch
 #define SWITCH_IGNORE_ESCAPE_PREVENTION   (1 << 7)
@@ -169,20 +184,21 @@
 #define MOVEEND_DEFROST                         1
 #define MOVEEND_SYNCHRONIZE_TARGET              2
 #define MOVEEND_ON_DAMAGE_ABILITIES             3
-#define MOVEEND_VENOMOUS                        4
-#define MOVEEND_IMMUNITY_ABILITIES              5
-#define MOVEEND_SYNCHRONIZE_ATTACKER            6
-#define MOVEEND_CHOICE_MOVE                     7
-#define MOVEEND_CHANGED_ITEMS                   8
-#define MOVEEND_ATTACKER_INVISIBLE              9
-#define MOVEEND_ATTACKER_VISIBLE                10
-#define MOVEEND_TARGET_VISIBLE                  11
-#define MOVEEND_ITEM_EFFECTS_ALL                12
-#define MOVEEND_KINGSROCK_SHELLBELL             13
-#define MOVEEND_SUBSTITUTE                      14
-#define MOVEEND_UPDATE_LAST_MOVES               15
-#define MOVEEND_MIRROR_MOVE                     16
-#define MOVEEND_NEXT_TARGET                     17
-#define MOVEEND_COUNT                           18
+#define MOVEEND_ON_DAMAGE_ITEMS                 4
+#define MOVEEND_VENOMOUS                        5
+#define MOVEEND_IMMUNITY_ABILITIES              6
+#define MOVEEND_SYNCHRONIZE_ATTACKER            7
+#define MOVEEND_CHOICE_MOVE                     8
+#define MOVEEND_CHANGED_ITEMS                   9
+#define MOVEEND_ATTACKER_INVISIBLE              10
+#define MOVEEND_ATTACKER_VISIBLE                11
+#define MOVEEND_TARGET_VISIBLE                  12
+#define MOVEEND_ITEM_EFFECTS_ALL                13
+#define MOVEEND_KINGSROCK_SHELLBELL             14
+#define MOVEEND_SUBSTITUTE                      15
+#define MOVEEND_UPDATE_LAST_MOVES               16
+#define MOVEEND_MIRROR_MOVE                     17
+#define MOVEEND_NEXT_TARGET                     18
+#define MOVEEND_COUNT                           19
 
 #endif // GUARD_CONSTANTS_BATTLE_SCRIPT_COMMANDS_H

@@ -270,7 +270,7 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_RAZOR_CLAW]       = {gItemIcon_RazorClaw, gItemIconPalette_RazorClaw},
     [ITEM_RAZOR_FANG]       = {gItemIcon_RazorFang, gItemIconPalette_RazorFang},
     // ????????
-    [ITEM_100]              = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
+    [ITEM_HONEY]            = {gItemIcon_Honey, gItemIconPalette_Honey},
     [ITEM_101]              = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_102]              = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     // Key items

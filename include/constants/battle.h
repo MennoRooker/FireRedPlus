@@ -160,6 +160,7 @@
 #define STATUS3_ROOST                   (1 << 27) // User loses Flying-type until end of turn
 #define STATUS3_POWER_TRICK             (1 << 28) // Atk and Def stats swapped
 #define STATUS3_TELEKINESIS             (1 << 29) // Always hit; immune to Ground; can't switch
+#define STATUS3_SMACKED_DOWN            (1 << 30) // Grounded by Smack Down until it switches out
 #define STATUS3_SEMI_INVULNERABLE       (STATUS3_UNDERGROUND | STATUS3_ON_AIR | STATUS3_UNDERWATER)
 
 // Not really sure what a "hitmarker" is.

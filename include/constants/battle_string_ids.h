@@ -437,8 +437,40 @@
 #define STRINGID_PKMNSHUDDEREDWITHANTICIPATION   433
 #define STRINGID_FOREWARNALERT                   434
 #define STRINGID_PKMNWASFRISKED                  435
+#define STRINGID_AIRBALLOONFLOAT                 436
+#define STRINGID_AIRBALLOONPOP                   437
+#define STRINGID_PKMNHURTBYITEM                  438
+#define STRINGID_ASSAULTVESTDOESNTALLOW          439
+#define STRINGID_POISONSPIKESDISAPPEARED         440
+#define STRINGID_PKMNCANTUSEMOVEGRAVITY          441
+#define STRINGID_PKMNCANTSTAYAIRBORNE            442
+#define STRINGID_PKMNCANTUSEMOVEHEALBLOCK        443
+#define STRINGID_PKMNHEALBLOCKPREVENTED          444
+#define STRINGID_HEALBLOCKWOREOFF                445
+#define STRINGID_PKMNHURTBYPOINTEDSTONES         446
+#define STRINGID_PKMNCANUSEITEMSAGAIN            447
+#define STRINGID_PKMNPOISONEDBYTOXICSPIKES       448
+#define STRINGID_PKMNBADLYPOISONEDBYTOXICSPIKES  449
+#define STRINGID_PKMNFLUNGITEM                    450
+#define STRINGID_BELCHCANTSELECT                  451
+#define STRINGID_PKMNFELLSTRAIGHTDOWN             452
+#define STRINGID_PKMNWAITINGFORALLY               453
+#define STRINGID_PLEDGESCOMBINED                  454
+#define STRINGID_RAINBOWAPPEARED                  455
+#define STRINGID_SEAOFFIREAPPEARED                456
+#define STRINGID_SWAMPAPPEARED                    457
+#define STRINGID_RAINBOWENDS                      458
+#define STRINGID_SEAOFFIREENDS                    459
+#define STRINGID_SWAMPENDS                        460
+#define STRINGID_PKMNHURTBYSEAOFFIRE              461
+#define STRINGID_ZENMODETRIGGERED                462
+#define STRINGID_ZENMODEENDED                    463
+#define STRINGID_GRAVITYENDS                      464
+#define STRINGID_TAILWINDENDS                     465
+#define STRINGID_LUCKYCHANTENDS                   466
+#define STRINGID_PKMNNOLONGERFLOATING             467
 
-#define BATTLESTRINGS_COUNT     436
+#define BATTLESTRINGS_COUNT     468
 
 // This is the string id that gBattleStringsTable starts with.
 // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,

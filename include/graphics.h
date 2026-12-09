@@ -5222,6 +5222,8 @@ extern const u32 gItemIcon_Stick[];
 extern const u32 gItemIconPalette_Stick[];
 extern const u32 gItemIcon_AirBalloon[];
 extern const u32 gItemIconPalette_AirBalloon[];
+extern const u32 gItemIcon_Honey[];
+extern const u32 gItemIconPalette_Honey[];
 extern const u32 gItemIcon_AssaultVest[];
 extern const u32 gItemIconPalette_AssaultVest[];
 extern const u32 gItemIcon_BigRoot[];
@@ -5940,6 +5942,8 @@ extern const u32 gBattleAnimSpriteGfx_Feint[];
 extern const u32 gBattleAnimSpritePal_WaterGun[];
 extern const u32 gBattleAnimSpritePal_SeedBrown[];
 extern const u32 gBattleAnimSpritePal_Feint[];
+extern const u32 gBattleAnimSpriteGfx_PowerGem[];
+extern const u32 gBattleAnimSpritePal_PowerGem[];
 extern const u32 gBattleAnimSpritePal_WhipHit[];
 extern const u32 gBattleAnimSpritePal_BlueRing2[];
 

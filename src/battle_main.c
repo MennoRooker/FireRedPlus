@@ -177,6 +177,7 @@ EWRAM_DATA u8 gChosenActionByBattler[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA const u8 *gSelectionBattleScripts[MAX_BATTLERS_COUNT] = {NULL};
 EWRAM_DATA u16 gLastPrintedMoves[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLastMoves[MAX_BATTLERS_COUNT] = {0};
+EWRAM_DATA u16 gLastUsedMoveInBattle = 0;
 EWRAM_DATA u16 gLastLandedMoves[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLastHitByType[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLastResultingMoves[MAX_BATTLERS_COUNT] = {0};
@@ -2315,6 +2316,7 @@ static void BattleStartClearSetData(void)
         gDisableStructs[i].isFirstTurn = 2;
         sUnusedBattlersArray[i] = 0;
         gLastMoves[i] = MOVE_NONE;
+        gLastUsedMoveInBattle = MOVE_NONE;
         gLastLandedMoves[i] = MOVE_NONE;
         gLastHitByType[i] = 0;
         gLastResultingMoves[i] = MOVE_NONE;
@@ -2457,7 +2459,15 @@ void SwitchInClearSetData(void)
     if (gBattleMoves[gCurrentMove].effect == EFFECT_BATON_PASS)
     {
         gBattleMons[gActiveBattler].status2 &= (STATUS2_CONFUSION | STATUS2_FOCUS_ENERGY | STATUS2_SUBSTITUTE | STATUS2_ESCAPE_PREVENTION | STATUS2_CURSED);
-        gStatuses3[gActiveBattler] &= (STATUS3_LEECHSEED_BATTLER | STATUS3_LEECHSEED | STATUS3_ALWAYS_HITS | STATUS3_PERISH_SONG | STATUS3_ROOTED | STATUS3_MUDSPORT | STATUS3_WATERSPORT);
+        gStatuses3[gActiveBattler] &= (STATUS3_LEECHSEED_BATTLER | STATUS3_LEECHSEED | STATUS3_ALWAYS_HITS | STATUS3_PERISH_SONG | STATUS3_ROOTED | STATUS3_MUDSPORT | STATUS3_WATERSPORT
+                                     | STATUS3_AQUA_RING | STATUS3_MAGNET_RISE | STATUS3_EMBARGO | STATUS3_HEAL_BLOCK | STATUS3_GASTRO_ACID | STATUS3_POWER_TRICK);
+        // pokeplatinum: a Baton Passed Power Trick swaps the recipient's Attack and Defense
+        if (gStatuses3[gActiveBattler] & STATUS3_POWER_TRICK)
+        {
+            u16 temp = gBattleMons[gActiveBattler].attack;
+            gBattleMons[gActiveBattler].attack = gBattleMons[gActiveBattler].defense;
+            gBattleMons[gActiveBattler].defense = temp;
+        }
         for (i = 0; i < gBattlersCount; i++)
         {
             if (GetBattlerSide(gActiveBattler) != GetBattlerSide(i)
@@ -3224,8 +3234,7 @@ u8 IsRunningFromBattleImpossible(void)
         }
         if (side != GetBattlerSide(i)
          && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_GHOST)
-         && gBattleMons[gActiveBattler].ability != ABILITY_LEVITATE
-         && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_FLYING)
+         && IsBattlerGrounded(gActiveBattler)
          && gBattleMons[i].ability == ABILITY_ARENA_TRAP)
         {
             gBattleScripting.battler = i;
@@ -3246,7 +3255,8 @@ u8 IsRunningFromBattleImpossible(void)
     }
     if (!IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_GHOST)
      && ((gBattleMons[gActiveBattler].status2 & (STATUS2_ESCAPE_PREVENTION | STATUS2_WRAPPED))
-      || (gStatuses3[gActiveBattler] & STATUS3_ROOTED)))
+      || (gStatuses3[gActiveBattler] & STATUS3_ROOTED)
+      || (gFieldStatuses & STATUS_FIELD_FAIRY_LOCK)))
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = 0;
         return BATTLE_RUN_FORBIDDEN;
@@ -3406,15 +3416,15 @@ static void HandleTurnActionSelectionState(void)
                     *(gBattleStruct->battlerPartyIndexes + gActiveBattler) = gBattlerPartyIndexes[gActiveBattler];
                     if (!IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_GHOST)
                      && (gBattleMons[gActiveBattler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION)
-                      || gStatuses3[gActiveBattler] & STATUS3_ROOTED))
+                      || gStatuses3[gActiveBattler] & STATUS3_ROOTED
+                      || gFieldStatuses & STATUS_FIELD_FAIRY_LOCK))
                     {
                         BtlController_EmitChoosePokemon(BUFFER_A, PARTY_ACTION_CANT_SWITCH, 6, ABILITY_NONE, gBattleStruct->battlerPartyOrders[gActiveBattler]);
                     }
                     else if (!IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_GHOST)
                           && ((i = ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_SHADOW_TAG))
                            || ((i = ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_ARENA_TRAP))
-                               && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_FLYING)
-                               && gBattleMons[gActiveBattler].ability != ABILITY_LEVITATE)
+                               && IsBattlerGrounded(gActiveBattler))
                            || ((i = AbilityBattleEffects(ABILITYEFFECT_CHECK_FIELD_EXCEPT_BATTLER, gActiveBattler, ABILITY_MAGNET_PULL, 0, 0))
                                && IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_STEEL))))
                     {
@@ -3654,16 +3664,8 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
     if (gBattleMons[battler1].ability == ABILITY_UNBURDEN && gUnburdenActive(battler1))
         speedBattler1 *= 2;
 
-    if (gBattleMons[battler1].item == ITEM_ENIGMA_BERRY)
-    {
-        holdEffect = gEnigmaBerries[battler1].holdEffect;
-        holdEffectParam = gEnigmaBerries[battler1].holdEffectParam;
-    }
-    else
-    {
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[battler1].item);
-        holdEffectParam = ItemId_GetHoldEffectParam(gBattleMons[battler1].item);
-    }
+    holdEffect = GetBattlerHoldEffect(battler1);
+    holdEffectParam = GetBattlerHoldEffectParam(battler1);
     // badge boost
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK)
      && FlagGet(FLAG_BADGE03_GET)
@@ -3671,6 +3673,9 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         speedBattler1 = (/*Change back to 110 to enable badge boost ->*/ 100 * speedBattler1) / 100;
     if (gBattleMons[battler1].status1 & STATUS1_PARALYSIS)
         speedBattler1 /= 2;
+    // Swamp (Grass + Water Pledge) quarters Speed
+    if (gSwampTimers(GetBattlerSide(battler1)) != 0)
+        speedBattler1 /= 4;
     if (holdEffect == HOLD_EFFECT_QUICK_CLAW && gRandomTurnNumber < (0xFFFF * holdEffectParam) / 100)
         speedBattler1 = UINT_MAX;
     if (holdEffect == HOLD_EFFECT_CHOICE_SCARF)
@@ -3690,16 +3695,8 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         speedBattler2 = 0;
     if (gBattleMons[battler2].ability == ABILITY_UNBURDEN && gUnburdenActive(battler2))
         speedBattler2 *= 2;
-    if (gBattleMons[battler2].item == ITEM_ENIGMA_BERRY)
-    {
-        holdEffect = gEnigmaBerries[battler2].holdEffect;
-        holdEffectParam = gEnigmaBerries[battler2].holdEffectParam;
-    }
-    else
-    {
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[battler2].item);
-        holdEffectParam = ItemId_GetHoldEffectParam(gBattleMons[battler2].item);
-    }
+    holdEffect = GetBattlerHoldEffect(battler2);
+    holdEffectParam = GetBattlerHoldEffectParam(battler2);
     // badge boost
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK)
      && FlagGet(FLAG_BADGE03_GET)
@@ -3707,6 +3704,9 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         speedBattler2 = (/*Change back to 110 to enable badge boost ->*/ 100 * speedBattler2) / 100;
     if (gBattleMons[battler2].status1 & STATUS1_PARALYSIS)
         speedBattler2 /= 2;
+    // Swamp (Grass + Water Pledge) quarters Speed
+    if (gSwampTimers(GetBattlerSide(battler2)) != 0)
+        speedBattler2 /= 4;
     if (holdEffect == HOLD_EFFECT_QUICK_CLAW && gRandomTurnNumber < (0xFFFF * holdEffectParam) / 100)
         speedBattler2 = UINT_MAX;
     if (holdEffect == HOLD_EFFECT_CHOICE_SCARF)
@@ -3904,6 +3904,8 @@ static void TurnValuesCleanUp(bool8 var0)
     }
     gSideTimers[0].followmeTimer = 0;
     gSideTimers[1].followmeTimer = 0;
+    if (!var0)
+        gPledgeComboFinisher = 0;
 }
 
 static void SpecialStatusesClear(void)
@@ -4623,7 +4625,8 @@ static void HandleAction_Run(void)
         }
         else
         {
-            if (gBattleMons[gBattlerAttacker].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION))
+            if ((gBattleMons[gBattlerAttacker].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION))
+             || (gFieldStatuses & STATUS_FIELD_FAIRY_LOCK))
             {
                 gBattleCommunication[MULTISTRING_CHOOSER] = 4;
                 gBattlescriptCurrInstr = BattleScript_PrintFailedToRunString;

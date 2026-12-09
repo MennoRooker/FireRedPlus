@@ -2068,6 +2068,7 @@ static const u8 sHoldEffectToType[][2] =
     {HOLD_EFFECT_FIRE_POWER, TYPE_FIRE},
     {HOLD_EFFECT_DRAGON_POWER, TYPE_DRAGON},
     {HOLD_EFFECT_NORMAL_POWER, TYPE_NORMAL},
+    {HOLD_EFFECT_FAIRY_POWER, TYPE_FAIRY},
 };
 
 const struct SpriteTemplate gSpriteTemplates_Battlers[MAX_BATTLERS_COUNT] = 
@@ -3381,6 +3382,11 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
          || (move == MOVE_FUSION_BOLT  && gLastResultingMoves[battlerIdAtk ^ BIT_SIDE] == MOVE_FUSION_FLARE))
             gBattleMovePower *= 2;
         break;
+    case EFFECT_ROUND:
+        // Doubles if the user's ally already used Round this turn
+        if ((battlerIdAtk ^ BIT_FLANK) < gBattlersCount && gProtectStructs[battlerIdAtk ^ BIT_FLANK].usedRound)
+            gBattleMovePower *= 2;
+        break;
     case EFFECT_ACROBATICS:
         // Double power if the user holds no item
         if (attacker->item == ITEM_NONE)
@@ -3407,9 +3413,16 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     spAttack = attacker->spAttack;
     spDefense = defender->spDefense;
 
+    // Wonder Room: every battler's Defense and Sp. Def stats are swapped
+    if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
+    {
+        defense = defender->spDefense;
+        spDefense = defender->defense;
+    }
+
     // Psyshock / Psystrike / Secret Sword: SpAtk-based but hits physical Defense
     if (gBattleMoves[move].effect == EFFECT_PSYSHOCK)
-        spDefense = defender->defense;
+        spDefense = defense;
 
     // Foul Play: uses the target's Attack stat for damage calculation
     if (gBattleMoves[move].effect == EFFECT_FOUL_PLAY)
@@ -3427,8 +3440,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         defense = (defense * 150) / 100; // 50% boost
     }
 
-    // Get attacker hold item info
-    if (attacker->item == ITEM_ENIGMA_BERRY)
+    // Get attacker hold item info (Embargo, Klutz and Magic Room suppress it)
+    if ((gStatuses3[battlerIdAtk] & STATUS3_EMBARGO) || attacker->ability == ABILITY_KLUTZ
+     || (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM))
+    {
+        attackerHoldEffect = HOLD_EFFECT_NONE;
+        attackerHoldEffectParam = 0;
+    }
+    else if (attacker->item == ITEM_ENIGMA_BERRY)
     {
         attackerHoldEffect = gEnigmaBerries[battlerIdAtk].holdEffect;
         attackerHoldEffectParam = gEnigmaBerries[battlerIdAtk].holdEffectParam;
@@ -3439,8 +3458,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         attackerHoldEffectParam = ItemId_GetHoldEffectParam(attacker->item);
     }
 
-    // Get defender hold item info
-    if (defender->item == ITEM_ENIGMA_BERRY)
+    // Get defender hold item info (Embargo, Klutz and Magic Room suppress it)
+    if ((gStatuses3[battlerIdDef] & STATUS3_EMBARGO) || defender->ability == ABILITY_KLUTZ
+     || (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM))
+    {
+        defenderHoldEffect = HOLD_EFFECT_NONE;
+        defenderHoldEffectParam = 0;
+    }
+    else if (defender->item == ITEM_ENIGMA_BERRY)
     {
         defenderHoldEffect = gEnigmaBerries[battlerIdDef].holdEffect;
         defenderHoldEffectParam = gEnigmaBerries[battlerIdDef].holdEffectParam;
@@ -3513,6 +3538,13 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         gBattleMovePower *= 2;
     if (defenderHoldEffect == HOLD_EFFECT_METAL_POWDER && defender->species == SPECIES_DITTO)
         defense *= 2;
+    if (defenderHoldEffect == HOLD_EFFECT_EVIOLITE && CanSpeciesEvolve(defender->species))
+    {
+        defense = (150 * defense) / 100;
+        spDefense = (150 * spDefense) / 100;
+    }
+    if (defenderHoldEffect == HOLD_EFFECT_ASSAULT_VEST)
+        spDefense = (150 * spDefense) / 100;
     if (attacker->ability == ABILITY_RIVALRY)
     {
         u8 attackerGender = GetGenderFromSpeciesAndPersonality(attacker->species, attacker->personality);
@@ -3524,7 +3556,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     }
     if (attackerHoldEffect == HOLD_EFFECT_THICK_CLUB && (attacker->species == SPECIES_CUBONE || attacker->species == SPECIES_MAROWAK))
         attack *= 2;
-    if (attacker->ability == ABILITY_IRON_FIST && IsPunchingMove(gCurrentMove))
+    if (attacker->ability == ABILITY_IRON_FIST && IsPunchingMove(move))
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (defender->ability == ABILITY_THICK_FAT && !IsMoldBreakerTypeAbility(attacker->ability) && (type == TYPE_FIRE || type == TYPE_ICE))
         spAttack /= 2;
@@ -3589,7 +3621,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         gBattleMovePower = (4505 * gBattleMovePower) / 4096;
     if (attackerHoldEffect == HOLD_EFFECT_LIFE_ORB)
         gBattleMovePower = (5324 * gBattleMovePower) / 4096;
-    if (attacker->ability == ABILITY_STRONG_JAW && IsBitingMove(gCurrentMove))
+    if (attacker->ability == ABILITY_STRONG_JAW && IsBitingMove(move))
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_PIXILATE
      && move != MOVE_STRUGGLE
@@ -3601,16 +3633,16 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (attacker->ability == ABILITY_TECHNICIAN && gBattleMovePower <= 60)
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_RECKLESS
-     && (gBattleMoves[gCurrentMove].effect == EFFECT_RECOIL || gBattleMoves[gCurrentMove].effect == EFFECT_RECOIL_IF_MISS))
+     && (gBattleMoves[move].effect == EFFECT_RECOIL || gBattleMoves[move].effect == EFFECT_RECOIL_IF_MISS))
         gBattleMovePower = (120 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_ANALYTIC
-     && gBattleMoves[gCurrentMove].effect != EFFECT_FUTURE_SIGHT
+     && gBattleMoves[move].effect != EFFECT_FUTURE_SIGHT
      && IsLastMonToMoveThisTurn(battlerIdAtk))
         gBattleMovePower = (130 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_SHEER_FORCE
-     && gBattleMoves[gCurrentMove].power != 0
-     && gBattleMoves[gCurrentMove].secondaryEffectChance != 0
-     && gBattleMoves[gCurrentMove].target != MOVE_TARGET_USER)
+     && gBattleMoves[move].power != 0
+     && gBattleMoves[move].secondaryEffectChance != 0
+     && gBattleMoves[move].target != MOVE_TARGET_USER)
         gBattleMovePower = (130 * gBattleMovePower) / 100;
 
     if (defender->ability == ABILITY_FLOWER_GIFT
@@ -3628,7 +3660,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         spDefense = (150 * spDefense) / 100;
 
     // Self-destruct / Explosion cut defense in half
-    if (gBattleMoves[gCurrentMove].effect == EFFECT_EXPLOSION)
+    if (gBattleMoves[move].effect == EFFECT_EXPLOSION)
         defense /= 2;
 
     {
@@ -3772,7 +3804,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
             }
 
             // Any weather except sun weakens solar beam
-            if ((gBattleWeather & (B_WEATHER_RAIN | B_WEATHER_SANDSTORM | B_WEATHER_HAIL_TEMPORARY)) && gCurrentMove == MOVE_SOLAR_BEAM)
+            if ((gBattleWeather & (B_WEATHER_RAIN | B_WEATHER_SANDSTORM | B_WEATHER_HAIL_TEMPORARY)) && move == MOVE_SOLAR_BEAM)
                 damage /= 2;
 
             // Sun boosts Fire, weakens Water
@@ -6401,6 +6433,22 @@ static bool8 DoesMonMeetEvolutionConditions(struct Pokemon *mon, const struct Ev
     }
 
     return TRUE;
+}
+
+// TRUE if the species has at least one evolution entry (used by Eviolite).
+bool8 CanSpeciesEvolve(u16 species)
+{
+    s32 i;
+
+    if (species >= NUM_SPECIES_WITH_FORMS)
+        return FALSE;
+    for (i = 0; i < EVOS_PER_MON; i++)
+    {
+        if (gEvolutionTable[species][i].method != EVO_NONE
+         && gEvolutionTable[species][i].targetSpecies != SPECIES_NONE)
+            return TRUE;
+    }
+    return FALSE;
 }
 
 u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 type, u16 evolutionItem)

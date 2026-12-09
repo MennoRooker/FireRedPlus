@@ -799,6 +799,12 @@ static const u16 sMovesForbiddenToCopy[] =
     MOVE_STRUGGLE,
     MOVE_SKETCH,
     MOVE_MIMIC,
+    MOVE_CHATTER,
+    MOVE_ME_FIRST,
+    MOVE_COPYCAT,
+    MOVE_BELCH,
+    MOVE_CELEBRATE,
+    MOVE_HOLD_HANDS,
     MIMIC_FORBIDDEN_END,
     MOVE_COUNTER,
     MOVE_MIRROR_COAT,
@@ -814,8 +820,209 @@ static const u16 sMovesForbiddenToCopy[] =
     MOVE_COVET,
     MOVE_TRICK,
     MOVE_FOCUS_PUNCH,
+    // Gen 4 (pokeplatinum)
+    MOVE_ASSIST,
+    MOVE_MIRROR_MOVE,
+    MOVE_FEINT,
+    MOVE_SWITCHEROO,
+    // Gen 5+ (pokeemerald-expansion metronomeBanned)
+    MOVE_WIDE_GUARD,
+    MOVE_RAGE_POWDER,
+    MOVE_AFTER_YOU,
+    MOVE_QUICK_GUARD,
+    MOVE_QUASH,
+    MOVE_BESTOW,
+    MOVE_TECHNO_BLAST,
+    MOVE_RELIC_SONG,
+    MOVE_SECRET_SWORD,
+    MOVE_FREEZE_SHOCK,
+    MOVE_ICE_BURN,
+    MOVE_SNARL,
+    MOVE_V_CREATE,
+    MOVE_MAT_BLOCK,
+    MOVE_CRAFTY_SHIELD,
+    MOVE_KINGS_SHIELD,
+    MOVE_DIAMOND_STORM,
+    MOVE_STEAM_ERUPTION,
+    MOVE_HYPERSPACE_HOLE,
+    MOVE_SPIKY_SHIELD,
+    MOVE_THOUSAND_ARROWS,
+    MOVE_THOUSAND_WAVES,
+    MOVE_LIGHT_OF_RUIN,
+    MOVE_ORIGIN_PULSE,
+    MOVE_PRECIPICE_BLADES,
+    MOVE_DRAGON_ASCENT,
+    MOVE_HYPERSPACE_FURY,
     METRONOME_FORBIDDEN_END
 };
+
+// Moves Me First cannot copy (pokeplatinum compares by effect; Gen 5+ from expansion)
+static const u16 sMovesForbiddenToMeFirst[] =
+{
+    MOVE_COUNTER,
+    MOVE_MIRROR_COAT,
+    MOVE_THIEF,
+    MOVE_COVET,
+    MOVE_FOCUS_PUNCH,
+    MOVE_CHATTER,
+    MOVE_METAL_BURST,
+    MOVE_BELCH,
+};
+
+// Moves that call other moves; Copycat fails on these (pokeplatinum Move_IsInvoker)
+static const u16 sInvokerMoves[] =
+{
+    MOVE_SLEEP_TALK,
+    MOVE_COPYCAT,
+    MOVE_ASSIST,
+    MOVE_ME_FIRST,
+    MOVE_MIRROR_MOVE,
+    MOVE_METRONOME,
+};
+
+// Copycat-only bans on top of the Metronome list (expansion copycatBanned)
+static const u16 sMovesForbiddenToCopycat[] =
+{
+    MOVE_CIRCLE_THROW,
+    MOVE_DRAGON_TAIL,
+};
+
+static bool8 IsMoveInList(u16 move, const u16 *list, u32 count)
+{
+    u32 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (list[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool8 IsMoveForbiddenToMetronome(u16 move)
+{
+    s32 i;
+
+    for (i = 0; sMovesForbiddenToCopy[i] != METRONOME_FORBIDDEN_END; i++)
+    {
+        if (sMovesForbiddenToCopy[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool8 IsMoveForbiddenToMeFirst(u16 move)
+{
+    u32 i;
+
+    for (i = 0; i < NELEMS(sMovesForbiddenToMeFirst); i++)
+    {
+        if (gBattleMoves[sMovesForbiddenToMeFirst[i]].effect == gBattleMoves[move].effect)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// TRUE if the battler has already acted this turn or is not using a move.
+static bool8 HasBattlerActedOrNotUsingMove(u8 battler)
+{
+    return gChosenActionByBattler[battler] != B_ACTION_USE_MOVE
+        || GetBattlerTurnOrderNum(battler) < gCurrentTurnActionNumber;
+}
+
+#include "data/fling_power.h"
+
+static u16 GetFlingPower(u16 item)
+{
+    u32 i;
+
+    for (i = 0; i < NELEMS(sFlingPowerTable); i++)
+    {
+        if (sFlingPowerTable[i][0] == item)
+            return sFlingPowerTable[i][1];
+    }
+    return 0;
+}
+
+// Plates set Judgment's type, Drives set Techno Blast's type.
+static const u16 sItemMoveTypes[][2] =
+{
+    {ITEM_FIST_PLATE,   TYPE_FIGHTING},
+    {ITEM_SKY_PLATE,    TYPE_FLYING},
+    {ITEM_TOXIC_PLATE,  TYPE_POISON},
+    {ITEM_EARTH_PLATE,  TYPE_GROUND},
+    {ITEM_STONE_PLATE,  TYPE_ROCK},
+    {ITEM_INSECT_PLATE, TYPE_BUG},
+    {ITEM_SPOOKY_PLATE, TYPE_GHOST},
+    {ITEM_IRON_PLATE,   TYPE_STEEL},
+    {ITEM_FLAME_PLATE,  TYPE_FIRE},
+    {ITEM_SPLASH_PLATE, TYPE_WATER},
+    {ITEM_MEADOW_PLATE, TYPE_GRASS},
+    {ITEM_ZAP_PLATE,    TYPE_ELECTRIC},
+    {ITEM_MIND_PLATE,   TYPE_PSYCHIC},
+    {ITEM_ICICLE_PLATE, TYPE_ICE},
+    {ITEM_DRACO_PLATE,  TYPE_DRAGON},
+    {ITEM_DREAD_PLATE,  TYPE_DARK},
+    {ITEM_PIXIE_PLATE,  TYPE_FAIRY},
+    {ITEM_DOUSE_DRIVE,  TYPE_WATER},
+    {ITEM_SHOCK_DRIVE,  TYPE_ELECTRIC},
+    {ITEM_BURN_DRIVE,   TYPE_FIRE},
+    {ITEM_CHILL_DRIVE,  TYPE_ICE},
+};
+
+// Moves the battler's queued action so it is the next one to happen this turn
+// (Round, Pledge combinations; expansion ChangeOrderTargetAfterAttacker).
+static void MoveBattlerToNextInTurnOrder(u8 battler)
+{
+    s32 i, pos;
+    u8 action;
+
+    pos = GetBattlerTurnOrderNum(battler);
+    if (pos <= gCurrentTurnActionNumber + 1 || pos >= gBattlersCount)
+        return;
+    action = gActionsByTurnOrder[pos];
+    for (i = pos; i > gCurrentTurnActionNumber + 1; i--)
+    {
+        gBattlerByTurnOrder[i] = gBattlerByTurnOrder[i - 1];
+        gActionsByTurnOrder[i] = gActionsByTurnOrder[i - 1];
+    }
+    gBattlerByTurnOrder[gCurrentTurnActionNumber + 1] = battler;
+    gActionsByTurnOrder[gCurrentTurnActionNumber + 1] = action;
+}
+
+static bool8 IsAllyAboutToUseMoveWithEffect(u8 battler, u16 effect)
+{
+    u8 ally = battler ^ BIT_FLANK;
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+     || ally >= gBattlersCount
+     || gBattleMons[ally].hp == 0
+     || (gAbsentBattlerFlags & gBitTable[ally])
+     || HasBattlerActedOrNotUsingMove(ally))
+        return FALSE;
+    return gBattleMoves[gChosenMoveByBattler[ally]].effect == effect;
+}
+
+enum
+{
+    PLEDGE_COMBO_NONE,
+    PLEDGE_COMBO_RAINBOW,     // Water + Fire
+    PLEDGE_COMBO_SEA_OF_FIRE, // Fire + Grass
+    PLEDGE_COMBO_SWAMP,       // Grass + Water
+};
+
+static u8 GetPledgeCombo(u16 move1, u16 move2)
+{
+    if (move1 == move2)
+        return PLEDGE_COMBO_NONE;
+    if ((move1 == MOVE_WATER_PLEDGE || move2 == MOVE_WATER_PLEDGE) && (move1 == MOVE_FIRE_PLEDGE || move2 == MOVE_FIRE_PLEDGE))
+        return PLEDGE_COMBO_RAINBOW;
+    if ((move1 == MOVE_FIRE_PLEDGE || move2 == MOVE_FIRE_PLEDGE) && (move1 == MOVE_GRASS_PLEDGE || move2 == MOVE_GRASS_PLEDGE))
+        return PLEDGE_COMBO_SEA_OF_FIRE;
+    if ((move1 == MOVE_GRASS_PLEDGE || move2 == MOVE_GRASS_PLEDGE) && (move1 == MOVE_WATER_PLEDGE || move2 == MOVE_WATER_PLEDGE))
+        return PLEDGE_COMBO_SWAMP;
+    return PLEDGE_COMBO_NONE;
+}
 
 static const u8 sFlailHpScaleToPowerTable[] =
 {
@@ -1235,21 +1442,19 @@ static void Cmd_accuracycheck(void)
         if (gBattleMons[gBattlerAttacker].ability == ABILITY_HUSTLE && IS_TYPE_PHYSICAL(type))
             calc = (calc * 85) / 100; // 15% hustle loss
 
-        if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
-        {
-            holdEffect = gEnigmaBerries[gBattlerTarget].holdEffect;
-            param = gEnigmaBerries[gBattlerTarget].holdEffectParam;
-        }
-        else
-        {
-            holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerTarget].item);
-            param = ItemId_GetHoldEffectParam(gBattleMons[gBattlerTarget].item);
-        }
+        holdEffect = GetBattlerHoldEffect(gBattlerTarget);
+        param = GetBattlerHoldEffectParam(gBattlerTarget);
 
         gPotentialItemEffectBattler = gBattlerTarget;
 
         if (holdEffect == HOLD_EFFECT_EVASION_UP)
             calc = (calc * (100 - param)) / 100;
+
+        if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_WIDE_LENS)
+            calc = (calc * (100 + GetBattlerHoldEffectParam(gBattlerAttacker))) / 100;
+        // pokeplatinum: Gravity multiplies accuracy by 10/6
+        if (gFieldStatuses & STATUS_FIELD_GRAVITY)
+            calc = (calc * 10) / 6;
 
         // final calculation
         if ((Random() % 100 + 1) > calc)
@@ -1356,10 +1561,7 @@ static void Cmd_critcalc(void)
 
     item = gBattleMons[gBattlerAttacker].item;
 
-    if (item == ITEM_ENIGMA_BERRY)
-        holdEffect = gEnigmaBerries[gBattlerAttacker].holdEffect;
-    else
-        holdEffect = ItemId_GetHoldEffect(item);
+    holdEffect = GetBattlerHoldEffect(gBattlerAttacker);
 
     gPotentialItemEffectBattler = gBattlerAttacker;
 
@@ -1413,6 +1615,8 @@ static void Cmd_damagecalc(void)
     if (gStatuses3[gBattlerAttacker] & STATUS3_CHARGED_UP && gBattleMoves[gCurrentMove].type == TYPE_ELECTRIC)
         gBattleMoveDamage *= 2;
     if (gProtectStructs[gBattlerAttacker].helpingHand)
+        gBattleMoveDamage = gBattleMoveDamage * 15 / 10;
+    if (gProtectStructs[gBattlerAttacker].meFirstBoost)
         gBattleMoveDamage = gBattleMoveDamage * 15 / 10;
 
     // Final Gambit: damage equals user's current HP; user faints
@@ -1586,8 +1790,9 @@ static void Cmd_typecalc(void)
         RecordAbilityBattle(gBattlerTarget, gLastUsedAbility);
     }
 
-    // Gravity: grounds all battlers — Levitate ability and Flying-type Ground immunity are ignored.
-    if (moveType == TYPE_GROUND && (gFieldStatuses & STATUS_FIELD_GRAVITY))
+    // Gravity/Ingrain: the target is grounded — Levitate, Magnet Rise, Air Balloon and the
+    // Flying-type Ground immunity are all ignored.
+    if (moveType == TYPE_GROUND && IsBattlerForcedGrounded(gBattlerTarget))
     {
         // Run normal type table but skip Levitate ability check above.
         while (TYPE_EFFECT_ATK_TYPE(i) != TYPE_ENDTABLE)
@@ -1612,6 +1817,11 @@ static void Cmd_typecalc(void)
                  && TYPE_EFFECT_DEF_TYPE(i) == TYPE_GHOST
                  && gBattleMons[gBattlerAttacker].ability == ABILITY_SCRAPPY)
                     multiplier = TYPE_MUL_NORMAL;
+                if (multiplier == TYPE_MUL_NO_EFFECT && TYPE_EFFECT_DEF_TYPE(i) == TYPE_FLYING)
+                    multiplier = TYPE_MUL_NORMAL;
+                // Freeze-Dry: super effective against Water
+                if (gBattleMoves[gCurrentMove].effect == EFFECT_SUPER_EFFECTIVE_ON_ARG && TYPE_EFFECT_DEF_TYPE(i) == TYPE_WATER)
+                    multiplier = TYPE_MUL_SUPER_EFFECTIVE;
                 if (TYPE_EFFECT_DEF_TYPE(i) == defType1)
                     ModulateDmgByType(multiplier);
                 if (TYPE_EFFECT_DEF_TYPE(i) == defType2 && defType1 != defType2)
@@ -1623,7 +1833,8 @@ static void Cmd_typecalc(void)
     // Magnet Rise and Telekinesis: immune to Ground (unless Gravity active).
     else if (moveType == TYPE_GROUND
           && (gStatuses3[gBattlerTarget] & STATUS3_MAGNET_RISE
-           || gStatuses3[gBattlerTarget] & STATUS3_TELEKINESIS))
+           || gStatuses3[gBattlerTarget] & STATUS3_TELEKINESIS
+           || IsBattlerFloatingOnAirBalloon(gBattlerTarget)))
     {
         gMoveResultFlags |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
         gLastLandedMoves[gBattlerTarget] = 0;
@@ -1643,6 +1854,12 @@ static void Cmd_typecalc(void)
         gLastHitByType[gBattlerTarget] = 0;
         gBattleCommunication[MISS_TYPE] = B_MSG_GROUND_MISS;
         RecordAbilityBattle(gBattlerTarget, gLastUsedAbility);
+    }
+    else if (IsBattlerFloatingOnAirBalloon(gBattlerTarget) && moveType == TYPE_GROUND)
+    {
+        gMoveResultFlags |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
+        gLastLandedMoves[gBattlerTarget] = 0;
+        gBattleCommunication[MISS_TYPE] = B_MSG_GROUND_MISS;
     }
     else
     {
@@ -1672,6 +1889,9 @@ static void Cmd_typecalc(void)
                  && TYPE_EFFECT_DEF_TYPE(i) == TYPE_GHOST
                  && gBattleMons[gBattlerAttacker].ability == ABILITY_SCRAPPY)
                     multiplier = TYPE_MUL_NORMAL;
+                // Freeze-Dry: super effective against Water
+                if (gBattleMoves[gCurrentMove].effect == EFFECT_SUPER_EFFECTIVE_ON_ARG && TYPE_EFFECT_DEF_TYPE(i) == TYPE_WATER)
+                    multiplier = TYPE_MUL_SUPER_EFFECTIVE;
                 if (TYPE_EFFECT_DEF_TYPE(i) == defType1)
                     ModulateDmgByType(multiplier);
                 if (TYPE_EFFECT_DEF_TYPE(i) == defType2 && defType1 != defType2)
@@ -1804,11 +2024,18 @@ static void CheckWonderGuardAndLevitate(void)
 
     GET_MOVE_TYPE(gCurrentMove, moveType);
 
-    if (gBattleMons[gBattlerTarget].ability == ABILITY_LEVITATE && moveType == TYPE_GROUND)
+    if (gBattleMons[gBattlerTarget].ability == ABILITY_LEVITATE && moveType == TYPE_GROUND
+     && !IsBattlerForcedGrounded(gBattlerTarget))
     {
         gLastUsedAbility = ABILITY_LEVITATE;
         gBattleCommunication[MISS_TYPE] = B_MSG_GROUND_MISS;
         RecordAbilityBattle(gBattlerTarget, ABILITY_LEVITATE);
+        return;
+    }
+    if (IsBattlerFloatingOnAirBalloon(gBattlerTarget) && moveType == TYPE_GROUND
+     && !IsBattlerForcedGrounded(gBattlerTarget))
+    {
+        gBattleCommunication[MISS_TYPE] = B_MSG_GROUND_MISS;
         return;
     }
 
@@ -1828,6 +2055,9 @@ static void CheckWonderGuardAndLevitate(void)
              && (moveType == TYPE_NORMAL || moveType == TYPE_FIGHTING)
              && TYPE_EFFECT_DEF_TYPE(i) == TYPE_GHOST
              && gBattleMons[gBattlerAttacker].ability == ABILITY_SCRAPPY)
+                multiplier = TYPE_MUL_NORMAL;
+            if (multiplier == TYPE_MUL_NO_EFFECT && moveType == TYPE_GROUND
+             && TYPE_EFFECT_DEF_TYPE(i) == TYPE_FLYING && IsBattlerForcedGrounded(gBattlerTarget))
                 multiplier = TYPE_MUL_NORMAL;
 
             // check no effect
@@ -1936,7 +2166,8 @@ u8 TypeCalc(u16 move, u8 attacker, u8 defender)
         gBattleMoveDamage = gBattleMoveDamage / 10;
     }
 
-    if (gBattleMons[defender].ability == ABILITY_LEVITATE && moveType == TYPE_GROUND)
+    if ((gBattleMons[defender].ability == ABILITY_LEVITATE || IsBattlerFloatingOnAirBalloon(defender)) && moveType == TYPE_GROUND
+     && !IsBattlerForcedGrounded(defender))
     {
         flags |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
     }
@@ -1954,13 +2185,23 @@ u8 TypeCalc(u16 move, u8 attacker, u8 defender)
 
             else if (TYPE_EFFECT_ATK_TYPE(i) == moveType)
             {
+                u8 multiplier = TYPE_EFFECT_MULTIPLIER(i);
+
+                // Gravity/Ingrain: a grounded Flying-type loses its Ground immunity
+                if (moveType == TYPE_GROUND && TYPE_EFFECT_DEF_TYPE(i) == TYPE_FLYING && IsBattlerForcedGrounded(defender))
+                {
+                    i += 3;
+                    continue;
+                }
+                if (gBattleMoves[move].effect == EFFECT_SUPER_EFFECTIVE_ON_ARG && TYPE_EFFECT_DEF_TYPE(i) == TYPE_WATER)
+                    multiplier = TYPE_MUL_SUPER_EFFECTIVE;
                 // check type1
                 if (TYPE_EFFECT_DEF_TYPE(i) == gBattleMons[defender].type1)
-                    ModulateDmgByType2(TYPE_EFFECT_MULTIPLIER(i), move, &flags);
+                    ModulateDmgByType2(multiplier, move, &flags);
                 // check type2
                 if (TYPE_EFFECT_DEF_TYPE(i) == gBattleMons[defender].type2 &&
                     gBattleMons[defender].type1 != gBattleMons[defender].type2)
-                    ModulateDmgByType2(TYPE_EFFECT_MULTIPLIER(i), move, &flags);
+                    ModulateDmgByType2(multiplier, move, &flags);
             }
             i += 3;
         }
@@ -2109,16 +2350,8 @@ static void Cmd_adjustnormaldamage(void)
         return;
     }
 
-    if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
-    {
-        holdEffect = gEnigmaBerries[gBattlerTarget].holdEffect;
-        param = gEnigmaBerries[gBattlerTarget].holdEffectParam;
-    }
-    else
-    {
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerTarget].item);
-        param = ItemId_GetHoldEffectParam(gBattleMons[gBattlerTarget].item);
-    }
+    holdEffect = GetBattlerHoldEffect(gBattlerTarget);
+    param = GetBattlerHoldEffectParam(gBattlerTarget);
 
     gPotentialItemEffectBattler = gBattlerTarget;
 
@@ -2182,16 +2415,8 @@ static void Cmd_adjustnormaldamage2(void)
         return;
     }
 
-    if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
-    {
-        holdEffect = gEnigmaBerries[gBattlerTarget].holdEffect;
-        param = gEnigmaBerries[gBattlerTarget].holdEffectParam;
-    }
-    else
-    {
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerTarget].item);
-        param = ItemId_GetHoldEffectParam(gBattleMons[gBattlerTarget].item);
-    }
+    holdEffect = GetBattlerHoldEffect(gBattlerTarget);
+    param = GetBattlerHoldEffectParam(gBattlerTarget);
 
     gPotentialItemEffectBattler = gBattlerTarget;
 
@@ -3514,6 +3739,9 @@ static void Cmd_seteffectwithchance(void)
         percentChance = gBattleMoves[gCurrentMove].secondaryEffectChance * 2;
     else
         percentChance = gBattleMoves[gCurrentMove].secondaryEffectChance;
+    // Rainbow (Water + Fire Pledge) doubles the user's side's secondary effect chances
+    if (gRainbowTimers(GetBattlerSide(gBattlerAttacker)) != 0)
+        percentChance *= 2;
 
     if (gBattleCommunication[MOVE_EFFECT_BYTE] & MOVE_EFFECT_CERTAIN
         && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT))
@@ -3576,7 +3804,7 @@ static void Cmd_tryfaintmon(void)
 
             BattleScriptPop();
             gBattlescriptCurrInstr = BS_ptr;
-            gSideStatuses[GetBattlerSide(gActiveBattler)] &= ~SIDE_STATUS_SPIKES_DAMAGED;
+            gBattleStruct->hazardsDone = 0;
         }
         else
         {
@@ -4820,10 +5048,7 @@ static void Cmd_moveend(void)
     endMode = gBattlescriptCurrInstr[1];
     endState = gBattlescriptCurrInstr[2];
 
-    if (gBattleMons[gBattlerAttacker].item == ITEM_ENIGMA_BERRY)
-        holdEffectAtk = gEnigmaBerries[gBattlerAttacker].holdEffect;
-    else
-        holdEffectAtk = ItemId_GetHoldEffect(gBattleMons[gBattlerAttacker].item);
+    holdEffectAtk = GetBattlerHoldEffect(gBattlerAttacker);
 
     choicedMoveAtk = &gBattleStruct->choicedMove[gBattlerAttacker];
     GET_MOVE_TYPE(gCurrentMove, moveType);
@@ -4884,6 +5109,11 @@ static void Cmd_moveend(void)
             break;
         case MOVEEND_ON_DAMAGE_ABILITIES: // Such as abilities activating on contact (Effect Spore, Rough Skin, etc.).
             if (AbilityBattleEffects(ABILITYEFFECT_ON_DAMAGE, gBattlerTarget, 0, 0, 0))
+                effect = TRUE;
+            gBattleScripting.moveendState++;
+            break;
+        case MOVEEND_ON_DAMAGE_ITEMS: // Target's item reacting to being hit (Rocky Helmet, Air Balloon).
+            if (ItemBattleEffects(ITEMEFFECT_ON_DAMAGE_TARGET, gBattlerTarget, FALSE))
                 effect = TRUE;
             gBattleScripting.moveendState++;
             break;
@@ -5020,6 +5250,16 @@ static void Cmd_moveend(void)
             if (gHitMarker & HITMARKER_ATTACKSTRING_PRINTED)
             {
                 gLastPrintedMoves[gBattlerAttacker] = gChosenMove;
+                gLastUsedMoveInBattle = gCurrentMove;
+                for (i = 0; i < MAX_MON_MOVES; i++)
+                {
+                    if (gBattleMons[gBattlerAttacker].moves[i] == gChosenMove)
+                        gDisableStructs[gBattlerAttacker].usedMoves |= gBitTable[i];
+                }
+            }
+            else
+            {
+                gLastUsedMoveInBattle = MOVE_NONE;
             }
             if (!(gAbsentBattlerFlags & gBitTable[gBattlerAttacker])
                 && !(gBattleStruct->absentBattlerFlags & gBitTable[gBattlerAttacker])
@@ -5150,7 +5390,8 @@ static void Cmd_typecalc2(void)
     s32 i = 0;
     u8 moveType = gBattleMoves[gCurrentMove].type;
 
-    if (gBattleMons[gBattlerTarget].ability == ABILITY_LEVITATE && moveType == TYPE_GROUND)
+    if (gBattleMons[gBattlerTarget].ability == ABILITY_LEVITATE && moveType == TYPE_GROUND
+     && !IsBattlerForcedGrounded(gBattlerTarget))
     {
         gLastUsedAbility = gBattleMons[gBattlerTarget].ability;
         gMoveResultFlags |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
@@ -5175,6 +5416,12 @@ static void Cmd_typecalc2(void)
                 }
             }
 
+            if (TYPE_EFFECT_ATK_TYPE(i) == moveType && moveType == TYPE_GROUND
+             && TYPE_EFFECT_DEF_TYPE(i) == TYPE_FLYING && IsBattlerForcedGrounded(gBattlerTarget))
+            {
+                i += 3;
+                continue;
+            }
             if (TYPE_EFFECT_ATK_TYPE(i) == moveType)
             {
                 // check type1
@@ -5790,18 +6037,81 @@ static void Cmd_switchhandleorder(void)
 static void Cmd_switchineffects(void)
 {
     s32 i;
+    u8 side;
 
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
     UpdateSentPokesToOpponentValue(gActiveBattler);
 
-    gBattleStruct->field_8D = 0; // reset per-switch-in hazard tracking
-
     gHitMarker &= ~HITMARKER_FAINTED(gActiveBattler);
     gSpecialStatuses[gActiveBattler].faintedHasReplacement = FALSE;
 
+    side = GetBattlerSide(gActiveBattler);
+
+    // Switch-in hazards (pokeplatinum order: Toxic Spikes, Spikes, Stealth Rock; then Sticky Web).
+    // Each one is applied at most once per switch-in; this command re-runs after every hazard script returns.
+    // Toxic Spikes: a grounded Poison type absorbs them, otherwise poison (1 layer) or badly poison (2 layers).
+    if (!(gBattleStruct->hazardsDone & HAZARD_DONE_TOXIC_SPIKES)
+        && gToxicSpikesCount(side) != 0
+        && IsBattlerGrounded(gActiveBattler))
+    {
+        gBattleStruct->hazardsDone |= HAZARD_DONE_TOXIC_SPIKES;
+        gBattleScripting.battler = gActiveBattler;
+        if (IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_POISON))
+        {
+            gToxicSpikesCount(side) = 0;
+            BattleScriptPushCursor();
+            gBattlescriptCurrInstr = BattleScript_ToxicSpikesAbsorbed;
+            return;
+        }
+        else if (gBattleMons[gActiveBattler].ability != ABILITY_MAGIC_GUARD
+              && !(gBattleMons[gActiveBattler].status1 & STATUS1_ANY)
+              && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_STEEL)
+              && gBattleMons[gActiveBattler].ability != ABILITY_IMMUNITY
+              && !(gBattleMons[gActiveBattler].ability == ABILITY_LEAF_GUARD
+                   && WEATHER_HAS_EFFECT && (gBattleWeather & B_WEATHER_SUN))
+              && !(gSideStatuses[side] & SIDE_STATUS_SAFEGUARD))
+        {
+            if (gToxicSpikesCount(side) >= 2)
+                gBattleMons[gActiveBattler].status1 |= STATUS1_TOXIC_POISON;
+            else
+                gBattleMons[gActiveBattler].status1 |= STATUS1_POISON;
+            BtlController_EmitSetMonData(BUFFER_A, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[gActiveBattler].status1), &gBattleMons[gActiveBattler].status1);
+            MarkBattlerForControllerExec(gActiveBattler);
+            BattleScriptPushCursor();
+            gBattlescriptCurrInstr = BattleScript_ToxicSpikesPoisoned;
+            return;
+        }
+    }
+
+    // Spikes
+    if (!(gBattleStruct->hazardsDone & HAZARD_DONE_SPIKES)
+        && (gSideStatuses[side] & SIDE_STATUS_SPIKES)
+        && gBattleMons[gActiveBattler].ability != ABILITY_MAGIC_GUARD
+        && IsBattlerGrounded(gActiveBattler))
+    {
+        u8 spikesDmg;
+
+        gBattleStruct->hazardsDone |= HAZARD_DONE_SPIKES;
+
+        spikesDmg = (5 - gSideTimers[side].spikesAmount) * 2;
+        gBattleMoveDamage = gBattleMons[gActiveBattler].maxHP / (spikesDmg);
+        if (gBattleMoveDamage == 0)
+            gBattleMoveDamage = 1;
+
+        gBattleScripting.battler = gActiveBattler;
+        BattleScriptPushCursor();
+
+        if (gBattlescriptCurrInstr[1] == BS_TARGET)
+            gBattlescriptCurrInstr = BattleScript_SpikesOnTarget;
+        else if (gBattlescriptCurrInstr[1] == BS_ATTACKER)
+            gBattlescriptCurrInstr = BattleScript_SpikesOnAttacker;
+        else
+            gBattlescriptCurrInstr = BattleScript_SpikesOnFaintedBattler;
+    }
     // Stealth Rock: deal type-effectiveness-modified Rock damage on switch-in
-    if (!(gSideStatuses[GetBattlerSide(gActiveBattler)] & SIDE_STATUS_SPIKES_DAMAGED)
-        && (gSideStatuses[GetBattlerSide(gActiveBattler)] & SIDE_STATUS_STEALTH_ROCK))
+    else if (!(gBattleStruct->hazardsDone & HAZARD_DONE_STEALTH_ROCK)
+        && (gSideStatuses[side] & SIDE_STATUS_STEALTH_ROCK)
+        && gBattleMons[gActiveBattler].ability != ABILITY_MAGIC_GUARD)
     {
         u8 type1 = gBattleMons[gActiveBattler].type1;
         u8 type2 = gBattleMons[gActiveBattler].type2;
@@ -5826,7 +6136,7 @@ static void Cmd_switchineffects(void)
             j += 3;
         }
 
-        gSideStatuses[GetBattlerSide(gActiveBattler)] |= SIDE_STATUS_SPIKES_DAMAGED;
+        gBattleStruct->hazardsDone |= HAZARD_DONE_STEALTH_ROCK;
         // Base 1/8 HP damage multiplied by type effectiveness
         gBattleMoveDamage = (gBattleMons[gActiveBattler].maxHP * mult) / 80;
         if (gBattleMoveDamage == 0)
@@ -5841,40 +6151,11 @@ static void Cmd_switchineffects(void)
         else
             gBattlescriptCurrInstr = BattleScript_StealthRockOnFaintedBattler;
     }
-    else if (!(gSideStatuses[GetBattlerSide(gActiveBattler)] & SIDE_STATUS_SPIKES_DAMAGED)
-        && (gSideStatuses[GetBattlerSide(gActiveBattler)] & SIDE_STATUS_SPIKES)
-        && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_FLYING)
-        && gBattleMons[gActiveBattler].ability != ABILITY_LEVITATE)
+    else if (!(gBattleStruct->hazardsDone & HAZARD_DONE_STICKY_WEB)
+        && (gSideStatuses[side] & SIDE_STATUS_STICKY_WEB)
+        && IsBattlerGrounded(gActiveBattler))
     {
-        u8 spikesDmg;
-
-        gSideStatuses[GetBattlerSide(gActiveBattler)] |= SIDE_STATUS_SPIKES_DAMAGED;
-
-        // Present in pokeemerald but not here
-        // gBattleMons[gActiveBattler].status2 &= ~STATUS2_DESTINY_BOND;
-        // gHitMarker &= ~HITMARKER_DESTINYBOND;
-
-        spikesDmg = (5 - gSideTimers[GetBattlerSide(gActiveBattler)].spikesAmount) * 2;
-        gBattleMoveDamage = gBattleMons[gActiveBattler].maxHP / (spikesDmg);
-        if (gBattleMoveDamage == 0)
-            gBattleMoveDamage = 1;
-
-        gBattleScripting.battler = gActiveBattler;
-        BattleScriptPushCursor();
-
-        if (gBattlescriptCurrInstr[1] == BS_TARGET)
-            gBattlescriptCurrInstr = BattleScript_SpikesOnTarget;
-        else if (gBattlescriptCurrInstr[1] == BS_ATTACKER)
-            gBattlescriptCurrInstr = BattleScript_SpikesOnAttacker;
-        else
-            gBattlescriptCurrInstr = BattleScript_SpikesOnFaintedBattler;
-    }
-    else if (!(gSideStatuses[GetBattlerSide(gActiveBattler)] & SIDE_STATUS_SPIKES_DAMAGED)
-        && (gSideStatuses[GetBattlerSide(gActiveBattler)] & SIDE_STATUS_STICKY_WEB)
-        && !IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_FLYING)
-        && gBattleMons[gActiveBattler].ability != ABILITY_LEVITATE)
-    {
-        gSideStatuses[GetBattlerSide(gActiveBattler)] |= SIDE_STATUS_SPIKES_DAMAGED;
+        gBattleStruct->hazardsDone |= HAZARD_DONE_STICKY_WEB;
         gBattleScripting.battler = gActiveBattler;
         BattleScriptPushCursor();
         gBattlescriptCurrInstr = BattleScript_StickyWebOnSwitchIn;
@@ -5892,7 +6173,7 @@ static void Cmd_switchineffects(void)
         if (!AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, gActiveBattler, 0, 0, 0)
             && !ItemBattleEffects(ITEMEFFECT_ON_SWITCH_IN, gActiveBattler, FALSE))
         {
-            gSideStatuses[GetBattlerSide(gActiveBattler)] &= ~SIDE_STATUS_SPIKES_DAMAGED;
+            gBattleStruct->hazardsDone = 0;
 
             for (i = 0; i < gBattlersCount; i++)
             {
@@ -6515,16 +6796,8 @@ static void Cmd_adjustsetdamage(void)
 {
     u8 holdEffect, param;
 
-    if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
-    {
-        holdEffect = gEnigmaBerries[gBattlerTarget].holdEffect;
-        param = gEnigmaBerries[gBattlerTarget].holdEffectParam;
-    }
-    else
-    {
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerTarget].item);
-        param = ItemId_GetHoldEffectParam(gBattleMons[gBattlerTarget].item);
-    }
+    holdEffect = GetBattlerHoldEffect(gBattlerTarget);
+    param = GetBattlerHoldEffectParam(gBattlerTarget);
 
     gPotentialItemEffectBattler = gBattlerTarget;
 
@@ -6563,6 +6836,9 @@ static void Cmd_removeitem(void)
     gBattleMons[gActiveBattler].item = ITEM_NONE;
     if (*usedHeldItem != ITEM_NONE && gBattleMons[gActiveBattler].ability == ABILITY_UNBURDEN)
         gUnburdenActive(gActiveBattler) = TRUE;
+    // Belch: a held Berry was eaten (a flung Berry doesn't count)
+    if (ItemId_GetPocket(*usedHeldItem) == POCKET_BERRY_POUCH && gBattleMoves[gCurrentMove].effect != EFFECT_FLING)
+        gAteBerryFlags(GetBattlerSide(gActiveBattler)) |= gBitTable[gBattlerPartyIndexes[gActiveBattler]];
 
     if (GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
     {
@@ -7177,7 +7453,7 @@ static void Cmd_various(void)
         break;
     }
 
-    case VARIOUS_SET_HEAL_BLOCK: // Set Heal Block on target
+    case VARIOUS_SET_HEAL_BLOCK: // Set Heal Block on target for 5 turns
         if (gStatuses3[gActiveBattler] & STATUS3_HEAL_BLOCK)
         {
             gBattleCommunication[0] = 0;
@@ -7185,8 +7461,200 @@ static void Cmd_various(void)
         else
         {
             gStatuses3[gActiveBattler] |= STATUS3_HEAL_BLOCK;
+            gHealBlockTimers(gActiveBattler) = 5;
             gBattleCommunication[0] = 1;
         }
+        break;
+    case VARIOUS_TRY_FLING: // pokeplatinum: fails without a flingable item or while the item is suppressed
+        gBattleCommunication[0] = 0;
+        gLastUsedItem = gBattleMons[gActiveBattler].item;
+        if (gLastUsedItem != ITEM_NONE && !IsBattlerItemSuppressed(gActiveBattler))
+        {
+            gDynamicBasePower = GetFlingPower(gLastUsedItem);
+            if (gDynamicBasePower != 0)
+            {
+                switch (ItemId_GetHoldEffect(gLastUsedItem))
+                {
+                case HOLD_EFFECT_FLINCH:
+                    gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_FLINCH | MOVE_EFFECT_CERTAIN;
+                    break;
+                case HOLD_EFFECT_LIGHT_BALL:
+                    gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_PARALYSIS | MOVE_EFFECT_CERTAIN;
+                    break;
+                case HOLD_EFFECT_POISON_POWER:
+                    if (gLastUsedItem == ITEM_POISON_BARB)
+                        gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_POISON | MOVE_EFFECT_CERTAIN;
+                    break;
+                }
+                gBattleCommunication[0] = 1;
+            }
+        }
+        break;
+    case VARIOUS_CHECK_BELCH: // Belch only works once the user has eaten a held Berry this battle
+        gBattleCommunication[0] = (gAteBerryFlags(GetBattlerSide(gActiveBattler)) & gBitTable[gBattlerPartyIndexes[gActiveBattler]]) != 0;
+        break;
+    case VARIOUS_TRY_LAST_RESORT: // every other known move must have been used since switching in
+    {
+        u8 knownMoves = 0;
+        bool8 canUse = TRUE;
+
+        for (i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if (gBattleMons[gActiveBattler].moves[i] == MOVE_NONE)
+                continue;
+            knownMoves++;
+            if (gBattleMons[gActiveBattler].moves[i] != MOVE_LAST_RESORT
+             && !(gDisableStructs[gActiveBattler].usedMoves & gBitTable[i]))
+                canUse = FALSE;
+        }
+        gBattleCommunication[0] = (knownMoves >= 2 && canUse);
+        break;
+    }
+    case VARIOUS_TRY_SMACK_DOWN: // grounds the target; 1 = it was airborne ("fell straight down")
+        gBattleCommunication[0] = 0;
+        if (gBattleMons[gActiveBattler].hp == 0)
+            break;
+        if (!IsBattlerGrounded(gActiveBattler) || (gStatuses3[gActiveBattler] & STATUS3_ON_AIR))
+            gBattleCommunication[0] = 1;
+        gStatuses3[gActiveBattler] |= STATUS3_SMACKED_DOWN;
+        gStatuses3[gActiveBattler] &= ~(STATUS3_MAGNET_RISE | STATUS3_TELEKINESIS);
+        if (gStatuses3[gActiveBattler] & STATUS3_ON_AIR)
+        {
+            gStatuses3[gActiveBattler] &= ~STATUS3_ON_AIR;
+            CancelMultiTurnMoves(gActiveBattler);
+            BtlController_EmitSpriteInvisibility(BUFFER_A, FALSE);
+            MarkBattlerForControllerExec(gActiveBattler);
+        }
+        break;
+    case VARIOUS_TRY_ROUND: // the ally's Round moves up to go right after this one
+        gProtectStructs[gActiveBattler].usedRound = TRUE;
+        if (IsAllyAboutToUseMoveWithEffect(gActiveBattler, EFFECT_ROUND))
+            MoveBattlerToNextInTurnOrder(gActiveBattler ^ BIT_FLANK);
+        break;
+    case VARIOUS_TRY_PLEDGE: // 0 = normal Pledge, 1 = wait for the ally's Pledge, 2 = combined Pledge
+    {
+        u8 ally = gActiveBattler ^ BIT_FLANK;
+
+        gBattleCommunication[0] = 0;
+        if (gPledgeComboFinisher & gBitTable[gActiveBattler])
+        {
+            u8 combo = GetPledgeCombo(gCurrentMove, gChosenMoveByBattler[ally]);
+
+            gPledgeComboFinisher &= ~gBitTable[gActiveBattler];
+            if (combo != PLEDGE_COMBO_NONE)
+            {
+                gDynamicBasePower = 150;
+                if (combo == PLEDGE_COMBO_RAINBOW)
+                    gBattleStruct->dynamicMoveType = TYPE_WATER | F_DYNAMIC_TYPE_2;
+                else if (combo == PLEDGE_COMBO_SEA_OF_FIRE)
+                    gBattleStruct->dynamicMoveType = TYPE_FIRE | F_DYNAMIC_TYPE_2;
+                else
+                    gBattleStruct->dynamicMoveType = TYPE_GRASS | F_DYNAMIC_TYPE_2;
+                gBattleCommunication[0] = 2;
+            }
+        }
+        else if (IsAllyAboutToUseMoveWithEffect(gActiveBattler, EFFECT_PLEDGE)
+              && GetPledgeCombo(gCurrentMove, gChosenMoveByBattler[ally]) != PLEDGE_COMBO_NONE)
+        {
+            MoveBattlerToNextInTurnOrder(ally);
+            gPledgeComboFinisher |= gBitTable[ally];
+            gBattleCommunication[0] = 1;
+        }
+        break;
+    }
+    case VARIOUS_SET_PLEDGE_EFFECT: // returns the PLEDGE_COMBO_* that was set up (0 if none)
+    {
+        u8 combo = GetPledgeCombo(gCurrentMove, gChosenMoveByBattler[gActiveBattler ^ BIT_FLANK]);
+
+        gBattleCommunication[0] = combo;
+        if (combo == PLEDGE_COMBO_RAINBOW)
+            gRainbowTimers(GetBattlerSide(gBattlerAttacker)) = 4;
+        else if (combo == PLEDGE_COMBO_SEA_OF_FIRE)
+            gSeaOfFireTimers(GetBattlerSide(gBattlerTarget)) = 4;
+        else if (combo == PLEDGE_COMBO_SWAMP)
+            gSwampTimers(GetBattlerSide(gBattlerTarget)) = 4;
+        break;
+    }
+    case VARIOUS_SET_ITEM_MOVE_TYPE: // Judgment (Plates) and Techno Blast (Drives)
+        if (!IsBattlerItemSuppressed(gActiveBattler))
+        {
+            u16 item = gBattleMons[gActiveBattler].item;
+            bool8 isDrive = (item == ITEM_DOUSE_DRIVE || item == ITEM_SHOCK_DRIVE || item == ITEM_BURN_DRIVE || item == ITEM_CHILL_DRIVE);
+
+            if ((gCurrentMove == MOVE_TECHNO_BLAST) == isDrive)
+            {
+                for (i = 0; i < (s32)NELEMS(sItemMoveTypes); i++)
+                {
+                    if (sItemMoveTypes[i][0] == item)
+                    {
+                        gBattleStruct->dynamicMoveType = sItemMoveTypes[i][1] | F_DYNAMIC_TYPE_2;
+                        break;
+                    }
+                }
+            }
+        }
+        break;
+    case VARIOUS_TRY_METAL_BURST: // pokeplatinum: 1.5x the damage last taken this turn, from either category
+    {
+        u32 dmg = 0;
+        u8 target = 0;
+        struct ProtectStruct *protect = &gProtectStructs[gActiveBattler];
+
+        if (protect->physicalDmg && GetBattlerSide(protect->physicalBattlerId) != GetBattlerSide(gActiveBattler)
+         && gBattleMons[protect->physicalBattlerId].hp)
+        {
+            dmg = protect->physicalDmg;
+            target = protect->physicalBattlerId;
+        }
+        if (protect->specialDmg > dmg && GetBattlerSide(protect->specialBattlerId) != GetBattlerSide(gActiveBattler)
+         && gBattleMons[protect->specialBattlerId].hp)
+        {
+            dmg = protect->specialDmg;
+            target = protect->specialBattlerId;
+        }
+        gBattleCommunication[0] = 0;
+        if (dmg != 0)
+        {
+            u8 sideTarget = GetBattlerSide(target);
+
+            gBattleMoveDamage = dmg * 15 / 10;
+            if (gSideTimers[sideTarget].followmeTimer && gBattleMons[gSideTimers[sideTarget].followmeTarget].hp)
+                gBattlerTarget = gSideTimers[sideTarget].followmeTarget;
+            else
+                gBattlerTarget = target;
+            gBattleCommunication[0] = 1;
+        }
+        else
+        {
+            gSpecialStatuses[gActiveBattler].ppNotAffectedByPressure = 1;
+        }
+        break;
+    }
+    case VARIOUS_CHECK_HEAL_BLOCKED:
+        gBattleScripting.battler = gActiveBattler;
+        gBattleCommunication[0] = IsBattlerHealBlocked(gActiveBattler);
+        break;
+    case VARIOUS_TRY_GRAVITY_GROUND: // pokeplatinum subscript_gravity_start, per battler
+        gBattleCommunication[0] = 0;
+        gBattleScripting.battler = gActiveBattler;
+        if (gBattleMons[gActiveBattler].hp == 0 || (gAbsentBattlerFlags & gBitTable[gActiveBattler]))
+            break;
+        if (gStatuses3[gActiveBattler] & (STATUS3_MAGNET_RISE | STATUS3_TELEKINESIS))
+        {
+            gStatuses3[gActiveBattler] &= ~(STATUS3_MAGNET_RISE | STATUS3_TELEKINESIS);
+            gBattleCommunication[0] = 1;
+        }
+        if (gStatuses3[gActiveBattler] & STATUS3_ON_AIR)
+        {
+            gStatuses3[gActiveBattler] &= ~STATUS3_ON_AIR;
+            CancelMultiTurnMoves(gActiveBattler);
+            BtlController_EmitSpriteInvisibility(BUFFER_A, FALSE);
+            MarkBattlerForControllerExec(gActiveBattler);
+            gBattleCommunication[0] = 1;
+        }
+        if (!(gStatuses3[gActiveBattler] & STATUS3_ROOTED)
+         && (gBattleMons[gActiveBattler].ability == ABILITY_LEVITATE || IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_FLYING)))
+            gBattleCommunication[0] = 1;
         break;
 
     case VARIOUS_SET_GASTRO_ACID: // Suppress target's ability
@@ -7757,6 +8225,58 @@ static void Cmd_various(void)
             gBattleCommunication[0] = 1;
         }
         break;
+
+    case VARIOUS_TRY_SUCKER_PUNCH: // pokeplatinum BtlCmd_TrySuckerPunch; gActiveBattler = target
+    {
+        u16 move = gChosenMoveByBattler[gActiveBattler];
+
+        if (HasBattlerActedOrNotUsingMove(gActiveBattler)
+            || (gBattleMoves[move].power == 0 && !gProtectStructs[gActiveBattler].noValidMoves))
+            gBattleCommunication[0] = 0;
+        else
+            gBattleCommunication[0] = 1;
+        break;
+    }
+
+    case VARIOUS_TRY_ME_FIRST: // pokeplatinum BtlCmd_TryMeFirst; gActiveBattler = target
+    {
+        u16 move = gChosenMoveByBattler[gActiveBattler];
+
+        if (HasBattlerActedOrNotUsingMove(gActiveBattler)
+            || gProtectStructs[gActiveBattler].noValidMoves
+            || gBattleMoves[move].power == 0
+            || IsMoveForbiddenToMeFirst(move))
+        {
+            gBattleCommunication[0] = 0;
+        }
+        else
+        {
+            gCalledMove = move;
+            gProtectStructs[gBattlerAttacker].meFirstBoost = TRUE;
+            gBattleCommunication[0] = 1;
+        }
+        break;
+    }
+
+    case VARIOUS_TRY_COPYCAT: // pokeplatinum BtlCmd_TryCopycat
+    {
+        u16 move = gLastUsedMoveInBattle;
+
+        if (move == MOVE_NONE || move == MOVE_UNAVAILABLE || move >= MOVES_COUNT
+            || IsMoveInList(move, sInvokerMoves, NELEMS(sInvokerMoves))
+            || IsMoveForbiddenToMetronome(move)
+            || IsMoveInList(move, sMovesForbiddenToCopycat, NELEMS(sMovesForbiddenToCopycat)))
+        {
+            gBattleCommunication[0] = 0;
+        }
+        else
+        {
+            gCalledMove = move;
+            gBattlerTarget = GetMoveTarget(move, NO_TARGET_OVERRIDE);
+            gBattleCommunication[0] = 1;
+        }
+        break;
+    }
     }
 
     gBattlescriptCurrInstr += 3;
@@ -7956,7 +8476,7 @@ static void Cmd_trymirrormove(void)
 
 static void Cmd_setrain(void)
 {
-    u8 holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerAttacker].item);
+    u8 holdEffect = GetBattlerHoldEffect(gBattlerAttacker);
 
     if (gBattleWeather & B_WEATHER_RAIN)
     {
@@ -7983,6 +8503,8 @@ static void Cmd_setreflect(void)
     {
         gSideStatuses[GET_BATTLER_SIDE(gBattlerAttacker)] |= SIDE_STATUS_REFLECT;
         gSideTimers[GET_BATTLER_SIDE(gBattlerAttacker)].reflectTimer = 5;
+        if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_LIGHT_CLAY)
+            gSideTimers[GET_BATTLER_SIDE(gBattlerAttacker)].reflectTimer += GetBattlerHoldEffectParam(gBattlerAttacker);
         gSideTimers[GET_BATTLER_SIDE(gBattlerAttacker)].reflectBattlerId = gBattlerAttacker;
 
         if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE && CountAliveMonsInBattle(BATTLE_ALIVE_ATK_SIDE) == 2)
@@ -8034,6 +8556,9 @@ static void Cmd_manipulatedamage(void)
         break;
     case DMG_1_5_TIMES:
         gBattleMoveDamage = ApplyCriticalMultiplier(gBattleMoveDamage, 1);
+        break;
+    case DMG_BIG_ROOT: // HP receiver is gBattlerTarget (Leech Seed)
+        gBattleMoveDamage = ApplyBigRootBoost(gBattlerTarget, gBattleMoveDamage);
         break;
     }
 
@@ -8213,6 +8738,7 @@ static void Cmd_negativedamage(void)
     else
         gBattleMoveDamage = -(gHpDealt / 2);
 
+    gBattleMoveDamage = ApplyBigRootBoost(gBattlerAttacker, gBattleMoveDamage);
     if (gBattleMoveDamage == 0)
         gBattleMoveDamage = -1;
 
@@ -8485,7 +9011,7 @@ static void Cmd_setmultihitcounter(void)
     }
     else
     {
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerAttacker].item);
+        holdEffect = GetBattlerHoldEffect(gBattlerAttacker);
 
         if (gBattleMons[gBattlerAttacker].ability == ABILITY_SKILL_LINK)
         {
@@ -8726,6 +9252,8 @@ static void Cmd_setlightscreen(void)
     {
         gSideStatuses[GET_BATTLER_SIDE(gBattlerAttacker)] |= SIDE_STATUS_LIGHTSCREEN;
         gSideTimers[GET_BATTLER_SIDE(gBattlerAttacker)].lightscreenTimer = 5;
+        if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_LIGHT_CLAY)
+            gSideTimers[GET_BATTLER_SIDE(gBattlerAttacker)].lightscreenTimer += GetBattlerHoldEffectParam(gBattlerAttacker);
         gSideTimers[GET_BATTLER_SIDE(gBattlerAttacker)].lightscreenBattlerId = gBattlerAttacker;
 
         if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE && CountAliveMonsInBattle(BATTLE_ALIVE_ATK_SIDE) == 2)
@@ -8741,16 +9269,8 @@ static void Cmd_tryKO(void)
 {
     u8 holdEffect, param;
 
-    if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
-    {
-       holdEffect = gEnigmaBerries[gBattlerTarget].holdEffect;
-       param = gEnigmaBerries[gBattlerTarget].holdEffectParam;
-    }
-    else
-    {
-        holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerTarget].item);
-        param = ItemId_GetHoldEffectParam(gBattleMons[gBattlerTarget].item);
-    }
+    holdEffect = GetBattlerHoldEffect(gBattlerTarget);
+    param = GetBattlerHoldEffectParam(gBattlerTarget);
 
     gPotentialItemEffectBattler = gBattlerTarget;
 
@@ -8847,7 +9367,7 @@ static void Cmd_damagetohalftargethp(void)
 
 static void Cmd_setsandstorm(void)
 {
-    u8 holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerAttacker].item);
+    u8 holdEffect = GetBattlerHoldEffect(gBattlerAttacker);
 
     if (gBattleWeather & B_WEATHER_SANDSTORM)
     {
@@ -9180,9 +9700,7 @@ static void Cmd_metronome(void)
     {
         s32 i;
 
-        gCurrentMove = (Random() & 0x1FF) + 1;
-        if (gCurrentMove >= MOVES_COUNT)
-            continue;
+        gCurrentMove = (Random() % (MOVES_COUNT - 1)) + 1;
 
         for (i = 0; i < MAX_MON_MOVES; i++); // ?
 
@@ -9914,6 +10432,11 @@ static void Cmd_presentdamagecalculation(void)
         gBattlescriptCurrInstr = BattleScript_HitFromCritCalc;
     else if (gBattleMons[gBattlerTarget].maxHP == gBattleMons[gBattlerTarget].hp)
         gBattlescriptCurrInstr = BattleScript_AlreadyAtFullHp;
+    else if (IsBattlerHealBlocked(gBattlerTarget))
+    {
+        gBattleScripting.battler = gBattlerTarget;
+        gBattlescriptCurrInstr = BattleScript_HealBlockPreventsHealMoveEnd;
+    }
     else
     {
         gMoveResultFlags &= ~MOVE_RESULT_DOESNT_AFFECT_FOE;
@@ -10038,7 +10561,7 @@ static void Cmd_jumpifnopursuitswitchdmg(void)
 
 static void Cmd_setsunny(void)
 {
-    u8 holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerAttacker].item);
+    u8 holdEffect = GetBattlerHoldEffect(gBattlerAttacker);
 
     if (gBattleWeather & B_WEATHER_SUN)
     {
@@ -10315,7 +10838,7 @@ static void Cmd_setminimize(void)
 
 static void Cmd_sethail(void)
 {
-    u8 holdEffect = ItemId_GetHoldEffect(gBattleMons[gBattlerAttacker].item);
+    u8 holdEffect = GetBattlerHoldEffect(gBattlerAttacker);
 
     if (gBattleWeather & B_WEATHER_HAIL)
     {
@@ -10968,6 +11491,17 @@ static void Cmd_pickup(void)
                 if (sPickupItems[j].chance > random)
                     break;
             SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &sPickupItems[j]);
+        }
+        // Honey Gather (Gen 5+): 5% chance at Lv1-10, +5% per 10 levels, up to 50% at Lv91-100
+        else if (ability == ABILITY_HONEY_GATHER && species != SPECIES_NONE && species != SPECIES_EGG && heldItem == ITEM_NONE)
+        {
+            u32 level = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
+
+            if (Random() % 100 < ((level - 1) / 10) * 5 + 5)
+            {
+                heldItem = ITEM_HONEY;
+                SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &heldItem);
+            }
         }
     }
     gBattlescriptCurrInstr++;

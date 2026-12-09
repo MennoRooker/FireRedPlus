@@ -128,7 +128,7 @@ BattleScript_GhostBallDodge::
 	finishaction
 
 BattleScript_PlayerUseItem::
-	moveendcase 15
+	moveendcase MOVEEND_UPDATE_LAST_MOVES
 	end
 
 BattleScript_AIUseFullRestoreOrHpHeal::
@@ -144,7 +144,7 @@ BattleScript_AIUseFullRestoreOrHpHeal::
 	printstring STRINGID_PKMNSITEMRESTOREDHEALTH
 	waitmessage B_WAIT_TIME_LONG
 	updatestatusicon BS_ATTACKER
-	moveendcase 15
+	moveendcase MOVEEND_UPDATE_LAST_MOVES
 	finishaction
 
 BattleScript_AIUseStatRestore::
@@ -157,7 +157,7 @@ BattleScript_AIUseStatRestore::
 	printfromtable gTrainerItemCuredStatusStringIds
 	waitmessage B_WAIT_TIME_LONG
 	updatestatusicon BS_ATTACKER
-	moveendcase 15
+	moveendcase MOVEEND_UPDATE_LAST_MOVES
 	finishaction
 
 BattleScript_AIUseXstat::
@@ -169,7 +169,7 @@ BattleScript_AIUseXstat::
 	useitemonopponent
 	printfromtable gStatUpStringIds
 	waitmessage B_WAIT_TIME_LONG
-	moveendcase 15
+	moveendcase MOVEEND_UPDATE_LAST_MOVES
 	finishaction
 
 BattleScript_AIUseGuardSpec::
@@ -181,7 +181,7 @@ BattleScript_AIUseGuardSpec::
 	useitemonopponent
 	printfromtable gMistUsedStringIds
 	waitmessage B_WAIT_TIME_LONG
-	moveendcase 15
+	moveendcase MOVEEND_UPDATE_LAST_MOVES
 	finishaction
 
 BattleScript_UseFluffyTail::
