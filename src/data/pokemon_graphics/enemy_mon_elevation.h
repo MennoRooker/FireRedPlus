@@ -1,6 +1,6 @@
 // This determines how much higher above the usual position the enemy Pokémon
 // is during battle. Species that float or fly have nonzero values.
-const u8 gEnemyMonElevation[NUM_SPECIES] =
+const u8 gEnemyMonElevation[NUM_SPECIES_WITH_FORMS] =
 {
     [SPECIES_BUTTERFREE] = 8,
     [SPECIES_BEEDRILL] = 8,
@@ -62,4 +62,33 @@ const u8 gEnemyMonElevation[NUM_SPECIES] =
     [SPECIES_JIRACHI] = 12,
     [SPECIES_DEOXYS] = 8,
     [SPECIES_CHIMECHO] = 12,
+    // Alternate forms
+    [SPECIES_RAICHU_ALOLA] = 4,
+    [SPECIES_GEODUDE_ALOLA] = 16,
+    [SPECIES_WEEZING_GALAR] = 6,
+    [SPECIES_QWILFISH_HISUI] = 9,
+    [SPECIES_YAMASK_GALAR] = 4,
+    [SPECIES_BRAVIARY_HISUI] = 3,
+    [SPECIES_BASCULIN_BLUE_STRIPED] = 6,
+    [SPECIES_BASCULIN_WHITE_STRIPED] = 6,
+    [SPECIES_BASCULEGION_F] = 5,
+    [SPECIES_CASTFORM_SUNNY] = 5,
+    [SPECIES_CASTFORM_RAINY] = 5,
+    [SPECIES_CASTFORM_SNOWY] = 5,
+    [SPECIES_DEOXYS_ATTACK] = 8,
+    [SPECIES_DEOXYS_DEFENSE] = 8,
+    [SPECIES_DEOXYS_SPEED] = 8,
+    [SPECIES_BURMY_SANDY] = 10,
+    [SPECIES_BURMY_TRASH] = 10,
+    [SPECIES_WORMADAM_SANDY] = 8,
+    [SPECIES_WORMADAM_TRASH] = 8,
+    [SPECIES_ROTOM_HEAT] = 6,
+    [SPECIES_ROTOM_WASH] = 6,
+    [SPECIES_ROTOM_FROST] = 6,
+    [SPECIES_ROTOM_FAN] = 6,
+    [SPECIES_ROTOM_MOW] = 6,
+    [SPECIES_GIRATINA_ORIGIN] = 7,
+    [SPECIES_THUNDURUS_THERIAN] = 7,
+    [SPECIES_MELOETTA_PIROUETTE] = 5,
+    [SPECIES_FLUTTER_MANE] = 18,
 };

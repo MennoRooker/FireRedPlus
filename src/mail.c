@@ -465,7 +465,7 @@ void ReadMail(struct Mail * mail, void (*savedCallback)(void), bool8 messageExis
         break;
     }
     species = MailSpeciesToSpecies(mail->species, &sp0);
-    if (species != SPECIES_NONE && species < NUM_SPECIES)
+    if (species != SPECIES_NONE && species != SPECIES_EGG && species < NUM_SPECIES_WITH_FORMS)
     {
         switch (sMailViewResources->mailType)
         {

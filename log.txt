@@ -2000,6 +2000,46 @@ When redistributing wild mons I need to take into account their
 POKEDEX CATEGORIES. Charmander is a 'Mountain Pokemon', so I 
 should move it into a mountainous region.
 
+Thing that still need to be implemented in expand-pokedex:
+- Up the height on LR button hints
+- Gen 4+ descriptions
+- Per-variant cries, map data and descriptions
+- Variant distinctions on habitat pages
+- Gen 6+ evos in habitat pages (if relevant)
+- LR flip page in habitat pages
+- Extra PC boxes for 667 species total
+
+Regional variants cycle through after 1.5 seconds in the 
+habitat pages. I want the same for forms like Burmy and
+Basculegion and Gastrodon etc. Perhaps even if I eventually
+do count Paradox forms as regional forms I might want those
+cycling like that as well.
+
+I need to still change Defeatist and Slow Start and get the
+Zoroark line to function properly.
+
+PC storage is now at 16 boxes. I have access to the first few
+gen 4+ mons when I switch to god-mode. A lot of it looks good,
+but there's a few things:
+- Regional variants are ??????????
+- Cannot check gen 4+ mon summaries
+- Some moves are missing
+- Battle sprites are not aligned
+- Victory music plays after defeating 1 mon
+(- Party mons are duplicates)
+(- Chimchar's box sprite)
+(- God mode loading could be shortened with EWRAM headroom)
+(- Terrain moves)
+
+Cause of the above: 257 gen 4+ moves had no name or description.
+An empty gMoveNames entry has no EOS, so copying it overflowed
+battle/summary buffers (gBattleTypeFlags got zeroed -> "wild"
+victory music; summary struct got trashed). Imported them with
+scripts/import_move_text_from_expansion.py (--check verifies all
+moves have text). Forms were also treated as invalid species
+(species > NUM_SPECIES) for names, sprite coords, icons and
+elevation; now bounded by NUM_SPECIES_WITH_FORMS. Forms use their
+base cry; gen 4+ mons have no cry until cries are ported.
 
 
 TO DO:
@@ -2067,6 +2107,7 @@ x Add Fairy type
   • Arrow navigation
   • Edit titles
 - Add Fairy type
+- Fairy type color
 - Port gens 4/5 moves
 - Agatha's Flutter Mane
 - Max rematch
@@ -2164,7 +2205,7 @@ x Sap Sipper
 - Sniper
 - Tinted Lens
 - Multiscale
-
+- Seviper reduced psn dmg
 
 
 LR BUTTONS:
