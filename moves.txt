@@ -74,6 +74,9 @@ High crit rate
 - Hyper Beam
 No global recharge
 
+- Submission
+No longer recoil, now traps the foe like Bind/Wrap
+
 - Strength
 NORMAL -> ROCK
 
@@ -282,7 +285,11 @@ No global recharge
 95% -> 100%
 10% Flinch + 10% Freeze -> 10% Freeze
 
+- Wild Charge
+90 -> 120
+
 **NEW**
 
 - Quiver Dance
 - Bulldoze
+- Wave Crash

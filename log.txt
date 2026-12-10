@@ -2043,6 +2043,9 @@ moves have text). Forms were also treated as invalid species
 elevation; now bounded by NUM_SPECIES_WITH_FORMS. Forms use 
 their base cry; gen 4+ mons have no cry until cries are ported.
 
+Upped Wild Charge BP to 120 and adding Wave Crash into the game
+so that the water types have access to their recoil move.
+
 
 TO DO:
 x Force SET mode
@@ -2248,3 +2251,10 @@ Burmy/Wormadam/Shellos/Gastrodon forms (step 5, partial):
 - TM/HM and tutor lookups map forms to their base species (GetLearnsetSpecies).
 - DexScreen_GetFormEntry falls back to the base entry when a form has no row.
 - Not done: Unown letter gating, dex habitat cycling and L/R, default first-seen display.
+
+Illusion (step 6):
+- BattleStruct gets illusionState[]/illusionPartyId[]; helpers in battle_util.c (GetIllusionMonPtr, GetIllusionSpecies, TryClearIllusion, ClearIllusionMon). Disguise = last able non-egg party mon (ignored if that is the user or its partner; skipped in multi/Safari). State is evaluated lazily and reset in SwitchInClearSetData.
+- Disguised: send-out sprite/palette/cry/shadow/elevation, healthbox name+gender and caught icon, battle message nicknames (GetNameMon in battle_message.c), dex "seen" at send-out.
+- Breaks on direct damage (ABILITYEFFECT_ON_DAMAGE) and before the faint animation (VARIOUS_TRY_ILLUSION_OFF in BattleScript_FaintAttacker/Target). BattleScript_IllusionOff reuses B_ANIM_FORM_CHANGE (TRANSFORM_TYPE_FORM_CHANGE), refreshes the healthbox name and marks the real species seen.
+- Transform and Imposter fail against an active disguise.
+- Not done: AI awareness (ShouldFailForIllusion/notice), "about to send out" nickname hack, per-battler Illusion for multi battles.

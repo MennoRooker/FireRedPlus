@@ -632,8 +632,9 @@
 #define MOVE_PRECIPICE_BLADES 616
 #define MOVE_DRAGON_ASCENT 617
 #define MOVE_HYPERSPACE_FURY 618
+#define MOVE_WAVE_CRASH 619
 
-#define MOVES_COUNT 619
+#define MOVES_COUNT 620
 
 // Used for checks for moves affected by Disable, Mimic, etc.
 #define MOVE_UNAVAILABLE 0xFFFF

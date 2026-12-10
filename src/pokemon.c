@@ -3633,7 +3633,8 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (attacker->ability == ABILITY_TECHNICIAN && gBattleMovePower <= 60)
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_RECKLESS
-     && (gBattleMoves[move].effect == EFFECT_RECOIL || gBattleMoves[move].effect == EFFECT_RECOIL_IF_MISS))
+     && (gBattleMoves[move].effect == EFFECT_RECOIL_ONE_FOURTH || gBattleMoves[move].effect == EFFECT_RECOIL_ONE_THIRD
+         || gBattleMoves[move].effect == EFFECT_RECOIL_IF_MISS))
         gBattleMovePower = (120 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_ANALYTIC
      && gBattleMoves[move].effect != EFFECT_FUTURE_SIGHT
