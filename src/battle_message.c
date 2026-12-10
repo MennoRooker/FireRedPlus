@@ -1,6 +1,7 @@
 #include "global.h"
 #include "gflib.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_anim.h"
 #include "strings.h"
 #include "battle_message.h"
@@ -596,6 +597,7 @@ static const u8 sText_GravityEnds[] = _("GRAVITY returned to normal!");
 static const u8 sText_TailwindEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nTAILWIND petered out!");
 static const u8 sText_LuckyChantEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nLUCKY CHANT wore off!");
 static const u8 sText_PkmnNoLongerFloating[] = _("{B_ATK_NAME_WITH_PREFIX}'s electromagnetism\nwore off!");
+static const u8 sText_IllusionWoreOff[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s\nillusion wore off!");
 static const u8 sText_DefogBlewAway[] = _("{B_ATK_NAME_WITH_PREFIX} blew away\n{B_BUFF1}!");
 
 const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_START] = {
@@ -1054,6 +1056,7 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_LUCKYCHANTENDS - BATTLESTRINGS_TABLE_START] = sText_LuckyChantEnds,
     [STRINGID_PKMNNOLONGERFLOATING - BATTLESTRINGS_TABLE_START] = sText_PkmnNoLongerFloating,
     [STRINGID_DEFOGBLEWAWAY - BATTLESTRINGS_TABLE_START] = sText_DefogBlewAway,
+    [STRINGID_ILLUSIONWOREOFF - BATTLESTRINGS_TABLE_START] = sText_IllusionWoreOff,
 };
 
 const u16 gMissStringIds[] =
@@ -1976,6 +1979,22 @@ static const u8 *TryGetStatusString(u8 *src)
     return NULL;
 }
 
+// Party mon whose nickname is shown for a battler: the Illusion disguise, if it is the active mon.
+static struct Pokemon *GetNameMon(u8 battlerId, u8 monIndex)
+{
+    struct Pokemon *illusionMon;
+
+    if (monIndex == gBattlerPartyIndexes[battlerId])
+    {
+        illusionMon = GetIllusionMonPtr(battlerId);
+        if (illusionMon != NULL)
+            return illusionMon;
+    }
+    if (GetBattlerSide(battlerId) == B_SIDE_PLAYER)
+        return &gPlayerParty[monIndex];
+    return &gEnemyParty[monIndex];
+}
+
 #define HANDLE_NICKNAME_STRING_CASE(battlerId, monIndex)                \
     if (GetBattlerSide(battlerId) != B_SIDE_PLAYER)                     \
     {                                                                   \
@@ -1989,11 +2008,11 @@ static const u8 *TryGetStatusString(u8 *src)
             dstId++;                                                    \
             toCpy++;                                                    \
         }                                                               \
-        GetMonData(&gEnemyParty[monIndex], MON_DATA_NICKNAME, text);    \
+        GetMonData(GetNameMon(battlerId, monIndex), MON_DATA_NICKNAME, text); \
     }                                                                   \
     else                                                                \
     {                                                                   \
-        GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
+        GetMonData(GetNameMon(battlerId, monIndex), MON_DATA_NICKNAME, text); \
     }                                                                   \
     StringGet_Nickname(text);                                           \
     toCpy = text;
@@ -2420,7 +2439,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
         case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
             if (GetBattlerSide(src[srcId + 1]) == B_SIDE_PLAYER)
             {
-                GetMonData(&gPlayerParty[src[srcId + 2]], MON_DATA_NICKNAME, text);
+                GetMonData(GetNameMon(src[srcId + 1], src[srcId + 2]), MON_DATA_NICKNAME, text);
             }
             else
             {
@@ -2429,7 +2448,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
                 else
                     StringAppend(dst, sText_WildPkmnPrefix);
 
-                GetMonData(&gEnemyParty[src[srcId + 2]], MON_DATA_NICKNAME, text);
+                GetMonData(GetNameMon(src[srcId + 1], src[srcId + 2]), MON_DATA_NICKNAME, text);
             }
             StringGet_Nickname(text);
             StringAppend(dst, text);
@@ -2444,10 +2463,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             srcId += 3;
             break;
         case B_BUFF_MON_NICK: // poke nick without prefix
-            if (GetBattlerSide(src[srcId + 1]) == B_SIDE_PLAYER)
-                GetMonData(&gPlayerParty[src[srcId + 2]], MON_DATA_NICKNAME, dst);
-            else
-                GetMonData(&gEnemyParty[src[srcId + 2]], MON_DATA_NICKNAME, dst);
+            GetMonData(GetNameMon(src[srcId + 1], src[srcId + 2]), MON_DATA_NICKNAME, dst);
             StringGet_Nickname(dst);
             srcId += 3;
             break;

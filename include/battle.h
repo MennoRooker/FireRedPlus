@@ -476,6 +476,10 @@ struct LinkBattlerHeader
     struct BattleEnigmaBerry battleEnigmaBerry;
 };
 
+#define ILLUSION_NOT_SET 0 // not evaluated yet for the current switch-in
+#define ILLUSION_OFF     1 // no disguise, or the disguise has been broken
+#define ILLUSION_ON      2
+
 struct BattleStruct
 {
     u8 turnEffectsTracker;
@@ -563,6 +567,8 @@ struct BattleStruct
         struct MultiBattlePokemonTx multiBattleMons[3];
     } multiBuffer;
     u8 padding_1E4[0x30]; // expanded from 0x10 to hold gen4-6 field-effect timers
+    u8 illusionState[MAX_BATTLERS_COUNT];   // ILLUSION_*
+    u8 illusionPartyId[MAX_BATTLERS_COUNT]; // party slot of the mon an Illusion battler is disguised as
 }; // size == 0x208 bytes
 
 extern struct BattleStruct *gBattleStruct;

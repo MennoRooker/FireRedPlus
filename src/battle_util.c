@@ -2736,6 +2736,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                 if (gBattleMons[target].hp
                  && !(gBattleMons[target].status2 & STATUS2_SUBSTITUTE)
                  && !(gBattleMons[target].status2 & STATUS2_TRANSFORMED)
+                 && GetIllusionMonPtr(target) == NULL
                  && !(gBattleMons[battler].status2 & STATUS2_TRANSFORMED))
                 {
                     gBattlerAttacker = battler;
@@ -3346,6 +3347,17 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                     PREPARE_TYPE_BUFFER(gBattleTextBuff1, moveType);
                     BattleScriptPushCursor();
                     gBattlescriptCurrInstr = BattleScript_ColorChangeActivates;
+                    effect++;
+                }
+                break;
+            case ABILITY_ILLUSION:
+                if (TARGET_TURN_DAMAGED
+                 && gBattleMons[battler].hp != 0
+                 && TryClearIllusion(battler))
+                {
+                    gBattleScripting.battler = battler;
+                    BattleScriptPushCursor();
+                    gBattlescriptCurrInstr = BattleScript_IllusionOff;
                     effect++;
                 }
                 break;
@@ -5049,4 +5061,107 @@ u8 IsMonDisobedient(void)
             return 1;
         }
     }
+}
+
+// Illusion: the battler is disguised as the last able, non-egg mon in its party.
+static u8 GetIllusionMonPartyId(struct Pokemon *party, u8 monId, u8 partnerMonId)
+{
+    s32 id;
+
+    // Find the last alive non-egg Pokémon.
+    for (id = PARTY_SIZE - 1; id >= 0; id--)
+    {
+        if (GetMonData(&party[id], MON_DATA_SANITY_HAS_SPECIES)
+         && GetMonData(&party[id], MON_DATA_HP)
+         && !GetMonData(&party[id], MON_DATA_IS_EGG))
+        {
+            if (id != monId && id != partnerMonId)
+                return id;
+            else // If this Pokémon or its partner is last in the party, ignore Illusion.
+                return PARTY_SIZE;
+        }
+    }
+    return PARTY_SIZE;
+}
+
+static void SetIllusionMon(u8 battlerId)
+{
+    struct Pokemon *party = (GetBattlerSide(battlerId) == B_SIDE_PLAYER) ? gPlayerParty : gEnemyParty;
+    u8 monId = gBattlerPartyIndexes[battlerId];
+    u8 partnerMonId = monId;
+    u8 partner = battlerId ^ BIT_FLANK;
+    u8 id;
+
+    gBattleStruct->illusionState[battlerId] = ILLUSION_OFF;
+    if ((gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_SAFARI)) || monId >= PARTY_SIZE)
+        return;
+    if (GetMonAbility(&party[monId]) != ABILITY_ILLUSION)
+        return;
+    if (IsDoubleBattle() && !(gAbsentBattlerFlags & gBitTable[partner]))
+        partnerMonId = gBattlerPartyIndexes[partner];
+
+    id = GetIllusionMonPartyId(party, monId, partnerMonId);
+    if (id != PARTY_SIZE)
+    {
+        gBattleStruct->illusionState[battlerId] = ILLUSION_ON;
+        gBattleStruct->illusionPartyId[battlerId] = id;
+    }
+}
+
+// Returns the party mon the battler is disguised as, or NULL.
+struct Pokemon *GetIllusionMonPtr(u8 battlerId)
+{
+    if (gBattleStruct == NULL || battlerId >= MAX_BATTLERS_COUNT)
+        return NULL;
+    if (gBattleStruct->illusionState[battlerId] == ILLUSION_NOT_SET)
+        SetIllusionMon(battlerId);
+    if (gBattleStruct->illusionState[battlerId] != ILLUSION_ON)
+        return NULL;
+    if (GetBattlerSide(battlerId) == B_SIDE_PLAYER)
+        return &gPlayerParty[gBattleStruct->illusionPartyId[battlerId]];
+    return &gEnemyParty[gBattleStruct->illusionPartyId[battlerId]];
+}
+
+// Species to show for the battler: the disguise if there is one, else `species`.
+u16 GetIllusionSpecies(u8 battlerId, u16 species)
+{
+    struct Pokemon *illusionMon = GetIllusionMonPtr(battlerId);
+
+    if (illusionMon != NULL)
+        return GetMonData(illusionMon, MON_DATA_SPECIES);
+    return species;
+}
+
+void ClearIllusionMon(u8 battlerId)
+{
+    gBattleStruct->illusionState[battlerId] = ILLUSION_NOT_SET;
+}
+
+// Drops the disguise (the caller plays the reveal script).
+bool8 TryClearIllusion(u8 battlerId)
+{
+    if (GetIllusionMonPtr(battlerId) == NULL)
+        return FALSE;
+    gBattleStruct->illusionState[battlerId] = ILLUSION_OFF;
+    // The real species is now known: mark it in the Pokédex.
+    if (GetBattlerSide(battlerId) == B_SIDE_OPPONENT
+     && !(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
+                           | BATTLE_TYPE_POKEDUDE
+                           | BATTLE_TYPE_LINK
+                           | BATTLE_TYPE_GHOST
+                           | BATTLE_TYPE_OLD_MAN_TUTORIAL
+                           | BATTLE_TYPE_LEGENDARY)))
+        HandleSetPokedexFlag(gBattleMons[battlerId].species, FLAG_SET_SEEN, gBattleMons[battlerId].personality);
+    return TRUE;
+}
+
+// Marks what the player sees (the disguise, if any) as seen in the Pokédex.
+void HandleSetBattlerSeenInPokedex(u8 battlerId)
+{
+    struct Pokemon *illusionMon = GetIllusionMonPtr(battlerId);
+
+    if (illusionMon != NULL)
+        HandleSetPokedexFlag(GetMonData(illusionMon, MON_DATA_SPECIES), FLAG_SET_SEEN, GetMonData(illusionMon, MON_DATA_PERSONALITY));
+    else
+        HandleSetPokedexFlag(gBattleMons[battlerId].species, FLAG_SET_SEEN, gBattleMons[battlerId].personality);
 }

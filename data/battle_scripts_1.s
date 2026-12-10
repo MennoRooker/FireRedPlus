@@ -4376,7 +4376,15 @@ BattleScript_EffectCamouflage::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+BattleScript_IllusionOff::
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	printstring STRINGID_ILLUSIONWOREOFF
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_FaintAttacker::
+	various BS_ATTACKER, VARIOUS_TRY_ILLUSION_OFF
 	playfaintcry BS_ATTACKER
 	pause B_WAIT_TIME_LONG
 	dofaintanimation BS_ATTACKER
@@ -4386,6 +4394,7 @@ BattleScript_FaintAttacker::
 	return
 
 BattleScript_FaintTarget::
+	various BS_TARGET, VARIOUS_TRY_ILLUSION_OFF
 	playfaintcry BS_TARGET
 	pause B_WAIT_TIME_LONG
 	dofaintanimation BS_TARGET

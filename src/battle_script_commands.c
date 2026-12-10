@@ -5612,7 +5612,7 @@ static void Cmd_switchinanim(void)
                                  | BATTLE_TYPE_POKEDUDE
                                  | BATTLE_TYPE_EREADER_TRAINER
                                  | BATTLE_TYPE_GHOST)))
-        HandleSetPokedexFlag(gBattleMons[gActiveBattler].species, FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
+        HandleSetBattlerSeenInPokedex(gActiveBattler);
 
     gAbsentBattlerFlags &= ~(gBitTable[gActiveBattler]);
 
@@ -7607,6 +7607,16 @@ static void Cmd_various(void)
             }
         }
         break;
+    case VARIOUS_TRY_ILLUSION_OFF: // drop the disguise before the faint animation
+        if (TryClearIllusion(gActiveBattler))
+        {
+            gBattleScripting.battler = gActiveBattler;
+            gBattlescriptCurrInstr += 3;
+            BattleScriptPush(gBattlescriptCurrInstr);
+            gBattlescriptCurrInstr = BattleScript_IllusionOff;
+            return;
+        }
+        break;
     case VARIOUS_TRY_METAL_BURST: // pokeplatinum: 1.5x the damage last taken this turn, from either category
     {
         u32 dmg = 0;
@@ -9588,7 +9598,8 @@ static void Cmd_transformdataexecution(void)
     gChosenMove = MOVE_UNAVAILABLE;
     gBattlescriptCurrInstr++;
     if (gBattleMons[gBattlerTarget].status2 & STATUS2_TRANSFORMED
-        || gStatuses3[gBattlerTarget] & STATUS3_SEMI_INVULNERABLE)
+        || gStatuses3[gBattlerTarget] & STATUS3_SEMI_INVULNERABLE
+        || GetIllusionMonPtr(gBattlerTarget) != NULL)
     {
         gMoveResultFlags |= MOVE_RESULT_FAILED;
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TRANSFORM_FAILED;

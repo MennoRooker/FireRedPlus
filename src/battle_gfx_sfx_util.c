@@ -10,6 +10,7 @@
 #include "util.h"
 #include "party_menu.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_main.h"
 #include "day_night.h"
 #include "battle_anim.h"
@@ -337,7 +338,10 @@ void BattleLoadOpponentMonSpriteGfx(struct Pokemon *mon, u8 battlerId)
     u16 paletteOffset;
     const void *lzPaletteData;
     void *buffer;
+    struct Pokemon *illusionMon = GetIllusionMonPtr(battlerId);
 
+    if (illusionMon != NULL)
+        mon = illusionMon;
     monsPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
     if (gBattleSpritesDataPtr->battlerData[battlerId].transformSpecies == SPECIES_NONE)
     {
@@ -389,7 +393,10 @@ void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8 battlerId)
     u16 paletteOffset;
     const void *lzPaletteData;
     void *buffer;
+    struct Pokemon *illusionMon = GetIllusionMonPtr(battlerId);
 
+    if (illusionMon != NULL)
+        mon = illusionMon;
     monsPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
     if (gBattleSpritesDataPtr->battlerData[battlerId].transformSpecies == SPECIES_NONE)
     {
@@ -740,6 +747,7 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, u8 transformType)
         gBattleMonForms[battlerAtk] = 0;
         gSprites[gBattlerSpriteIds[battlerAtk]].y = GetBattlerSpriteDefault_Y(battlerAtk);
         StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], 0);
+        UpdateNickInHealthbox(gHealthboxSpriteIds[battlerAtk], mon); // Illusion breaking restores the real name and gender
     }
     else if (transformType) // Castform form change
     {

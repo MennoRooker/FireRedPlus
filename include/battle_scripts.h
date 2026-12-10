@@ -306,4 +306,5 @@ extern const u8 BattleScript_BattlerFormChangeEnd3[];
 extern const u8 BattleScript_ZenModeTriggered[];
 extern const u8 BattleScript_ZenModeEnded[];
 
+extern const u8 BattleScript_IllusionOff[];
 #endif // GUARD_BATTLE_SCRIPTS_H

@@ -466,8 +466,9 @@
 #define STRINGID_LUCKYCHANTENDS                   462
 #define STRINGID_PKMNNOLONGERFLOATING             463
 #define STRINGID_DEFOGBLEWAWAY                    464
+#define STRINGID_ILLUSIONWOREOFF                  465
 
-#define BATTLESTRINGS_COUNT     465
+#define BATTLESTRINGS_COUNT     466
 
 // This is the string id that gBattleStringsTable starts with.
 // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "gflib.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
 #include "battle_controllers.h"
@@ -2437,6 +2438,8 @@ void SwitchInClearSetData(void)
     s32 i;
     u8 *ptr;
 
+    ClearIllusionMon(gActiveBattler);
+
     if (gBattleMoves[gCurrentMove].effect != EFFECT_BATON_PASS)
     {
         for (i = 0; i < NUM_BATTLE_STATS; i++)
@@ -2750,7 +2753,7 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
                                     | BATTLE_TYPE_OLD_MAN_TUTORIAL
                                     | BATTLE_TYPE_LEGENDARY)))
             {
-                HandleSetPokedexFlag(gBattleMons[gActiveBattler].species, FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
+                HandleSetBattlerSeenInPokedex(gActiveBattler);
             }
         }
         else
@@ -2760,7 +2763,7 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
                 if (gBattleTypeFlags & (BATTLE_TYPE_GHOST | BATTLE_TYPE_GHOST_UNVEILED))
                 {
                     if (!IS_BATTLE_TYPE_GHOST_WITHOUT_SCOPE(gBattleTypeFlags))
-                        HandleSetPokedexFlag(gBattleMons[gActiveBattler].species, FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
+                        HandleSetBattlerSeenInPokedex(gActiveBattler);
                 }
                 else if (!(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
                                             | BATTLE_TYPE_POKEDUDE
@@ -2769,7 +2772,7 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
                                             | BATTLE_TYPE_OLD_MAN_TUTORIAL
                                             | BATTLE_TYPE_LEGENDARY)))
                 {
-                    HandleSetPokedexFlag(gBattleMons[gActiveBattler].species, FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
+                    HandleSetBattlerSeenInPokedex(gActiveBattler);
                 }
                 BtlController_EmitLoadMonSprite(0);
                 MarkBattlerForControllerExec(gActiveBattler);
@@ -2990,7 +2993,7 @@ static void BattleIntroRecordMonsToDex(void)
                                    | BATTLE_TYPE_GHOST
                                    | BATTLE_TYPE_OLD_MAN_TUTORIAL
                                    | BATTLE_TYPE_LEGENDARY)))
-                HandleSetPokedexFlag(gBattleMons[gActiveBattler].species, FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
+                HandleSetBattlerSeenInPokedex(gActiveBattler);
         gBattleMainFunc = BattleIntroPrintPlayerSendsOut;
     }
 }
