@@ -709,7 +709,6 @@ enum
     // Gen 5/6 field conditions
     ENDTURN_WONDER_ROOM,
     ENDTURN_MAGIC_ROOM,
-    ENDTURN_TERRAIN,
     ENDTURN_FAIRY_LOCK,
     ENDTURN_ION_DELUGE,
     ENDTURN_PLEDGES,
@@ -1065,19 +1064,6 @@ u8 DoFieldEndTurnEffects(void)
                     gFieldStatuses &= ~STATUS_FIELD_MAGIC_ROOM;
                     gActiveBattler = gBattlerAttacker = 0;
                     BattleScriptExecute(BattleScript_MagicRoomEnds);
-                    effect++;
-                }
-            }
-            gBattleStruct->turnCountersTracker++;
-            break;
-        case ENDTURN_TERRAIN:
-            if (gFieldStatuses & (STATUS_FIELD_GRASSY_TERRAIN | STATUS_FIELD_MISTY_TERRAIN | STATUS_FIELD_ELECTRIC_TERRAIN))
-            {
-                if (--gTerrainTimer == 0)
-                {
-                    gFieldStatuses &= ~(STATUS_FIELD_GRASSY_TERRAIN | STATUS_FIELD_MISTY_TERRAIN | STATUS_FIELD_ELECTRIC_TERRAIN);
-                    gActiveBattler = gBattlerAttacker = 0;
-                    BattleScriptExecute(BattleScript_TerrainEnds);
                     effect++;
                 }
             }

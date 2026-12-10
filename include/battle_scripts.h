@@ -282,7 +282,6 @@ extern const u8 BattleScript_CloseCombat[];
 extern const u8 BattleScript_StickyWebOnSwitchIn[];
 extern const u8 BattleScript_WonderRoomEnds[];
 extern const u8 BattleScript_MagicRoomEnds[];
-extern const u8 BattleScript_TerrainEnds[];
 extern const u8 BattleScript_FairyLockEnds[];
 extern const u8 BattleScript_KingsShieldContact[];
 extern const u8 BattleScript_SpikyShieldContact[];

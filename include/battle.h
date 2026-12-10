@@ -577,7 +577,6 @@ extern struct BattleStruct *gBattleStruct;
 #define gToxicSpikesCount(side)    (gBattleStruct->padding_1E4[14 + (side)])
 #define gWonderRoomTimer           (gBattleStruct->padding_1E4[16])
 #define gMagicRoomTimer            (gBattleStruct->padding_1E4[17])
-#define gTerrainTimer              (gBattleStruct->padding_1E4[18])
 #define gFairyLockTimer            (gBattleStruct->padding_1E4[19])
 #define gTelekinesisTimers(battler)(gBattleStruct->padding_1E4[20 + (battler)])
 #define gUnburdenActive(battler)   (gBattleStruct->padding_1E4[24 + (battler)])

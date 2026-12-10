@@ -2233,3 +2233,9 @@ https://turskain.github.io/
 https://www.smogon.com/forums/threads/battle-frontier-max-stats-pokemon-database.15426/
 https://www.smogon.com/forums/threads/gen-iii-battle-frontier-discussion-and-records.3648697/
 
+
+
+Field terrain removed (Grassy/Misty/Electric Terrain moves, EFFECT_TERRAIN, terrain status bits and timer).
+MOVES_COUNT 622 -> 619; move, effect, various and string IDs renumbered.
+Defog now follows pokeplatinum subscript_defog: lowers target evasion, then clears one screen/hazard
+from the TARGET side per message (Reflect, Light Screen, Mist, Safeguard, Spikes, Toxic Spikes, Stealth Rock, Sticky Web).

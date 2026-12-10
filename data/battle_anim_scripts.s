@@ -600,48 +600,45 @@ gBattleAnims_Moves::
 	.4byte Move_DRAINING_KISS @ MOVE_DRAINING_KISS (577)
 	.4byte Move_CRAFTY_SHIELD @ MOVE_CRAFTY_SHIELD (578)
 	.4byte Move_FLOWER_SHIELD @ MOVE_FLOWER_SHIELD (579)
-	.4byte Move_GRASSY_TERRAIN @ MOVE_GRASSY_TERRAIN (580)
-	.4byte Move_MISTY_TERRAIN @ MOVE_MISTY_TERRAIN (581)
-	.4byte Move_ELECTRIFY @ MOVE_ELECTRIFY (582)
-	.4byte Move_PLAY_ROUGH @ MOVE_PLAY_ROUGH (583)
-	.4byte Move_FAIRY_WIND @ MOVE_FAIRY_WIND (584)
-	.4byte Move_MOONBLAST @ MOVE_MOONBLAST (585)
-	.4byte Move_BOOMBURST @ MOVE_BOOMBURST (586)
-	.4byte Move_FAIRY_LOCK @ MOVE_FAIRY_LOCK (587)
-	.4byte Move_KINGS_SHIELD @ MOVE_KINGS_SHIELD (588)
-	.4byte Move_PLAY_NICE @ MOVE_PLAY_NICE (589)
-	.4byte Move_CONFIDE @ MOVE_CONFIDE (590)
-	.4byte Move_DIAMOND_STORM @ MOVE_DIAMOND_STORM (591)
-	.4byte Move_STEAM_ERUPTION @ MOVE_STEAM_ERUPTION (592)
-	.4byte Move_HYPERSPACE_HOLE @ MOVE_HYPERSPACE_HOLE (593)
-	.4byte Move_WATER_SHURIKEN @ MOVE_WATER_SHURIKEN (594)
-	.4byte Move_MYSTICAL_FIRE @ MOVE_MYSTICAL_FIRE (595)
-	.4byte Move_SPIKY_SHIELD @ MOVE_SPIKY_SHIELD (596)
-	.4byte Move_AROMATIC_MIST @ MOVE_AROMATIC_MIST (597)
-	.4byte Move_EERIE_IMPULSE @ MOVE_EERIE_IMPULSE (598)
-	.4byte Move_VENOM_DRENCH @ MOVE_VENOM_DRENCH (599)
-	.4byte Move_POWDER @ MOVE_POWDER (600)
-	.4byte Move_GEOMANCY @ MOVE_GEOMANCY (601)
-	.4byte Move_MAGNETIC_FLUX @ MOVE_MAGNETIC_FLUX (602)
-	.4byte Move_HAPPY_HOUR @ MOVE_HAPPY_HOUR (603)
-	.4byte Move_ELECTRIC_TERRAIN @ MOVE_ELECTRIC_TERRAIN (604)
-	.4byte Move_DAZZLING_GLEAM @ MOVE_DAZZLING_GLEAM (605)
-	.4byte Move_CELEBRATE @ MOVE_CELEBRATE (606)
-	.4byte Move_HOLD_HANDS @ MOVE_HOLD_HANDS (607)
-	.4byte Move_BABY_DOLL_EYES @ MOVE_BABY_DOLL_EYES (608)
-	.4byte Move_NUZZLE @ MOVE_NUZZLE (609)
-	.4byte Move_HOLD_BACK @ MOVE_HOLD_BACK (610)
-	.4byte Move_INFESTATION @ MOVE_INFESTATION (611)
-	.4byte Move_POWER_UP_PUNCH @ MOVE_POWER_UP_PUNCH (612)
-	.4byte Move_OBLIVION_WING @ MOVE_OBLIVION_WING (613)
-	.4byte Move_THOUSAND_ARROWS @ MOVE_THOUSAND_ARROWS (614)
-	.4byte Move_THOUSAND_WAVES @ MOVE_THOUSAND_WAVES (615)
-	.4byte Move_LANDS_WRATH @ MOVE_LANDS_WRATH (616)
-	.4byte Move_LIGHT_OF_RUIN @ MOVE_LIGHT_OF_RUIN (617)
-	.4byte Move_ORIGIN_PULSE @ MOVE_ORIGIN_PULSE (618)
-	.4byte Move_PRECIPICE_BLADES @ MOVE_PRECIPICE_BLADES (619)
-	.4byte Move_DRAGON_ASCENT @ MOVE_DRAGON_ASCENT (620)
-	.4byte Move_HYPERSPACE_FURY @ MOVE_HYPERSPACE_FURY (621)
+	.4byte Move_ELECTRIFY @ MOVE_ELECTRIFY (580)
+	.4byte Move_PLAY_ROUGH @ MOVE_PLAY_ROUGH (581)
+	.4byte Move_FAIRY_WIND @ MOVE_FAIRY_WIND (582)
+	.4byte Move_MOONBLAST @ MOVE_MOONBLAST (583)
+	.4byte Move_BOOMBURST @ MOVE_BOOMBURST (584)
+	.4byte Move_FAIRY_LOCK @ MOVE_FAIRY_LOCK (585)
+	.4byte Move_KINGS_SHIELD @ MOVE_KINGS_SHIELD (586)
+	.4byte Move_PLAY_NICE @ MOVE_PLAY_NICE (587)
+	.4byte Move_CONFIDE @ MOVE_CONFIDE (588)
+	.4byte Move_DIAMOND_STORM @ MOVE_DIAMOND_STORM (589)
+	.4byte Move_STEAM_ERUPTION @ MOVE_STEAM_ERUPTION (590)
+	.4byte Move_HYPERSPACE_HOLE @ MOVE_HYPERSPACE_HOLE (591)
+	.4byte Move_WATER_SHURIKEN @ MOVE_WATER_SHURIKEN (592)
+	.4byte Move_MYSTICAL_FIRE @ MOVE_MYSTICAL_FIRE (593)
+	.4byte Move_SPIKY_SHIELD @ MOVE_SPIKY_SHIELD (594)
+	.4byte Move_AROMATIC_MIST @ MOVE_AROMATIC_MIST (595)
+	.4byte Move_EERIE_IMPULSE @ MOVE_EERIE_IMPULSE (596)
+	.4byte Move_VENOM_DRENCH @ MOVE_VENOM_DRENCH (597)
+	.4byte Move_POWDER @ MOVE_POWDER (598)
+	.4byte Move_GEOMANCY @ MOVE_GEOMANCY (599)
+	.4byte Move_MAGNETIC_FLUX @ MOVE_MAGNETIC_FLUX (600)
+	.4byte Move_HAPPY_HOUR @ MOVE_HAPPY_HOUR (601)
+	.4byte Move_DAZZLING_GLEAM @ MOVE_DAZZLING_GLEAM (602)
+	.4byte Move_CELEBRATE @ MOVE_CELEBRATE (603)
+	.4byte Move_HOLD_HANDS @ MOVE_HOLD_HANDS (604)
+	.4byte Move_BABY_DOLL_EYES @ MOVE_BABY_DOLL_EYES (605)
+	.4byte Move_NUZZLE @ MOVE_NUZZLE (606)
+	.4byte Move_HOLD_BACK @ MOVE_HOLD_BACK (607)
+	.4byte Move_INFESTATION @ MOVE_INFESTATION (608)
+	.4byte Move_POWER_UP_PUNCH @ MOVE_POWER_UP_PUNCH (609)
+	.4byte Move_OBLIVION_WING @ MOVE_OBLIVION_WING (610)
+	.4byte Move_THOUSAND_ARROWS @ MOVE_THOUSAND_ARROWS (611)
+	.4byte Move_THOUSAND_WAVES @ MOVE_THOUSAND_WAVES (612)
+	.4byte Move_LANDS_WRATH @ MOVE_LANDS_WRATH (613)
+	.4byte Move_LIGHT_OF_RUIN @ MOVE_LIGHT_OF_RUIN (614)
+	.4byte Move_ORIGIN_PULSE @ MOVE_ORIGIN_PULSE (615)
+	.4byte Move_PRECIPICE_BLADES @ MOVE_PRECIPICE_BLADES (616)
+	.4byte Move_DRAGON_ASCENT @ MOVE_DRAGON_ASCENT (617)
+	.4byte Move_HYPERSPACE_FURY @ MOVE_HYPERSPACE_FURY (618)
 
 Move_ORIGIN_PULSE:
 	goto Move_HYDRO_PUMP
@@ -5130,42 +5127,6 @@ Move_FLOWER_SHIELD:
 	blendoff
 	end
 
-Move_GRASSY_TERRAIN:
-	loadspritegfx ANIM_TAG_WHIP_HIT
-	loadspritegfx ANIM_TAG_SEED
-	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(11, 26, 11), 12, 5, 1
-	createsprite gVineWhipSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
-	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
-	delay 10
-	createsprite gLeechSeedSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 24, 35, -32
-	delay 5
-	createsprite gLeechSeedSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 20, 24, 35, -32
-	delay 5
-	createsprite gLeechSeedSpriteTemplate, ANIM_ATTACKER, 2, 16, -8, 20, 24, 35, -32
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 4, RGB(11, 26, 11)
-	playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 4, 0, RGB(11, 26, 11)
-	waitforvisualfinish
-	end
-
-Move_MISTY_TERRAIN:
-	loadspritegfx ANIM_TAG_MIST_CLOUD
-	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(31, 24, 31), 12, 5, 1
-	createsprite gMistCloudSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 1, 240, 0, 1
-	playsewithpan SE_M_MIST, SOUND_PAN_ATTACKER
-	delay 10
-	createsprite gMistCloudSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 1, 240, 0, 1
-	delay 5
-	createsprite gMistCloudSpriteTemplate, ANIM_ATTACKER, 2, 16, -8, 1, 240, 0, 1
-	delay 5
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 7, RGB(31, 24, 31)
-	playsewithpan SE_M_ATTRACT, SOUND_PAN_ATTACKER
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 7, 0, RGB(31, 24, 31)
-	waitforvisualfinish
-	end
-
 Move_ELECTRIFY:
 	loadspritegfx ANIM_TAG_SPARK_2
 	monbg ANIM_ATTACKER
@@ -5707,23 +5668,6 @@ Move_HAPPY_HOUR:
 	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 24, 0, 10, 1, 1152
 	waitforvisualfinish
 	clearmonbg ANIM_ATTACKER
-	end
-
-Move_ELECTRIC_TERRAIN:
-	loadspritegfx ANIM_TAG_SPARK_2
-	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(27, 27, 0), 12, 5, 1
-	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 30, 2, 10
-	playsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER
-	delay 15
-	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 32, 24, 190, 12, ANIM_ATTACKER, 1, 0
-	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 80, 24, 60, 12, ANIM_ATTACKER, 1, 0
-	delay 5
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 4, RGB(28, 28, 0)
-	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 156, 24, 121, 13, ANIM_ATTACKER, 1, 1
-	loopsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_TARGET, 22, 3
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 4, 0, RGB(28, 28, 0)
-	waitforvisualfinish
 	end
 
 Move_DAZZLING_GLEAM:

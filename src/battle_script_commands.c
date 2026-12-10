@@ -899,6 +899,19 @@ static bool8 IsMoveInList(u16 move, const u16 *list, u32 count)
     return FALSE;
 }
 
+// Defog clears these from the target's side, in this order (one message each)
+static const struct { u32 flag; u16 move; } sDefogClearableConditions[] =
+{
+    {SIDE_STATUS_REFLECT,      MOVE_REFLECT},
+    {SIDE_STATUS_LIGHTSCREEN,  MOVE_LIGHT_SCREEN},
+    {SIDE_STATUS_MIST,         MOVE_MIST},
+    {SIDE_STATUS_SAFEGUARD,    MOVE_SAFEGUARD},
+    {SIDE_STATUS_SPIKES,       MOVE_SPIKES},
+    {SIDE_STATUS_TOXIC_SPIKES, MOVE_TOXIC_SPIKES},
+    {SIDE_STATUS_STEALTH_ROCK, MOVE_STEALTH_ROCK},
+    {SIDE_STATUS_STICKY_WEB,   MOVE_STICKY_WEB},
+};
+
 static bool8 IsMoveForbiddenToMetronome(u16 move)
 {
     s32 i;
@@ -7916,13 +7929,46 @@ static void Cmd_various(void)
         gBattleCommunication[0] = 1;
         break;
 
-    case VARIOUS_DEFOG: // Clear opponent's entry hazards; also lower target's evasion
+    case VARIOUS_DEFOG_CLEAR_NEXT: // Clear the next screen/hazard on the target's side (pokeplatinum subscript_defog)
     {
-        u8 side = GET_BATTLER_SIDE(gActiveBattler) ^ BIT_SIDE;
-        gSideStatuses[side] &= ~(SIDE_STATUS_STEALTH_ROCK | SIDE_STATUS_TOXIC_SPIKES | SIDE_STATUS_STICKY_WEB | SIDE_STATUS_SPIKES);
-        gToxicSpikesCount(side) = 0;
-        gSideTimers[side].spikesAmount = 0;
-        gBattleCommunication[0] = 1;
+        u8 side = GET_BATTLER_SIDE(gActiveBattler);
+        u32 i;
+
+        gBattleCommunication[0] = 0;
+        for (i = 0; i < NELEMS(sDefogClearableConditions); i++)
+        {
+            u32 flag = sDefogClearableConditions[i].flag;
+            u16 move = sDefogClearableConditions[i].move;
+
+            if (gSideStatuses[side] & flag)
+            {
+                gSideStatuses[side] &= ~flag;
+                switch (move)
+                {
+                case MOVE_REFLECT:
+                    gSideTimers[side].reflectTimer = 0;
+                    break;
+                case MOVE_LIGHT_SCREEN:
+                    gSideTimers[side].lightscreenTimer = 0;
+                    break;
+                case MOVE_MIST:
+                    gSideTimers[side].mistTimer = 0;
+                    break;
+                case MOVE_SAFEGUARD:
+                    gSideTimers[side].safeguardTimer = 0;
+                    break;
+                case MOVE_SPIKES:
+                    gSideTimers[side].spikesAmount = 0;
+                    break;
+                case MOVE_TOXIC_SPIKES:
+                    gToxicSpikesCount(side) = 0;
+                    break;
+                }
+                StringCopy(gBattleTextBuff1, gMoveNames[move]);
+                gBattleCommunication[0] = 1;
+                break;
+            }
+        }
         break;
     }
 
@@ -8139,42 +8185,6 @@ static void Cmd_various(void)
             gBattleCommunication[0] = 1; // set
         }
         break;
-
-    case VARIOUS_SET_TERRAIN: // Set terrain based on move type
-    {
-        u8 moveType = gBattleMoves[gCurrentMove].type;
-
-        // Clear any existing terrain
-        gFieldStatuses &= ~(STATUS_FIELD_GRASSY_TERRAIN | STATUS_FIELD_MISTY_TERRAIN | STATUS_FIELD_ELECTRIC_TERRAIN);
-        gTerrainTimer = 0;
-
-        if (moveType == TYPE_GRASS)
-        {
-            gFieldStatuses |= STATUS_FIELD_GRASSY_TERRAIN;
-            gTerrainTimer = 5;
-            gBattleCommunication[MULTISTRING_CHOOSER] = 0; // Grassy Terrain
-            gBattleCommunication[0] = 1;
-        }
-        else if (moveType == TYPE_FAIRY)
-        {
-            gFieldStatuses |= STATUS_FIELD_MISTY_TERRAIN;
-            gTerrainTimer = 5;
-            gBattleCommunication[MULTISTRING_CHOOSER] = 1; // Misty Terrain
-            gBattleCommunication[0] = 1;
-        }
-        else if (moveType == TYPE_ELECTRIC)
-        {
-            gFieldStatuses |= STATUS_FIELD_ELECTRIC_TERRAIN;
-            gTerrainTimer = 5;
-            gBattleCommunication[MULTISTRING_CHOOSER] = 2; // Electric Terrain
-            gBattleCommunication[0] = 1;
-        }
-        else
-        {
-            gBattleCommunication[0] = 0;
-        }
-        break;
-    }
 
     case VARIOUS_SET_ELECTRIFY: // Electrify: next move used by target becomes Electric-type
         // Stored in dynamicMoveType field via per-battler volatile; for simplicity set a flag

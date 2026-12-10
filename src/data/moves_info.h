@@ -7462,32 +7462,6 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
         .flags = 0,
     },
 
-    [MOVE_GRASSY_TERRAIN] =
-    {
-        .effect = EFFECT_TERRAIN,
-        .power = 0,
-        .type = TYPE_GRASS,
-        .accuracy = 0,
-        .pp = 10,
-        .secondaryEffectChance = 0,
-        .target = MOVE_TARGET_USER,
-        .priority = 0,
-        .flags = 0,
-    },
-
-    [MOVE_MISTY_TERRAIN] =
-    {
-        .effect = EFFECT_TERRAIN,
-        .power = 0,
-        .type = TYPE_FAIRY,
-        .accuracy = 0,
-        .pp = 10,
-        .secondaryEffectChance = 0,
-        .target = MOVE_TARGET_USER,
-        .priority = 0,
-        .flags = 0,
-    },
-
     [MOVE_ELECTRIFY] =
     {
         .effect = EFFECT_ELECTRIFY,
@@ -7768,19 +7742,6 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
         .type = TYPE_NORMAL,
         .accuracy = 0,
         .pp = 30,
-        .secondaryEffectChance = 0,
-        .target = MOVE_TARGET_USER,
-        .priority = 0,
-        .flags = 0,
-    },
-
-    [MOVE_ELECTRIC_TERRAIN] =
-    {
-        .effect = EFFECT_TERRAIN,
-        .power = 0,
-        .type = TYPE_ELECTRIC,
-        .accuracy = 0,
-        .pp = 10,
         .secondaryEffectChance = 0,
         .target = MOVE_TARGET_USER,
         .priority = 0,

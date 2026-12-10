@@ -555,10 +555,6 @@ static const u8 sText_StatChangesReverted[] = _("{B_DEF_NAME_WITH_PREFIX}'s stat
 static const u8 sText_PkmnSharedGuard[] = _("{B_ATK_NAME_WITH_PREFIX} shared\nits guard with the target!");
 static const u8 sText_PkmnSharedPower[] = _("{B_ATK_NAME_WITH_PREFIX} shared\nits power with the target!");
 static const u8 sText_PkmnChangedToThirdType[] = _("{B_DEF_NAME_WITH_PREFIX} had a\ntype added to it!");
-static const u8 sText_GrassyTerrainActivated[] = _("Grassy terrain appeared!");
-static const u8 sText_MistyTerrainActivated[] = _("Misty terrain spread across\nthe battlefield!");
-static const u8 sText_ElectricTerrainActivated[] = _("An electric current ran\nthrough the battlefield!");
-static const u8 sText_TerrainEnds[] = _("The terrain returned\nto normal!");
 static const u8 sText_WonderRoomInEffect[] = _("{B_ATK_NAME_WITH_PREFIX} created\na bizarre area in which\lDEF and SP. DEF are swapped!");
 static const u8 sText_WonderRoomEnds[] = _("The battlefield's wonder\nroom faded!");
 static const u8 sText_MagicRoomActivated[] = _("{B_ATK_NAME_WITH_PREFIX} created\na bizarre area in which\litems have no effect!");
@@ -600,6 +596,7 @@ static const u8 sText_GravityEnds[] = _("GRAVITY returned to normal!");
 static const u8 sText_TailwindEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nTAILWIND petered out!");
 static const u8 sText_LuckyChantEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nLUCKY CHANT wore off!");
 static const u8 sText_PkmnNoLongerFloating[] = _("{B_ATK_NAME_WITH_PREFIX}'s electromagnetism\nwore off!");
+static const u8 sText_DefogBlewAway[] = _("{B_ATK_NAME_WITH_PREFIX} blew away\n{B_BUFF1}!");
 
 const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_START] = {
     [STRINGID_TRAINER1LOSETEXT - BATTLESTRINGS_TABLE_START]              = sText_Trainer1LoseText,
@@ -1015,10 +1012,6 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_PKMNSHAREDGUARD - BATTLESTRINGS_TABLE_START]                = sText_PkmnSharedGuard,
     [STRINGID_PKMNSHAREDPOWER - BATTLESTRINGS_TABLE_START]                = sText_PkmnSharedPower,
     [STRINGID_PKMNCHANGEDTOTHIRDTYPE - BATTLESTRINGS_TABLE_START]         = sText_PkmnChangedToThirdType,
-    [STRINGID_GRASSYTERRAINACTIVATED - BATTLESTRINGS_TABLE_START]         = sText_GrassyTerrainActivated,
-    [STRINGID_MISTYTERRAINACTIVATED - BATTLESTRINGS_TABLE_START]          = sText_MistyTerrainActivated,
-    [STRINGID_ELECTRICTERRAINACTIVATED - BATTLESTRINGS_TABLE_START]       = sText_ElectricTerrainActivated,
-    [STRINGID_TERRAINENDS - BATTLESTRINGS_TABLE_START]                    = sText_TerrainEnds,
     [STRINGID_WONDERROOMINEFFECT - BATTLESTRINGS_TABLE_START]             = sText_WonderRoomInEffect,
     [STRINGID_WONDERROOMENDS - BATTLESTRINGS_TABLE_START]                 = sText_WonderRoomEnds,
     [STRINGID_MAGICROOMACTIVATED - BATTLESTRINGS_TABLE_START]             = sText_MagicRoomActivated,
@@ -1060,6 +1053,7 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_TAILWINDENDS - BATTLESTRINGS_TABLE_START] = sText_TailwindEnds,
     [STRINGID_LUCKYCHANTENDS - BATTLESTRINGS_TABLE_START] = sText_LuckyChantEnds,
     [STRINGID_PKMNNOLONGERFLOATING - BATTLESTRINGS_TABLE_START] = sText_PkmnNoLongerFloating,
+    [STRINGID_DEFOGBLEWAWAY - BATTLESTRINGS_TABLE_START] = sText_DefogBlewAway,
 };
 
 const u16 gMissStringIds[] =
@@ -1226,14 +1220,6 @@ const u16 gMistUsedStringIds[] =
 {
     [B_MSG_SET_MIST]    = STRINGID_PKMNSHROUDEDINMIST,
     [B_MSG_MIST_FAILED] = STRINGID_BUTITFAILED
-};
-
-// 0=Grassy, 1=Misty, 2=Electric
-const u16 gTerrainStringIds[] =
-{
-    STRINGID_GRASSYTERRAINACTIVATED,
-    STRINGID_MISTYTERRAINACTIVATED,
-    STRINGID_ELECTRICTERRAINACTIVATED,
 };
 
 const u16 gFocusEnergyUsedStringIds[] =

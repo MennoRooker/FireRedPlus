@@ -1407,10 +1407,6 @@
 	various \battler, VARIOUS_HEALING_WISH
 	.endm
 
-	.macro defog failptr:req
-	various BS_ATTACKER, VARIOUS_DEFOG
-	.endm
-
 	.macro captivatecheck failptr:req
 	various BS_ATTACKER, VARIOUS_CAPTIVATE_CHECK
 	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, \failptr

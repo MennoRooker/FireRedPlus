@@ -329,7 +329,6 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectSynchronoise          @ EFFECT_SYNCHRONOISE
 	.4byte BattleScript_EffectTailwind              @ EFFECT_TAILWIND
 	.4byte BattleScript_EffectTelekinesis           @ EFFECT_TELEKINESIS
-	.4byte BattleScript_EffectTerrain               @ EFFECT_TERRAIN
 	.4byte BattleScript_EffectThirdType             @ EFFECT_THIRD_TYPE
 	.4byte BattleScript_EffectTopsyTurvy            @ EFFECT_TOPSY_TURVY
 	.4byte BattleScript_EffectToxicSpikes           @ EFFECT_TOXIC_SPIKES
@@ -460,21 +459,21 @@ BattleScript_EffectDefog::
 	attackcanceler
 	attackstring
 	ppreduce
-	defog BattleScript_ButItFailed
-	setstatchanger STAT_EVASION, 1, TRUE
-	statbuffchange STAT_CHANGE_ALLOW_PTR, BattleScript_DefogNoEvasion
-	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_STAT_WONT_DECREASE, BattleScript_DefogNoEvasion
 	attackanimation
 	waitanimation
+	setstatchanger STAT_EVASION, 1, TRUE
+	statbuffchange STAT_CHANGE_ALLOW_PTR, BattleScript_DefogClearSide
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_STAT_WONT_DECREASE, BattleScript_DefogClearSide
 	setgraphicalstatchangevalues
 	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
 	printfromtable gStatDownStringIds
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
-BattleScript_DefogNoEvasion::
-	attackanimation
-	waitanimation
-	goto BattleScript_MoveEnd
+BattleScript_DefogClearSide::
+	various BS_TARGET, VARIOUS_DEFOG_CLEAR_NEXT
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_MoveEnd
+	printstring STRINGID_DEFOGBLEWAWAY
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_DefogClearSide
 BattleScript_EffectDoublePowerOnArgStatus::
 	goto BattleScript_EffectHit
 BattleScript_EffectEchoedVoice::
@@ -1222,17 +1221,6 @@ BattleScript_EffectTelekinesis::
 	attackanimation
 	waitanimation
 	printstring STRINGID_PKMNLIFTEDWITHTELEKINESISTOO
-	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
-BattleScript_EffectTerrain::
-	attackcanceler
-	attackstring
-	ppreduce
-	various BS_ATTACKER, VARIOUS_SET_TERRAIN
-	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailed
-	attackanimation
-	waitanimation
-	printfromtable gTerrainStringIds
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 BattleScript_EffectThirdType::
@@ -6375,11 +6363,6 @@ BattleScript_WonderRoomEnds::
 
 BattleScript_MagicRoomEnds::
 	printstring STRINGID_MAGICROOMENDS
-	waitmessage B_WAIT_TIME_LONG
-	end2
-
-BattleScript_TerrainEnds::
-	printstring STRINGID_TERRAINENDS
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
