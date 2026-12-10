@@ -349,7 +349,6 @@ static const u16 sBulbasaurEggMoveLearnset[] =
     MOVE_SLUDGE,
     MOVE_ENDURE,
     MOVE_GIGA_DRAIN,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sBunearyEggMoveLearnset[] =
@@ -501,7 +500,6 @@ static const u16 sCherubiEggMoveLearnset[] =
     MOVE_DEFENSE_CURL,
     MOVE_ROLLOUT,
     MOVE_FLOWER_SHIELD,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sChikoritaEggMoveLearnset[] =
@@ -520,7 +518,6 @@ static const u16 sChikoritaEggMoveLearnset[] =
     MOVE_BODY_SLAM,
     MOVE_REFRESH,
     MOVE_HEAL_PULSE,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sChimcharEggMoveLearnset[] =
@@ -614,7 +611,6 @@ static const u16 sCleffaEggMoveLearnset[] =
     MOVE_AROMATHERAPY,
     MOVE_STORED_POWER,
     MOVE_TICKLE,
-    MOVE_MISTY_TERRAIN,
     MOVE_HEAL_PULSE,
     MOVE_UNAVAILABLE,
 };
@@ -675,7 +671,6 @@ static const u16 sCottoneeEggMoveLearnset[] =
     MOVE_SWITCHEROO,
     MOVE_WORRY_SEED,
     MOVE_CAPTIVATE,
-    MOVE_MISTY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sCranidosEggMoveLearnset[] =
@@ -1130,7 +1125,6 @@ static const u16 sExeggcuteEggMoveLearnset[] =
     MOVE_SKILL_SWAP,
     MOVE_NATURAL_GIFT,
     MOVE_BLOCK,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sFarfetchdEggMoveLearnset[] =
@@ -1532,7 +1526,6 @@ static const u16 sHoppipEggMoveLearnset[] =
     MOVE_COTTON_GUARD,
     MOVE_SEED_BOMB,
     MOVE_ENDURE,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sHorseaEggMoveLearnset[] =
@@ -1583,7 +1576,6 @@ static const u16 sIgglybuffEggMoveLearnset[] =
     MOVE_SLEEP_TALK,
     MOVE_CAPTIVATE,
     MOVE_PUNISHMENT,
-    MOVE_MISTY_TERRAIN,
     MOVE_HEAL_PULSE,
     MOVE_UNAVAILABLE,
 };
@@ -1974,7 +1966,6 @@ static const u16 sMaractusEggMoveLearnset[] =
     MOVE_WOOD_HAMMER,
     MOVE_SPIKES,
     MOVE_GRASS_WHISTLE,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sMareepEggMoveLearnset[] =
@@ -1990,7 +1981,6 @@ static const u16 sMareepEggMoveLearnset[] =
     MOVE_AFTER_YOU,
     MOVE_AGILITY,
     MOVE_EERIE_IMPULSE,
-    MOVE_ELECTRIC_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sMarillEggMoveLearnset[] =
@@ -2024,7 +2014,6 @@ static const u16 sMawileEggMoveLearnset[] =
     MOVE_CAPTIVATE,
     MOVE_SLAM,
     MOVE_METAL_BURST,
-    MOVE_MISTY_TERRAIN,
     MOVE_SEISMIC_TOSS,
     MOVE_POWER_UP_PUNCH,
     MOVE_UNAVAILABLE,
@@ -2517,7 +2506,6 @@ static const u16 sParasEggMoveLearnset[] =
     MOVE_WIDE_GUARD,
     MOVE_ROTOTILLER,
     MOVE_FELL_STINGER,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sPatratEggMoveLearnset[] =
@@ -2591,7 +2579,6 @@ static const u16 sPichuEggMoveLearnset[] =
     MOVE_LUCKY_CHANT,
     MOVE_BESTOW,
     MOVE_DISARMING_VOICE,
-    MOVE_ELECTRIC_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sPidgeyEggMoveLearnset[] =
@@ -2806,7 +2793,6 @@ static const u16 sRaltsEggMoveLearnset[] =
     MOVE_ENCORE,
     MOVE_SYNCHRONOISE,
     MOVE_SKILL_SWAP,
-    MOVE_MISTY_TERRAIN,
     MOVE_ALLY_SWITCH,
     MOVE_UNAVAILABLE,
 };
@@ -3054,7 +3040,6 @@ static const u16 sSeedotEggMoveLearnset[] =
     MOVE_FOUL_PLAY,
     MOVE_BEAT_UP,
     MOVE_BULLET_SEED,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sSeelEggMoveLearnset[] =
@@ -3123,7 +3108,6 @@ static const u16 sSewaddleEggMoveLearnset[] =
     MOVE_BATON_PASS,
     MOVE_CAMOUFLAGE,
     MOVE_AIR_SLASH,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sShellderEggMoveLearnset[] =
@@ -3421,7 +3405,6 @@ static const u16 sSnivyEggMoveLearnset[] =
     MOVE_PURSUIT,
     MOVE_MEAN_LOOK,
     MOVE_TWISTER,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sSnorlaxEggMoveLearnset[] =
@@ -3722,7 +3705,6 @@ static const u16 sSunkernEggMoveLearnset[] =
     MOVE_BIDE,
     MOVE_NATURAL_GIFT,
     MOVE_MORNING_SUN,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sSurskitEggMoveLearnset[] =
@@ -4003,7 +3985,6 @@ static const u16 sTreeckoEggMoveLearnset[] =
     MOVE_RAZOR_WIND,
     MOVE_BULLET_SEED,
     MOVE_NATURAL_GIFT,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sTropiusEggMoveLearnset[] =
@@ -4053,7 +4034,6 @@ static const u16 sTurtwigEggMoveLearnset[] =
     MOVE_SPIT_UP,
     MOVE_EARTH_POWER,
     MOVE_WIDE_GUARD,
-    MOVE_GRASSY_TERRAIN,
     MOVE_HEAVY_SLAM,
     MOVE_UNAVAILABLE,
 };

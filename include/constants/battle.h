@@ -160,6 +160,7 @@
 #define STATUS3_ROOST                   (1 << 27) // User loses Flying-type until end of turn
 #define STATUS3_POWER_TRICK             (1 << 28) // Atk and Def stats swapped
 #define STATUS3_TELEKINESIS             (1 << 29) // Always hit; immune to Ground; can't switch
+#define STATUS3_SMACKED_DOWN            (1 << 30) // Grounded by Smack Down until it switches out
 #define STATUS3_SEMI_INVULNERABLE       (STATUS3_UNDERGROUND | STATUS3_ON_AIR | STATUS3_UNDERWATER)
 
 // Not really sure what a "hitmarker" is.
@@ -210,9 +211,6 @@
 #define STATUS_FIELD_GRAVITY            (1 << 1) // All Pokémon grounded; Flying-types lose immunity
 #define STATUS_FIELD_MAGIC_ROOM         (1 << 2) // Held items have no effect for 5 turns
 #define STATUS_FIELD_WONDER_ROOM        (1 << 3) // Def and Sp. Def are swapped for 5 turns
-#define STATUS_FIELD_GRASSY_TERRAIN     (1 << 4) // Heals grounded Pokémon; boosts Grass moves for 5 turns
-#define STATUS_FIELD_MISTY_TERRAIN      (1 << 5) // Prevents status conditions on grounded Pokémon for 5 turns
-#define STATUS_FIELD_ELECTRIC_TERRAIN   (1 << 6) // Prevents sleep on grounded Pokémon; boosts Electric moves for 5 turns
 #define STATUS_FIELD_FAIRY_LOCK         (1 << 7) // Prevents all Pokémon from fleeing or switching for 1 turn
 #define STATUS_FIELD_ION_DELUGE         (1 << 8) // Normal-type moves become Electric-type until end of turn
 

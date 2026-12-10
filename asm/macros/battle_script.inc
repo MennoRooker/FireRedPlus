@@ -1361,6 +1361,12 @@
 	various BS_ATTACKER, VARIOUS_SET_TRICK_ROOM
 	.endm
 
+	@ Jumps to ptr if the battler is under Heal Block; sets the scripting battler for the message.
+	.macro jumpifhealblocked battler:req, ptr:req
+	various \battler, VARIOUS_CHECK_HEAL_BLOCKED
+	jumpifbyte CMP_NOT_EQUAL, gBattleCommunication, 0, \ptr
+	.endm
+
 	.macro setgravity failptr:req
 	various BS_ATTACKER, VARIOUS_SET_GRAVITY
 	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, \failptr
@@ -1399,10 +1405,6 @@
 
 	.macro storehealingwish battler:req
 	various \battler, VARIOUS_HEALING_WISH
-	.endm
-
-	.macro defog failptr:req
-	various BS_ATTACKER, VARIOUS_DEFOG
 	.endm
 
 	.macro captivatecheck failptr:req

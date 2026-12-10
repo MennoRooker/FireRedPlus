@@ -1,6 +1,7 @@
 #include "global.h"
 #include "gflib.h"
 #include "battle_anim.h"
+#include "battle_util.h"
 #include "data.h"
 #include "decompress.h"
 #include "pokemon_icon.h"
@@ -127,7 +128,7 @@ u8 GetBattlerSpriteCoord(u8 battlerId, u8 coordType)
         {
             spriteInfo = gBattleSpritesDataPtr->battlerData;
             if (!spriteInfo[battlerId].transformSpecies)
-                species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES);
+                species = GetIllusionSpecies(battlerId, GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES));
             else
                 species = spriteInfo[battlerId].transformSpecies;
         }
@@ -135,7 +136,7 @@ u8 GetBattlerSpriteCoord(u8 battlerId, u8 coordType)
         {
             spriteInfo = gBattleSpritesDataPtr->battlerData;
             if (!spriteInfo[battlerId].transformSpecies)
-                species = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES);
+                species = GetIllusionSpecies(battlerId, GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES));
             else
                 species = spriteInfo[battlerId].transformSpecies;
         }
@@ -316,7 +317,7 @@ u8 GetBattlerYCoordWithElevation(u8 battlerId)
     {
         spriteInfo = gBattleSpritesDataPtr->battlerData;
         if (!spriteInfo[battlerId].transformSpecies)
-            species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES);
+            species = GetIllusionSpecies(battlerId, GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES));
         else
             species = spriteInfo[battlerId].transformSpecies;
     }
@@ -324,7 +325,7 @@ u8 GetBattlerYCoordWithElevation(u8 battlerId)
     {
         spriteInfo = gBattleSpritesDataPtr->battlerData;
         if (!spriteInfo[battlerId].transformSpecies)
-            species = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES);
+            species = GetIllusionSpecies(battlerId, GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES));
         else
             species = spriteInfo[battlerId].transformSpecies;
     }
@@ -1801,7 +1802,7 @@ static u16 GetBattlerYDeltaFromSpriteId(u8 spriteId)
             {
                 spriteInfo = gBattleSpritesDataPtr->battlerData;
                 if (!spriteInfo[battlerId].transformSpecies)
-                    species = GetMonData(&gPlayerParty[gBattlerPartyIndexes[i]], MON_DATA_SPECIES);
+                    species = GetIllusionSpecies(i, GetMonData(&gPlayerParty[gBattlerPartyIndexes[i]], MON_DATA_SPECIES));
                 else
                     species = spriteInfo[battlerId].transformSpecies;
                 return gMonBackPicCoords[species].y_offset;
@@ -1810,7 +1811,7 @@ static u16 GetBattlerYDeltaFromSpriteId(u8 spriteId)
             {
                 spriteInfo = gBattleSpritesDataPtr->battlerData;
                 if (!spriteInfo[battlerId].transformSpecies)
-                    species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[i]], MON_DATA_SPECIES);
+                    species = GetIllusionSpecies(i, GetMonData(&gEnemyParty[gBattlerPartyIndexes[i]], MON_DATA_SPECIES));
                 else
                     species = spriteInfo[battlerId].transformSpecies;
                 return gMonFrontPicCoords[species].y_offset;
@@ -2014,7 +2015,7 @@ s16 GetBattlerSpriteCoordAttr(u8 battlerId, u8 attr)
         spriteInfo = gBattleSpritesDataPtr->battlerData;
         if (!spriteInfo[battlerId].transformSpecies)
         {
-            species = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES);
+            species = GetIllusionSpecies(battlerId, GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES));
             personality = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerId]], MON_DATA_PERSONALITY);
         }
         else
@@ -2045,7 +2046,7 @@ s16 GetBattlerSpriteCoordAttr(u8 battlerId, u8 attr)
         spriteInfo = gBattleSpritesDataPtr->battlerData;
         if (!spriteInfo[battlerId].transformSpecies)
         {
-            species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES);
+            species = GetIllusionSpecies(battlerId, GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerId]], MON_DATA_SPECIES));
             personality = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerId]], MON_DATA_PERSONALITY);
         }
         else

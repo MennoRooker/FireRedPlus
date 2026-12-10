@@ -470,7 +470,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_TAKE_DOWN] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
         .power = 90,
         .type = TYPE_NORMAL,
         .accuracy = 85,
@@ -496,7 +496,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_DOUBLE_EDGE] =
     {
-        .effect = EFFECT_DOUBLE_EDGE,
+        .effect = EFFECT_RECOIL_ONE_THIRD,
         .power = 120,
         .type = TYPE_NORMAL,
         .accuracy = 100,
@@ -860,12 +860,12 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_SUBMISSION] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_TRAP,
         .power = 80,
         .type = TYPE_FIGHTING,
         .accuracy = 80,
         .pp = 25,
-        .secondaryEffectChance = 0,
+        .secondaryEffectChance = 100,
         .target = MOVE_TARGET_SELECTED,
         .priority = 0,
         .flags = FLAG_MAKES_CONTACT | FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED | FLAG_KINGS_ROCK_AFFECTED,
@@ -2147,7 +2147,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_STRUGGLE] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
         .power = 50,
         .type = TYPE_NORMAL,
         .accuracy = 100,
@@ -4474,7 +4474,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_VOLT_TACKLE] =
     {
-        .effect = EFFECT_DOUBLE_EDGE,
+        .effect = EFFECT_RECOIL_ONE_THIRD,
         .power = 120,
         .type = TYPE_ELECTRIC,
         .accuracy = 100,
@@ -5124,7 +5124,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_FLARE_BLITZ] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
         .power = 120,
         .type = TYPE_FIRE,
         .accuracy = 100,
@@ -5358,7 +5358,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_BRAVE_BIRD] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
         .power = 120,
         .type = TYPE_FLYING,
         .accuracy = 100,
@@ -5826,7 +5826,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_WOOD_HAMMER] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
         .power = 120,
         .type = TYPE_GRASS,
         .accuracy = 100,
@@ -5891,7 +5891,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_HEAD_SMASH] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
         .power = 150,
         .type = TYPE_ROCK,
         .accuracy = 80,
@@ -6788,8 +6788,8 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_WILD_CHARGE] =
     {
-        .effect = EFFECT_RECOIL,
-        .power = 90,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
+        .power = 120,
         .type = TYPE_ELECTRIC,
         .accuracy = 100,
         .pp = 15,
@@ -6983,7 +6983,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_HEAD_CHARGE] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
         .power = 120,
         .type = TYPE_NORMAL,
         .accuracy = 100,
@@ -7462,32 +7462,6 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
         .flags = 0,
     },
 
-    [MOVE_GRASSY_TERRAIN] =
-    {
-        .effect = EFFECT_TERRAIN,
-        .power = 0,
-        .type = TYPE_GRASS,
-        .accuracy = 0,
-        .pp = 10,
-        .secondaryEffectChance = 0,
-        .target = MOVE_TARGET_USER,
-        .priority = 0,
-        .flags = 0,
-    },
-
-    [MOVE_MISTY_TERRAIN] =
-    {
-        .effect = EFFECT_TERRAIN,
-        .power = 0,
-        .type = TYPE_FAIRY,
-        .accuracy = 0,
-        .pp = 10,
-        .secondaryEffectChance = 0,
-        .target = MOVE_TARGET_USER,
-        .priority = 0,
-        .flags = 0,
-    },
-
     [MOVE_ELECTRIFY] =
     {
         .effect = EFFECT_ELECTRIFY,
@@ -7774,19 +7748,6 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
         .flags = 0,
     },
 
-    [MOVE_ELECTRIC_TERRAIN] =
-    {
-        .effect = EFFECT_TERRAIN,
-        .power = 0,
-        .type = TYPE_ELECTRIC,
-        .accuracy = 0,
-        .pp = 10,
-        .secondaryEffectChance = 0,
-        .target = MOVE_TARGET_USER,
-        .priority = 0,
-        .flags = 0,
-    },
-
     [MOVE_DAZZLING_GLEAM] =
     {
         .effect = EFFECT_HIT,
@@ -7945,7 +7906,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_LIGHT_OF_RUIN] =
     {
-        .effect = EFFECT_RECOIL,
+        .effect = EFFECT_RECOIL_ONE_FOURTH,
         .power = 140,
         .type = TYPE_FAIRY,
         .accuracy = 90,
@@ -8006,6 +7967,19 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
         .target = MOVE_TARGET_SELECTED,
         .priority = 0,
         .flags = FLAG_MAKES_CONTACT | FLAG_MIRROR_MOVE_AFFECTED | FLAG_KINGS_ROCK_AFFECTED,
+    },
+
+    [MOVE_WAVE_CRASH] =
+    {
+        .effect = EFFECT_RECOIL_ONE_THIRD,
+        .power = 120,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .secondaryEffectChance = 0,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 0,
+        .flags = FLAG_MAKES_CONTACT | FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED | FLAG_KINGS_ROCK_AFFECTED,
     },
 
     [MOVE_QUIVER_DANCE] =

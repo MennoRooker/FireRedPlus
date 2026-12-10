@@ -49,7 +49,7 @@
 #define EFFECT_RECOIL_IF_MISS 45
 #define EFFECT_MIST 46
 #define EFFECT_FOCUS_ENERGY 47
-#define EFFECT_RECOIL 48
+#define EFFECT_RECOIL_ONE_FOURTH 48
 #define EFFECT_CONFUSE 49
 #define EFFECT_ATTACK_UP_2 50
 #define EFFECT_DEFENSE_UP_2 51
@@ -199,7 +199,7 @@
 #define EFFECT_SNATCH 195
 #define EFFECT_LOW_KICK 196
 #define EFFECT_SECRET_POWER 197
-#define EFFECT_DOUBLE_EDGE 198
+#define EFFECT_RECOIL_ONE_THIRD 198
 #define EFFECT_TEETER_DANCE 199
 #define EFFECT_BLAZE_KICK 200
 #define EFFECT_MUD_SPORT 201
@@ -310,25 +310,24 @@
 #define EFFECT_SYNCHRONOISE 305
 #define EFFECT_TAILWIND 306
 #define EFFECT_TELEKINESIS 307
-#define EFFECT_TERRAIN 308
-#define EFFECT_THIRD_TYPE 309
-#define EFFECT_TOPSY_TURVY 310
-#define EFFECT_TOXIC_SPIKES 311
-#define EFFECT_TRICK_ROOM 312
-#define EFFECT_TRUMP_CARD 313
-#define EFFECT_TWO_TURNS_ATTACK 314
-#define EFFECT_TWO_TYPED_MOVE 315
-#define EFFECT_WONDER_ROOM 316
-#define EFFECT_HAMMER_ARM 317
+#define EFFECT_THIRD_TYPE 308
+#define EFFECT_TOPSY_TURVY 309
+#define EFFECT_TOXIC_SPIKES 310
+#define EFFECT_TRICK_ROOM 311
+#define EFFECT_TRUMP_CARD 312
+#define EFFECT_TWO_TURNS_ATTACK 313
+#define EFFECT_TWO_TYPED_MOVE 314
+#define EFFECT_WONDER_ROOM 315
+#define EFFECT_HAMMER_ARM 316
 
 // Gen 5/6 hit+secondary effects
-#define EFFECT_SPEED_UP_HIT              318 // Hit + raise user's Speed by 1 (Flame Charge)
-#define EFFECT_SPECIAL_DEFENSE_DOWN_2_HIT 319 // Hit + lower target's Sp. Def by 2 (Acid Spray)
-#define EFFECT_SPECIAL_ATTACK_UP_HIT     320 // Hit + raise user's Sp. Atk by 1 (Fiery Dance)
-#define EFFECT_V_CREATE                  321 // Hit + lower user's Def/Sp. Def/Speed by 1 (V-create)
-#define EFFECT_SLEEP_HIT                 322 // Hit + 10% sleep chance (Relic Song)
-#define EFFECT_DEFENSE_UP_2_HIT          323 // Hit + 50% chance to raise user's Def by 2 (Diamond Storm)
-#define EFFECT_CLOSE_COMBAT              324 // Hit + lower user's Def/Sp. Def by 1
-#define EFFECT_HYPERSPACE_FURY           325 // Hit + lower user's Def by 1
+#define EFFECT_SPEED_UP_HIT              317 // Hit + raise user's Speed by 1 (Flame Charge)
+#define EFFECT_SPECIAL_DEFENSE_DOWN_2_HIT 318 // Hit + lower target's Sp. Def by 2 (Acid Spray)
+#define EFFECT_SPECIAL_ATTACK_UP_HIT     319 // Hit + raise user's Sp. Atk by 1 (Fiery Dance)
+#define EFFECT_V_CREATE                  320 // Hit + lower user's Def/Sp. Def/Speed by 1 (V-create)
+#define EFFECT_SLEEP_HIT                 321 // Hit + 10% sleep chance (Relic Song)
+#define EFFECT_DEFENSE_UP_2_HIT          322 // Hit + 50% chance to raise user's Def by 2 (Diamond Storm)
+#define EFFECT_CLOSE_COMBAT              323 // Hit + lower user's Def/Sp. Def by 1
+#define EFFECT_HYPERSPACE_FURY           324 // Hit + lower user's Def by 1
 
 #endif  // GUARD_CONSTANTS_BATTLE_MOVE_EFFECTS_H

@@ -2352,12 +2352,12 @@ const struct MonCoords gMonBackPicCoords[] =
     },
     [SPECIES_BURMY_SANDY] =
     {
-        .size = MON_COORDS_SIZE(64, 64),
+        .size = MON_COORDS_SIZE(32, 56),
         .y_offset = 0,
     },
     [SPECIES_BURMY_TRASH] =
     {
-        .size = MON_COORDS_SIZE(64, 64),
+        .size = MON_COORDS_SIZE(32, 56),
         .y_offset = 0,
     },
     [SPECIES_KELDEO] =
@@ -2515,6 +2515,16 @@ const struct MonCoords gMonBackPicCoords[] =
         .size = MON_COORDS_SIZE(56, 64),
         .y_offset = 2,
     },
+    [SPECIES_WORMADAM_TRASH] =
+    {
+        .size = MON_COORDS_SIZE(56, 64),
+        .y_offset = 2,
+    },
+    [SPECIES_WORMADAM_SANDY] =
+    {
+        .size = MON_COORDS_SIZE(56, 64),
+        .y_offset = 2,
+    },
     [SPECIES_MOTHIM] =
     {
         .size = MON_COORDS_SIZE(64, 56),
@@ -2555,7 +2565,17 @@ const struct MonCoords gMonBackPicCoords[] =
         .size = MON_COORDS_SIZE(40, 56),
         .y_offset = 8,
     },
+    [SPECIES_SHELLOS_EAST] =
+    {
+        .size = MON_COORDS_SIZE(40, 56),
+        .y_offset = 8,
+    },
     [SPECIES_GASTRODON] =
+    {
+        .size = MON_COORDS_SIZE(56, 64),
+        .y_offset = 3,
+    },
+    [SPECIES_GASTRODON_EAST] =
     {
         .size = MON_COORDS_SIZE(56, 64),
         .y_offset = 3,

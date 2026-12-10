@@ -254,7 +254,7 @@ struct DisableStruct
     /*0x14*/ u8 battlerPreventingEscape;
     /*0x15*/ u8 battlerWithSureHit;
     /*0x16*/ u8 isFirstTurn;
-    /*0x17*/ u8 unk17;
+    /*0x17*/ u8 usedMoves; // move slots used since switching in (Last Resort)
     /*0x18*/ u8 truantCounter : 1;
     /*0x18*/ u8 truantSwitchInHack : 1; // Unused here, but used in pokeemerald
     /*0x18*/ u8 unk18_a_2 : 2;
@@ -292,8 +292,8 @@ struct ProtectStruct
     u32 notFirstStrike:1;       // 0x8
     u32 kingsShield:1;          // 0x10 - set when King's Shield is active
     u32 spikyShield:1;          // 0x20 - set when Spiky Shield is active
-    u32 flag_x40 : 1;           // 0x40
-    u32 flag_x80 : 1;           // 0x80
+    u32 meFirstBoost : 1;       // 0x40 - move called by Me First deals 1.5x damage
+    u32 usedRound : 1;          // 0x80 - used Round this turn (ally's Round doubles in power)
     u32 field3 : 8;
 
     u32 physicalDmg;
@@ -316,6 +316,7 @@ struct SpecialStatus
     u8 faintedHasReplacement:1;
     u8 focusBanded:1;
     u8 sturdyActivated:1;
+    u8 airBalloonAnnounced:1;     // switch-in message shown once per switch-in
     u8 field1[3];
     s32 dmg;
     s32 physicalDmg;
@@ -475,6 +476,10 @@ struct LinkBattlerHeader
     struct BattleEnigmaBerry battleEnigmaBerry;
 };
 
+#define ILLUSION_NOT_SET 0 // not evaluated yet for the current switch-in
+#define ILLUSION_OFF     1 // no disguise, or the disguise has been broken
+#define ILLUSION_ON      2
+
 struct BattleStruct
 {
     u8 turnEffectsTracker;
@@ -521,7 +526,7 @@ struct BattleStruct
     u8 field_8A; // unused
     u8 playerPartyIdx;
     u8 field_8C; // unused
-    u8 field_8D; // unused
+    u8 hazardsDone; // switch-in hazards already applied to the current switch-in (HAZARD_DONE_*)
     u8 stringMoveType;
     u8 expGetterBattlerId;
     u8 field_90; // unused
@@ -561,7 +566,9 @@ struct BattleStruct
         struct LinkBattlerHeader linkBattlerHeader;
         struct MultiBattlePokemonTx multiBattleMons[3];
     } multiBuffer;
-    u8 padding_1E4[0x20]; // expanded from 0x10 to hold gen5/6 field-effect timers
+    u8 padding_1E4[0x30]; // expanded from 0x10 to hold gen4-6 field-effect timers
+    u8 illusionState[MAX_BATTLERS_COUNT];   // ILLUSION_*
+    u8 illusionPartyId[MAX_BATTLERS_COUNT]; // party slot of the mon an Illusion battler is disguised as
 }; // size == 0x208 bytes
 
 extern struct BattleStruct *gBattleStruct;
@@ -576,11 +583,21 @@ extern struct BattleStruct *gBattleStruct;
 #define gToxicSpikesCount(side)    (gBattleStruct->padding_1E4[14 + (side)])
 #define gWonderRoomTimer           (gBattleStruct->padding_1E4[16])
 #define gMagicRoomTimer            (gBattleStruct->padding_1E4[17])
-#define gTerrainTimer              (gBattleStruct->padding_1E4[18])
 #define gFairyLockTimer            (gBattleStruct->padding_1E4[19])
 #define gTelekinesisTimers(battler)(gBattleStruct->padding_1E4[20 + (battler)])
 #define gUnburdenActive(battler)   (gBattleStruct->padding_1E4[24 + (battler)])
 #define gSlowStartTimers(battler)  (gBattleStruct->padding_1E4[28 + (battler)])
+#define gHealBlockTimers(battler)  (gBattleStruct->padding_1E4[32 + (battler)])
+#define gAteBerryFlags(side)       (gBattleStruct->padding_1E4[36 + (side)]) // party slots that ate a held Berry (Belch)
+#define gRainbowTimers(side)       (gBattleStruct->padding_1E4[38 + (side)]) // Water + Fire Pledge
+#define gSeaOfFireTimers(side)     (gBattleStruct->padding_1E4[40 + (side)]) // Fire + Grass Pledge
+#define gSwampTimers(side)         (gBattleStruct->padding_1E4[42 + (side)]) // Grass + Water Pledge
+#define gPledgeComboFinisher       (gBattleStruct->padding_1E4[44])          // battlers whose Pledge completes a combination
+
+#define HAZARD_DONE_TOXIC_SPIKES   (1 << 0)
+#define HAZARD_DONE_SPIKES         (1 << 1)
+#define HAZARD_DONE_STEALTH_ROCK   (1 << 2)
+#define HAZARD_DONE_STICKY_WEB     (1 << 3)
 
 #define F_DYNAMIC_TYPE_1 (1 << 6)
 #define F_DYNAMIC_TYPE_2 (1 << 7)
@@ -782,6 +799,8 @@ extern u8 gBattlerInMenuId;
 extern u8 gPotentialItemEffectBattler;
 extern u8 gBattlersCount;
 extern u16 gBattlerPartyIndexes[MAX_BATTLERS_COUNT];
+// Bit N set once player party slot N has been sent out in this battle (Burmy cloak check)
+extern u8 gPlayerPartyParticipantMask;
 extern s32 gBattleMoveDamage;
 extern u16 gIntroSlideFlags;
 extern u32 gTransformedPersonalities[MAX_BATTLERS_COUNT];
@@ -813,6 +832,7 @@ extern u8 gSentPokesToOpponent[2];
 extern const u8 *gBattlescriptCurrInstr;
 extern const u8 *gSelectionBattleScripts[MAX_BATTLERS_COUNT];
 extern u16 gLastMoves[MAX_BATTLERS_COUNT];
+extern u16 gLastUsedMoveInBattle; // last move used by any battler (Copycat)
 extern u8 gBattlerByTurnOrder[MAX_BATTLERS_COUNT];
 extern u8 gBattleCommunication[BATTLE_COMMUNICATION_ENTRIES_COUNT];
 extern u16 gSideStatuses[2];

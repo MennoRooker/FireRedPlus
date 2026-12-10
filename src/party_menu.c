@@ -2402,7 +2402,7 @@ static bool8 CanLearnTutorMove(u16 species, u8 tutor)
     default:
         if (tutor >= TUTOR_MOVE_COUNT)
             return FALSE;
-        if (sTutorLearnsets[species][tutor / 32] & (1u << (tutor % 32)))
+        if (sTutorLearnsets[GetLearnsetSpecies(species)][tutor / 32] & (1u << (tutor % 32)))
             return TRUE;
         else
             return FALSE;

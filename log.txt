@@ -2030,6 +2030,8 @@ but there's a few things:
 (- Chimchar's box sprite)
 (- God mode loading could be shortened with EWRAM headroom)
 (- Terrain moves)
+(- Regional Pokedex is at 667)
+(- Power Gem animation takes forever)
 
 Cause of the above: 257 gen 4+ moves had no name or description.
 An empty gMoveNames entry has no EOS, so copying it overflowed
@@ -2038,8 +2040,11 @@ victory music; summary struct got trashed). Imported them with
 scripts/import_move_text_from_expansion.py (--check verifies all
 moves have text). Forms were also treated as invalid species
 (species > NUM_SPECIES) for names, sprite coords, icons and
-elevation; now bounded by NUM_SPECIES_WITH_FORMS. Forms use their
-base cry; gen 4+ mons have no cry until cries are ported.
+elevation; now bounded by NUM_SPECIES_WITH_FORMS. Forms use 
+their base cry; gen 4+ mons have no cry until cries are ported.
+
+Upped Wild Charge BP to 120 and adding Wave Crash into the game
+so that the water types have access to their recoil move.
 
 
 TO DO:
@@ -2231,3 +2236,25 @@ https://turskain.github.io/
 https://www.smogon.com/forums/threads/battle-frontier-max-stats-pokemon-database.15426/
 https://www.smogon.com/forums/threads/gen-iii-battle-frontier-discussion-and-records.3648697/
 
+
+
+Field terrain removed (Grassy/Misty/Electric Terrain moves, EFFECT_TERRAIN, terrain status bits and timer).
+MOVES_COUNT 622 -> 619; move, effect, various and string IDs renumbered.
+Defog now follows pokeplatinum subscript_defog: lowers target evasion, then clears one screen/hazard
+from the TARGET side per message (Reflect, Light Screen, Mist, Safeguard, Spikes, Toxic Spikes, Stealth Rock, Sticky Web).
+
+Burmy/Wormadam/Shellos/Gastrodon forms (step 5, partial):
+- Sandy/Trash/East graphics rows added; Burmy Trash footprint placeholder fixed; Burmy Sandy/Trash coords set to plant size.
+- Burmy Sandy/Trash evolve to Wormadam Sandy/Trash (female) or Mothim (male) at Lv20.
+- Cloak changes at battle end only for party mons that were sent out (gPlayerPartyParticipantMask); link, Safari and Battle Tower/Factory battles skipped. Mapping from pokeplatinum BattleSystem_SetBurmyForm.
+- Dex: cloak families registered in sRegionalVariantFamilies; base-form seen bits (BASE_FORM_SEEN_*) gate Plant, Wormadam Plant, West and Gastrodon West; species number set by any form.
+- TM/HM and tutor lookups map forms to their base species (GetLearnsetSpecies).
+- DexScreen_GetFormEntry falls back to the base entry when a form has no row.
+- Not done: Unown letter gating, dex habitat cycling and L/R, default first-seen display.
+
+Illusion (step 6):
+- BattleStruct gets illusionState[]/illusionPartyId[]; helpers in battle_util.c (GetIllusionMonPtr, GetIllusionSpecies, TryClearIllusion, ClearIllusionMon). Disguise = last able non-egg party mon (ignored if that is the user or its partner; skipped in multi/Safari). State is evaluated lazily and reset in SwitchInClearSetData.
+- Disguised: send-out sprite/palette/cry/shadow/elevation, healthbox name+gender and caught icon, battle message nicknames (GetNameMon in battle_message.c), dex "seen" at send-out.
+- Breaks on direct damage (ABILITYEFFECT_ON_DAMAGE) and before the faint animation (VARIOUS_TRY_ILLUSION_OFF in BattleScript_FaintAttacker/Target). BattleScript_IllusionOff reuses B_ANIM_FORM_CHANGE (TRANSFORM_TYPE_FORM_CHANGE), refreshes the healthbox name and marks the real species seen.
+- Transform and Imposter fail against an active disguise.
+- Not done: AI awareness (ShouldFailForIllusion/notice), "about to send out" nickname hack, per-battler Illusion for multi battles.

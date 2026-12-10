@@ -785,7 +785,8 @@ struct SaveBlock1ExtraStorage // overlays unused_348C
     struct ItemSlot bagPocket_Medicine[BAG_MEDICINE_COUNT];
     struct ItemSlot bagPocket_Berries[BAG_BERRIES_CAPACITY];
     u8 pokedexRegionalFormsSeen[REGIONAL_FORM_FLAG_BYTES];
-    u8 unused[44 - REGIONAL_FORM_FLAG_BYTES];
+    u8 pokedexBaseFormsSeen; // BASE_FORM_SEEN_* bits, see pokedex_screen.c
+    u8 unused[43 - REGIONAL_FORM_FLAG_BYTES];
 };
 STATIC_ASSERT(sizeof(struct SaveBlock1ExtraStorage) == 400, SaveBlock1ExtraStorageSize);
 STATIC_ASSERT(sizeof(struct SaveBlock2ExtraStorage) == 0x400, SaveBlock2ExtraStorageSize);

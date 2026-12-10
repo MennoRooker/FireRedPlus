@@ -69,7 +69,7 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectRecoilIfMiss           @ EFFECT_RECOIL_IF_MISS
 	.4byte BattleScript_EffectMist                   @ EFFECT_MIST
 	.4byte BattleScript_EffectFocusEnergy            @ EFFECT_FOCUS_ENERGY
-	.4byte BattleScript_EffectRecoilIfMiss           @ EFFECT_RECOIL_IF_MISS
+	.4byte BattleScript_EffectRecoilOneFourth         @ EFFECT_RECOIL_ONE_FOURTH
 	.4byte BattleScript_EffectConfuse                @ EFFECT_CONFUSE
 	.4byte BattleScript_EffectAttackUp2              @ EFFECT_ATTACK_UP_2
 	.4byte BattleScript_EffectDefenseUp2             @ EFFECT_DEFENSE_UP_2
@@ -219,7 +219,7 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectSnatch                 @ EFFECT_SNATCH
 	.4byte BattleScript_EffectLowKick                @ EFFECT_LOW_KICK
 	.4byte BattleScript_EffectSecretPower            @ EFFECT_SECRET_POWER
-	.4byte BattleScript_EffectDoubleEdge             @ EFFECT_DOUBLE_EDGE
+	.4byte BattleScript_EffectRecoilOneThird           @ EFFECT_RECOIL_ONE_THIRD
 	.4byte BattleScript_EffectTeeterDance            @ EFFECT_TEETER_DANCE
 	.4byte BattleScript_EffectBurnHit                @ EFFECT_BLAZE_KICK
 	.4byte BattleScript_EffectMudSport               @ EFFECT_MUD_SPORT
@@ -329,7 +329,6 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectSynchronoise          @ EFFECT_SYNCHRONOISE
 	.4byte BattleScript_EffectTailwind              @ EFFECT_TAILWIND
 	.4byte BattleScript_EffectTelekinesis           @ EFFECT_TELEKINESIS
-	.4byte BattleScript_EffectTerrain               @ EFFECT_TERRAIN
 	.4byte BattleScript_EffectThirdType             @ EFFECT_THIRD_TYPE
 	.4byte BattleScript_EffectTopsyTurvy            @ EFFECT_TOPSY_TURVY
 	.4byte BattleScript_EffectToxicSpikes           @ EFFECT_TOXIC_SPIKES
@@ -406,7 +405,10 @@ BattleScript_EffectAssurance::
 BattleScript_EffectAutotomize::
 	goto BattleScript_EffectSpeedUp2
 BattleScript_EffectBelch::
-	goto BattleScript_EffectHit
+	attackcanceler
+	various BS_ATTACKER, VARIOUS_CHECK_BELCH
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailedAtkStringPpReduce
+	goto BattleScript_HitFromAccCheck
 BattleScript_EffectBestow::
 	attackcanceler
 	attackstring
@@ -439,30 +441,39 @@ BattleScript_EffectCaptivate::
 BattleScript_CaptivateEnd::
 	goto BattleScript_MoveEnd
 BattleScript_EffectChangeTypeOnItem::
+	various BS_ATTACKER, VARIOUS_SET_ITEM_MOVE_TYPE
 	goto BattleScript_EffectHit
 BattleScript_EffectCopycat::
-	goto BattleScript_EffectHit
+	attackcanceler
+	attackstring
+	various BS_ATTACKER, VARIOUS_TRY_COPYCAT
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailedPpReduce
+	attackanimation
+	waitanimation
+	setbyte sB_ANIM_TURN, 0
+	setbyte sB_ANIM_TARGETS_HIT, 0
+	jumptocalledmove TRUE
 BattleScript_EffectDarkVoid::
 	goto BattleScript_EffectSleep @ multi-target sleep; C logic selects valid targets
 BattleScript_EffectDefog::
 	attackcanceler
 	attackstring
 	ppreduce
-	defog BattleScript_ButItFailed
-	setstatchanger STAT_EVASION, 1, TRUE
-	statbuffchange STAT_CHANGE_ALLOW_PTR, BattleScript_DefogNoEvasion
-	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_STAT_WONT_DECREASE, BattleScript_DefogNoEvasion
 	attackanimation
 	waitanimation
+	setstatchanger STAT_EVASION, 1, TRUE
+	statbuffchange STAT_CHANGE_ALLOW_PTR, BattleScript_DefogClearSide
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_STAT_WONT_DECREASE, BattleScript_DefogClearSide
 	setgraphicalstatchangevalues
 	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
 	printfromtable gStatDownStringIds
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
-BattleScript_DefogNoEvasion::
-	attackanimation
-	waitanimation
-	goto BattleScript_MoveEnd
+BattleScript_DefogClearSide::
+	various BS_TARGET, VARIOUS_DEFOG_CLEAR_NEXT
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_MoveEnd
+	printstring STRINGID_DEFOGBLEWAWAY
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_DefogClearSide
 BattleScript_EffectDoublePowerOnArgStatus::
 	goto BattleScript_EffectHit
 BattleScript_EffectEchoedVoice::
@@ -515,11 +526,74 @@ BattleScript_EffectFairyLock::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 BattleScript_EffectFellStinger::
-	goto BattleScript_EffectHit
+	attackcanceler
+	accuracycheck BattleScript_PrintMoveMissed, ACC_CURR_MOVE
+	attackstring
+	ppreduce
+	critcalc
+	damagecalc
+	typecalc
+	adjustnormaldamage
+	attackanimation
+	waitanimation
+	effectivenesssound
+	hitanimation BS_TARGET
+	waitstate
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET
+	critmessage
+	waitmessage B_WAIT_TIME_LONG
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+	seteffectwithchance
+	jumpifhasnohp BS_TARGET, BattleScript_FellStingerKO
+	tryfaintmon BS_TARGET
+	goto BattleScript_MoveEnd
+BattleScript_FellStingerKO::
+	tryfaintmon BS_TARGET
+	setstatchanger STAT_ATK, 3, FALSE
+	statbuffchange MOVE_EFFECT_AFFECTS_USER | STAT_CHANGE_ALLOW_PTR, BattleScript_MoveEnd
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_STAT_WONT_INCREASE, BattleScript_MoveEnd
+	setgraphicalstatchangevalues
+	playanimation BS_ATTACKER, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	printfromtable gStatUpStringIds
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
 BattleScript_EffectFinalGambit::
-	goto BattleScript_EffectHit
+	attackcanceler
+	accuracycheck BattleScript_PrintMoveMissed, ACC_CURR_MOVE
+	attackstring
+	ppreduce
+	damagecalc
+	typecalc2
+	adjustsetdamage
+	jumpifmovehadnoeffect BattleScript_HitFromAtkAnimation
+	attackanimation
+	waitanimation
+	effectivenesssound
+	hitanimation BS_TARGET
+	waitstate
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+	setatkhptozero
+	waitstate
+	tryfaintmon BS_TARGET
+	tryfaintmon BS_ATTACKER
+	goto BattleScript_MoveEnd
 BattleScript_EffectFling::
-	goto BattleScript_EffectHit
+	attackcanceler
+	various BS_ATTACKER, VARIOUS_TRY_FLING
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailedAtkStringPpReduce
+	attackstring
+	ppreduce
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_PKMNFLUNGITEM
+	waitmessage B_WAIT_TIME_LONG
+	removeitem BS_ATTACKER
+	accuracycheck BattleScript_MoveMissedPause, ACC_CURR_MOVE
+	goto BattleScript_HitFromCritCalc
 BattleScript_EffectFlowerShield::
 	attackcanceler
 	attackstring
@@ -592,6 +666,7 @@ BattleScript_EffectGravity::
 	waitanimation
 	printstring STRINGID_GRAVITYINTENSIFIED
 	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_GravityGroundsBattlers
 	goto BattleScript_MoveEnd
 BattleScript_EffectGuardSplit::
 	attackcanceler
@@ -743,7 +818,10 @@ BattleScript_EffectHitSwitchTarget::
 BattleScript_HitSwitchTargetNoSwitch::
 	goto BattleScript_MoveEnd
 BattleScript_EffectLastResort::
-	goto BattleScript_EffectHit
+	attackcanceler
+	various BS_ATTACKER, VARIOUS_TRY_LAST_RESORT
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailedAtkStringPpReduce
+	goto BattleScript_HitFromAccCheck
 BattleScript_EffectLuckyChant::
 	attackcanceler
 	attackstring
@@ -802,7 +880,15 @@ BattleScript_EffectMagnetRise::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 BattleScript_EffectMeFirst::
-	goto BattleScript_EffectHit
+	attackcanceler
+	attackstring
+	various BS_TARGET, VARIOUS_TRY_ME_FIRST
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailedPpReduce
+	attackanimation
+	waitanimation
+	setbyte sB_ANIM_TURN, 0
+	setbyte sB_ANIM_TARGETS_HIT, 0
+	jumptocalledmove TRUE
 BattleScript_EffectMiracleEye::
 	attackcanceler
 	jumpifstatus2 BS_TARGET, STATUS2_SUBSTITUTE, BattleScript_ButItFailedAtkStringPpReduce
@@ -866,7 +952,59 @@ BattleScript_PartingShotSwitch::
 BattleScript_EffectPayback::
 	goto BattleScript_EffectHit
 BattleScript_EffectPledge::
-	goto BattleScript_EffectHit
+	attackcanceler
+	various BS_ATTACKER, VARIOUS_TRY_PLEDGE
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 1, BattleScript_PledgeWaitForAlly
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 2, BattleScript_PledgeCombined
+	goto BattleScript_HitFromAccCheck
+BattleScript_PledgeWaitForAlly::
+	attackstring
+	ppreduce
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_PKMNWAITINGFORALLY
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+BattleScript_PledgeCombined::
+	printstring STRINGID_PLEDGESCOMBINED
+	waitmessage B_WAIT_TIME_LONG
+	accuracycheck BattleScript_PrintMoveMissed, ACC_CURR_MOVE
+	attackstring
+	ppreduce
+	critcalc
+	damagecalc
+	typecalc
+	adjustnormaldamage
+	attackanimation
+	waitanimation
+	effectivenesssound
+	hitanimation BS_TARGET
+	waitstate
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET
+	critmessage
+	waitmessage B_WAIT_TIME_LONG
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+	seteffectwithchance
+	tryfaintmon BS_TARGET
+	jumpifmovehadnoeffect BattleScript_MoveEnd
+	various BS_ATTACKER, VARIOUS_SET_PLEDGE_EFFECT
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 1, BattleScript_PledgeRainbow
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 2, BattleScript_PledgeSeaOfFire
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 3, BattleScript_PledgeSwamp
+	goto BattleScript_MoveEnd
+BattleScript_PledgeRainbow::
+	printstring STRINGID_RAINBOWAPPEARED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+BattleScript_PledgeSeaOfFire::
+	printstring STRINGID_SEAOFFIREAPPEARED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+BattleScript_PledgeSwamp::
+	printstring STRINGID_SWAMPAPPEARED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
 BattleScript_EffectPowder::
 	goto BattleScript_ButItFailed @ TODO: implement Powder volatile status
 BattleScript_EffectPowerBasedOnTargetHp::
@@ -926,7 +1064,15 @@ BattleScript_EffectPunishment::
 BattleScript_EffectQuash::
 	goto BattleScript_ButItFailed @ TODO: implement turn-order manipulation
 BattleScript_EffectReflectDamage::
-	goto BattleScript_EffectMirrorCoat @ works like Mirror Coat for all damage types
+	attackcanceler
+	various BS_ATTACKER, VARIOUS_TRY_METAL_BURST
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailedAtkStringPpReduce
+	accuracycheck BattleScript_PrintMoveMissed, ACC_CURR_MOVE
+	attackstring
+	ppreduce
+	typecalc2
+	adjustsetdamage
+	goto BattleScript_HitFromAtkAnimation
 BattleScript_EffectReflectType::
 	attackcanceler
 	attackstring
@@ -963,6 +1109,7 @@ BattleScript_EffectRototiller::
 	waitanimation
 	goto BattleScript_MoveEnd
 BattleScript_EffectRound::
+	various BS_ATTACKER, VARIOUS_TRY_ROUND
 	goto BattleScript_EffectHit
 BattleScript_EffectSkyDrop::
 	jumpifstatus2 BS_ATTACKER, STATUS2_MULTIPLETURNS, BattleScript_SkyDropSecondTurn
@@ -979,7 +1126,34 @@ BattleScript_SkyDropSecondTurn::
 	clearsemiinvulnerablebit
 	goto BattleScript_HitFromAtkString
 BattleScript_EffectSmackDown::
-	goto BattleScript_EffectHit @ TODO: implement ground-aerial-target logic
+	orword gHitMarker, HITMARKER_IGNORE_ON_AIR
+	attackcanceler
+	accuracycheck BattleScript_PrintMoveMissed, ACC_CURR_MOVE
+	attackstring
+	ppreduce
+	critcalc
+	damagecalc
+	typecalc
+	adjustnormaldamage
+	attackanimation
+	waitanimation
+	effectivenesssound
+	hitanimation BS_TARGET
+	waitstate
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET
+	critmessage
+	waitmessage B_WAIT_TIME_LONG
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+	seteffectwithchance
+	tryfaintmon BS_TARGET
+	jumpifmovehadnoeffect BattleScript_MoveEnd
+	various BS_TARGET, VARIOUS_TRY_SMACK_DOWN
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_MoveEnd
+	printstring STRINGID_PKMNFELLSTRAIGHTDOWN
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
 BattleScript_EffectSoak::
 	attackcanceler
 	jumpifstatus2 BS_TARGET, STATUS2_SUBSTITUTE, BattleScript_ButItFailedAtkStringPpReduce
@@ -993,7 +1167,7 @@ BattleScript_EffectSoak::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 BattleScript_EffectSpeciesPowerOverride::
-	goto BattleScript_EffectHit
+	goto BattleScript_EffectMultiHit @ Water Shuriken: 2-5 hits
 BattleScript_EffectStealthRock::
 	attackcanceler
 	attackstring
@@ -1018,7 +1192,10 @@ BattleScript_EffectStickyWeb::
 BattleScript_EffectStoredPower::
 	goto BattleScript_EffectHit
 BattleScript_EffectSuckerPunch::
-	goto BattleScript_EffectHit
+	attackcanceler
+	various BS_TARGET, VARIOUS_TRY_SUCKER_PUNCH
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailedAtkStringPpReduce
+	goto BattleScript_HitFromAccCheck
 BattleScript_EffectSuperEffectiveOnArg::
 	goto BattleScript_EffectHit
 BattleScript_EffectSynchronoise::
@@ -1044,17 +1221,6 @@ BattleScript_EffectTelekinesis::
 	attackanimation
 	waitanimation
 	printstring STRINGID_PKMNLIFTEDWITHTELEKINESISTOO
-	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
-BattleScript_EffectTerrain::
-	attackcanceler
-	attackstring
-	ppreduce
-	various BS_ATTACKER, VARIOUS_SET_TERRAIN
-	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_ButItFailed
-	attackanimation
-	waitanimation
-	printfromtable gTerrainStringIds
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 BattleScript_EffectThirdType::
@@ -1245,8 +1411,14 @@ BattleScript_EffectAbsorb::
 	negativedamage
 	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE
 	jumpifability BS_TARGET, ABILITY_LIQUID_OOZE, BattleScript_AbsorbLiquidOoze
+	jumpifhealblocked BS_ATTACKER, BattleScript_AbsorbHealBlocked
 	setbyte cMULTISTRING_CHOOSER, B_MSG_ABSORB
 	goto BattleScript_AbsorbUpdateHp
+BattleScript_AbsorbHealBlocked::
+	jumpifmovehadnoeffect BattleScript_AbsorbTryFainting
+	printstring STRINGID_PKMNHEALBLOCKPREVENTED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_AbsorbTryFainting
 BattleScript_AbsorbLiquidOoze::
 	manipulatedamage DMG_CHANGE_SIGN
 	setbyte cMULTISTRING_CHOOSER, B_MSG_ABSORB_OOZE
@@ -1366,6 +1538,7 @@ BattleScript_DreamEaterWorked:
 	waitmessage B_WAIT_TIME_LONG
 	negativedamage
 	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE
+	jumpifhealblocked BS_ATTACKER, BattleScript_DreamEaterHealBlocked
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER
 	jumpifmovehadnoeffect BattleScript_DreamEaterTryFaintEnd
@@ -1374,6 +1547,11 @@ BattleScript_DreamEaterWorked:
 BattleScript_DreamEaterTryFaintEnd:
 	tryfaintmon BS_TARGET
 	goto BattleScript_MoveEnd
+BattleScript_DreamEaterHealBlocked:
+	jumpifmovehadnoeffect BattleScript_DreamEaterTryFaintEnd
+	printstring STRINGID_PKMNHEALBLOCKPREVENTED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_DreamEaterTryFaintEnd
 
 BattleScript_EffectMirrorMove::
 	attackcanceler
@@ -1805,7 +1983,7 @@ BattleScript_EffectFocusEnergy::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
-BattleScript_EffectRecoil::
+BattleScript_EffectRecoilOneFourth::
 	setmoveeffect MOVE_EFFECT_RECOIL_25 | MOVE_EFFECT_AFFECTS_USER | MOVE_EFFECT_CERTAIN
 	jumpifnotmove MOVE_STRUGGLE, BattleScript_EffectHit
 	incrementgamestat GAME_STAT_USED_STRUGGLE
@@ -3493,7 +3671,7 @@ BattleScript_EffectSecretPower::
 	getsecretpowereffect
 	goto BattleScript_EffectHit
 
-BattleScript_EffectDoubleEdge::
+BattleScript_EffectRecoilOneThird::
 	setmoveeffect MOVE_EFFECT_RECOIL_33 | MOVE_EFFECT_AFFECTS_USER | MOVE_EFFECT_CERTAIN
 	goto BattleScript_EffectHit
 
@@ -4198,7 +4376,15 @@ BattleScript_EffectCamouflage::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+BattleScript_IllusionOff::
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	printstring STRINGID_ILLUSIONWOREOFF
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_FaintAttacker::
+	various BS_ATTACKER, VARIOUS_TRY_ILLUSION_OFF
 	playfaintcry BS_ATTACKER
 	pause B_WAIT_TIME_LONG
 	dofaintanimation BS_ATTACKER
@@ -4208,6 +4394,7 @@ BattleScript_FaintAttacker::
 	return
 
 BattleScript_FaintTarget::
+	various BS_TARGET, VARIOUS_TRY_ILLUSION_OFF
 	playfaintcry BS_TARGET
 	pause B_WAIT_TIME_LONG
 	dofaintanimation BS_TARGET
@@ -4627,9 +4814,17 @@ BattleScript_LeechSeedTurnDrain::
 	datahpupdate BS_ATTACKER
 	copyword gBattleMoveDamage, gHpDealt
 	jumpifability BS_ATTACKER, ABILITY_LIQUID_OOZE, BattleScript_LeechSeedLiquidOoze
-	manipulatedamage 0
+	jumpifhealblocked BS_TARGET, BattleScript_LeechSeedHealBlocked
+	manipulatedamage DMG_CHANGE_SIGN
+	manipulatedamage DMG_BIG_ROOT
 	setbyte cMULTISTRING_CHOOSER, 3
 	goto BattleScript_LeechSeedTurnPrintAndUpdateHp
+
+BattleScript_LeechSeedHealBlocked::
+	printstring STRINGID_PKMNHEALBLOCKPREVENTED
+	waitmessage B_WAIT_TIME_LONG
+	tryfaintmon BS_ATTACKER
+	end2
 
 BattleScript_LeechSeedLiquidOoze::
 	setbyte cMULTISTRING_CHOOSER, 4
@@ -4650,7 +4845,9 @@ BattleScript_LeechSeedTurnDrainWithPoison::
 	datahpupdate BS_ATTACKER
 	copyword gBattleMoveDamage, gHpDealt
 	jumpifability BS_ATTACKER, ABILITY_LIQUID_OOZE, BattleScript_LeechSeedLiquidOozePoisoned
-	manipulatedamage 0
+	jumpifhealblocked BS_TARGET, BattleScript_LeechSeedHealBlockedPoisoned
+	manipulatedamage DMG_CHANGE_SIGN
+	manipulatedamage DMG_BIG_ROOT
 	setbyte cMULTISTRING_CHOOSER, 3
 	goto BattleScript_LeechSeedTurnPrintAndUpdateHpPoisoned
 
@@ -4664,6 +4861,13 @@ BattleScript_LeechSeedTurnPrintAndUpdateHpPoisoned::
 	waitmessage B_WAIT_TIME_LONG
 	tryfaintmon BS_ATTACKER
 	tryfaintmon BS_TARGET
+	goto BattleScript_LeechSeedPoisonReceiver
+
+BattleScript_LeechSeedHealBlockedPoisoned::
+	printstring STRINGID_PKMNHEALBLOCKPREVENTED
+	waitmessage B_WAIT_TIME_LONG
+	tryfaintmon BS_ATTACKER
+BattleScript_LeechSeedPoisonReceiver::
 	waitstate
 	statusanimation BS_EFFECT_BATTLER
 	printstring STRINGID_PKMNBADLYPOISONED
@@ -5890,6 +6094,30 @@ BattleScript_SelectingNotAllowedMoveChoiceItem::
 	printselectionstring STRINGID_ITEMALLOWSONLYYMOVE
 	endselectionscript
 
+BattleScript_SelectingNotAllowedMoveAssaultVest::
+	printselectionstring STRINGID_ASSAULTVESTDOESNTALLOW
+	endselectionscript
+
+BattleScript_AirBalloonMsgIn::
+	printstring STRINGID_AIRBALLOONFLOAT
+	waitmessage B_WAIT_TIME_LONG
+	end2
+
+BattleScript_AirBalloonPop::
+	printstring STRINGID_AIRBALLOONPOP
+	waitmessage B_WAIT_TIME_LONG
+	removeitem BS_SCRIPTING
+	return
+
+BattleScript_RockyHelmetActivates::
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	printstring STRINGID_PKMNHURTBYITEM
+	waitmessage B_WAIT_TIME_LONG
+	tryfaintmon BS_ATTACKER
+	return
+
 BattleScript_FocusBandActivates::
 	playanimation BS_TARGET, B_ANIM_FOCUS_BAND
 	printstring STRINGID_PKMNHUNGONWITHX
@@ -6001,27 +6229,27 @@ BattleScript_TrickRoomEnds::
 	end2
 
 BattleScript_GravityEnds::
-	printstring STRINGID_BUTNOTHINGHAPPENED @ TODO: add "Gravity returned to normal!" string
+	printstring STRINGID_GRAVITYENDS
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
 BattleScript_TailwindEnds::
-	printstring STRINGID_BUTNOTHINGHAPPENED @ TODO: add "X's Tailwind petered out!" string
+	printstring STRINGID_TAILWINDENDS
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
 BattleScript_LuckyChantEnds::
-	printstring STRINGID_BUTNOTHINGHAPPENED @ TODO: add "Lucky Chant wore off!" string
+	printstring STRINGID_LUCKYCHANTENDS
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
 BattleScript_MagnetRiseEnds::
-	printstring STRINGID_BUTNOTHINGHAPPENED @ TODO: add "X is no longer floating!" string
+	printstring STRINGID_PKMNNOLONGERFLOATING
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
 BattleScript_EmbargoEnds::
-	printstring STRINGID_BUTNOTHINGHAPPENED @ TODO: add "X can use items again!" string
+	printstring STRINGID_PKMNCANUSEITEMSAGAIN
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
@@ -6030,7 +6258,7 @@ BattleScript_StealthRockOnAttacker::
 	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER
-	printstring STRINGID_POINTEDSTONESFLOAT @ TODO: add "Pointed stones dug into X!" string
+	printstring STRINGID_PKMNHURTBYPOINTEDSTONES
 	waitmessage B_WAIT_TIME_LONG
 	tryfaintmon BS_ATTACKER
 	tryfaintmon_spikes BS_ATTACKER, BattleScript_StealthRockAttackerFainted
@@ -6046,7 +6274,7 @@ BattleScript_StealthRockOnTarget::
 	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
 	healthbarupdate BS_TARGET
 	datahpupdate BS_TARGET
-	printstring STRINGID_POINTEDSTONESFLOAT @ TODO: add "Pointed stones dug into X!" string
+	printstring STRINGID_PKMNHURTBYPOINTEDSTONES
 	waitmessage B_WAIT_TIME_LONG
 	tryfaintmon BS_TARGET
 	tryfaintmon_spikes BS_TARGET, BattleScript_StealthRockTargetFainted
@@ -6062,7 +6290,7 @@ BattleScript_StealthRockOnFaintedBattler::
 	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
 	healthbarupdate BS_FAINTED
 	datahpupdate BS_FAINTED
-	printstring STRINGID_POINTEDSTONESFLOAT
+	printstring STRINGID_PKMNHURTBYPOINTEDSTONES
 	waitmessage B_WAIT_TIME_LONG
 	tryfaintmon BS_FAINTED
 	tryfaintmon_spikes BS_FAINTED, BattleScript_StealthRockFaintedBattlerFainted
@@ -6147,11 +6375,6 @@ BattleScript_MagicRoomEnds::
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
-BattleScript_TerrainEnds::
-	printstring STRINGID_TERRAINENDS
-	waitmessage B_WAIT_TIME_LONG
-	end2
-
 BattleScript_FairyLockEnds::
 	end2
 
@@ -6184,3 +6407,121 @@ BattleScript_SpikyShieldAttackerFainted::
 	moveendall
 	goto BattleScript_HandleFaintedMon
 
+@ Toxic Spikes switch-in (pokeplatinum subscript_hazards_check)
+BattleScript_ToxicSpikesAbsorbed::
+	printstring STRINGID_POISONSPIKESDISAPPEARED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_ToxicSpikesPoisoned::
+	waitstate
+	statusanimation BS_SCRIPTING
+	jumpifstatus BS_SCRIPTING, STATUS1_TOXIC_POISON, BattleScript_ToxicSpikesBadlyPoisoned
+	printstring STRINGID_PKMNPOISONEDBYTOXICSPIKES
+	goto BattleScript_ToxicSpikesPoisonedEnd
+BattleScript_ToxicSpikesBadlyPoisoned::
+	printstring STRINGID_PKMNBADLYPOISONEDBYTOXICSPIKES
+BattleScript_ToxicSpikesPoisonedEnd::
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_SCRIPTING
+	waitstate
+	return
+
+@ Heal Block
+BattleScript_HealBlockEnds::
+	printstring STRINGID_HEALBLOCKWOREOFF
+	waitmessage B_WAIT_TIME_LONG
+	end2
+
+BattleScript_HealBlockPreventsHealEnd2::
+	printstring STRINGID_PKMNHEALBLOCKPREVENTED
+	waitmessage B_WAIT_TIME_LONG
+	end2
+
+BattleScript_HealBlockPreventsHealMoveEnd::
+	printstring STRINGID_PKMNHEALBLOCKPREVENTED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_MoveUsedHealBlockPrevents::
+	printstring STRINGID_PKMNCANTUSEMOVEHEALBLOCK
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_SelectingNotAllowedMoveHealBlock::
+	printselectionstring STRINGID_PKMNCANTUSEMOVEHEALBLOCK
+	endselectionscript
+
+@ Gravity
+BattleScript_MoveUsedGravityPrevents::
+	printstring STRINGID_PKMNCANTUSEMOVEGRAVITY
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_SelectingNotAllowedMoveGravity::
+	printselectionstring STRINGID_PKMNCANTUSEMOVEGRAVITY
+	endselectionscript
+
+BattleScript_GravityGroundsBattlers::
+	setbyte gBattlerTarget, 0
+BattleScript_GravityGroundsLoop::
+	various BS_TARGET, VARIOUS_TRY_GRAVITY_GROUND
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, BattleScript_GravityGroundsNext
+	printstring STRINGID_PKMNCANTSTAYAIRBORNE
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_GravityGroundsNext::
+	addbyte gBattlerTarget, 1
+	jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_GravityGroundsLoop
+	copybyte gBattlerTarget, gBattlerAttacker
+	return
+
+@ Combined Pledge field effects
+BattleScript_RainbowEnds::
+	printstring STRINGID_RAINBOWENDS
+	waitmessage B_WAIT_TIME_LONG
+	end2
+
+BattleScript_SeaOfFireEnds::
+	printstring STRINGID_SEAOFFIREENDS
+	waitmessage B_WAIT_TIME_LONG
+	end2
+
+BattleScript_SwampEnds::
+	printstring STRINGID_SWAMPENDS
+	waitmessage B_WAIT_TIME_LONG
+	end2
+
+BattleScript_HurtBySeaOfFire::
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	printstring STRINGID_PKMNHURTBYSEAOFFIRE
+	waitmessage B_WAIT_TIME_LONG
+	tryfaintmon BS_ATTACKER
+	end2
+
+BattleScript_SelectingNotAllowedBelch::
+	printselectionstring STRINGID_BELCHCANTSELECT
+	endselectionscript
+
+@ In-battle form changes that redraw the battler (Zen Mode, ...)
+BattleScript_BattlerFormChangeEnd3::
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	printstring STRINGID_PKMNTRANSFORMED
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
+BattleScript_ZenModeTriggered::
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	printstring STRINGID_ZENMODETRIGGERED
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
+BattleScript_ZenModeEnded::
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	printstring STRINGID_ZENMODEENDED
+	waitmessage B_WAIT_TIME_LONG
+	end3

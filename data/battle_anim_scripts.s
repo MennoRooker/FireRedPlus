@@ -600,48 +600,46 @@ gBattleAnims_Moves::
 	.4byte Move_DRAINING_KISS @ MOVE_DRAINING_KISS (577)
 	.4byte Move_CRAFTY_SHIELD @ MOVE_CRAFTY_SHIELD (578)
 	.4byte Move_FLOWER_SHIELD @ MOVE_FLOWER_SHIELD (579)
-	.4byte Move_GRASSY_TERRAIN @ MOVE_GRASSY_TERRAIN (580)
-	.4byte Move_MISTY_TERRAIN @ MOVE_MISTY_TERRAIN (581)
-	.4byte Move_ELECTRIFY @ MOVE_ELECTRIFY (582)
-	.4byte Move_PLAY_ROUGH @ MOVE_PLAY_ROUGH (583)
-	.4byte Move_FAIRY_WIND @ MOVE_FAIRY_WIND (584)
-	.4byte Move_MOONBLAST @ MOVE_MOONBLAST (585)
-	.4byte Move_BOOMBURST @ MOVE_BOOMBURST (586)
-	.4byte Move_FAIRY_LOCK @ MOVE_FAIRY_LOCK (587)
-	.4byte Move_KINGS_SHIELD @ MOVE_KINGS_SHIELD (588)
-	.4byte Move_PLAY_NICE @ MOVE_PLAY_NICE (589)
-	.4byte Move_CONFIDE @ MOVE_CONFIDE (590)
-	.4byte Move_DIAMOND_STORM @ MOVE_DIAMOND_STORM (591)
-	.4byte Move_STEAM_ERUPTION @ MOVE_STEAM_ERUPTION (592)
-	.4byte Move_HYPERSPACE_HOLE @ MOVE_HYPERSPACE_HOLE (593)
-	.4byte Move_WATER_SHURIKEN @ MOVE_WATER_SHURIKEN (594)
-	.4byte Move_MYSTICAL_FIRE @ MOVE_MYSTICAL_FIRE (595)
-	.4byte Move_SPIKY_SHIELD @ MOVE_SPIKY_SHIELD (596)
-	.4byte Move_AROMATIC_MIST @ MOVE_AROMATIC_MIST (597)
-	.4byte Move_EERIE_IMPULSE @ MOVE_EERIE_IMPULSE (598)
-	.4byte Move_VENOM_DRENCH @ MOVE_VENOM_DRENCH (599)
-	.4byte Move_POWDER @ MOVE_POWDER (600)
-	.4byte Move_GEOMANCY @ MOVE_GEOMANCY (601)
-	.4byte Move_MAGNETIC_FLUX @ MOVE_MAGNETIC_FLUX (602)
-	.4byte Move_HAPPY_HOUR @ MOVE_HAPPY_HOUR (603)
-	.4byte Move_ELECTRIC_TERRAIN @ MOVE_ELECTRIC_TERRAIN (604)
-	.4byte Move_DAZZLING_GLEAM @ MOVE_DAZZLING_GLEAM (605)
-	.4byte Move_CELEBRATE @ MOVE_CELEBRATE (606)
-	.4byte Move_HOLD_HANDS @ MOVE_HOLD_HANDS (607)
-	.4byte Move_BABY_DOLL_EYES @ MOVE_BABY_DOLL_EYES (608)
-	.4byte Move_NUZZLE @ MOVE_NUZZLE (609)
-	.4byte Move_HOLD_BACK @ MOVE_HOLD_BACK (610)
-	.4byte Move_INFESTATION @ MOVE_INFESTATION (611)
-	.4byte Move_POWER_UP_PUNCH @ MOVE_POWER_UP_PUNCH (612)
-	.4byte Move_OBLIVION_WING @ MOVE_OBLIVION_WING (613)
-	.4byte Move_THOUSAND_ARROWS @ MOVE_THOUSAND_ARROWS (614)
-	.4byte Move_THOUSAND_WAVES @ MOVE_THOUSAND_WAVES (615)
-	.4byte Move_LANDS_WRATH @ MOVE_LANDS_WRATH (616)
-	.4byte Move_LIGHT_OF_RUIN @ MOVE_LIGHT_OF_RUIN (617)
-	.4byte Move_ORIGIN_PULSE @ MOVE_ORIGIN_PULSE (618)
-	.4byte Move_PRECIPICE_BLADES @ MOVE_PRECIPICE_BLADES (619)
-	.4byte Move_DRAGON_ASCENT @ MOVE_DRAGON_ASCENT (620)
-	.4byte Move_HYPERSPACE_FURY @ MOVE_HYPERSPACE_FURY (621)
+	.4byte Move_ELECTRIFY @ MOVE_ELECTRIFY (580)
+	.4byte Move_PLAY_ROUGH @ MOVE_PLAY_ROUGH (581)
+	.4byte Move_FAIRY_WIND @ MOVE_FAIRY_WIND (582)
+	.4byte Move_MOONBLAST @ MOVE_MOONBLAST (583)
+	.4byte Move_BOOMBURST @ MOVE_BOOMBURST (584)
+	.4byte Move_FAIRY_LOCK @ MOVE_FAIRY_LOCK (585)
+	.4byte Move_KINGS_SHIELD @ MOVE_KINGS_SHIELD (586)
+	.4byte Move_PLAY_NICE @ MOVE_PLAY_NICE (587)
+	.4byte Move_CONFIDE @ MOVE_CONFIDE (588)
+	.4byte Move_DIAMOND_STORM @ MOVE_DIAMOND_STORM (589)
+	.4byte Move_STEAM_ERUPTION @ MOVE_STEAM_ERUPTION (590)
+	.4byte Move_HYPERSPACE_HOLE @ MOVE_HYPERSPACE_HOLE (591)
+	.4byte Move_WATER_SHURIKEN @ MOVE_WATER_SHURIKEN (592)
+	.4byte Move_MYSTICAL_FIRE @ MOVE_MYSTICAL_FIRE (593)
+	.4byte Move_SPIKY_SHIELD @ MOVE_SPIKY_SHIELD (594)
+	.4byte Move_AROMATIC_MIST @ MOVE_AROMATIC_MIST (595)
+	.4byte Move_EERIE_IMPULSE @ MOVE_EERIE_IMPULSE (596)
+	.4byte Move_VENOM_DRENCH @ MOVE_VENOM_DRENCH (597)
+	.4byte Move_POWDER @ MOVE_POWDER (598)
+	.4byte Move_GEOMANCY @ MOVE_GEOMANCY (599)
+	.4byte Move_MAGNETIC_FLUX @ MOVE_MAGNETIC_FLUX (600)
+	.4byte Move_HAPPY_HOUR @ MOVE_HAPPY_HOUR (601)
+	.4byte Move_DAZZLING_GLEAM @ MOVE_DAZZLING_GLEAM (602)
+	.4byte Move_CELEBRATE @ MOVE_CELEBRATE (603)
+	.4byte Move_HOLD_HANDS @ MOVE_HOLD_HANDS (604)
+	.4byte Move_BABY_DOLL_EYES @ MOVE_BABY_DOLL_EYES (605)
+	.4byte Move_NUZZLE @ MOVE_NUZZLE (606)
+	.4byte Move_HOLD_BACK @ MOVE_HOLD_BACK (607)
+	.4byte Move_INFESTATION @ MOVE_INFESTATION (608)
+	.4byte Move_POWER_UP_PUNCH @ MOVE_POWER_UP_PUNCH (609)
+	.4byte Move_OBLIVION_WING @ MOVE_OBLIVION_WING (610)
+	.4byte Move_THOUSAND_ARROWS @ MOVE_THOUSAND_ARROWS (611)
+	.4byte Move_THOUSAND_WAVES @ MOVE_THOUSAND_WAVES (612)
+	.4byte Move_LANDS_WRATH @ MOVE_LANDS_WRATH (613)
+	.4byte Move_LIGHT_OF_RUIN @ MOVE_LIGHT_OF_RUIN (614)
+	.4byte Move_ORIGIN_PULSE @ MOVE_ORIGIN_PULSE (615)
+	.4byte Move_PRECIPICE_BLADES @ MOVE_PRECIPICE_BLADES (616)
+	.4byte Move_DRAGON_ASCENT @ MOVE_DRAGON_ASCENT (617)
+	.4byte Move_HYPERSPACE_FURY @ MOVE_HYPERSPACE_FURY (618)
+	.4byte Move_WAVE_CRASH @ MOVE_WAVE_CRASH (619)
 
 Move_ORIGIN_PULSE:
 	goto Move_HYDRO_PUMP
@@ -654,6 +652,51 @@ Move_DRAGON_ASCENT:
 
 Move_HYPERSPACE_FURY:
 	goto Move_HYPERSPACE_HOLE
+
+Move_WAVE_CRASH:
+	loadspritegfx ANIM_TAG_WATER_IMPACT
+	loadspritegfx ANIM_TAG_SMALL_BUBBLES
+	monbg ANIM_DEF_PARTNER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 11, RGB(10, 19, 28)
+	createvisualtask AnimTask_WindUpLunge, 5, ANIM_ATTACKER, -20, 8, 48, 8, 56, 6
+	call WaveCrashBubblesOnAttacker
+	waitforvisualfinish
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 5, 5, 1
+	call RisingWaterHitEffect
+	waitforvisualfinish
+	delay 5
+	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, 5
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 1, 11, 0, RGB(10, 19, 28)
+	clearmonbg ANIM_DEF_PARTNER
+	waitforvisualfinish
+	end
+
+WaveCrashBubblesOnAttacker:
+	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_ATTACKER
+	createsprite gSmallBubblePairSpriteTemplate, ANIM_ATTACKER, 2, 10, 10, 25, ANIM_ATTACKER
+	delay 4
+	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_ATTACKER
+	createsprite gSmallBubblePairSpriteTemplate, ANIM_ATTACKER, 2, -15, 0, 25, ANIM_ATTACKER
+	delay 4
+	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_ATTACKER
+	createsprite gSmallBubblePairSpriteTemplate, ANIM_ATTACKER, 2, 20, 10, 25, ANIM_ATTACKER
+	delay 4
+	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_ATTACKER
+	createsprite gSmallBubblePairSpriteTemplate, ANIM_ATTACKER, 2, 0, -10, 25, ANIM_ATTACKER
+	delay 4
+	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_ATTACKER
+	createsprite gSmallBubblePairSpriteTemplate, ANIM_ATTACKER, 2, -10, 15, 25, ANIM_ATTACKER
+	delay 4
+	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_ATTACKER
+	createsprite gSmallBubblePairSpriteTemplate, ANIM_ATTACKER, 2, 25, 20, 25, ANIM_ATTACKER
+	delay 4
+	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_ATTACKER
+	createsprite gSmallBubblePairSpriteTemplate, ANIM_ATTACKER, 2, -20, 20, 25, ANIM_ATTACKER
+	delay 4
+	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_ATTACKER
+	createsprite gSmallBubblePairSpriteTemplate, ANIM_ATTACKER, 2, 12, 0, 25, ANIM_ATTACKER
+	waitforvisualfinish
+	return
 
 Move_ROOST:
 	loadspritegfx ANIM_TAG_WHITE_FEATHER
@@ -712,6 +755,8 @@ Move_MIRACLE_EYE:
 	end
 
 Move_WAKE_UP_SLAP:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
+	loadspritegfx ANIM_TAG_SMELLINGSALT_EFFECT
 	loadspritegfx ANIM_TAG_CUT
 	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
@@ -798,6 +843,7 @@ Move_HEALING_WISH:
 	end
 
 Move_BRINE:
+	loadspritegfx ANIM_TAG_SMALL_BUBBLES
 	loadspritegfx ANIM_TAG_WATER_IMPACT
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
@@ -898,21 +944,23 @@ Move_TAILWIND:
 	end
 
 Move_ACUPRESSURE:
+	loadspritegfx ANIM_TAG_SPARKLE_2
 	playsewithpan SE_M_METRONOME, SOUND_PAN_ATTACKER
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, 0, -20, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, 0, -20, 10, 0, 32, 60, 1
 	delay 6
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, 16, -8, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, 16, -8, 10, 0, 32, 60, 1
 	delay 6
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, -16, -16, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, -16, -16, 10, 0, 32, 60, 1
 	delay 6
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, 8, 0, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, 8, 0, 10, 0, 32, 60, 1
 	delay 6
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, -8, -24, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 40, -8, -24, 10, 0, 32, 60, 1
 	waitforvisualfinish
 	end
 
 Move_METAL_BURST:
+	loadspritegfx ANIM_TAG_RED_ORB
 	loopsewithpan SE_M_TRI_ATTACK, SOUND_PAN_ATTACKER, 18, 3
 	createvisualtask AnimTask_SetGrayscaleOrOriginalPal, 5, ANIM_ATTACKER, 0
 	createvisualtask AnimTask_DefenseCurlDeformMon, 5
@@ -940,6 +988,7 @@ Move_METAL_BURST:
 	end
 
 Move_U_TURN:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 8, 8
@@ -955,6 +1004,7 @@ Move_U_TURN:
 	end
 
 Move_CLOSE_COMBAT:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_DEF_PARTNER
@@ -989,6 +1039,7 @@ Move_CLOSE_COMBAT:
 	end
 
 Move_PAYBACK:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
 	fadetobg BG_DARK
 	waitbgfadein
@@ -1019,6 +1070,7 @@ Move_PAYBACK:
 	end
 
 Move_ASSURANCE:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
 	fadetobg BG_DARK
 	waitbgfadein
@@ -1034,6 +1086,7 @@ Move_ASSURANCE:
 	end
 
 Move_EMBARGO:
+	loadspritegfx ANIM_TAG_ORBS
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_TARGET, 18, 10
@@ -1056,6 +1109,8 @@ Move_EMBARGO:
 	end
 
 Move_FLING:
+	loadspritegfx ANIM_TAG_BLACK_BALL
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
@@ -1071,6 +1126,8 @@ Move_FLING:
 	end
 
 Move_PSYCHO_SHIFT:
+	loadspritegfx ANIM_TAG_HOLLOW_ORB
+	loadspritegfx ANIM_TAG_THIN_RING
 	monbg ANIM_ATTACKER
 	setalpha 12, 8
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER
@@ -1091,6 +1148,7 @@ Move_PSYCHO_SHIFT:
 	end
 
 Move_TRUMP_CARD:
+	loadspritegfx ANIM_TAG_CUT
 	loadspritegfx ANIM_TAG_SLASH_2
 	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
@@ -1113,22 +1171,23 @@ Move_TRUMP_CARD:
 	end
 
 Move_HEAL_BLOCK:
+	loadspritegfx ANIM_TAG_SPARKLE_2
 	monbg ANIM_TARGET
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_DEF_SIDE, 4, 2, 12, 0, RGB_BLACK
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, -5, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, -5, 10, 0, 32, 60, 1
 	playsewithpan SE_M_ABSORB_2, SOUND_PAN_TARGET
 	delay 7
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -15, 10, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -15, 10, 10, 0, 32, 60, 1
 	delay 7
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, -5, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, -5, 10, 0, 32, 60, 1
 	playsewithpan SE_M_ABSORB_2, SOUND_PAN_TARGET
 	delay 7
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -15, 10, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -15, 10, 10, 0, 32, 60, 1
 	delay 7
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -15, -15, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -15, -15, 10, 0, 32, 60, 1
 	delay 7
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 10, -5, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 10, -5, 10, 0, 32, 60, 1
 	delay 7
 	waitforvisualfinish
 	delay 11
@@ -1167,6 +1226,7 @@ Move_POWER_TRICK:
 	end
 
 Move_GASTRO_ACID:
+	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	monbg ANIM_DEF_PARTNER
 	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 20, 0, 40, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_ATTACKER
@@ -1197,32 +1257,35 @@ Move_GASTRO_ACID:
 	end
 
 Move_LUCKY_CHANT:
+	loadspritegfx ANIM_TAG_SPARKLE_2
 	loadspritegfx ANIM_TAG_GOLD_STARS
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -18, 8, 0
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, -18, 8, 0
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, -18, 8, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -18, 8, 0, 32, 60, 1
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, -18, 8, 0, 32, 60, 1
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, -18, 8, 0, 32, 60, 1
 	delay 15
 	playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -18, 8, 0
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 32, -18, 8, 0
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -32, -18, 8, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -18, 8, 0, 32, 60, 1
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 32, -18, 8, 0, 32, 60, 1
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -32, -18, 8, 0, 32, 60, 1
 	delay 15
 	playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -18, 8, 0
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 24, -18, 8, 0
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -18, -18, 8, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -18, 8, 0, 32, 60, 1
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 24, -18, 8, 0, 32, 60, 1
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -18, -18, 8, 0, 32, 60, 1
 	delay 30
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, -18, 0, 0
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, -18, 0, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, -18, 0, 0, 32, 60, 1
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, -18, 0, 0, 32, 60, 1
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
 	end
 
 Move_ME_FIRST:
+	loadspritegfx ANIM_TAG_THOUGHT_BUBBLE
+	loadspritegfx ANIM_TAG_THIN_RING
 	monbg ANIM_DEF_PARTNER
 	splitbgprio_all
 	setalpha 11, 5
@@ -1245,6 +1308,8 @@ Move_ME_FIRST:
 	end
 
 Move_COPYCAT:
+	loadspritegfx ANIM_TAG_GRAY_ORB
+	loadspritegfx ANIM_TAG_THIN_RING
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_WHITE, 12, 1, 1
 	createvisualtask AnimTask_StockpileDeformMon, 5
@@ -1263,6 +1328,7 @@ Move_COPYCAT:
 	end
 
 Move_POWER_SWAP:
+	loadspritegfx ANIM_TAG_RED_ORB
 	playsewithpan SE_M_DOUBLE_TEAM, SOUND_PAN_ATTACKER
 	createsprite gHiddenPowerOrbScatterSpriteTemplate, ANIM_TARGET, 3, 0
 	delay 4
@@ -1321,17 +1387,19 @@ Move_PUNISHMENT:
 	end
 
 Move_LAST_RESORT:
+	loadspritegfx ANIM_TAG_SPARKLE_2
+	loadspritegfx ANIM_TAG_IMPACT
 	createvisualtask AnimTask_FlashAnimTagWithColor, 5, ANIM_TAG_IMPACT, 0, 12, 12, RGB_YELLOW
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, 20, 0, 32, 60, 1
 	delay 4
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 20, -20, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 20, -20, 20, 0, 32, 60, 1
 	delay 4
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -20, -20, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -20, -20, 20, 0, 32, 60, 1
 	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, 8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, 8, 20, 0, 32, 60, 1
 	delay 4
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 20, 0, 32, 60, 1
 	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 5, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
 	waitforvisualfinish
@@ -1357,6 +1425,7 @@ Move_WORRY_SEED:
 	end
 
 Move_SUCKER_PUNCH:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
 	fadetobg BG_DARK
 	waitbgfadein
@@ -1375,6 +1444,7 @@ Move_SUCKER_PUNCH:
 	end
 
 Move_TOXIC_SPIKES:
+	loadspritegfx ANIM_TAG_SPIKES
 	loadspritegfx ANIM_TAG_POISON_POWDER
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_ATTACKER, 20, 2
 	createsprite gSpikesSpriteTemplate, ANIM_TARGET, 2, 0, 0, 40, 12, 32, FALSE
@@ -1389,20 +1459,21 @@ Move_TOXIC_SPIKES:
 	end
 
 Move_HEART_SWAP:
+	loadspritegfx ANIM_TAG_THIN_RING
 	fadetobg BG_PSYCHIC
 	waitbgfadein
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_DETECT, 0
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	playsewithpan SE_M_DETECT, 0
 	delay 10
 	createvisualtask AnimTask_SwayMon, 2, ANIM_ATTACKER, 0, 6, 2048, 2, ANIM_ATTACKER
 	createvisualtask AnimTask_SwayMon, 2, ANIM_TARGET, 0, 6, 2048, 2, ANIM_TARGET
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_DETECT, 0
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	playsewithpan SE_M_DETECT, 0
 	waitforvisualfinish
 	restorebg
@@ -1410,6 +1481,7 @@ Move_HEART_SWAP:
 	end
 
 Move_AQUA_RING:
+	loadspritegfx ANIM_TAG_SMALL_BUBBLES
 	loadspritegfx ANIM_TAG_GUARD_RING
 	playsewithpan SE_M_BUBBLE, SOUND_PAN_ATTACKER
 	createsprite gGuardRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 30, 1
@@ -1445,21 +1517,23 @@ Move_MAGNET_RISE:
 	end
 
 Move_FLARE_BLITZ:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_FLAMETHROWER, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_RED, 12, 1, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 0, 20, 1, 1
 	delay 4
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 0, 20, 1, 1
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_TARGET
 	waitforvisualfinish
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 2
@@ -1471,12 +1545,13 @@ Move_FLARE_BLITZ:
 	end
 
 Move_FORCE_PALM:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	loadspritegfx ANIM_TAG_SPARK_2
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0, 0
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	delay 6
@@ -1489,6 +1564,8 @@ Move_FORCE_PALM:
 	end
 
 Move_AURA_SPHERE:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
 	fadetobg BG_COSMIC
 	waitbgfadein
 	monbg ANIM_ATTACKER
@@ -1511,6 +1588,7 @@ Move_AURA_SPHERE:
 	end
 
 Move_ROCK_POLISH:
+	loadspritegfx ANIM_TAG_SPEED_DUST
 	createsprite gSpeedDustSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	delay 5
@@ -1525,14 +1603,16 @@ Move_ROCK_POLISH:
 	end
 
 Move_POISON_JAB:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
+	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gArmThrustHandSpriteTemplate, ANIM_TARGET, 3, 0, 0, 0
+	createsprite gArmThrustHandSpriteTemplate, ANIM_TARGET, 3, 0, 0, 0, 3
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_TARGET
 	delay 4
-	createsprite gArmThrustHandSpriteTemplate, ANIM_TARGET, 3, 0, 0, 0
+	createsprite gArmThrustHandSpriteTemplate, ANIM_TARGET, 3, 0, 0, 0, 3
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_TARGET
 	delay 8
@@ -1548,13 +1628,13 @@ Move_DARK_PULSE:
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -1567,16 +1647,17 @@ Move_DARK_PULSE:
 @ ==================== Gen 4 Move Animations: Batch 3 (401-421) ====================
 
 Move_AQUA_TAIL:
+	loadspritegfx ANIM_TAG_WATER_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_SURF, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
-	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET
+	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 0
 	delay 4
-	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, -16, 8, ANIM_TARGET
+	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, -16, 8, ANIM_TARGET, 0
 	delay 4
-	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, 16, -8, ANIM_TARGET
+	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, 16, -8, ANIM_TARGET, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_WATERFALL, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -1605,6 +1686,7 @@ Move_SEED_BOMB:
 	end
 
 Move_AIR_SLASH:
+	loadspritegfx ANIM_TAG_CUT
 	loadspritegfx ANIM_TAG_AIR_WAVE
 	monbg ANIM_TARGET
 	setalpha 12, 8
@@ -1623,11 +1705,11 @@ Move_X_SCISSOR:
 	loadspritegfx ANIM_TAG_CROSS_IMPACT
 	monbg ANIM_TARGET
 	setalpha 12, 8
-	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 36
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_CUT, SOUND_PAN_TARGET
 	delay 8
-	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 36
 	playsewithpan SE_M_CUT, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -1635,16 +1717,17 @@ Move_X_SCISSOR:
 	end
 
 Move_BUG_BUZZ:
+	loadspritegfx ANIM_TAG_THIN_RING
 	call SetBugBg
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 8
 	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 8
 	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 8
 	createvisualtask AnimTask_UproarDistortion, 2, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_UPROAR, SOUND_PAN_TARGET
@@ -1655,6 +1738,7 @@ Move_BUG_BUZZ:
 	end
 
 Move_DRAGON_PULSE:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
 	fadetobg BG_COSMIC
 	waitbgfadein
 	monbg ANIM_ATTACKER
@@ -1677,6 +1761,8 @@ Move_DRAGON_PULSE:
 	end
 
 Move_DRAGON_RUSH:
+	loadspritegfx ANIM_TAG_THIN_RING
+	loadspritegfx ANIM_TAG_IMPACT
 	fadetobg BG_COSMIC
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
@@ -1684,9 +1770,9 @@ Move_DRAGON_RUSH:
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(0, 8, 31), 12, 1, 1
 	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	waitforvisualfinish
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 4, 8, 1
@@ -1699,39 +1785,47 @@ Move_DRAGON_RUSH:
 	end
 
 Move_POWER_GEM:
-	loadspritegfx ANIM_TAG_YELLOW_STAR
-	fadetobg BG_COSMIC
-	waitbgfadein
-	monbg ANIM_DEF_PARTNER
-	setalpha 12, 8
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 0, 0
-	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
-	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 32, 0
-	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 64, 0
-	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 96, 0
-	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
-	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 128, 0
-	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 160, 0
-	playsewithpan SE_M_SWIFT, SOUND_PAN_TARGET
-	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
+	loadspritegfx ANIM_TAG_POWER_GEM
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 7, RGB_BLACK
 	waitforvisualfinish
-	clearmonbg ANIM_DEF_PARTNER
-	blendoff
-	restorebg
-	waitbgfadein
+	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -7, -7, 11, ANIM_ATTACKER, 0
+	waitforvisualfinish
+	delay 30
+	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_WHITE, 12, 5, 1
+	delay 4
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -7, -7, 11, ANIM_ATTACKER, 0
+	playsewithpan SE_M_REVERSAL, SOUND_PAN_ATTACKER
+	createsprite gPowerGemOrbSpriteTemplate, ANIM_ATTACKER, 2, 26, 0
+	createsprite gPowerGemOrbSpriteTemplate, ANIM_ATTACKER, 2, 26, 42
+	createsprite gPowerGemOrbSpriteTemplate, ANIM_ATTACKER, 2, 26, 84
+	createsprite gPowerGemOrbSpriteTemplate, ANIM_ATTACKER, 2, 26, 126
+	createsprite gPowerGemOrbSpriteTemplate, ANIM_ATTACKER, 2, 26, 168
+	createsprite gPowerGemOrbSpriteTemplate, ANIM_ATTACKER, 2, 26, 210
+	delay 52
+	setarg 7, 0xFFFF
+	playsewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -7, -7, 11, ANIM_ATTACKER, 0
+	createsprite gPowerGemOrbScatterSpriteTemplate, ANIM_TARGET, 2, 0
+	createsprite gPowerGemOrbScatterSpriteTemplate, ANIM_TARGET, 2, 32
+	createsprite gPowerGemOrbScatterSpriteTemplate, ANIM_TARGET, 2, 64
+	createsprite gPowerGemOrbScatterSpriteTemplate, ANIM_TARGET, 2, 96
+	createsprite gPowerGemOrbScatterSpriteTemplate, ANIM_TARGET, 2, 128
+	createsprite gPowerGemOrbScatterSpriteTemplate, ANIM_TARGET, 2, 160
+	createsprite gPowerGemOrbScatterSpriteTemplate, ANIM_TARGET, 2, 192
+	createsprite gPowerGemOrbScatterSpriteTemplate, ANIM_TARGET, 2, 224
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 7, 0, RGB_BLACK
+	waitforvisualfinish
 	end
 
 Move_DRAIN_PUNCH:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
+	loadspritegfx ANIM_TAG_ORBS
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0, 0
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	delay 10
@@ -1747,16 +1841,17 @@ Move_DRAIN_PUNCH:
 	end
 
 Move_VACUUM_WAVE:
+	loadspritegfx ANIM_TAG_AIR_WAVE_2
 	loadspritegfx ANIM_TAG_AIR_WAVE
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	playsewithpan SE_M_GUST, SOUND_PAN_ATTACKER
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	delay 4
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	playsewithpan SE_M_GUST, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_GUST, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -1765,6 +1860,8 @@ Move_VACUUM_WAVE:
 	end
 
 Move_FOCUS_BLAST:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
 	fadetobg BG_COSMIC
 	waitbgfadein
 	monbg ANIM_ATTACKER
@@ -1787,6 +1884,8 @@ Move_FOCUS_BLAST:
 	end
 
 Move_ENERGY_BALL:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
 	createvisualtask AnimTask_FlashAnimTagWithColor, 5, ANIM_TAG_ORB, 0, 12, 12, RGB(0, 24, 0)
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
@@ -1805,6 +1904,8 @@ Move_ENERGY_BALL:
 	end
 
 Move_BRAVE_BIRD:
+	loadspritegfx ANIM_TAG_AIR_WAVE_2
+	loadspritegfx ANIM_TAG_IMPACT
 	call SetSkyBg
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
@@ -1812,9 +1913,9 @@ Move_BRAVE_BIRD:
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(31, 31, 20), 12, 1, 1
 	playsewithpan SE_M_FLY, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_ATTACKER, 40, 10, 2304, 96, 1
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_ATTACKER, 40, 10, 2304, 96, 1, 15, 0, 0
 	delay 10
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_ATTACKER, 40, 90, 2048, 96, 1
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_ATTACKER, 40, 90, 2048, 96, 1, 15, 0, 0
 	waitforvisualfinish
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 4, 8, 1
@@ -1826,6 +1927,7 @@ Move_BRAVE_BIRD:
 	end
 
 Move_EARTH_POWER:
+	loadspritegfx ANIM_TAG_MUD_SAND
 	loadspritegfx ANIM_TAG_ROCKS
 	createvisualtask AnimTask_HorizontalShake, 5, ANIM_TARGET, 2, 16
 	playsewithpan SE_M_EARTHQUAKE, SOUND_PAN_ATTACKER
@@ -1845,6 +1947,7 @@ Move_EARTH_POWER:
 	end
 
 Move_SWITCHEROO:
+	loadspritegfx ANIM_TAG_ITEM_BAG
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
 	createsprite gTrickBagSpriteTemplate, ANIM_ATTACKER, 2, 20, 0, 0, 0, 25, -16
 	delay 15
@@ -1863,7 +1966,7 @@ Move_GIGA_IMPACT:
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_WHITE, 12, 2, 1
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 12, 24, 3
 	waitforvisualfinish
-	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 36
 	playsewithpan SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 7, 10, 1
 	waitforvisualfinish
@@ -1872,6 +1975,7 @@ Move_GIGA_IMPACT:
 	end
 
 Move_NASTY_PLOT:
+	loadspritegfx ANIM_TAG_AMNESIA
 	fadetobg BG_DARK
 	waitbgfadein
 	createvisualtask AnimTask_FadeScreenToWhite, 5
@@ -1887,6 +1991,7 @@ Move_NASTY_PLOT:
 	end
 
 Move_BULLET_PUNCH:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_TARGET
@@ -1946,19 +2051,20 @@ Move_AVALANCHE:
 	end
 
 Move_ICE_SHARD:
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
 	loadspritegfx ANIM_TAG_ICE_CUBE
 	monbg ANIM_TARGET
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 25, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -2020,6 +2126,8 @@ Move_SHADOW_SNEAK:
 	end
 
 Move_MUD_BOMB:
+	loadspritegfx ANIM_TAG_BROWN_ORB
+	loadspritegfx ANIM_TAG_MUD_SAND
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_ATTACKER
 	createsprite gMudShotOrbSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 25, -25
 	delay 5
@@ -2030,19 +2138,20 @@ Move_MUD_BOMB:
 	createsprite gMudShotOrbSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 25, -25
 	delay 11
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 3, 0, 5, 1
-	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 0, 20, 0, 1
-	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, -20, 24, 0, 1
-	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 20, 16, 0, 1
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 0, 20, 0, 1, 10, 50, ANIM_TARGET
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, -20, 24, 0, 1, 10, 50, ANIM_TARGET
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 20, 16, 0, 1, 10, 50, ANIM_TARGET
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 5
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 3, 0, 5, 1
-	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, -8, 20, 0, 1
-	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 8, 16, 0, 1
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, -8, 20, 0, 1, 10, 50, ANIM_TARGET
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 8, 16, 0, 1, 10, 50, ANIM_TARGET
 	playsewithpan SE_M_ROCK_THROW, SOUND_PAN_TARGET
 	waitforvisualfinish
 	end
 
 Move_PSYCHO_CUT:
+	loadspritegfx ANIM_TAG_CUT
 	loadspritegfx ANIM_TAG_CROSS_IMPACT
 	loadspritegfx ANIM_TAG_SLASH_2
 	monbg ANIM_ATK_PARTNER
@@ -2055,7 +2164,7 @@ Move_PSYCHO_CUT:
 	playsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_TARGET
 	createsprite gCuttingSliceSpriteTemplate, ANIM_TARGET, 2, -16, -8, 0
 	delay 8
-	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 36
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 7, 0, 9, 1
 	playsewithpan SE_M_CUT, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -2068,6 +2177,7 @@ Move_PSYCHO_CUT:
 	end
 
 Move_ZEN_HEADBUTT:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_ATTACKER
 	setalpha 12, 8
 	createsprite gBowMonSpriteTemplate, ANIM_ATTACKER, 2, 0
@@ -2091,6 +2201,7 @@ Move_ZEN_HEADBUTT:
 	end
 
 Move_MIRROR_SHOT:
+	loadspritegfx ANIM_TAG_IMPACT
 	loopsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER, 28, 2
 	createvisualtask AnimTask_SetGrayscaleOrOriginalPal, 5, ANIM_ATTACKER, 0
 	createvisualtask AnimTask_GrowAndShrink, 2
@@ -2114,6 +2225,7 @@ Move_MIRROR_SHOT:
 	end
 
 Move_FLASH_CANNON:
+	loadspritegfx ANIM_TAG_ORBS
 	monbg ANIM_ATTACKER
 	setalpha 13, 8
 	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 60, 2, 12
@@ -2136,6 +2248,7 @@ Move_FLASH_CANNON:
 	end
 
 Move_ROCK_CLIMB:
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_MUD_SAND
 	loadspritegfx ANIM_TAG_ROCKS
 	monbg ANIM_DEF_PARTNER
@@ -2159,18 +2272,19 @@ Move_ROCK_CLIMB:
 	end
 
 Move_DEFOG:
+	loadspritegfx ANIM_TAG_AIR_WAVE_2
 	loadspritegfx ANIM_TAG_AIR_WAVE
 	monbg ANIM_ATTACKER
 	setalpha 12, 8
 	playsewithpan SE_M_GUST2, SOUND_PAN_ATTACKER
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	delay 6
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	delay 6
 	playsewithpan SE_M_GUST2, SOUND_PAN_ATTACKER
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	delay 6
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	waitforvisualfinish
 	clearmonbg ANIM_ATTACKER
 	blendoff
@@ -2254,19 +2368,20 @@ Move_DISCHARGE:
 	end
 
 Move_LAVA_PLUME:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
 	loopsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER, 9, 2
 	createvisualtask AnimTask_BlendMonInAndOut, 2, ANIM_TARGET, RGB_RED, 10, 0, 2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 32, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_DEF_PARTNER, 1, 0, 32, 1
 	waitforvisualfinish
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 32, 0, 0, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 64, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 96, 0, 0, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 128, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 160, 0, 0, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 192, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 224, 0, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 32, 0, 0, 1, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 64, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 96, 0, 0, 1, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 128, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 160, 0, 0, 1, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 192, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 224, 0, 0, 1, 20, 1, 1
 	playsewithpan SE_M_SACRED_FIRE, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	end
@@ -2277,31 +2392,33 @@ Move_LEAF_STORM:
 	splitbgprio_foes ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -16, 0, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -16, 0, 20, 0, 30
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 16, -8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 16, -8, 20, 0, 30
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, 8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, 8, 20, 0, 30
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 8, -16, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 8, -16, 20, 0, 30
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 0, 30
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -16, -8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -16, -8, 20, 0, 30
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 5, 0, 50, 1
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 16, 8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 16, 8, 20, 0, 30
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, -16, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, -16, 20, 0, 30
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
 	end
 
 Move_POWER_WHIP:
+	loadspritegfx ANIM_TAG_WHIP_HIT
+	loadspritegfx ANIM_TAG_IMPACT
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
 	createsprite gVineWhipSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
 	delay 6
@@ -2331,11 +2448,12 @@ Move_ROCK_WRECKER:
 	end
 
 Move_CROSS_POISON:
+	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	loadspritegfx ANIM_TAG_CROSS_IMPACT
 	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
 	setalpha 12, 8
-	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 36
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 7, 0, 9, 1
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -2346,6 +2464,8 @@ Move_CROSS_POISON:
 	end
 
 Move_GUNK_SHOT:
+	loadspritegfx ANIM_TAG_TOXIC_BUBBLE
+	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
@@ -2363,11 +2483,11 @@ Move_GUNK_SHOT:
 	createsprite gToxicBubbleSpriteTemplate, ANIM_ATTACKER, 3, 10, 10, 0, 16
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 3, 0, 27, 1
 	loopsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET, 3, 10
-	createsprite gAcidPoisonDropletSpriteTemplate, ANIM_TARGET, 4, 0, 15, 1, 1
+	createsprite gAcidPoisonDropletSpriteTemplate, ANIM_TARGET, 4, 0, 15, 1, 1, 55
 	delay 4
-	createsprite gAcidPoisonDropletSpriteTemplate, ANIM_TARGET, 4, 0, -15, 1, 1
+	createsprite gAcidPoisonDropletSpriteTemplate, ANIM_TARGET, 4, 0, -15, 1, 1, 55
 	delay 4
-	createsprite gAcidPoisonDropletSpriteTemplate, ANIM_TARGET, 4, 0, 15, 1, 1
+	createsprite gAcidPoisonDropletSpriteTemplate, ANIM_TARGET, 4, 0, 15, 1, 1, 55
 	delay 4
 	call PoisonBubblesEffect
 	waitforvisualfinish
@@ -2376,6 +2496,7 @@ Move_GUNK_SHOT:
 	end
 
 Move_IRON_HEAD:
+	loadspritegfx ANIM_TAG_IMPACT
 	loopsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER, 28, 2
 	createvisualtask AnimTask_SetGrayscaleOrOriginalPal, 5, ANIM_ATTACKER, 0
 	createvisualtask AnimTask_GrowAndShrink, 2
@@ -2397,6 +2518,8 @@ Move_IRON_HEAD:
 	end
 
 Move_MAGNET_BOMB:
+	loadspritegfx ANIM_TAG_RED_ORB
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_SPARK_2
 	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_ATTACKER
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 32, 24, 190, 12, ANIM_ATTACKER, 1, 0
@@ -2443,7 +2566,9 @@ Move_STONE_EDGE:
 	end
 
 Move_CAPTIVATE:
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, -8, 20, 0
+	loadspritegfx ANIM_TAG_SPARKLE_2
+	loadspritegfx ANIM_TAG_ANGEL
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, -8, 20, 0, 32, 60, 1
 	playsewithpan SE_M_ATTRACT, SOUND_PAN_TARGET
 	delay 5
 	createsprite gAngelSpriteTemplate, ANIM_TARGET, 2, 10, -16, 2, 0
@@ -2453,7 +2578,7 @@ Move_CAPTIVATE:
 	delay 5
 	createsprite gAngelSpriteTemplate, ANIM_TARGET, 2, 0, -24, 2, 0
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -8, -12, 10, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -8, -12, 10, 0, 32, 60, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 10, 1
 	waitforvisualfinish
 	end
@@ -2474,6 +2599,7 @@ Move_STEALTH_ROCK:
 	end
 
 Move_GRASS_KNOT:
+	loadspritegfx ANIM_TAG_WHIP_HIT
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	createsprite gVineWhipSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 0, 2, 8, 1
@@ -2486,16 +2612,17 @@ Move_GRASS_KNOT:
 	end
 
 Move_CHATTER:
+	loadspritegfx ANIM_TAG_GOLD_RING
 	createvisualtask AnimTask_UproarDistortion, 2, 0
-	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10
+	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 30, 0
 	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
 	delay 8
 	createvisualtask AnimTask_UproarDistortion, 2, 0
-	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10
+	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 30, 0
 	playsewithpan SE_M_SNORE, SOUND_PAN_ATTACKER
 	delay 8
 	createvisualtask AnimTask_UproarDistortion, 2, 0
-	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10
+	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 30, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_UPROAR, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -2507,19 +2634,19 @@ Move_JUDGMENT:
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 0, 22, 20, 1
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
 	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 32, 0
+	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 32, 0, 20, 0, 22, 20, 1
 	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 64, 0
+	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 64, 0, 20, 0, 22, 20, 1
 	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 96, 0
+	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 96, 0, 20, 0, 22, 20, 1
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
 	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 128, 0
+	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 128, 0, 20, 0, 22, 20, 1
 	delay 2
-	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 160, 0
+	createsprite gSwiftStarSpriteTemplate, ANIM_TARGET, 2, 160, 0, 20, 0, 22, 20, 1
 	playsewithpan SE_M_SWIFT, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	waitforvisualfinish
@@ -2530,17 +2657,19 @@ Move_JUDGMENT:
 	end
 
 Move_BUG_BITE:
-	createsprite gClampJawSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
+	loadspritegfx ANIM_TAG_CLAMP
+	createsprite gClampJawSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 819, 0, 10
 	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	delay 10
-	createsprite gClampJawSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
+	createsprite gClampJawSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 819, 0, 10
 	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	waitforvisualfinish
 	end
 
 Move_CHARGE_BEAM:
+	loadspritegfx ANIM_TAG_SHOCK_3
 	loadspritegfx ANIM_TAG_SPARK_2
 	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 40, 2, 10
 	playsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER
@@ -2554,6 +2683,7 @@ Move_CHARGE_BEAM:
 	end
 
 Move_WOOD_HAMMER:
+	loadspritegfx ANIM_TAG_IMPACT
 	createsprite gBowMonSpriteTemplate, ANIM_ATTACKER, 2, 0
 	playsewithpan SE_M_HEADBUTT, SOUND_PAN_ATTACKER
 	waitforvisualfinish
@@ -2570,13 +2700,15 @@ Move_WOOD_HAMMER:
 	end
 
 Move_AQUA_JET:
+	loadspritegfx ANIM_TAG_BUBBLE
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_WATERFALL, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(0, 20, 31), 12, 1, 1
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 8, 20, 3
-	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 25
+	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 25, 0, 256, 50
 	waitforvisualfinish
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
@@ -2587,6 +2719,7 @@ Move_AQUA_JET:
 	end
 
 Move_ATTACK_ORDER:
+	loadspritegfx ANIM_TAG_STRING
 	call SetBugBg
 	createsprite gStringWrapSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
 	playsewithpan SE_M_STRING_SHOT, SOUND_PAN_ATTACKER
@@ -2604,6 +2737,8 @@ Move_ATTACK_ORDER:
 	end
 
 Move_DEFEND_ORDER:
+	loadspritegfx ANIM_TAG_SPIDER_WEB
+	loadspritegfx ANIM_TAG_STRING
 	call SetBugBg
 	loadspritegfx ANIM_TAG_PROTECT
 	createsprite gSpiderWebSpriteTemplate, ANIM_ATTACKER, 2, 0, 0
@@ -2620,6 +2755,8 @@ Move_DEFEND_ORDER:
 	end
 
 Move_HEAL_ORDER:
+	loadspritegfx ANIM_TAG_BLUE_STAR
+	loadspritegfx ANIM_TAG_STRING
 	call SetBugBg
 	call HealingEffect
 	createsprite gStringWrapSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
@@ -2633,6 +2770,7 @@ Move_HEAL_ORDER:
 	end
 
 Move_HEAD_SMASH:
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_ROCKS
 	createsprite gBowMonSpriteTemplate, ANIM_ATTACKER, 2, 0
 	playsewithpan SE_M_HEADBUTT, SOUND_PAN_ATTACKER
@@ -2652,15 +2790,16 @@ Move_HEAD_SMASH:
 	end
 
 Move_DOUBLE_HIT:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0, 0
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	delay 12
-	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0, 0
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
@@ -2669,18 +2808,19 @@ Move_DOUBLE_HIT:
 	end
 
 Move_ROAR_OF_TIME:
+	loadspritegfx ANIM_TAG_THIN_RING
 	fadetobg BG_COSMIC
 	waitbgfadein
 	createvisualtask AnimTask_UproarDistortion, 2, 0
-	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 8
 	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
 	delay 8
 	createvisualtask AnimTask_UproarDistortion, 2, 0
-	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 8
 	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
 	delay 8
 	createvisualtask AnimTask_UproarDistortion, 2, 0
-	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 8
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -2689,6 +2829,7 @@ Move_ROAR_OF_TIME:
 	end
 
 Move_SPACIAL_REND:
+	loadspritegfx ANIM_TAG_CUT
 	loadspritegfx ANIM_TAG_CLAW_SLASH
 	loadspritegfx ANIM_TAG_SLASH_2
 	fadetobg BG_COSMIC
@@ -2714,21 +2855,23 @@ Move_SPACIAL_REND:
 	end
 
 Move_LUNAR_DANCE:
+	loadspritegfx ANIM_TAG_SPARKLE_2
+	loadspritegfx ANIM_TAG_GREEN_SPARKLE
 	loadspritegfx ANIM_TAG_GOLD_STARS
 	call SetSkyBg
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, 20, 0, 32, 60, 1
 	playsewithpan SE_M_MOONLIGHT, SOUND_PAN_ATTACKER
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 20, -20, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 20, -20, 20, 0, 32, 60, 1
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -20, -20, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -20, -20, 20, 0, 32, 60, 1
 	delay 5
 	createsprite gMoonlightSparkleSpriteTemplate, ANIM_ATTACKER, 2, 0, -16, 0
 	playsewithpan SE_M_MOONLIGHT, SOUND_PAN_ATTACKER
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, 8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, 8, 20, 0, 32, 60, 1
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 20, 0, 32, 60, 1
 	delay 5
 	createsprite gMoonlightSparkleSpriteTemplate, ANIM_ATTACKER, 2, 8, 0, 0
 	playsewithpan SE_M_MOONLIGHT, SOUND_PAN_ATTACKER
@@ -2737,6 +2880,7 @@ Move_LUNAR_DANCE:
 	end
 
 Move_CRUSH_GRIP:
+	loadspritegfx ANIM_TAG_CUT
 	createsprite gViceGripSpriteTemplate, ANIM_TARGET, 2, 0, 0
 	playsewithpan SE_M_VICEGRIP, SOUND_PAN_TARGET
 	createvisualtask AnimTask_StretchTargetUp, 3
@@ -2752,23 +2896,24 @@ Move_CRUSH_GRIP:
 	end
 
 Move_MAGMA_STORM:
-	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 0
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 0, 13, 50, ANIM_ATTACKER
 	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_TARGET
 	delay 4
-	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 16, -8, 0, 1
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 16, -8, 0, 1, 13, 50, ANIM_ATTACKER
 	delay 4
-	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, -16, 8, 0, 0
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, -16, 8, 0, 0, 13, 50, ANIM_ATTACKER
 	playsewithpan SE_M_FLAME_WHEEL2, SOUND_PAN_TARGET
 	delay 4
-	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, 16, 0, 1
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, 16, 0, 1, 13, 50, ANIM_ATTACKER
 	delay 4
-	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0, 0
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0, 0, 13, 50, ANIM_ATTACKER
 	playsewithpan SE_M_SACRED_FIRE, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 20, 1
 	delay 4
-	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 8, 8, 0, 1
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 8, 8, 0, 1, 13, 50, ANIM_ATTACKER
 	delay 4
-	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, -8, -8, 0, 0
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, -8, -8, 0, 0, 13, 50, ANIM_ATTACKER
 	waitforvisualfinish
 	end
 
@@ -2792,6 +2937,8 @@ Move_DARK_VOID:
 	end
 
 Move_SEED_FLARE:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_ATTACKER
 	setalpha 12, 8
 	createvisualtask AnimTask_CreateSmallSolarBeamOrbs, 2
@@ -2813,17 +2960,17 @@ Move_OMINOUS_WIND:
 	loadspritegfx ANIM_TAG_SPARKLE_6
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gSilverWindBigSparkSpriteTemplate, ANIM_TARGET, 40, 0, -8, 24, 24, 20
+	createsprite gSilverWindBigSparkSpriteTemplate, ANIM_TARGET, 40, 0, -8, 24, 24, 20, 3, 1
 	playsewithpan SE_M_GUST, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gSilverWindMediumSparkSpriteTemplate, ANIM_TARGET, 40, -8, 8, 24, 24, 20
+	createsprite gSilverWindMediumSparkSpriteTemplate, ANIM_TARGET, 40, -8, 8, 24, 24, 20, 3, 1
 	delay 4
-	createsprite gSilverWindSmallSparkSpriteTemplate, ANIM_TARGET, 40, 8, -16, 24, 24, 20
+	createsprite gSilverWindSmallSparkSpriteTemplate, ANIM_TARGET, 40, 8, -16, 24, 24, 20, 3, 1
 	playsewithpan SE_M_GUST, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gSilverWindBigSparkSpriteTemplate, ANIM_TARGET, 40, 0, 0, 24, 24, 20
+	createsprite gSilverWindBigSparkSpriteTemplate, ANIM_TARGET, 40, 0, 0, 24, 24, 20, 3, 1
 	delay 4
-	createsprite gSilverWindMediumSparkSpriteTemplate, ANIM_TARGET, 40, 16, -8, 24, 24, 20
+	createsprite gSilverWindMediumSparkSpriteTemplate, ANIM_TARGET, 40, 16, -8, 24, 24, 20, 3, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_GUST2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -2832,6 +2979,7 @@ Move_OMINOUS_WIND:
 	end
 
 Move_SHADOW_FORCE:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 7, RGB_BLACK
 	waitforvisualfinish
@@ -2859,6 +3007,7 @@ Move_BULLDOZE:
 	goto Move_EARTHQUAKE
 
 Move_HONE_CLAWS:
+	loadspritegfx ANIM_TAG_SWIPE
 	loadspritegfx ANIM_TAG_CLAW_SLASH
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 2, 2
 	delay 4
@@ -2880,6 +3029,7 @@ Move_HONE_CLAWS:
 	end
 
 Move_WIDE_GUARD:
+	loadspritegfx ANIM_TAG_CONVERSION
 	monbg ANIM_ATTACKER
 	setalpha 12, 8
 	createvisualtask AnimTask_RockMonBackAndForth, 5, ANIM_ATTACKER, 3, 0
@@ -2910,6 +3060,7 @@ Move_WIDE_GUARD:
 	end
 
 Move_GUARD_SPLIT:
+	loadspritegfx ANIM_TAG_GUARD_RING
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 12, RGB_BLACK
 	loopsewithpan SE_M_LOCK_ON, SOUND_PAN_ATTACKER, 24, 3
 	createsprite gGuardRingSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 20, 1
@@ -2929,6 +3080,7 @@ Move_GUARD_SPLIT:
 	end
 
 Move_POWER_SPLIT:
+	loadspritegfx ANIM_TAG_RED_ORB
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 12, RGB_BLACK
 	loopsewithpan SE_M_LOCK_ON, SOUND_PAN_ATTACKER, 24, 3
 	createsprite gHiddenPowerOrbScatterSpriteTemplate, ANIM_TARGET, 2, 0
@@ -2960,6 +3112,7 @@ Move_WONDER_ROOM:
 	end
 
 Move_PSYSHOCK:
+	loadspritegfx ANIM_TAG_ORBS
 	fadetobg BG_PSYCHIC
 	waitbgfadein
 	monbg ANIM_TARGET
@@ -2995,6 +3148,7 @@ Move_PSYSHOCK:
 	end
 
 Move_VENOSHOCK:
+	loadspritegfx ANIM_TAG_TOXIC_BUBBLE
 	createsprite gToxicBubbleSpriteTemplate, ANIM_TARGET, 2, -24, 16, 1, 1
 	playsewithpan SE_M_TOXIC, SOUND_PAN_TARGET
 	delay 5
@@ -3021,6 +3175,7 @@ Move_VENOSHOCK:
 	end
 
 Move_AUTOTOMIZE:
+	loadspritegfx ANIM_TAG_SPEED_DUST
 	monbg ANIM_ATK_PARTNER
 	setalpha 12, 8
 	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 24, 6, 4, 4
@@ -3040,31 +3195,33 @@ Move_AUTOTOMIZE:
 	end
 
 Move_RAGE_POWDER:
+	loadspritegfx ANIM_TAG_SPORE
 	loadspritegfx ANIM_TAG_POISON_POWDER
 	loopsewithpan SE_M_SWEET_SCENT, SOUND_PAN_ATTACKER, 20, 3
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, 0
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 85, 80, 0
 	delay 4
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, -16, -8
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, -16, -8, 85, 80, 0
 	delay 4
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 16, 8
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 16, 8, 85, 80, 0
 	delay 4
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 8, -16
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 8, -16, 85, 80, 0
 	delay 4
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, -8, 16
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, -8, 16, 85, 80, 0
 	waitforvisualfinish
 	end
 
 Move_TELEKINESIS:
+	loadspritegfx ANIM_TAG_THIN_RING
 	fadetobg BG_PSYCHIC
 	waitbgfadein
 	createvisualtask AnimTask_TranslateMonElliptical, 2, ANIM_TARGET, 4, 4, 4, 0
 	playsewithpan SE_M_MINIMIZE, SOUND_PAN_TARGET
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	playsewithpan SE_M_MINIMIZE, SOUND_PAN_TARGET
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	waitforvisualfinish
 	restorebg
 	waitbgfadein
@@ -3097,6 +3254,7 @@ Move_SMACK_DOWN:
 	end
 
 Move_STORM_THROW:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_DEF_PARTNER
@@ -3104,7 +3262,7 @@ Move_STORM_THROW:
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
 	waitforvisualfinish
-	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3113,21 +3271,23 @@ Move_STORM_THROW:
 	end
 
 Move_FLAME_BURST:
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0, 192, 176, 40
 	playsewithpan SE_M_EMBER, SOUND_PAN_TARGET
 	delay 4
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0
-	createsprite gFireSpreadSpriteTemplate, ANIM_DEF_PARTNER, 2, 0, 0
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0, 192, 176, 40
+	createsprite gFireSpreadSpriteTemplate, ANIM_DEF_PARTNER, 2, 0, 0, 192, 176, 40
 	playsewithpan SE_M_EMBER, SOUND_PAN_TARGET
 	delay 4
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0
-	createsprite gFireSpreadSpriteTemplate, ANIM_DEF_PARTNER, 2, 0, 0
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0, 192, 176, 40
+	createsprite gFireSpreadSpriteTemplate, ANIM_DEF_PARTNER, 2, 0, 0, 192, 176, 40
 	playsewithpan SE_M_EMBER, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 8, 1
 	waitforvisualfinish
 	end
 
 Move_SLUDGE_WAVE:
+	loadspritegfx ANIM_TAG_TOXIC_BUBBLE
 	loopsewithpan SE_M_TOXIC, SOUND_PAN_ATTACKER, 10, 3
 	createsprite gToxicBubbleSpriteTemplate, ANIM_TARGET, 2, -24, 16, 1, 1
 	delay 3
@@ -3147,6 +3307,7 @@ Move_SLUDGE_WAVE:
 	end
 
 Move_HEAVY_SLAM:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
@@ -3164,15 +3325,16 @@ Move_HEAVY_SLAM:
 	end
 
 Move_SYNCHRONOISE:
+	loadspritegfx ANIM_TAG_THIN_RING
 	fadetobg BG_PSYCHIC
 	waitbgfadein
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_DEF_PARTNER, 40, 0, 0, 0
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATK_PARTNER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_DEF_PARTNER, 40, 0, 0, 1, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATK_PARTNER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 8, 1
 	waitforvisualfinish
@@ -3181,6 +3343,7 @@ Move_SYNCHRONOISE:
 	end
 
 Move_ELECTRO_BALL:
+	loadspritegfx ANIM_TAG_SHOCK_3
 	loadspritegfx ANIM_TAG_SPARK_2
 	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 30, 2, 10
 	playsewithpan SE_M_THUNDERBOLT, SOUND_PAN_ATTACKER
@@ -3193,6 +3356,7 @@ Move_ELECTRO_BALL:
 	end
 
 Move_SOAK:
+	loadspritegfx ANIM_TAG_SMALL_BUBBLES
 	createsprite gWaterBubbleSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1
 	playsewithpan SE_M_BUBBLE, SOUND_PAN_TARGET
 	delay 5
@@ -3209,17 +3373,19 @@ Move_SOAK:
 	end
 
 Move_FLAME_CHARGE:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_RED, 10, 1, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1, 20, 1, 1
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 0, 20, 1, 1
 	waitforvisualfinish
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
@@ -3230,24 +3396,26 @@ Move_FLAME_CHARGE:
 	end
 
 Move_COIL:
+	loadspritegfx ANIM_TAG_THIN_RING
 	createvisualtask AnimTask_RockMonBackAndForth, 5, ANIM_ATTACKER, 2, 0
 	playsewithpan SE_M_BIND, SOUND_PAN_ATTACKER
 	delay 20
 	createvisualtask AnimTask_RockMonBackAndForth, 5, ANIM_ATTACKER, 2, 0
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	waitforvisualfinish
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	waitforvisualfinish
 	end
 
 Move_LOW_SWEEP:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 8, 10, 0
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 8, 10, 0, 0
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
@@ -3258,6 +3426,7 @@ Move_LOW_SWEEP:
 @ ==================== Gen 5 Move Animations: Batch B (491-510) ====================
 
 Move_ACID_SPRAY:
+	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 20, 0, 40, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_ATTACKER
 	delay 5
@@ -3272,6 +3441,7 @@ Move_ACID_SPRAY:
 	end
 
 Move_FOUL_PLAY:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
 	fadetobg BG_DARK
 	waitbgfadein
@@ -3290,13 +3460,14 @@ Move_FOUL_PLAY:
 	end
 
 Move_SIMPLE_BEAM:
+	loadspritegfx ANIM_TAG_THIN_RING
 	fadetobg BG_PSYCHIC
 	waitbgfadein
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	playsewithpan SE_M_DETECT, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 15, 1
 	waitforvisualfinish
@@ -3305,6 +3476,7 @@ Move_SIMPLE_BEAM:
 	end
 
 Move_ENTRAINMENT:
+	loadspritegfx ANIM_TAG_JAGGED_MUSIC_NOTE
 	createsprite gJaggedMusicNoteSpriteTemplate, ANIM_ATTACKER, 2, 0, -16, 24, 24, 20
 	playsewithpan SE_M_METRONOME, SOUND_PAN_ATTACKER
 	delay 8
@@ -3320,45 +3492,49 @@ Move_ENTRAINMENT:
 	end
 
 Move_AFTER_YOU:
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, -8, 20, 0
+	loadspritegfx ANIM_TAG_SPARKLE_2
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, -8, 20, 0, 32, 60, 1
 	playsewithpan SE_M_METRONOME, SOUND_PAN_ATTACKER
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -16, -16, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, -16, -16, 20, 0, 32, 60, 1
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 16, -16, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 16, -16, 20, 0, 32, 60, 1
 	playsewithpan SE_M_METRONOME, SOUND_PAN_TARGET
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 0, 32, 60, 1
 	waitforvisualfinish
 	end
 
 Move_ROUND:
-	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10
+	loadspritegfx ANIM_TAG_GOLD_RING
+	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 30, 0
 	playsewithpan SE_M_SING, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10
+	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 30, 0
 	playsewithpan SE_M_SING, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10
+	createsprite gSupersonicRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 30, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	playsewithpan SE_M_SING, SOUND_PAN_TARGET
 	waitforvisualfinish
 	end
 
 Move_ECHOED_VOICE:
-	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	loadspritegfx ANIM_TAG_THIN_RING
+	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 0, 1
 	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 0, 1
 	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 0, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	playsewithpan SE_M_UPROAR, SOUND_PAN_TARGET
 	waitforvisualfinish
 	end
 
 Move_CHIP_AWAY:
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_DEF_PARTNER
@@ -3378,6 +3554,8 @@ Move_CHIP_AWAY:
 	end
 
 Move_CLEAR_SMOG:
+	loadspritegfx ANIM_TAG_GRAY_SMOKE
+	loadspritegfx ANIM_TAG_MIST_CLOUD
 	createsprite gOctazookaSmokeSpriteTemplate, ANIM_TARGET, 2, 8, 8, 1, 0
 	playsewithpan SE_M_MIST, SOUND_PAN_ATTACKER
 	delay 3
@@ -3388,13 +3566,15 @@ Move_CLEAR_SMOG:
 	delay 3
 	createsprite gOctazookaSmokeSpriteTemplate, ANIM_TARGET, 2, -8, 8, 1, 0
 	delay 3
-	createsprite gMistCloudSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1
+	createsprite gMistCloudSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 240, 0, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 10, 1
 	playsewithpan SE_M_HAZE, SOUND_PAN_TARGET
 	waitforvisualfinish
 	end
 
 Move_STORED_POWER:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
 	fadetobg BG_PSYCHIC
 	waitbgfadein
 	monbg ANIM_ATTACKER
@@ -3417,9 +3597,10 @@ Move_STORED_POWER:
 	end
 
 Move_QUICK_GUARD:
+	loadspritegfx ANIM_TAG_GRAY_LIGHT_WALL
 	monbg ANIM_ATTACKER
 	setalpha 12, 8
-	createsprite gBarrierWallSpriteTemplate, ANIM_ATTACKER, 2, 0
+	createsprite gBarrierWallSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TAG_GRAY_LIGHT_WALL
 	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
 	delay 20
 	createvisualtask AnimTask_ConversionAlphaBlend, 5
@@ -3440,7 +3621,8 @@ Move_ALLY_SWITCH:
 	end
 
 Move_SCALD:
-	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15
+	loadspritegfx ANIM_TAG_BUBBLE
+	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15, 50
 	playsewithpan SE_M_SURF, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_TARGET, RGB_RED, 10, 1, 1
@@ -3450,6 +3632,7 @@ Move_SCALD:
 	end
 
 Move_SHELL_SMASH:
+	loadspritegfx ANIM_TAG_THIN_RING
 	loadspritegfx ANIM_TAG_ROCKS
 	createvisualtask AnimTask_DefenseCurlDeformMon, 5
 	createsprite gRockFragmentSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20, 24, 14, 2
@@ -3460,26 +3643,30 @@ Move_SHELL_SMASH:
 	createsprite gRockFragmentSpriteTemplate, ANIM_ATTACKER, 2, -5, 0, -20, -18, 14, 2
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	waitforvisualfinish
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	delay 8
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	waitforvisualfinish
 	end
 
 Move_HEAL_PULSE:
+	loadspritegfx ANIM_TAG_BLUE_STAR
+	loadspritegfx ANIM_TAG_THIN_RING
 	call HealingEffect
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_TARGET
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_TARGET
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
 	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_TARGET
 	waitforvisualfinish
 	end
 
 Move_HEX:
+	loadspritegfx ANIM_TAG_GHOSTLY_SPIRIT
+	loadspritegfx ANIM_TAG_NAIL
 	loadspritegfx ANIM_TAG_CLAW_SLASH
 	fadetobg BG_GHOST
 	waitbgfadein
@@ -3500,6 +3687,7 @@ Move_HEX:
 	end
 
 Move_SKY_DROP:
+	loadspritegfx ANIM_TAG_IMPACT
 	call SetSkyBg
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
@@ -3517,12 +3705,14 @@ Move_SKY_DROP:
 	end
 
 Move_SHIFT_GEAR:
-	createsprite gGoldRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 24, 0
+	loadspritegfx ANIM_TAG_GOLD_RING
+	loadspritegfx ANIM_TAG_SPEED_DUST
+	createsprite gGoldRingSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 24, 0, 13, 0
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	delay 10
-	createsprite gGoldRingSpriteTemplate, ANIM_ATTACKER, 2, -16, -8, 24, 0
+	createsprite gGoldRingSpriteTemplate, ANIM_ATTACKER, 2, -16, -8, 24, 0, 13, 0
 	delay 10
-	createsprite gGoldRingSpriteTemplate, ANIM_ATTACKER, 2, 16, -8, 24, 0
+	createsprite gGoldRingSpriteTemplate, ANIM_ATTACKER, 2, 16, -8, 24, 0, 13, 0
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	delay 10
 	createsprite gSpeedDustSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
@@ -3531,6 +3721,7 @@ Move_SHIFT_GEAR:
 	end
 
 Move_CIRCLE_THROW:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_DEF_PARTNER
@@ -3538,7 +3729,7 @@ Move_CIRCLE_THROW:
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
 	waitforvisualfinish
-	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3547,20 +3738,21 @@ Move_CIRCLE_THROW:
 	end
 
 Move_INCINERATE:
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0, 192, 176, 40
 	playsewithpan SE_M_EMBER, SOUND_PAN_ATTACKER
 	delay 3
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, -16, 8
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, -16, 8, 192, 176, 40
 	playsewithpan SE_M_EMBER, SOUND_PAN_ATTACKER
 	delay 3
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 16, 8
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 16, 8, 192, 176, 40
 	delay 3
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, -16
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, -16, 192, 176, 40
 	playsewithpan SE_M_EMBER, SOUND_PAN_TARGET
 	delay 3
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, -16, -8
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, -16, -8, 192, 176, 40
 	delay 3
-	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 16, -8
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 16, -8, 192, 176, 40
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 8, 1
 	playsewithpan SE_M_EMBER, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3569,6 +3761,7 @@ Move_INCINERATE:
 @ ==================== Gen 5 Move Animations: Batch C (511-530) ====================
 
 Move_QUASH:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
 	fadetobg BG_DARK
 	waitbgfadein
@@ -3584,6 +3777,8 @@ Move_QUASH:
 	end
 
 Move_ACROBATICS:
+	loadspritegfx ANIM_TAG_AIR_WAVE_2
+	loadspritegfx ANIM_TAG_IMPACT
 	call SetSkyBg
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
@@ -3591,9 +3786,9 @@ Move_ACROBATICS:
 	playsewithpan SE_M_FLY, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(31, 31, 20), 12, 1, 1
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_ATTACKER, 40, 10, 2304, 96, 1
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_ATTACKER, 40, 10, 2304, 96, 1, 15, 0, 0
 	delay 10
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_ATTACKER, 40, 90, 2048, 96, 1
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_ATTACKER, 40, 90, 2048, 96, 1, 15, 0, 0
 	waitforvisualfinish
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 4, 8, 1
@@ -3605,6 +3800,7 @@ Move_ACROBATICS:
 	end
 
 Move_REFLECT_TYPE:
+	loadspritegfx ANIM_TAG_CONVERSION
 	createvisualtask AnimTask_ConversionAlphaBlend, 5
 	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
 	createsprite gConversionSpriteTemplate, ANIM_ATTACKER, 2, 0, -16
@@ -3619,6 +3815,7 @@ Move_REFLECT_TYPE:
 	end
 
 Move_RETALIATE:
+	loadspritegfx ANIM_TAG_CROSS_IMPACT
 	monbg ANIM_TARGET
 	fadetobg BG_DARK
 	waitbgfadein
@@ -3627,7 +3824,7 @@ Move_RETALIATE:
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
 	waitforvisualfinish
-	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 36
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 4, 8, 1
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3649,38 +3846,41 @@ Move_FINAL_GAMBIT:
 	end
 
 Move_BESTOW:
-	createsprite gItemStealSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
+	loadspritegfx ANIM_TAG_ITEM_BAG
+	createsprite gItemStealSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 2, -1
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
 	delay 15
-	createsprite gItemStealSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
+	createsprite gItemStealSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 2, -1
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
 	waitforvisualfinish
 	end
 
 Move_INFERNO:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
 	createvisualtask AnimTask_BlendMonInAndOut, 2, ANIM_TARGET, RGB_RED, 10, 0, 2
-	createsprite gOutrageFlameSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gOutrageFlameSpriteTemplate, ANIM_TARGET, 2, 0, 0, 30, 1280, 0, 3
 	playsewithpan SE_M_SACRED_FIRE, SOUND_PAN_TARGET
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, -16, 8, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, -16, 8, 0, 0, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 16, 8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 16, 8, 0, 1, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0, 0, 20, 1, 1
 	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, -16, -8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, -16, -8, 0, 1, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 16, -8, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 16, -8, 0, 0, 20, 1, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 20, 1
 	waitforvisualfinish
 	end
 
 Move_WATER_PLEDGE:
-	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15
+	loadspritegfx ANIM_TAG_BUBBLE
+	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15, 50
 	playsewithpan SE_M_SURF, SOUND_PAN_ATTACKER
 	waitforvisualfinish
-	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15
+	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15, 50
 	playsewithpan SE_M_SURF, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 8, 1
@@ -3689,24 +3889,27 @@ Move_WATER_PLEDGE:
 	end
 
 Move_FIRE_PLEDGE:
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 0
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 0, 20, 1, 1
 	playsewithpan SE_M_FLAMETHROWER, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, -16, 8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, -16, 8, 0, 1, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 16, 8, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 16, 8, 0, 0, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0, 1, 20, 1, 1
 	playsewithpan SE_M_FLAMETHROWER, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 8, 1
 	waitforvisualfinish
 	end
 
 Move_GRASS_PLEDGE:
+	loadspritegfx ANIM_TAG_WHIP_HIT
+	loadspritegfx ANIM_TAG_SEED
 	createsprite gVineWhipSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	delay 5
-	createsprite gLeechSeedSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20
+	createsprite gLeechSeedSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 24, 35, -32
 	playsewithpan SE_M_SWEET_SCENT, SOUND_PAN_TARGET
 	delay 5
 	createsprite gVineWhipSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
@@ -3716,6 +3919,7 @@ Move_GRASS_PLEDGE:
 	end
 
 Move_VOLT_SWITCH:
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_SPARK_2
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 32, 24, 190, 12, ANIM_ATTACKER, 1, 0
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 80, 24, 60, 12, ANIM_ATTACKER, 1, 0
@@ -3733,12 +3937,13 @@ Move_VOLT_SWITCH:
 	end
 
 Move_STRUGGLE_BUG:
+	loadspritegfx ANIM_TAG_CLAMP
 	call SetBugBg
-	createsprite gClampJawSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
+	createsprite gClampJawSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 819, 0, 10
 	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	delay 12
-	createsprite gClampJawSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
+	createsprite gClampJawSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 819, 0, 10
 	playsewithpan SE_M_STRING_SHOT, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	waitforvisualfinish
@@ -3746,20 +3951,21 @@ Move_STRUGGLE_BUG:
 	end
 
 Move_FROST_BREATH:
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
 	loadspritegfx ANIM_TAG_ICE_CUBE
 	fadetobg BG_ICE
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_ATTACKER
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 15, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3770,6 +3976,7 @@ Move_FROST_BREATH:
 	end
 
 Move_DRAGON_TAIL:
+	loadspritegfx ANIM_TAG_IMPACT
 	fadetobg BG_COSMIC
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
@@ -3789,11 +3996,12 @@ Move_DRAGON_TAIL:
 	end
 
 Move_WORK_UP:
+	loadspritegfx ANIM_TAG_THIN_RING
 	createvisualtask AnimTask_StatsChange, 2
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	delay 10
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	end
@@ -3812,6 +4020,7 @@ Move_ELECTROWEB:
 	end
 
 Move_WILD_CHARGE:
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_SPARK_2
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
@@ -3831,6 +4040,7 @@ Move_WILD_CHARGE:
 	end
 
 Move_DRILL_RUN:
+	loadspritegfx ANIM_TAG_CROSS_IMPACT
 	call SetSkyBg
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
@@ -3839,7 +4049,7 @@ Move_DRILL_RUN:
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(20, 10, 0), 12, 2, 1
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 12, 24, 3
 	waitforvisualfinish
-	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 36
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 4, 8, 1
 	playsewithpan SE_M_DIG, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3851,6 +4061,7 @@ Move_DRILL_RUN:
 @ ==================== Gen 5 Move Animations: Batch D (530-559) ====================
 
 Move_DUAL_CHOP:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
 	fadetobg BG_COSMIC
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
@@ -3870,6 +4081,7 @@ Move_DUAL_CHOP:
 	end
 
 Move_HEART_STAMP:
+	loadspritegfx ANIM_TAG_RED_HEART
 	createsprite gRedHeartBurstSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0
 	playsewithpan SE_M_CHARM, SOUND_PAN_TARGET
 	delay 5
@@ -3883,6 +4095,7 @@ Move_HEART_STAMP:
 	end
 
 Move_HORN_LEECH:
+	loadspritegfx ANIM_TAG_ORBS
 	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
@@ -3893,12 +4106,12 @@ Move_HORN_LEECH:
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	createsprite gBowMonSpriteTemplate, ANIM_ATTACKER, 1, 2
-	createsprite gIngrainOrbSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gIngrainOrbSpriteTemplate, ANIM_TARGET, 2, 0, 0, -1, 3, 30
 	playsewithpan SE_M_ABSORB, SOUND_PAN_TARGET
 	delay 5
-	createsprite gIngrainOrbSpriteTemplate, ANIM_TARGET, 2, -8, 8
+	createsprite gIngrainOrbSpriteTemplate, ANIM_TARGET, 2, -8, 8, -1, 3, 30
 	delay 5
-	createsprite gIngrainOrbSpriteTemplate, ANIM_TARGET, 2, 8, -8
+	createsprite gIngrainOrbSpriteTemplate, ANIM_TARGET, 2, 8, -8, -1, 3, 30
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
@@ -3923,6 +4136,8 @@ Move_SACRED_SWORD:
 	end
 
 Move_RAZOR_SHELL:
+	loadspritegfx ANIM_TAG_CUT
+	loadspritegfx ANIM_TAG_WATER_IMPACT
 	loadspritegfx ANIM_TAG_AIR_WAVE
 	monbg ANIM_TARGET
 	setalpha 12, 8
@@ -3930,7 +4145,7 @@ Move_RAZOR_SHELL:
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	delay 8
 	createsprite gAirCutterSliceSpriteTemplate, ANIM_TARGET, 2, 16, 0, 1, 0
-	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET
+	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	playsewithpan SE_M_CUT, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3939,13 +4154,15 @@ Move_RAZOR_SHELL:
 	end
 
 Move_HEAT_CRASH:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_RED, 12, 2, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1, 20, 1, 1
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
 	waitforvisualfinish
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 0
@@ -3957,18 +4174,19 @@ Move_HEAT_CRASH:
 	end
 
 Move_LEAF_TORNADO:
+	loadspritegfx ANIM_TAG_RAZOR_LEAF
 	loadspritegfx ANIM_TAG_LEAF
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gRazorLeafCutterSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gRazorLeafCutterSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 0, 22, 20, 1
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_ATTACKER
 	delay 5
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, -8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, -8, 20, 0, 30
 	delay 5
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 8, 8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 8, 8, 20, 0, 30
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	delay 5
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, 8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, 8, 20, 0, 30
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 8, 1
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -3976,6 +4194,7 @@ Move_LEAF_TORNADO:
 	end
 
 Move_STEAMROLLER:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
@@ -3992,17 +4211,18 @@ Move_STEAMROLLER:
 	end
 
 Move_COTTON_GUARD:
+	loadspritegfx ANIM_TAG_SPORE
 	loadspritegfx ANIM_TAG_POISON_POWDER
 	loopsewithpan SE_M_SWEET_SCENT, SOUND_PAN_ATTACKER, 20, 3
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, 0
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 85, 80, 0
 	delay 4
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, -16, -8
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, -16, -8, 85, 80, 0
 	delay 4
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 16, 8
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 16, 8, 85, 80, 0
 	delay 4
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 8, -16
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 8, -16, 85, 80, 0
 	delay 4
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, -8, 16
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, -8, 16, 85, 80, 0
 	createvisualtask AnimTask_GrowAndShrink, 2
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	waitforvisualfinish
@@ -4014,13 +4234,13 @@ Move_NIGHT_DAZE:
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 8, 1
 	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -4031,6 +4251,8 @@ Move_NIGHT_DAZE:
 	end
 
 Move_PSYSTRIKE:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
 	fadetobg BG_PSYCHIC
 	waitbgfadein
 	monbg ANIM_TARGET
@@ -4053,6 +4275,7 @@ Move_PSYSTRIKE:
 	end
 
 Move_TAIL_SLAP:
+	loadspritegfx ANIM_TAG_IMPACT
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 2
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	delay 5
@@ -4072,14 +4295,15 @@ Move_TAIL_SLAP:
 	end
 
 Move_HURRICANE:
+	loadspritegfx ANIM_TAG_GUST
 	loadspritegfx ANIM_TAG_AIR_WAVE
 	call SetSkyBg
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gRazorWindTornadoSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gRazorWindTornadoSpriteTemplate, ANIM_TARGET, 2, 0, 0, 16, 16, 0, 7, 40
 	playsewithpan SE_M_TWISTER, SOUND_PAN_ATTACKER
 	delay 10
-	createsprite gRazorWindTornadoSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gRazorWindTornadoSpriteTemplate, ANIM_TARGET, 2, 0, 0, 16, 16, 0, 7, 40
 	playsewithpan SE_M_TWISTER, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 20, 1
 	createvisualtask AnimTask_AnimateGustTornadoPalette, 2
@@ -4090,6 +4314,7 @@ Move_HURRICANE:
 	end
 
 Move_HEAD_CHARGE:
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
@@ -4111,34 +4336,36 @@ Move_HEAD_CHARGE:
 	end
 
 Move_GEAR_GRIND:
-	createsprite gGoldRingSpriteTemplate, ANIM_TARGET, 2, 0, 0, 24, 1
+	loadspritegfx ANIM_TAG_GOLD_RING
+	createsprite gGoldRingSpriteTemplate, ANIM_TARGET, 2, 0, 0, 24, 1, 13, 0
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	delay 12
-	createsprite gGoldRingSpriteTemplate, ANIM_TARGET, 2, 0, 0, 24, 1
+	createsprite gGoldRingSpriteTemplate, ANIM_TARGET, 2, 0, 0, 24, 1, 13, 0
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 6, 1
 	waitforvisualfinish
 	end
 
 Move_SEARING_SHOT:
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
 	playsewithpan SE_M_SACRED_FIRE, SOUND_PAN_ATTACKER
 	delay 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 32, 0, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 32, 0, 0, 1, 20, 1, 1
 	delay 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 64, 0, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 64, 0, 0, 0, 20, 1, 1
 	delay 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 96, 0, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 96, 0, 0, 1, 20, 1, 1
 	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_ATTACKER
 	delay 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 128, 0, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 128, 0, 0, 0, 20, 1, 1
 	delay 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 160, 0, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 160, 0, 0, 1, 20, 1, 1
 	delay 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 192, 0, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 192, 0, 0, 0, 20, 1, 1
 	delay 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 224, 0, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 224, 0, 0, 1, 20, 1, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 20, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_DEF_PARTNER, 2, 0, 20, 1
 	playsewithpan SE_M_SACRED_FIRE, SOUND_PAN_TARGET
@@ -4146,6 +4373,8 @@ Move_SEARING_SHOT:
 	end
 
 Move_TECHNO_BLAST:
+	loadspritegfx ANIM_TAG_ECLIPSING_ORB
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_SPARK_2
 	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 50, 2, 12
 	playsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER
@@ -4161,6 +4390,7 @@ Move_TECHNO_BLAST:
 	end
 
 Move_RELIC_SONG:
+	loadspritegfx ANIM_TAG_JAGGED_MUSIC_NOTE
 	createsprite gJaggedMusicNoteSpriteTemplate, ANIM_ATTACKER, 2, 0, -16, 24, 24, 20
 	playsewithpan SE_M_SING, SOUND_PAN_ATTACKER
 	delay 6
@@ -4200,22 +4430,23 @@ Move_SECRET_SWORD:
 	end
 
 Move_GLACIATE:
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
 	loadspritegfx ANIM_TAG_ICE_CUBE
 	fadetobg BG_ICE
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	playsewithpan SE_M_BLIZZARD, SOUND_PAN_ATTACKER
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 20, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_DEF_PARTNER, 2, 0, 20, 1
 	playsewithpan SE_M_BLIZZARD2, SOUND_PAN_TARGET
@@ -4227,6 +4458,7 @@ Move_GLACIATE:
 	end
 
 Move_BOLT_STRIKE:
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_SPARK_2
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
@@ -4248,6 +4480,8 @@ Move_BOLT_STRIKE:
 	end
 
 Move_BLUE_FLARE:
+	loadspritegfx ANIM_TAG_WISP_ORB
+	loadspritegfx ANIM_TAG_WISP_FIRE
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(0, 0, 31), 12, 2, 1
@@ -4267,19 +4501,21 @@ Move_BLUE_FLARE:
 	end
 
 Move_FIERY_DANCE:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	loadspritegfx ANIM_TAG_THIN_RING
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_RED, 10, 1, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0, 0, 20, 1, 1
 	playsewithpan SE_M_FLAMETHROWER, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, -16, 8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, -16, 8, 0, 1, 20, 1, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 16, -8, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_TARGET, 2, 16, -8, 0, 0, 20, 1, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 10, 1
 	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_TARGET
 	waitforvisualfinish
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -4287,16 +4523,18 @@ Move_FIERY_DANCE:
 	end
 
 Move_FREEZE_SHOCK:
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_ICE_CUBE
 	loadspritegfx ANIM_TAG_SPARK_2
 	fadetobg BG_ICE
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 4
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 32, 24, 190, 12, ANIM_ATTACKER, 1, 0
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 80, 24, 60, 12, ANIM_ATTACKER, 1, 1
@@ -4314,18 +4552,21 @@ Move_FREEZE_SHOCK:
 	end
 
 Move_ICE_BURN:
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_ICE_CUBE
 	fadetobg BG_ICE
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	playsewithpan SE_M_BLIZZARD, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 4
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1, 20, 1, 1
 	playsewithpan SE_M_EMBER, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 12, 24, 3
 	waitforvisualfinish
@@ -4345,12 +4586,12 @@ Move_SNARL:
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
-	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 8
 	playsewithpan SE_M_UPROAR, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 0
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_DEF_PARTNER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_TARGET, 40, 0, 0, 1, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_DEF_PARTNER, 40, 0, 0, 1, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 2, 0, 8, 1
 	playsewithpan SE_M_UPROAR, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -4361,44 +4602,47 @@ Move_SNARL:
 	end
 
 Move_ICICLE_CRASH:
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
 	loadspritegfx ANIM_TAG_ICE_CUBE
 	monbg ANIM_DEF_PARTNER
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, -5, 1, -5, 1
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, -5, 1, -5, 1, 80, 0, 0, 1
 	playsewithpan SE_M_BLIZZARD, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 5, 0, 6, 1
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 5, 0, 6, 1, 80, 0, 0, 1
 	playsewithpan SE_M_BLIZZARD, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 19, 1, 10, 1
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 19, 1, 10, 1, 80, 0, 0, 1
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, -17, 2, -20, 1
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, -17, 2, -20, 1, 80, 0, 0, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 5, 50, 1
 	playsewithpan SE_M_BLIZZARD2, SOUND_PAN_TARGET
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, -20, 0, -10, 1
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, -20, 0, -10, 1, 80, 0, 0, 1
 	playsewithpan SE_M_BLIZZARD, SOUND_PAN_ATTACKER
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 28, 1, 10, 1
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 28, 1, 10, 1, 80, 0, 0, 1
 	playsewithpan SE_M_BLIZZARD, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	end
 
 Move_V_CREATE:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	loadspritegfx ANIM_TAG_CROSS_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_RED, 12, 2, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 0
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 0, 20, 1, 1
 	playsewithpan SE_M_SACRED_FIRE, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 12, 24, 3
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 1, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, -8, 8, 0, 1, 20, 1, 1
 	waitforvisualfinish
-	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0
+	createsprite gCrossImpactSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 36
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 7, 12, 1
 	createvisualtask AnimTask_HorizontalShake, 5, ANIM_TARGET, 3, 12
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_TARGET
@@ -4408,13 +4652,16 @@ Move_V_CREATE:
 	end
 
 Move_FUSION_FLARE:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
 	fadetobg BG_COSMIC
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_RED, 12, 2, 1
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0
-	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, 0, 20, 1, 1
+	createsprite gBurnFlameSpriteTemplate, ANIM_ATTACKER, 2, 8, -8, 0, 1, 20, 1, 1
 	playsewithpan SE_M_SACRED_FIRE, SOUND_PAN_ATTACKER
 	createsprite gAbsorptionOrbSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 25, -20
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
@@ -4430,6 +4677,8 @@ Move_FUSION_FLARE:
 	end
 
 Move_FUSION_BOLT:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_SPARK_2
 	fadetobg BG_COSMIC
 	waitbgfadein
@@ -4456,6 +4705,7 @@ Move_FUSION_BOLT:
 @ ==================== Gen 6 Move Animations: Batch 1 (560-577) ====================
 
 Move_FLYING_PRESS:
+	loadspritegfx ANIM_TAG_GRAY_SMOKE
 	loadspritegfx ANIM_TAG_ROUND_SHADOW
 	setalpha 15, 0
 	playsewithpan SE_M_FLY, SOUND_PAN_ATTACKER
@@ -4479,6 +4729,7 @@ Move_FLYING_PRESS:
 	end
 
 Move_MAT_BLOCK:
+	loadspritegfx ANIM_TAG_CONVERSION
 	monbg ANIM_ATK_PARTNER
 	splitbgprio ANIM_ATTACKER
 	setalpha 16, 0
@@ -4506,6 +4757,8 @@ Move_MAT_BLOCK:
 	end
 
 Move_BELCH:
+	loadspritegfx ANIM_TAG_BLACK_SMOKE
+	loadspritegfx ANIM_TAG_EXPLOSION
 	monbg ANIM_TARGET
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
@@ -4529,24 +4782,26 @@ Move_BELCH:
 	end
 
 Move_ROTOTILLER:
+	loadspritegfx ANIM_TAG_DIRT_MOUND
 	loadspritegfx ANIM_TAG_MUD_SAND
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 16, RGB(12, 9, 4)
 	waitforvisualfinish
 	createsprite gDirtMoundSpriteTemplate, ANIM_ATTACKER, 1, 0, 0, 180
 	playsewithpan SE_M_DIG, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 6, 4, 2, 4
-	createsprite gSwirlingDirtSpriteTemplate, ANIM_ATTACKER, 2, -16, 20, 0, 1
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_ATTACKER, 2, -16, 20, 0, 1, 10, 50, ANIM_TARGET
 	delay 10
-	createsprite gSwirlingDirtSpriteTemplate, ANIM_ATTACKER, 2, 16, 20, 0, 1
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_ATTACKER, 2, 16, 20, 0, 1, 10, 50, ANIM_TARGET
 	playsewithpan SE_M_DIG, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 6, 4, 2, 4
-	createsprite gSwirlingDirtSpriteTemplate, ANIM_ATTACKER, 2, 0, 20, 0, 1
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_ATTACKER, 2, 0, 20, 0, 1, 10, 50, ANIM_TARGET
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 16, 0, RGB(12, 9, 4)
 	waitforvisualfinish
 	end
 
 Move_STICKY_WEB:
+	loadspritegfx ANIM_TAG_STRING
 	loadspritegfx ANIM_TAG_SPIDER_WEB
 	loopsewithpan SE_M_STRING_SHOT, SOUND_PAN_ATTACKER, 9, 6
 	createsprite gStringWrapSpriteTemplate, ANIM_TARGET, 2, 0, 0, 0
@@ -4567,6 +4822,7 @@ Move_STICKY_WEB:
 	end
 
 Move_FELL_STINGER:
+	loadspritegfx ANIM_TAG_GREEN_SPIKE
 	monbg ANIM_TARGET
 	fadetobg BG_DARK
 	waitbgfadein
@@ -4587,6 +4843,7 @@ Move_FELL_STINGER:
 	end
 
 Move_PHANTOM_FORCE:
+	loadspritegfx ANIM_TAG_IMPACT
 	choosetwoturnanim PhantomForce_Turn1 PhantomForce_Turn2
 PhantomForce_End:
 	waitforvisualfinish
@@ -4629,6 +4886,7 @@ PhantomForce_Turn2:
 	goto PhantomForce_End
 
 Move_TRICK_OR_TREAT:
+	loadspritegfx ANIM_TAG_GHOSTLY_SPIRIT
 	fadetobg BG_GHOST
 	waitbgfadein
 	delay 10
@@ -4685,6 +4943,8 @@ Move_ION_DELUGE:
 	end
 
 Move_PARABOLIC_CHARGE:
+	loadspritegfx ANIM_TAG_CIRCLE_OF_LIGHT
+	loadspritegfx ANIM_TAG_BLUE_STAR
 	loadspritegfx ANIM_TAG_SPARK_2
 	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 3, 20, 20
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
@@ -4703,20 +4963,22 @@ Move_PARABOLIC_CHARGE:
 	end
 
 Move_FORESTS_CURSE:
+	loadspritegfx ANIM_TAG_ROOTS
+	loadspritegfx ANIM_TAG_GHOSTLY_SPIRIT
 	monbg ANIM_ATTACKER
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 16, RGB_BLACK
 	waitforvisualfinish
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
-	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 100, 100
+	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 100, 100, -1, 2, 150
 	delay 5
-	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 50, 100
+	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 50, 100, -1, 2, 150
 	delay 5
-	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 150, 80
+	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 150, 80, -1, 2, 150
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	delay 5
-	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 80, 60
+	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 80, 60, -1, 2, 150
 	delay 5
-	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 140, 100
+	createsprite gIngrainRootSpriteTemplate, ANIM_ATTACKER, 66, 140, 100, -1, 2, 150
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_TARGET, RGB(3, 23, 0), 10, 1, 1
 	createsprite gCurseGhostSpriteTemplate, ANIM_TARGET, 2
@@ -4733,44 +4995,45 @@ Move_PETAL_BLIZZARD:
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	playsewithpan SE_M_TWISTER, SOUND_PAN_TARGET
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -16, 0, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -16, 0, 20, 0, 30
 	delay 3
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 16, -8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 16, -8, 20, 0, 30
 	delay 3
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, 8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, 8, 20, 0, 30
 	delay 3
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 8, -16, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 8, -16, 20, 0, 30
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	delay 3
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 0, 30
 	delay 3
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -16, -8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -16, -8, 20, 0, 30
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 3, 0, 12, 1
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_DEF_PARTNER, 3, 0, 12, 1
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 16, 8, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, 16, 8, 20, 0, 30
 	delay 4
-	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, -16, 20, 0
+	createsprite gTwisterLeafSpriteTemplate, ANIM_TARGET, 2, -8, -16, 20, 0, 30
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
 	end
 
 Move_FREEZE_DRY:
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
 	loadspritegfx ANIM_TAG_ICE_CUBE
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 9, RGB(12, 26, 31)
 	delay 20
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_ATTACKER
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 5, 3, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -4784,15 +5047,16 @@ Move_FREEZE_DRY:
 	end
 
 Move_DISARMING_VOICE:
+	loadspritegfx ANIM_TAG_THIN_RING
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(29, 19, 27)
 	waitforvisualfinish
-	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 0, 1
 	playsewithpan SE_M_CHARM, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 0, 1
 	playsewithpan SE_M_CHARM, SOUND_PAN_ATTACKER
 	delay 8
-	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2
+	createsprite gHyperVoiceRingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 20, 10, 2, 0, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 26, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_DEF_PARTNER, 1, 0, 26, 1
 	playsewithpan SE_M_ATTRACT, SOUND_PAN_TARGET
@@ -4834,6 +5098,9 @@ Move_TOPSY_TURVY:
 	end
 
 Move_DRAINING_KISS:
+	loadspritegfx ANIM_TAG_RED_HEART
+	loadspritegfx ANIM_TAG_IMPACT
+	loadspritegfx ANIM_TAG_ORBS
 	loopsewithpan SE_M_CHARM, SOUND_PAN_ATTACKER, 12, 3
 	createsprite gRedHeartBurstSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0
 	delay 5
@@ -4856,6 +5123,7 @@ Move_DRAINING_KISS:
 @ ==================== Gen 6 Move Animations: Batch 2 (578-600) ====================
 
 Move_CRAFTY_SHIELD:
+	loadspritegfx ANIM_TAG_CONVERSION
 	monbg ANIM_ATK_PARTNER
 	splitbgprio ANIM_ATTACKER
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 5, RGB(31, 13, 19)
@@ -4890,6 +5158,7 @@ Move_CRAFTY_SHIELD:
 	end
 
 Move_FLOWER_SHIELD:
+	loadspritegfx ANIM_TAG_PINK_PETAL
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(29, 19, 27)
 	waitforvisualfinish
@@ -4902,39 +5171,6 @@ Move_FLOWER_SHIELD:
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 8, 0, RGB(29, 19, 27)
 	waitforvisualfinish
 	blendoff
-	end
-
-Move_GRASSY_TERRAIN:
-	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(11, 26, 11), 12, 5, 1
-	createsprite gVineWhipSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
-	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
-	delay 10
-	createsprite gLeechSeedSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 20
-	delay 5
-	createsprite gLeechSeedSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 20
-	delay 5
-	createsprite gLeechSeedSpriteTemplate, ANIM_ATTACKER, 2, 16, -8, 20
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 4, RGB(11, 26, 11)
-	playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 4, 0, RGB(11, 26, 11)
-	waitforvisualfinish
-	end
-
-Move_MISTY_TERRAIN:
-	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(31, 24, 31), 12, 5, 1
-	createsprite gMistCloudSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 1
-	playsewithpan SE_M_MIST, SOUND_PAN_ATTACKER
-	delay 10
-	createsprite gMistCloudSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 1
-	delay 5
-	createsprite gMistCloudSpriteTemplate, ANIM_ATTACKER, 2, 16, -8, 1
-	delay 5
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 7, RGB(31, 24, 31)
-	playsewithpan SE_M_ATTRACT, SOUND_PAN_ATTACKER
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 7, 0, RGB(31, 24, 31)
-	waitforvisualfinish
 	end
 
 Move_ELECTRIFY:
@@ -4967,6 +5203,8 @@ Move_ELECTRIFY:
 	end
 
 Move_PLAY_ROUGH:
+	loadspritegfx ANIM_TAG_RED_HEART
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(29, 19, 27)
@@ -4995,17 +5233,18 @@ Move_PLAY_ROUGH:
 	end
 
 Move_FAIRY_WIND:
+	loadspritegfx ANIM_TAG_AIR_WAVE_2
 	loadspritegfx ANIM_TAG_AIR_WAVE
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(29, 19, 27)
 	waitforvisualfinish
 	playsewithpan SE_M_GUST, SOUND_PAN_TARGET
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	delay 5
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	delay 5
-	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2
+	createsprite gAirWaveCrescentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 2, 15, 0, 0
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 18, 1
 	playsewithpan SE_M_GUST2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -5035,6 +5274,8 @@ Move_MOONBLAST:
 	end
 
 Move_BOOMBURST:
+	loadspritegfx ANIM_TAG_THIN_RING
+	loadspritegfx ANIM_TAG_EXPLOSION
 	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 0, 45, 0, 0, 0, 0, 0, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 6, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_DEF_PARTNER, 1, 0, 6, 1
@@ -5079,6 +5320,7 @@ Move_FAIRY_LOCK:
 	end
 
 Move_KINGS_SHIELD:
+	loadspritegfx ANIM_TAG_GRAY_LIGHT_WALL
 	loadspritegfx ANIM_TAG_PROTECT
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_PROTECT, 0, 12, 12, RGB(12, 12, 12)
 	monbg ANIM_ATK_PARTNER
@@ -5086,7 +5328,7 @@ Move_KINGS_SHIELD:
 	playsewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER
 	createsprite gProtectSpriteTemplate, ANIM_ATTACKER, 2, 24, 0, 90
 	delay 15
-	createsprite gBarrierWallSpriteTemplate, ANIM_ATTACKER, 2, 0
+	createsprite gBarrierWallSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TAG_GRAY_LIGHT_WALL
 	delay 20
 	createvisualtask AnimTask_ConversionAlphaBlend, 5
 	waitforvisualfinish
@@ -5094,6 +5336,7 @@ Move_KINGS_SHIELD:
 	end
 
 Move_PLAY_NICE:
+	loadspritegfx ANIM_TAG_RED_HEART
 	loopsewithpan SE_M_SANDSTORM, SOUND_PAN_ATTACKER, 12, 3
 	createsprite gRedHeartBurstSpriteTemplate, ANIM_TARGET, 2, 0, -16, 0
 	delay 5
@@ -5102,6 +5345,7 @@ Move_PLAY_NICE:
 	end
 
 Move_CONFIDE:
+	loadspritegfx ANIM_TAG_THOUGHT_BUBBLE
 	createsprite gThoughtBubbleSpriteTemplate, ANIM_ATTACKER, 11, 0, 100
 	playsewithpan SE_M_METRONOME, SOUND_PAN_ATTACKER
 	waitforvisualfinish
@@ -5111,6 +5355,7 @@ Move_CONFIDE:
 	end
 
 Move_DIAMOND_STORM:
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
 	loadspritegfx ANIM_TAG_ICE_CUBE
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
@@ -5121,26 +5366,26 @@ Move_DIAMOND_STORM:
 	delay 3
 	createsprite gSwirlingSnowballSpriteTemplate, ANIM_ATTACKER, 40, 0, -15, 0, -15, 72, 1
 	delay 3
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	delay 3
 	createsprite gSwirlingSnowballSpriteTemplate, ANIM_ATTACKER, 40, 0, -5, 0, -5, 72, 1
 	delay 3
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	createsprite gSwirlingSnowballSpriteTemplate, ANIM_ATTACKER, 40, 0, -20, 0, -20, 72, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 3, 0, 12, 1
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_DEF_PARTNER, 3, 0, 12, 1
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	delay 2
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, -20, -20, 80, 0, 0, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_TARGET
 	delay 4
-	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30
+	createsprite gBlizzardIceCrystalSpriteTemplate, ANIM_ATTACKER, 2, 3, 0, 30, -20, 80, 0, 0, 1
 	playsewithpan SE_M_ICY_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 15, 0, RGB(8, 4, 6)
@@ -5150,16 +5395,17 @@ Move_DIAMOND_STORM:
 	end
 
 Move_STEAM_ERUPTION:
+	loadspritegfx ANIM_TAG_BUBBLE
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 7, RGB(29, 1, 1)
 	waitforvisualfinish
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
-	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15
+	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15, 50
 	delay 3
-	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15
+	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15, 50
 	delay 3
-	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15
+	createsprite gWaterBubbleProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 0, 0, 20, -15, 50
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_TARGET, RGB_RED, 10, 1, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 21, 1
 	waitforvisualfinish
@@ -5169,6 +5415,7 @@ Move_STEAM_ERUPTION:
 	end
 
 Move_HYPERSPACE_HOLE:
+	loadspritegfx ANIM_TAG_IMPACT
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 16, RGB_WHITE
 	waitforvisualfinish
 	playsewithpan SE_M_FAINT_ATTACK, SOUND_PAN_ATTACKER
@@ -5198,6 +5445,8 @@ Move_HYPERSPACE_HOLE:
 	end
 
 Move_WATER_SHURIKEN:
+	loadspritegfx ANIM_TAG_BLUE_RING_2
+	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
@@ -5218,6 +5467,7 @@ Move_WATER_SHURIKEN:
 	end
 
 Move_MYSTICAL_FIRE:
+	loadspritegfx ANIM_TAG_FIRE
 	call SetPsychicBackground
 	setalpha 8, 8
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 10, 1
@@ -5270,6 +5520,7 @@ Move_SPIKY_SHIELD:
 	end
 
 Move_AROMATIC_MIST:
+	loadspritegfx ANIM_TAG_PINK_PETAL
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(29, 19, 27)
 	playsewithpan SE_M_SWEET_SCENT, SOUND_PAN_ATTACKER
 	createsprite gSweetScentPetalSpriteTemplate, ANIM_ATTACKER, 2, 100, 0, 100
@@ -5283,6 +5534,7 @@ Move_AROMATIC_MIST:
 	end
 
 Move_EERIE_IMPULSE:
+	loadspritegfx ANIM_TAG_THIN_RING
 	loadspritegfx ANIM_TAG_SPARK_2
 	monbg ANIM_DEF_PARTNER
 	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 0, 45, 0, 0, 0, 0, 0, 1
@@ -5312,29 +5564,30 @@ Move_EERIE_IMPULSE:
 	end
 
 Move_VENOM_DRENCH:
+	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	monbg ANIM_DEF_PARTNER
-	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, -5, 1, -5, 1
+	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, -5, 1, -5, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
 	delay 2
-	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 5, 0, 6, 1
+	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 5, 0, 6, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
 	delay 2
-	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 19, 1, 10, 1
+	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 19, 1, 10, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
 	delay 2
-	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, -23, 2, -10, 1
+	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, -23, 2, -10, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
 	delay 2
-	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, -20, 0, -10, 1
+	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, -20, 0, -10, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
 	delay 2
-	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 28, 1, 10, 1
+	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 28, 1, 10, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
 	delay 2
-	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, -10, 1, -5, 1
+	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, -10, 1, -5, 1, 0, 0
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
 	delay 2
-	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 10, 0, 6, 1
+	createsprite gAcidPoisonBubbleSpriteTemplate, ANIM_TARGET, 2, 10, 0, 6, 1, 0, 0
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 2, 0, 5, 1
 	playsewithpan SE_M_TOXIC, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -5342,21 +5595,22 @@ Move_VENOM_DRENCH:
 	end
 
 Move_POWDER:
+	loadspritegfx ANIM_TAG_SPORE
 	loadspritegfx ANIM_TAG_POISON_POWDER
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_TARGET, 18, 10
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -20
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -20, 85, 80, 0
 	delay 12
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -10
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -10, 85, 80, 0
 	delay 12
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -15
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -15, 85, 80, 0
 	delay 12
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -20
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -20, 85, 80, 0
 	delay 12
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -10
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -10, 85, 80, 0
 	delay 12
-	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -15
+	createsprite gSporeParticleSpriteTemplate, ANIM_ATTACKER, 2, 0, -15, 85, 80, 0
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	end
@@ -5364,6 +5618,8 @@ Move_POWDER:
 @ ==================== Gen 6 Move Animations: Batch 3 (601-617) ====================
 
 Move_GEOMANCY:
+	loadspritegfx ANIM_TAG_THIN_RING
+	loadspritegfx ANIM_TAG_ORBS
 	choosetwoturnanim Geomancy_Charge Geomancy_Unleash
 Geomancy_End:
 	waitforvisualfinish
@@ -5378,11 +5634,11 @@ Geomancy_Charge:
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 95, 1
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB_RED, 10, 2, 1
 	playsewithpan SE_M_COSMIC_POWER, SOUND_PAN_ATTACKER
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	delay 20
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	delay 20
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	delay 20
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 12, 0, RGB_BLACK
 	waitforvisualfinish
@@ -5396,18 +5652,18 @@ Geomancy_Unleash:
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 16, RGB(15, 6, 9)
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 37, 1
 	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	delay 5
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	createsprite gAbsorptionOrbSpriteTemplate, ANIM_TARGET, 2, 0, 28, 384, 50, 8, 50, 0
 	delay 5
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	createsprite gAbsorptionOrbSpriteTemplate, ANIM_TARGET, 2, 0, 32, 240, 40, 11, -46, 0
 	delay 5
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	createsprite gAbsorptionOrbSpriteTemplate, ANIM_TARGET, 2, 0, 33, 416, 40, 4, 42, 0
 	delay 5
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	createsprite gAbsorptionOrbSpriteTemplate, ANIM_TARGET, 2, 0, 31, 288, 45, 6, -42, 0
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 16, 0, RGB(15, 6, 9)
@@ -5417,6 +5673,7 @@ Geomancy_Unleash:
 	goto Geomancy_End
 
 Move_MAGNETIC_FLUX:
+	loadspritegfx ANIM_TAG_THIN_RING
 	loadspritegfx ANIM_TAG_SPARK_2
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATK_SIDE, 2, 0, 9, RGB(27, 1, 9)
 	loopsewithpan SE_M_TRI_ATTACK, SOUND_PAN_ATTACKER, 18, 3
@@ -5427,7 +5684,7 @@ Move_MAGNETIC_FLUX:
 	delay 10
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 100, 24, 60, 10, ANIM_ATTACKER, 1, 0
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 170, 24, 42, 11, ANIM_ATTACKER, 1, 1
-	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 20, 10, 2
+	createsprite gUproarRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 20, 10, 2, 8
 	playsewithpan SE_M_STAT_INCREASE, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATK_SIDE, 2, 9, 0, RGB(27, 1, 9)
@@ -5438,45 +5695,29 @@ Move_HAPPY_HOUR:
 	loadspritegfx ANIM_TAG_COIN
 	monbg ANIM_ATTACKER
 	loopsewithpan SE_M_PAY_DAY, SOUND_PAN_TARGET, 8, 10
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, -5, 0, -5, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, -5, 0, -5, 1, 1152
 	delay 2
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 5, 0, 6, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 5, 0, 6, 1, 1152
 	delay 2
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 19, 0, 10, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 19, 0, 10, 1, 1152
 	delay 2
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, -23, 0, -10, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, -23, 0, -10, 1, 1152
 	delay 2
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, -20, 0, -10, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, -20, 0, -10, 1, 1152
 	delay 2
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 28, 0, 10, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 28, 0, 10, 1, 1152
 	delay 2
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, -10, 0, -5, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, -10, 0, -5, 1, 1152
 	delay 2
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 10, 0, 6, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 10, 0, 6, 1, 1152
 	delay 2
-	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 24, 0, 10, 1
+	createsprite gCoinThrowSpriteTemplate, ANIM_TARGET, 2, 24, 0, 10, 1, 1152
 	waitforvisualfinish
 	clearmonbg ANIM_ATTACKER
 	end
 
-Move_ELECTRIC_TERRAIN:
-	loadspritegfx ANIM_TAG_SPARK_2
-	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(27, 27, 0), 12, 5, 1
-	createvisualtask AnimTask_ElectricChargingParticles, 2, ANIM_ATTACKER, 30, 2, 10
-	playsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER
-	delay 15
-	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 32, 24, 190, 12, ANIM_ATTACKER, 1, 0
-	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 80, 24, 60, 12, ANIM_ATTACKER, 1, 0
-	delay 5
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 4, RGB(28, 28, 0)
-	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 156, 24, 121, 13, ANIM_ATTACKER, 1, 1
-	loopsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_TARGET, 22, 3
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 4, 0, RGB(28, 28, 0)
-	waitforvisualfinish
-	end
-
 Move_DAZZLING_GLEAM:
+	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_SPARKLE_2
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 13, RGB(31, 25, 25)
 	waitforvisualfinish
@@ -5499,21 +5740,23 @@ Move_DAZZLING_GLEAM:
 	end
 
 Move_CELEBRATE:
+	loadspritegfx ANIM_TAG_SPARKLE_2
 	loopsewithpan SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER, 22, 3
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, 20, 0, 32, 60, 1
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 20, -20, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 20, -20, 20, 0, 32, 60, 1
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -20, -20, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -20, -20, 20, 0, 32, 60, 1
 	playsewithpan SE_M_ATTRACT, SOUND_PAN_ATTACKER
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, 8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, 16, 8, 20, 0, 32, 60, 1
 	delay 5
-	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 20, 0
+	createsprite gSparklingStarsSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 20, 0, 32, 60, 1
 	waitforvisualfinish
 	end
 
 Move_HOLD_HANDS:
+	loadspritegfx ANIM_TAG_RED_HEART
 	playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 12, 6, 6, 3
 	createsprite gRedHeartBurstSpriteTemplate, ANIM_ATTACKER, 2, 0, -24, 0
@@ -5534,6 +5777,7 @@ Move_HOLD_HANDS:
 	end
 
 Move_BABY_DOLL_EYES:
+	loadspritegfx ANIM_TAG_OPENING_EYE
 	setalpha 8, 8
 	monbg ANIM_DEF_PARTNER
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 0, 10, RGB_WHITE
@@ -5553,6 +5797,9 @@ Move_BABY_DOLL_EYES:
 	end
 
 Move_NUZZLE:
+	loadspritegfx ANIM_TAG_MAGENTA_HEART
+	loadspritegfx ANIM_TAG_IMPACT
+	loadspritegfx ANIM_TAG_SPARK_2
 	createsprite gMagentaHeartSpriteTemplate, ANIM_TARGET, 2, 0, -16
 	playsewithpan SE_M_CHARM, SOUND_PAN_ATTACKER
 	delay 5
@@ -5565,6 +5812,8 @@ Move_NUZZLE:
 	end
 
 Move_HOLD_BACK:
+	loadspritegfx ANIM_TAG_IMPACT
+	loadspritegfx ANIM_TAG_THIN_RING
 	loadspritegfx ANIM_TAG_SWIPE
 	monbg ANIM_TARGET
 	setalpha 12, 8
@@ -5573,7 +5822,7 @@ Move_HOLD_BACK:
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 10, 1
 	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 2
-	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -5581,6 +5830,7 @@ Move_HOLD_BACK:
 	end
 
 Move_INFESTATION:
+	loadspritegfx ANIM_TAG_SMALL_BUBBLES
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 9, RGB(0, 25, 28)
@@ -5604,6 +5854,7 @@ Move_INFESTATION:
 	end
 
 Move_POWER_UP_PUNCH:
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_HUMANOID_FOOT
 	loadspritegfx ANIM_TAG_SLAM_HIT
 	monbg ANIM_TARGET
@@ -5611,7 +5862,7 @@ Move_POWER_UP_PUNCH:
 	createvisualtask AnimTask_GrowAndShrink, 2
 	playsewithpan SE_M_METRONOME, SOUND_PAN_ATTACKER
 	waitforvisualfinish
-	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 3, 0, 0, 10, 0, 0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -5620,6 +5871,8 @@ Move_POWER_UP_PUNCH:
 	end
 
 Move_OBLIVION_WING:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_BLUE_STAR
 	loadspritegfx ANIM_TAG_ROUND_SHADOW
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_ORBS, 0, 12, 12, RGB(31, 4, 10)
 	playsewithpan SE_M_FLY, SOUND_PAN_ATTACKER
@@ -5711,6 +5964,7 @@ Move_THOUSAND_WAVES:
 	end
 
 Move_LANDS_WRATH:
+	loadspritegfx ANIM_TAG_ROCKS
 	monbg ANIM_ATTACKER
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 14, RGB_BLACK
 	waitforvisualfinish
@@ -5742,6 +5996,9 @@ Move_LANDS_WRATH:
 	end
 
 Move_LIGHT_OF_RUIN:
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_IMPACT
+	loadspritegfx ANIM_TAG_EXPLOSION
 	loadspritegfx ANIM_TAG_ELECTRIC_ORBS
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
@@ -5811,6 +6068,7 @@ gBattleAnims_General::
 	.4byte General_SilphScoped              @ B_ANIM_SILPH_SCOPED
 	.4byte General_SafariRockThrow          @ B_ANIM_ROCK_THROW
 	.4byte General_SafariReaction           @ B_ANIM_SAFARI_REACTION
+	.4byte General_FormChange               @ B_ANIM_FORM_CHANGE
 
 	.align 2
 gBattleAnims_Special::
@@ -16448,6 +16706,16 @@ General_SilphScoped:
 	playsewithpan SE_M_TELEPORT, SOUND_PAN_ATTACKER
 	waitplaysewithpan SE_M_MINIMIZE, SOUND_PAN_ATTACKER, 48
 	createvisualtask AnimTask_TransformMon, 2, 255
+	waitsound
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	end
+
+General_FormChange:
+	monbg ANIM_ATTACKER
+	playsewithpan SE_M_TELEPORT, SOUND_PAN_ATTACKER
+	waitplaysewithpan SE_M_MINIMIZE, SOUND_PAN_ATTACKER, 48
+	createvisualtask AnimTask_TransformMon, 2, 254
 	waitsound
 	waitforvisualfinish
 	clearmonbg ANIM_ATTACKER

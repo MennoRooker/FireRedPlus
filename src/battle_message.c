@@ -1,9 +1,11 @@
 #include "global.h"
 #include "gflib.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_anim.h"
 #include "strings.h"
 #include "battle_message.h"
+#include "day_night.h"
 #include "link.h"
 #include "event_scripts.h"
 #include "event_data.h"
@@ -554,10 +556,6 @@ static const u8 sText_StatChangesReverted[] = _("{B_DEF_NAME_WITH_PREFIX}'s stat
 static const u8 sText_PkmnSharedGuard[] = _("{B_ATK_NAME_WITH_PREFIX} shared\nits guard with the target!");
 static const u8 sText_PkmnSharedPower[] = _("{B_ATK_NAME_WITH_PREFIX} shared\nits power with the target!");
 static const u8 sText_PkmnChangedToThirdType[] = _("{B_DEF_NAME_WITH_PREFIX} had a\ntype added to it!");
-static const u8 sText_GrassyTerrainActivated[] = _("Grassy terrain appeared!");
-static const u8 sText_MistyTerrainActivated[] = _("Misty terrain spread across\nthe battlefield!");
-static const u8 sText_ElectricTerrainActivated[] = _("An electric current ran\nthrough the battlefield!");
-static const u8 sText_TerrainEnds[] = _("The terrain returned\nto normal!");
 static const u8 sText_WonderRoomInEffect[] = _("{B_ATK_NAME_WITH_PREFIX} created\na bizarre area in which\lDEF and SP. DEF are swapped!");
 static const u8 sText_WonderRoomEnds[] = _("The battlefield's wonder\nroom faded!");
 static const u8 sText_MagicRoomActivated[] = _("{B_ATK_NAME_WITH_PREFIX} created\na bizarre area in which\litems have no effect!");
@@ -567,6 +565,40 @@ static const u8 sText_FairyLocked[] = _("No one will be able\nto run away!");
 static const u8 sText_PkmnShudderedWithAnticipation[] = _("{B_ATK_NAME_WITH_PREFIX}\nshuddered with anticipation!");
 static const u8 sText_ForewarnAlert[] = _("{B_ATK_NAME_WITH_PREFIX}'s Forewarn alerted it\nto {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}!");
 static const u8 sText_PkmnWasFrisked[] = _("{B_DEF_NAME_WITH_PREFIX} was frisked,\nrevealing its {B_LAST_ITEM}!");
+static const u8 sText_AirBalloonFloat[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX} floats in the air\nwith its {B_LAST_ITEM}!");
+static const u8 sText_AirBalloonPop[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\npopped!");
+static const u8 sText_PkmnHurtByItem[] = _("{B_ATK_NAME_WITH_PREFIX} was hurt by\n{B_DEF_NAME_WITH_PREFIX}'s {B_LAST_ITEM}!");
+static const u8 sText_AssaultVestDoesntAllow[] = _("The effects of the {B_LAST_ITEM}\nprevent status moves from being used!\p");
+static const u8 sText_PoisonSpikesDisappeared[] = _("The poison spikes disappeared\nfrom around {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s feet!");
+static const u8 sText_PkmnCantUseMoveGravity[] = _("{B_ACTIVE_NAME_WITH_PREFIX} can't use\n{B_CURRENT_MOVE} because of GRAVITY!\p");
+static const u8 sText_PkmnCantStayAirborne[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX} couldn't stay\nairborne because of GRAVITY!");
+static const u8 sText_PkmnCantUseMoveHealBlock[] = _("{B_ACTIVE_NAME_WITH_PREFIX} can't use\n{B_CURRENT_MOVE} because of HEAL BLOCK!\p");
+static const u8 sText_PkmnHealBlockPrevented[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX} was prevented\nfrom healing due to HEAL BLOCK!");
+static const u8 sText_HealBlockWoreOff[] = _("{B_ATK_NAME_WITH_PREFIX}'s HEAL BLOCK\nwore off!");
+static const u8 sText_PkmnHurtByPointedStones[] = _("Pointed stones dug into\n{B_SCR_ACTIVE_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnCanUseItemsAgain[] = _("{B_ATK_NAME_WITH_PREFIX} can use\nitems again!");
+static const u8 sText_PkmnPoisonedByToxicSpikes[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}\nwas poisoned!");
+static const u8 sText_PkmnBadlyPoisonedByToxicSpikes[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX} is badly\npoisoned!");
+static const u8 sText_PkmnFlungItem[] = _("{B_ATK_NAME_WITH_PREFIX} flung its\n{B_LAST_ITEM}!");
+static const u8 sText_BelchCantSelect[] = _("{B_ACTIVE_NAME_WITH_PREFIX} can't use BELCH\nwithout eating a BERRY first!\p");
+static const u8 sText_PkmnFellStraightDown[] = _("{B_DEF_NAME_WITH_PREFIX} fell\nstraight down!");
+static const u8 sText_PkmnWaitingForAlly[] = _("{B_ATK_NAME_WITH_PREFIX} is waiting\nfor its ally's move…");
+static const u8 sText_PledgesCombined[] = _("The two moves have become one!\nIt's a combined move!");
+static const u8 sText_RainbowAppeared[] = _("A rainbow appeared in the sky\non {B_ATK_NAME_WITH_PREFIX}'s side!");
+static const u8 sText_SeaOfFireAppeared[] = _("A sea of fire enveloped\n{B_DEF_NAME_WITH_PREFIX}'s side!");
+static const u8 sText_SwampAppeared[] = _("A swamp enveloped\n{B_DEF_NAME_WITH_PREFIX}'s side!");
+static const u8 sText_RainbowEnds[] = _("The rainbow disappeared!");
+static const u8 sText_SeaOfFireEnds[] = _("The sea of fire disappeared!");
+static const u8 sText_SwampEnds[] = _("The swamp disappeared!");
+static const u8 sText_PkmnHurtBySeaOfFire[] = _("{B_ATK_NAME_WITH_PREFIX} is hurt\nby the sea of fire!");
+static const u8 sText_ZenModeTriggered[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s\nZen Mode triggered!");
+static const u8 sText_ZenModeEnded[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s\nZen Mode ended!");
+static const u8 sText_GravityEnds[] = _("GRAVITY returned to normal!");
+static const u8 sText_TailwindEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nTAILWIND petered out!");
+static const u8 sText_LuckyChantEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nLUCKY CHANT wore off!");
+static const u8 sText_PkmnNoLongerFloating[] = _("{B_ATK_NAME_WITH_PREFIX}'s electromagnetism\nwore off!");
+static const u8 sText_IllusionWoreOff[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s\nillusion wore off!");
+static const u8 sText_DefogBlewAway[] = _("{B_ATK_NAME_WITH_PREFIX} blew away\n{B_BUFF1}!");
 
 const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_START] = {
     [STRINGID_TRAINER1LOSETEXT - BATTLESTRINGS_TABLE_START]              = sText_Trainer1LoseText,
@@ -982,10 +1014,6 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_PKMNSHAREDGUARD - BATTLESTRINGS_TABLE_START]                = sText_PkmnSharedGuard,
     [STRINGID_PKMNSHAREDPOWER - BATTLESTRINGS_TABLE_START]                = sText_PkmnSharedPower,
     [STRINGID_PKMNCHANGEDTOTHIRDTYPE - BATTLESTRINGS_TABLE_START]         = sText_PkmnChangedToThirdType,
-    [STRINGID_GRASSYTERRAINACTIVATED - BATTLESTRINGS_TABLE_START]         = sText_GrassyTerrainActivated,
-    [STRINGID_MISTYTERRAINACTIVATED - BATTLESTRINGS_TABLE_START]          = sText_MistyTerrainActivated,
-    [STRINGID_ELECTRICTERRAINACTIVATED - BATTLESTRINGS_TABLE_START]       = sText_ElectricTerrainActivated,
-    [STRINGID_TERRAINENDS - BATTLESTRINGS_TABLE_START]                    = sText_TerrainEnds,
     [STRINGID_WONDERROOMINEFFECT - BATTLESTRINGS_TABLE_START]             = sText_WonderRoomInEffect,
     [STRINGID_WONDERROOMENDS - BATTLESTRINGS_TABLE_START]                 = sText_WonderRoomEnds,
     [STRINGID_MAGICROOMACTIVATED - BATTLESTRINGS_TABLE_START]             = sText_MagicRoomActivated,
@@ -995,6 +1023,40 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_PKMNSHUDDEREDWITHANTICIPATION - BATTLESTRINGS_TABLE_START]  = sText_PkmnShudderedWithAnticipation,
     [STRINGID_FOREWARNALERT - BATTLESTRINGS_TABLE_START]                  = sText_ForewarnAlert,
     [STRINGID_PKMNWASFRISKED - BATTLESTRINGS_TABLE_START]                 = sText_PkmnWasFrisked,
+    [STRINGID_AIRBALLOONFLOAT - BATTLESTRINGS_TABLE_START]                = sText_AirBalloonFloat,
+    [STRINGID_AIRBALLOONPOP - BATTLESTRINGS_TABLE_START]                  = sText_AirBalloonPop,
+    [STRINGID_PKMNHURTBYITEM - BATTLESTRINGS_TABLE_START]                 = sText_PkmnHurtByItem,
+    [STRINGID_ASSAULTVESTDOESNTALLOW - BATTLESTRINGS_TABLE_START]         = sText_AssaultVestDoesntAllow,
+    [STRINGID_POISONSPIKESDISAPPEARED - BATTLESTRINGS_TABLE_START]        = sText_PoisonSpikesDisappeared,
+    [STRINGID_PKMNCANTUSEMOVEGRAVITY - BATTLESTRINGS_TABLE_START]         = sText_PkmnCantUseMoveGravity,
+    [STRINGID_PKMNCANTSTAYAIRBORNE - BATTLESTRINGS_TABLE_START]           = sText_PkmnCantStayAirborne,
+    [STRINGID_PKMNCANTUSEMOVEHEALBLOCK - BATTLESTRINGS_TABLE_START]       = sText_PkmnCantUseMoveHealBlock,
+    [STRINGID_PKMNHEALBLOCKPREVENTED - BATTLESTRINGS_TABLE_START]         = sText_PkmnHealBlockPrevented,
+    [STRINGID_HEALBLOCKWOREOFF - BATTLESTRINGS_TABLE_START]               = sText_HealBlockWoreOff,
+    [STRINGID_PKMNHURTBYPOINTEDSTONES - BATTLESTRINGS_TABLE_START]        = sText_PkmnHurtByPointedStones,
+    [STRINGID_PKMNCANUSEITEMSAGAIN - BATTLESTRINGS_TABLE_START]           = sText_PkmnCanUseItemsAgain,
+    [STRINGID_PKMNPOISONEDBYTOXICSPIKES - BATTLESTRINGS_TABLE_START]      = sText_PkmnPoisonedByToxicSpikes,
+    [STRINGID_PKMNBADLYPOISONEDBYTOXICSPIKES - BATTLESTRINGS_TABLE_START] = sText_PkmnBadlyPoisonedByToxicSpikes,
+    [STRINGID_PKMNFLUNGITEM - BATTLESTRINGS_TABLE_START] = sText_PkmnFlungItem,
+    [STRINGID_BELCHCANTSELECT - BATTLESTRINGS_TABLE_START] = sText_BelchCantSelect,
+    [STRINGID_PKMNFELLSTRAIGHTDOWN - BATTLESTRINGS_TABLE_START] = sText_PkmnFellStraightDown,
+    [STRINGID_PKMNWAITINGFORALLY - BATTLESTRINGS_TABLE_START] = sText_PkmnWaitingForAlly,
+    [STRINGID_PLEDGESCOMBINED - BATTLESTRINGS_TABLE_START] = sText_PledgesCombined,
+    [STRINGID_RAINBOWAPPEARED - BATTLESTRINGS_TABLE_START] = sText_RainbowAppeared,
+    [STRINGID_SEAOFFIREAPPEARED - BATTLESTRINGS_TABLE_START] = sText_SeaOfFireAppeared,
+    [STRINGID_SWAMPAPPEARED - BATTLESTRINGS_TABLE_START] = sText_SwampAppeared,
+    [STRINGID_RAINBOWENDS - BATTLESTRINGS_TABLE_START] = sText_RainbowEnds,
+    [STRINGID_SEAOFFIREENDS - BATTLESTRINGS_TABLE_START] = sText_SeaOfFireEnds,
+    [STRINGID_SWAMPENDS - BATTLESTRINGS_TABLE_START] = sText_SwampEnds,
+    [STRINGID_PKMNHURTBYSEAOFFIRE - BATTLESTRINGS_TABLE_START] = sText_PkmnHurtBySeaOfFire,
+    [STRINGID_ZENMODETRIGGERED - BATTLESTRINGS_TABLE_START] = sText_ZenModeTriggered,
+    [STRINGID_ZENMODEENDED - BATTLESTRINGS_TABLE_START] = sText_ZenModeEnded,
+    [STRINGID_GRAVITYENDS - BATTLESTRINGS_TABLE_START] = sText_GravityEnds,
+    [STRINGID_TAILWINDENDS - BATTLESTRINGS_TABLE_START] = sText_TailwindEnds,
+    [STRINGID_LUCKYCHANTENDS - BATTLESTRINGS_TABLE_START] = sText_LuckyChantEnds,
+    [STRINGID_PKMNNOLONGERFLOATING - BATTLESTRINGS_TABLE_START] = sText_PkmnNoLongerFloating,
+    [STRINGID_DEFOGBLEWAWAY - BATTLESTRINGS_TABLE_START] = sText_DefogBlewAway,
+    [STRINGID_ILLUSIONWOREOFF - BATTLESTRINGS_TABLE_START] = sText_IllusionWoreOff,
 };
 
 const u16 gMissStringIds[] =
@@ -1161,14 +1223,6 @@ const u16 gMistUsedStringIds[] =
 {
     [B_MSG_SET_MIST]    = STRINGID_PKMNSHROUDEDINMIST,
     [B_MSG_MIST_FAILED] = STRINGID_BUTITFAILED
-};
-
-// 0=Grassy, 1=Misty, 2=Electric
-const u16 gTerrainStringIds[] =
-{
-    STRINGID_GRASSYTERRAINACTIVATED,
-    STRINGID_MISTYTERRAINACTIVATED,
-    STRINGID_ELECTRICTERRAINACTIVATED,
 };
 
 const u16 gFocusEnergyUsedStringIds[] =
@@ -1925,6 +1979,22 @@ static const u8 *TryGetStatusString(u8 *src)
     return NULL;
 }
 
+// Party mon whose nickname is shown for a battler: the Illusion disguise, if it is the active mon.
+static struct Pokemon *GetNameMon(u8 battlerId, u8 monIndex)
+{
+    struct Pokemon *illusionMon;
+
+    if (monIndex == gBattlerPartyIndexes[battlerId])
+    {
+        illusionMon = GetIllusionMonPtr(battlerId);
+        if (illusionMon != NULL)
+            return illusionMon;
+    }
+    if (GetBattlerSide(battlerId) == B_SIDE_PLAYER)
+        return &gPlayerParty[monIndex];
+    return &gEnemyParty[monIndex];
+}
+
 #define HANDLE_NICKNAME_STRING_CASE(battlerId, monIndex)                \
     if (GetBattlerSide(battlerId) != B_SIDE_PLAYER)                     \
     {                                                                   \
@@ -1938,11 +2008,11 @@ static const u8 *TryGetStatusString(u8 *src)
             dstId++;                                                    \
             toCpy++;                                                    \
         }                                                               \
-        GetMonData(&gEnemyParty[monIndex], MON_DATA_NICKNAME, text);    \
+        GetMonData(GetNameMon(battlerId, monIndex), MON_DATA_NICKNAME, text); \
     }                                                                   \
     else                                                                \
     {                                                                   \
-        GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
+        GetMonData(GetNameMon(battlerId, monIndex), MON_DATA_NICKNAME, text); \
     }                                                                   \
     StringGet_Nickname(text);                                           \
     toCpy = text;
@@ -2369,7 +2439,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
         case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
             if (GetBattlerSide(src[srcId + 1]) == B_SIDE_PLAYER)
             {
-                GetMonData(&gPlayerParty[src[srcId + 2]], MON_DATA_NICKNAME, text);
+                GetMonData(GetNameMon(src[srcId + 1], src[srcId + 2]), MON_DATA_NICKNAME, text);
             }
             else
             {
@@ -2378,7 +2448,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
                 else
                     StringAppend(dst, sText_WildPkmnPrefix);
 
-                GetMonData(&gEnemyParty[src[srcId + 2]], MON_DATA_NICKNAME, text);
+                GetMonData(GetNameMon(src[srcId + 1], src[srcId + 2]), MON_DATA_NICKNAME, text);
             }
             StringGet_Nickname(text);
             StringAppend(dst, text);
@@ -2393,10 +2463,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             srcId += 3;
             break;
         case B_BUFF_MON_NICK: // poke nick without prefix
-            if (GetBattlerSide(src[srcId + 1]) == B_SIDE_PLAYER)
-                GetMonData(&gPlayerParty[src[srcId + 2]], MON_DATA_NICKNAME, dst);
-            else
-                GetMonData(&gEnemyParty[src[srcId + 2]], MON_DATA_NICKNAME, dst);
+            GetMonData(GetNameMon(src[srcId + 1], src[srcId + 2]), MON_DATA_NICKNAME, dst);
             StringGet_Nickname(dst);
             srcId += 3;
             break;
@@ -2940,6 +3007,10 @@ void SetPpNumbersPaletteInMoveSelection(void)
 
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 12], &gPlttBufferFaded[BG_PLTT_ID(5) + 12], PLTT_SIZEOF(1));
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 11], &gPlttBufferFaded[BG_PLTT_ID(5) + 11], PLTT_SIZEOF(1));
+
+    // Entries 11-12 are rewritten with raw day colours every time the PP box is
+    // redrawn, so apply the night tint to them here (no-op during the day).
+    ApplyDayNightTintToBattlePaletteRange(BG_PLTT_ID(5) + 11, 2);
 }
 
 u8 GetCurrentPpToMaxPpState(u8 currentPp, u8 maxPp)

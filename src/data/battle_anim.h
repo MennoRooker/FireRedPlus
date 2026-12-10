@@ -1302,6 +1302,7 @@ const struct CompressedSpriteSheet gBattleAnimPicTable[] =
     {gBattleAnimSpriteGfx_WaterGun, 0x0180, ANIM_TAG_WATER_GUN},
     {gBattleAnimSpriteGfx_SeedBrown, 0x0080, ANIM_TAG_SEED_BROWN},
     {gBattleAnimSpriteGfx_Feint, 0x0800, ANIM_TAG_FEINT},
+    {gBattleAnimSpriteGfx_PowerGem, 0x0080, ANIM_TAG_POWER_GEM},
 };
 
 const struct CompressedSpritePalette gBattleAnimPaletteTable[] =
@@ -1599,6 +1600,7 @@ const struct CompressedSpritePalette gBattleAnimPaletteTable[] =
     {gBattleAnimSpritePal_WaterGun, ANIM_TAG_WATER_GUN},
     {gBattleAnimSpritePal_SeedBrown, ANIM_TAG_SEED_BROWN},
     {gBattleAnimSpritePal_Feint, ANIM_TAG_FEINT},
+    {gBattleAnimSpritePal_PowerGem, ANIM_TAG_POWER_GEM},
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

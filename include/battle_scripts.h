@@ -215,6 +215,10 @@ extern const u8 BattleScript_ItemHealHP_End2[];
 extern const u8 BattleScript_ItemHealHP_Ret[];
 extern const u8 BattleScript_LifeOrbRecoil[];
 extern const u8 BattleScript_SelectingNotAllowedMoveChoiceItem[];
+extern const u8 BattleScript_SelectingNotAllowedMoveAssaultVest[];
+extern const u8 BattleScript_AirBalloonMsgIn[];
+extern const u8 BattleScript_AirBalloonPop[];
+extern const u8 BattleScript_RockyHelmetActivates[];
 extern const u8 BattleScript_FocusBandActivates[];
 extern const u8 BattleScript_FocusSashActivates[];
 extern const u8 BattleScript_SturdyActivates[];
@@ -278,9 +282,29 @@ extern const u8 BattleScript_CloseCombat[];
 extern const u8 BattleScript_StickyWebOnSwitchIn[];
 extern const u8 BattleScript_WonderRoomEnds[];
 extern const u8 BattleScript_MagicRoomEnds[];
-extern const u8 BattleScript_TerrainEnds[];
 extern const u8 BattleScript_FairyLockEnds[];
 extern const u8 BattleScript_KingsShieldContact[];
 extern const u8 BattleScript_SpikyShieldContact[];
 
+extern const u8 BattleScript_ToxicSpikesAbsorbed[];
+extern const u8 BattleScript_ToxicSpikesPoisoned[];
+extern const u8 BattleScript_HealBlockEnds[];
+extern const u8 BattleScript_HealBlockPreventsHealEnd2[];
+extern const u8 BattleScript_HealBlockPreventsHealMoveEnd[];
+extern const u8 BattleScript_MoveUsedHealBlockPrevents[];
+extern const u8 BattleScript_SelectingNotAllowedMoveHealBlock[];
+extern const u8 BattleScript_MoveUsedGravityPrevents[];
+extern const u8 BattleScript_SelectingNotAllowedMoveGravity[];
+
+extern const u8 BattleScript_RainbowEnds[];
+extern const u8 BattleScript_SeaOfFireEnds[];
+extern const u8 BattleScript_SwampEnds[];
+extern const u8 BattleScript_HurtBySeaOfFire[];
+extern const u8 BattleScript_SelectingNotAllowedBelch[];
+
+extern const u8 BattleScript_BattlerFormChangeEnd3[];
+extern const u8 BattleScript_ZenModeTriggered[];
+extern const u8 BattleScript_ZenModeEnded[];
+
+extern const u8 BattleScript_IllusionOff[];
 #endif // GUARD_BATTLE_SCRIPTS_H

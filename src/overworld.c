@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_main.h"
 #include "gflib.h"
 #include "bg_regs.h"
 #include "cable_club.h"
@@ -1244,14 +1245,14 @@ bool8 IsMapTypeOutdoors(u8 mapType)
 }
 
 // Returns TRUE when OBJ sprite palette tinting should be applied.
-// This is true while the overworld field loop is active, OR while in a battle
-// (which the user wants to be night-tinted).
-// It is FALSE for menus opened on top of an outdoor map (party/summary/bag)
-// unless those menus are opened from within a battle.
+// This is true while the overworld field loop is active, OR while the battle
+// scene itself is active (battles are night-tinted).
+// It is FALSE for menus (party/summary/bag/...), whether opened on top of an
+// outdoor map or from within a battle.
 bool8 Overworld_IsFieldCallback(void)
 {
     if (gMain.inBattle)
-        return TRUE;
+        return IsBattleSceneCallbackActive();
     return gMain.callback2 == CB2_Overworld || gMain.callback2 == CB2_OverworldBasic;
 }
 

@@ -45,6 +45,7 @@
 #define ITEMEFFECT_DUMMY                        2 // Unused, empty
 #define ITEMEFFECT_MOVE_END                     3
 #define ITEMEFFECT_KINGSROCK_SHELLBELL          4
+#define ITEMEFFECT_ON_DAMAGE_TARGET             5 // target's item reacts to being hit (Rocky Helmet, Air Balloon)
 
 #define WEATHER_HAS_EFFECT ((!AbilityBattleEffects(ABILITYEFFECT_CHECK_ON_FIELD, 0, ABILITY_CLOUD_NINE, 0, 0) && !AbilityBattleEffects(ABILITYEFFECT_CHECK_ON_FIELD, 0, ABILITY_AIR_LOCK, 0, 0)))
 #define WEATHER_HAS_EFFECT2 ((!AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, ABILITY_CLOUD_NINE, 0, 0) && !AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, ABILITY_AIR_LOCK, 0, 0)))
@@ -96,9 +97,25 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
 void BattleScriptExecute(const u8 *BS_ptr);
 void BattleScriptPushCursorAndCallback(const u8 *BS_ptr);
 u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn);
+bool8 IsBattlerItemSuppressed(u8 battlerId);
+u8 GetBattlerHoldEffect(u8 battlerId);
+u8 GetBattlerHoldEffectParam(u8 battlerId);
+bool8 IsBattlerFloatingOnAirBalloon(u8 battlerId);
+bool8 IsBattlerForcedGrounded(u8 battlerId);
+bool8 IsBattlerGrounded(u8 battlerId);
+bool8 IsBattlerHealBlocked(u8 battlerId);
+bool8 IsMoveBlockedByGravity(u16 move);
+bool8 HasBattlerEatenBerry(u8 battlerId);
+bool8 IsMoveBlockedByHealBlock(u16 move);
+s32 ApplyBigRootBoost(u8 battlerId, s32 hpChange);
 void ClearFuryCutterDestinyBondGrudge(u8 battlerId);
 void HandleAction_RunBattleScript(void);
 u8 GetMoveTarget(u16 move, u8 setTarget);
 u8 IsMonDisobedient(void);
+struct Pokemon *GetIllusionMonPtr(u8 battlerId);
+u16 GetIllusionSpecies(u8 battlerId, u16 species);
+void ClearIllusionMon(u8 battlerId);
+bool8 TryClearIllusion(u8 battlerId);
+void HandleSetBattlerSeenInPokedex(u8 battlerId);
 
 #endif // GUARD_BATTLE_UTIL_H

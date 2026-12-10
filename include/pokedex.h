@@ -1,6 +1,14 @@
 #ifndef GUARD_POKEDEX_H
 #define GUARD_POKEDEX_H
 
+// Seen bits for base forms that have no entry in the regional form array
+// (SaveBlock1ExtraStorage::pokedexBaseFormsSeen). A form like Burmy Plant is only
+// shown once it has been seen itself; the species number is set by any form.
+#define BASE_FORM_SEEN_BURMY        (1 << 0)
+#define BASE_FORM_SEEN_WORMADAM     (1 << 1)
+#define BASE_FORM_SEEN_SHELLOS      (1 << 2)
+#define BASE_FORM_SEEN_GASTRODON    (1 << 3)
+
 enum
 {
     DEX_MODE_KANTO,

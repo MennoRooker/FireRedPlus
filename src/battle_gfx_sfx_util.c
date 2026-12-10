@@ -10,6 +10,7 @@
 #include "util.h"
 #include "party_menu.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_main.h"
 #include "day_night.h"
 #include "battle_anim.h"
@@ -337,7 +338,10 @@ void BattleLoadOpponentMonSpriteGfx(struct Pokemon *mon, u8 battlerId)
     u16 paletteOffset;
     const void *lzPaletteData;
     void *buffer;
+    struct Pokemon *illusionMon = GetIllusionMonPtr(battlerId);
 
+    if (illusionMon != NULL)
+        mon = illusionMon;
     monsPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
     if (gBattleSpritesDataPtr->battlerData[battlerId].transformSpecies == SPECIES_NONE)
     {
@@ -389,7 +393,10 @@ void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8 battlerId)
     u16 paletteOffset;
     const void *lzPaletteData;
     void *buffer;
+    struct Pokemon *illusionMon = GetIllusionMonPtr(battlerId);
 
+    if (illusionMon != NULL)
+        mon = illusionMon;
     monsPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
     if (gBattleSpritesDataPtr->battlerData[battlerId].transformSpecies == SPECIES_NONE)
     {
@@ -708,6 +715,39 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, u8 transformType)
         SetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerAtk]], MON_DATA_NICKNAME, gSpeciesNames[targetSpecies]);
         UpdateNickInHealthbox(gHealthboxSpriteIds[battlerAtk], &gEnemyParty[gBattlerPartyIndexes[battlerAtk]]);
         TryAddPokeballIconToHealthbox(gHealthboxSpriteIds[battlerAtk], 1);
+    }
+    else if (transformType == TRANSFORM_TYPE_FORM_CHANGE) // Battler changed form (Zen Mode, Illusion breaking, ...)
+    {
+        const void *src;
+        void *dst;
+        struct Pokemon *mon;
+
+        position = GetBattlerPosition(battlerAtk);
+        targetSpecies = gBattleMons[battlerAtk].species;
+        if (GetBattlerSide(battlerAtk) == B_SIDE_PLAYER)
+            mon = &gPlayerParty[gBattlerPartyIndexes[battlerAtk]];
+        else
+            mon = &gEnemyParty[gBattlerPartyIndexes[battlerAtk]];
+        personalityValue = GetMonData(mon, MON_DATA_PERSONALITY);
+        otId = GetMonData(mon, MON_DATA_OT_ID);
+        if (GetBattlerSide(battlerAtk) == B_SIDE_PLAYER)
+            HandleLoadSpecialPokePic_DontHandleDeoxys(&gMonBackPicTable[targetSpecies], gMonSpritesGfxPtr->sprites[position], targetSpecies, personalityValue);
+        else
+            HandleLoadSpecialPokePic_DontHandleDeoxys(&gMonFrontPicTable[targetSpecies], gMonSpritesGfxPtr->sprites[position], targetSpecies, personalityValue);
+        src = gMonSpritesGfxPtr->sprites[position];
+        dst = (void *)(VRAM + 0x10000 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
+        DmaCopy32(3, src, dst, 0x800);
+        paletteOffset = OBJ_PLTT_ID(battlerAtk);
+        lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, otId, personalityValue);
+        buffer = AllocZeroed(0x400);
+        LZDecompressWram(lzPaletteData, buffer);
+        LoadPalette(buffer, paletteOffset, PLTT_SIZE_4BPP);
+        Free(buffer);
+        ApplyDayNightTintToBattlePaletteRange(paletteOffset, 16);
+        gBattleMonForms[battlerAtk] = 0;
+        gSprites[gBattlerSpriteIds[battlerAtk]].y = GetBattlerSpriteDefault_Y(battlerAtk);
+        StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], 0);
+        UpdateNickInHealthbox(gHealthboxSpriteIds[battlerAtk], mon); // Illusion breaking restores the real name and gender
     }
     else if (transformType) // Castform form change
     {
