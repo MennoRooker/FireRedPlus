@@ -125,6 +125,19 @@ def _vs_seeker_icon_url_for_stage(stage: int, asset_url) -> str:
     return asset_url(VS_SEEKER_ICON_PATH)
 
 
+def _recolored_mon_front_png_bytes(file_path: Path, pal_path: Path) -> bytes:
+    """Base sprite with a form's JASC palette applied (palette-swap forms)."""
+    image = Image.open(file_path).convert("P")
+    lines = pal_path.read_text(encoding="utf-8").split()[3:]
+    colors = [int(v) for v in lines[:48]]
+    image.putpalette(colors + [0] * (768 - len(colors)))
+    if image.height > image.width:
+        image = image.crop((0, 0, image.width, image.width))
+    buffer = BytesIO()
+    image.save(buffer, format="PNG", transparency=0)
+    return buffer.getvalue()
+
+
 def _normalized_mon_front_png_bytes(file_path: Path) -> Optional[bytes]:
     """Return a cleaned-up copy of a Pokemon front pic, or None if it is fine as-is.
 
@@ -134,7 +147,11 @@ def _normalized_mon_front_png_bytes(file_path: Path) -> Optional[bytes]:
     """
     image = Image.open(file_path)
     needs_crop = image.height > image.width
-    needs_transparency = image.mode == "P" and image.info.get("transparency") is None
+    transparency = image.info.get("transparency")
+    if isinstance(transparency, (bytes, bytearray)):
+        # tRNS alpha table: index 0 is only transparent if its alpha is 0
+        transparency = 0 if transparency and transparency[0] == 0 else None
+    needs_transparency = image.mode == "P" and transparency is None
     if not needs_crop and not needs_transparency:
         return None
     if needs_crop:
@@ -183,6 +200,12 @@ class AssetResolver:
         return resolved
 
     def _data_url_for(self, rel_path: str) -> str:
+        if "?pal=" in rel_path:
+            sprite_rel, pal_rel = rel_path.split("?pal=", 1)
+            raw = _recolored_mon_front_png_bytes(ROOT / sprite_rel, ROOT / pal_rel)
+            self._embedded_paths.add(rel_path)
+            self._embedded_bytes += len(raw)
+            return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
         raw_path = ROOT / rel_path
         actual_path = raw_path
         if not raw_path.is_file():

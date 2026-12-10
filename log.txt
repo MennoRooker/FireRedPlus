@@ -2312,3 +2312,8 @@ Wild encounter redistribution (branch redistribution):
   (--check reports differences); LG exclusives were merged into the shared tables.
 - Planned: National Dex given by Bill and Celio on the first Sevii arrival (instead of after the Champion) so Gen 5+ can appear on
   all Sevii Islands; evolution methods for regional/new evos that have none yet (e.g. Ninetales-A, Kleavor, Sylveon).
+- Shellos/Gastrodon West: Pallet, Cinnabar, Route 17, Route 21, One/Four/Seven Island; East: Routes 12-15, Three/Five/Six Island.
+  Both are on land (where the map has grass) and in surf/fishing slots. New water tables for Three, Six and Seven Island.
+- Burmy Sandy is cave-only (Mt. Moon B2F, Rock Tunnel B1F). Overview lists Burmy/Shellos/Gastrodon by base name, sprites show the form.
+- Gen 5 mons placed on Sevii 1-3 (Kindle Road, Mt. Ember, Treasure Beach, Cape Brink, Bond Bridge, Berry Forest, island waters),
+  ahead of the National Dex scene moving to the first Sevii arrival.

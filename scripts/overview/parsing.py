@@ -144,11 +144,20 @@ def parse_nature_constants() -> Dict[int, str]:
 
 
 def parse_species_names() -> Dict[str, str]:
+    """Map SPECIES_* tokens to display names. Forms share their base species' name."""
     text = read_text("src/data/text/species_names.h")
-    out: Dict[str, str] = {}
-    for key, name in re.findall(r"\[(SPECIES_[A-Z0-9_]+)\]\s*=\s*_(\"[^\"]*\")", text):
-        out[key] = strip_macro_string(f"_({name})")
-    return out
+    in_game: Dict[str, str] = {}
+    for key, name in re.findall(r"\[(SPECIES_[A-Z0-9_]+)\]\s*=\s*_\(\"([^\"]*)\"\)", text):
+        in_game[key] = name
+
+    # The base species is the shortest token that shares the in-game name
+    base_for_name: Dict[str, str] = {}
+    for key, name in in_game.items():
+        current = base_for_name.get(name)
+        if current is None or len(key) < len(current):
+            base_for_name[name] = key
+
+    return {key: pretty_token(base_for_name[name], "SPECIES_") for key, name in in_game.items()}
 
 
 def parse_move_names() -> Dict[str, str]:

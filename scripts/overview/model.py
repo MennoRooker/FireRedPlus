@@ -10,6 +10,7 @@ SectionOrderEntry = Union[str, int]
 SectionOrderPlan = List[SectionOrderEntry]
 
 from .parsing import (
+    ROOT,
     ENCOUNTER_KIND_ORDER,
     ENCOUNTER_KIND_TITLES,
     parse_charmap_single_byte_table,
@@ -761,12 +762,28 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
             return "graphics/trainers/front_pics/youngster_front_pic.png"
         return trainer_sym_to_png.get(trainer_front_syms[idx], "graphics/trainers/front_pics/youngster_front_pic.png")
 
+    def species_form_front_path(species_token: str) -> str:
+        """Forms without a front pic entry: own front.png, or the base sprite recolored with the form's palette."""
+        name = species_token[len("SPECIES_"):].lower()
+        for base_len in range(len(name), 0, -1):
+            if base_len < len(name) and name[base_len] != "_":
+                continue
+            base_dir = f"graphics/pokemon/{name[:base_len]}"
+            if not (ROOT / base_dir).is_dir():
+                continue
+            form_dir = f"{base_dir}/{name[base_len + 1:]}" if base_len < len(name) else base_dir
+            if (ROOT / form_dir / "front.png").is_file():
+                return f"{form_dir}/front.png"
+            if (ROOT / form_dir / "normal.pal").is_file() and (ROOT / base_dir / "front.png").is_file():
+                return f"{base_dir}/front.png?pal={form_dir}/normal.pal"
+        return "graphics/pokemon/question_mark/circled/front.png"
+
     def species_front_path(species_token: str) -> str:
         if species_token == "SPECIES_CASTFORM":
             return "graphics/pokemon/castform/normal/front.png"
         front_sym = mon_front_syms.get(species_token)
         if front_sym is None:
-            return "graphics/pokemon/question_mark/circled/front.png"
+            return species_form_front_path(species_token)
         return mon_sym_to_png.get(front_sym, "graphics/pokemon/question_mark/circled/front.png")
 
     def format_nature_effect(nature_token: str) -> str:

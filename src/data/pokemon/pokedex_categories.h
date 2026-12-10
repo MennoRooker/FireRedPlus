@@ -790,6 +790,11 @@ static const u16 sDexCategory_CavePkmn_Page11[] = {
     SPECIES_REGIGIGAS,
 };
 
+static const u16 sDexCategory_CavePkmn_BurmySandy[] = {
+    SPECIES_BURMY_SANDY,
+    SPECIES_WORMADAM_SANDY,
+};
+
 static const u16 sDexCategory_CavePkmn_Page12[] = {
     SPECIES_DRIFLOON,
     SPECIES_DRIFBLIM,
@@ -1219,6 +1224,11 @@ static const u16 sDexCategory_UrbanPkmn_Page12[] = {
     SPECIES_SYLVEON,
 };
 
+static const u16 sDexCategory_UrbanPkmn_BurmyTrash[] = {
+    SPECIES_BURMY_TRASH,
+    SPECIES_WORMADAM_TRASH,
+};
+
 static const u16 sDexCategory_UrbanPkmn_Page13[] = {
     SPECIES_STUNKY,
     SPECIES_SKUNTANK,
@@ -1476,6 +1486,7 @@ static const struct PokedexCategoryPage sDexCategory_CavePkmn[] = {
     DEX_CATEGORY(CavePkmn_Page9),
     DEX_CATEGORY(CavePkmn_Page10),    
     DEX_CATEGORY(CavePkmn_Page11),
+    DEX_CATEGORY(CavePkmn_BurmySandy),
     DEX_CATEGORY(CavePkmn_Page12),
     DEX_CATEGORY(CavePkmn_Page13),
     DEX_CATEGORY(CavePkmn_Page14),
@@ -1556,6 +1567,7 @@ static const struct PokedexCategoryPage sDexCategory_UrbanPkmn[] = {
     DEX_CATEGORY(UrbanPkmn_Page10),
     DEX_CATEGORY(UrbanPkmn_Page11),
     DEX_CATEGORY(UrbanPkmn_Page12),    
+    DEX_CATEGORY(UrbanPkmn_BurmyTrash),
     DEX_CATEGORY(UrbanPkmn_Page13),
     DEX_CATEGORY(UrbanPkmn_Page14),
     DEX_CATEGORY(UrbanPkmn_Page15),

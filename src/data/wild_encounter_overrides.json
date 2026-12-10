@@ -249,6 +249,9 @@
     { "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 6, "species": "SPECIES_VULLABY", "min_level": 30, "max_level": 30 },
     { "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 10, "species": "SPECIES_DEINO", "min_level": 30, "max_level": 30 },
     { "map": "MAP_ROUTE7", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 6, "species": "SPECIES_MURKROW" },
-    { "map": "MAP_THREE_ISLAND_BERRY_FOREST", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 0, "species": "SPECIES_MURKROW" }
+    { "map": "MAP_THREE_ISLAND_BERRY_FOREST", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 0, "species": "SPECIES_MURKROW" },
+    { "map": "MAP_ONE_ISLAND_TREASURE_BEACH", "type": "water_mons", "time": "EVO_TIME_NIGHT", "slot": 2, "species": "SPECIES_FRILLISH" },
+    { "map": "MAP_THREE_ISLAND_BOND_BRIDGE", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 6, "species": "SPECIES_LIEPARD" },
+    { "map": "MAP_THREE_ISLAND_BERRY_FOREST", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 4, "species": "SPECIES_FOONGUS" }
   ]
 }

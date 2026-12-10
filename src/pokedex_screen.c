@@ -2742,6 +2742,17 @@ static void DexScreen_PrintControlInfo(const u8 *src)
     DexScreen_AddTextPrinterParameterized(1, FONT_SMALL, src, 236 - GetStringWidth(FONT_SMALL, src, 0), 2, 4);
 }
 
+// Burmy/Wormadam cloaks have their own category pages, so category pages never cycle them
+// (L/R switching on the data page still works)
+static bool8 DexScreen_IsSeparateFormFamily(u16 species)
+{
+    u16 baseSpecies = GetRegionalBaseSpecies(species);
+
+    if (baseSpecies != SPECIES_NONE)
+        species = baseSpecies;
+    return species == SPECIES_BURMY || species == SPECIES_WORMADAM;
+}
+
 static u16 DexScreen_GetRegionalVariantTarget(u16 species, bool8 next)
 {
     u16 target = next ? GetRegionalVariantSpecies(species) : GetPreviousRegionalVariantSpecies(species);
@@ -2783,7 +2794,11 @@ static u16 DexScreen_GetFirstSeenRegionalVariant(u16 species)
 static u16 DexScreen_GetNextSeenRegionalVariantForHabitat(u16 species)
 {
     u16 baseSpecies = GetRegionalBaseSpecies(species);
-    u16 target = DexScreen_GetRegionalVariantTarget(species, TRUE);
+    u16 target;
+
+    if (DexScreen_IsSeparateFormFamily(species))
+        return species;
+    target = DexScreen_GetRegionalVariantTarget(species, TRUE);
 
     if (target != SPECIES_NONE)
         return target;
@@ -2807,8 +2822,11 @@ static u16 DexScreen_GetNextSeenRegionalVariantForHabitat(u16 species)
 static void DexScreen_ResetCategoryPageSpeciesVariant(u8 slot)
 {
     u16 species = sPokedexScreenData->pageSpecies[slot];
-    u16 baseSpecies = GetRegionalBaseSpecies(species);
+    u16 baseSpecies;
 
+    if (DexScreen_IsSeparateFormFamily(species))
+        return;
+    baseSpecies = GetRegionalBaseSpecies(species);
     if (baseSpecies == SPECIES_NONE)
         baseSpecies = species;
     species = DexScreen_GetFirstSeenRegionalVariant(baseSpecies);
@@ -4150,7 +4168,7 @@ static u8 DexScreen_LookUpCategoryBySpecies(u16 species)
     u16 dexSpecies;
     u16 baseSpecies = GetRegionalBaseSpecies(species);
 
-    if (baseSpecies != SPECIES_NONE)
+    if (baseSpecies != SPECIES_NONE && !DexScreen_IsSeparateFormFamily(species))
         species = baseSpecies;
 
     for (i = 0; i < NELEMS(gDexCategories); i++)
