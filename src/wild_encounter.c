@@ -13,6 +13,7 @@
 #include "script.h"
 #include "link.h"
 #include "quest_log.h"
+#include "day_night.h"
 #include "constants/maps.h"
 #include "constants/abilities.h"
 #include "constants/items.h"
@@ -44,7 +45,30 @@ static bool8 IsLeadMonHoldingCleanseTag(void);
 static u16 WildEncounterRandom(void);
 static void AddToWildEncounterRateBuff(u8 encouterRate);
 
+enum
+{
+    WILD_AREA_LAND,
+    WILD_AREA_WATER,
+    WILD_AREA_ROCKS,
+    WILD_AREA_FISHING,
+};
+
+// Replaces a single encounter slot of a map while the given time of day is active.
+// minLevel/maxLevel of 0 keep the levels of the overridden slot.
+struct WildEncounterOverride
+{
+    u8 mapGroup;
+    u8 mapNum;
+    u8 area;
+    u8 timeOfDay;
+    u8 slot;
+    u16 species;
+    u8 minLevel;
+    u8 maxLevel;
+};
+
 #include "data/wild_encounters.h"
+#include "data/wild_encounter_overrides.h"
 
 static const u8 sUnownLetterSlots[][LAND_WILD_COUNT] = {
   //  A   A   A   A   A   A   A   A   A   A   A   ?
@@ -263,13 +287,38 @@ u8 GetUnownLetterByPersonalityLoByte(u32 personality)
     return GET_UNOWN_LETTER(personality);
 }
 
-enum
+static void GetSlotWildMon(const struct WildPokemonInfo * info, u8 area, u8 slot, struct WildPokemon * out)
 {
-    WILD_AREA_LAND,
-    WILD_AREA_WATER,
-    WILD_AREA_ROCKS,
-    WILD_AREA_FISHING,
-};
+    const struct WildEncounterOverride * override;
+    u8 timeOfDay;
+
+    *out = info->wildPokemon[slot];
+    timeOfDay = GetDayNightTimeOfDay();
+    for (override = sWildEncounterOverrides; override->species != SPECIES_NONE; override++)
+    {
+        if (override->mapGroup == gSaveBlock1Ptr->location.mapGroup
+         && override->mapNum == gSaveBlock1Ptr->location.mapNum
+         && override->area == area
+         && override->slot == slot
+         && override->timeOfDay == timeOfDay)
+        {
+            out->species = override->species;
+            if (override->minLevel != 0)
+                out->minLevel = override->minLevel;
+            if (override->maxLevel != 0)
+                out->maxLevel = override->maxLevel;
+            break;
+        }
+    }
+}
+
+static u16 GetSlotWildMonSpecies(const struct WildPokemonInfo * info, u8 area, u8 slot)
+{
+    struct WildPokemon wildMon;
+
+    GetSlotWildMon(info, area, slot, &wildMon);
+    return wildMon.species;
+}
 
 #define WILD_CHECK_REPEL    0x1
 #define WILD_CHECK_KEEN_EYE 0x2
@@ -278,6 +327,7 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo * info, u8 area, u8
 {
     u8 slot = 0;
     u8 level;
+    struct WildPokemon wildMon;
     switch (area)
     {
     case WILD_AREA_LAND:
@@ -290,21 +340,26 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo * info, u8 area, u8
         slot = ChooseWildMonIndex_WaterRock();
         break;
     }
-    level = ChooseWildMonLevel(&info->wildPokemon[slot]);
+    GetSlotWildMon(info, area, slot, &wildMon);
+    level = ChooseWildMonLevel(&wildMon);
     if (flags == WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
     {
         return FALSE;
     }
-    GenerateWildMon(info->wildPokemon[slot].species, level, slot);
+    GenerateWildMon(wildMon.species, level, slot);
     return TRUE;
 }
 
 static u16 GenerateFishingEncounter(const struct WildPokemonInfo * info, u8 rod)
 {
     u8 slot = ChooseWildMonIndex_Fishing(rod);
-    u8 level = ChooseWildMonLevel(&info->wildPokemon[slot]);
-    GenerateWildMon(info->wildPokemon[slot].species, level, slot);
-    return info->wildPokemon[slot].species;
+    u8 level;
+    struct WildPokemon wildMon;
+
+    GetSlotWildMon(info, WILD_AREA_FISHING, slot, &wildMon);
+    level = ChooseWildMonLevel(&wildMon);
+    GenerateWildMon(wildMon.species, level, slot);
+    return wildMon.species;
 }
 
 static bool8 DoWildEncounterRateDiceRoll(u16 encounterRate)
@@ -548,22 +603,22 @@ u16 GetLocalWildMon(bool8 *isWaterMon)
         return SPECIES_NONE;
         // Land Pokemon
     else if (landMonsInfo != NULL && waterMonsInfo == NULL)
-        return landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
+        return GetSlotWildMonSpecies(landMonsInfo, WILD_AREA_LAND, ChooseWildMonIndex_Land());
         // Water Pokemon
     else if (landMonsInfo == NULL && waterMonsInfo != NULL)
     {
         *isWaterMon = TRUE;
-        return waterMonsInfo->wildPokemon[ChooseWildMonIndex_WaterRock()].species;
+        return GetSlotWildMonSpecies(waterMonsInfo, WILD_AREA_WATER, ChooseWildMonIndex_WaterRock());
     }
     // Either land or water Pokemon
     if ((Random() % 100) < 80)
     {
-        return landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
+        return GetSlotWildMonSpecies(landMonsInfo, WILD_AREA_LAND, ChooseWildMonIndex_Land());
     }
     else
     {
         *isWaterMon = TRUE;
-        return waterMonsInfo->wildPokemon[ChooseWildMonIndex_WaterRock()].species;
+        return GetSlotWildMonSpecies(waterMonsInfo, WILD_AREA_WATER, ChooseWildMonIndex_WaterRock());
     }
 }
 
@@ -576,7 +631,7 @@ u16 GetLocalWaterMon(void)
         const struct WildPokemonInfo * waterMonsInfo = gWildMonHeaders[headerId].waterMonsInfo;
 
         if (waterMonsInfo)
-            return waterMonsInfo->wildPokemon[ChooseWildMonIndex_WaterRock()].species;
+            return GetSlotWildMonSpecies(waterMonsInfo, WILD_AREA_WATER, ChooseWildMonIndex_WaterRock());
     }
     return SPECIES_NONE;
 }

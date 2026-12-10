@@ -31,7 +31,7 @@ from .parsing import (
     parse_move_types,
     parse_nature_constants,
     parse_nature_stat_modifiers,
-    parse_ordered_species_front_symbols,
+    parse_species_front_symbols,
     parse_ordered_trainer_front_symbols,
     parse_parties,
     parse_species_info_types_and_abilities,
@@ -583,7 +583,6 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
     shops_by_section_token = parse_shops_by_section_map_token()
     tutors_by_section_token = parse_move_tutors_by_section_map_token()
     trainer_pic_ids = parse_define_ints("include/constants/trainers.h", "TRAINER_PIC_")
-    species_ids = parse_define_ints("include/constants/species.h", "SPECIES_")
     pokemon_define_ints = parse_define_ints("include/constants/pokemon.h", "")
     type_ids = parse_define_ints("include/constants/pokemon.h", "TYPE_")
     type_token_by_id = {value: token for token, value in type_ids.items()}
@@ -592,7 +591,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
     number_of_mon_types = int(pokemon_define_ints.get("NUMBER_OF_MON_TYPES", 18))
     type_mystery_id = int(type_ids.get("TYPE_MYSTERY", 9))
     trainer_front_syms = parse_ordered_trainer_front_symbols()
-    mon_front_syms = parse_ordered_species_front_symbols()
+    mon_front_syms = parse_species_front_symbols()
     trainer_sym_to_png = parse_trainer_symbol_to_png_path()
     mon_sym_to_png = parse_mon_symbol_to_png_path()
     type_icon_specs = parse_type_icon_specs()
@@ -765,10 +764,10 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
     def species_front_path(species_token: str) -> str:
         if species_token == "SPECIES_CASTFORM":
             return "graphics/pokemon/castform/normal/front.png"
-        idx = species_ids.get(species_token)
-        if idx is None or idx >= len(mon_front_syms):
+        front_sym = mon_front_syms.get(species_token)
+        if front_sym is None:
             return "graphics/pokemon/question_mark/circled/front.png"
-        return mon_sym_to_png.get(mon_front_syms[idx], "graphics/pokemon/question_mark/circled/front.png")
+        return mon_sym_to_png.get(front_sym, "graphics/pokemon/question_mark/circled/front.png")
 
     def format_nature_effect(nature_token: str) -> str:
         mods = nature_stat_modifiers.get(nature_token)
@@ -1015,6 +1014,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
 
         left_panels: List[Dict[str, object]] = []
         right_panels: List[Dict[str, object]] = []
+        has_time_overrides = False
 
         if chosen is not None:
             for encounter_kind in ENCOUNTER_KIND_ORDER:
@@ -1025,18 +1025,31 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                     continue
                 slots: List[Dict[str, object]] = []
                 rates = wild_encounters["ratesByType"].get(encounter_kind, [])
+                kind_time_overrides = chosen.get("timeOverrides", {}).get(encounter_kind, {})
                 for idx, mon in enumerate(kind_data.get("mons", [])):
                     species_token = str(mon.get("species", "SPECIES_NONE"))
                     min_level = int(mon.get("min_level", 0))
                     max_level = int(mon.get("max_level", 0))
-                    slots.append(
-                        {
-                            "rarity": rates[idx] if idx < len(rates) else 0,
-                            "speciesName": species_names.get(species_token, pretty_token(species_token, "SPECIES_")),
-                            "sprite": species_front_path(species_token),
-                            "level": f"{min_level}-{max_level}" if min_level != max_level else str(min_level),
+                    slot_entry: Dict[str, object] = {
+                        "rarity": rates[idx] if idx < len(rates) else 0,
+                        "speciesName": species_names.get(species_token, pretty_token(species_token, "SPECIES_")),
+                        "sprite": species_front_path(species_token),
+                        "level": f"{min_level}-{max_level}" if min_level != max_level else str(min_level),
+                    }
+                    time_variants: Dict[str, Dict[str, object]] = {}
+                    for time_key, override in kind_time_overrides.get(idx, {}).items():
+                        override_species = str(override.get("species", species_token))
+                        override_min = int(override.get("min_level", 0) or min_level)
+                        override_max = int(override.get("max_level", 0) or max_level)
+                        time_variants[time_key] = {
+                            "speciesName": species_names.get(override_species, pretty_token(override_species, "SPECIES_")),
+                            "sprite": species_front_path(override_species),
+                            "level": f"{override_min}-{override_max}" if override_min != override_max else str(override_min),
                         }
-                    )
+                    if time_variants:
+                        slot_entry["timeVariants"] = time_variants
+                        has_time_overrides = True
+                    slots.append(slot_entry)
                 if not slots:
                     continue
 
@@ -1079,6 +1092,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
             "leftPanels": left_panels,
             "rightPanels": right_panels,
             "singlePanels": left_panels if has_land_family else right_panels,
+            "hasTimeOverrides": has_time_overrides,
         }
 
     sections: Dict[str, List[Dict[str, object]]] = {}
