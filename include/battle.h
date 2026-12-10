@@ -793,6 +793,8 @@ extern u8 gBattlerInMenuId;
 extern u8 gPotentialItemEffectBattler;
 extern u8 gBattlersCount;
 extern u16 gBattlerPartyIndexes[MAX_BATTLERS_COUNT];
+// Bit N set once player party slot N has been sent out in this battle (Burmy cloak check)
+extern u8 gPlayerPartyParticipantMask;
 extern s32 gBattleMoveDamage;
 extern u16 gIntroSlideFlags;
 extern u32 gTransformedPersonalities[MAX_BATTLERS_COUNT];

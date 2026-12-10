@@ -146,6 +146,7 @@ EWRAM_DATA u8 gActiveBattler = 0;
 EWRAM_DATA u32 gBattleControllerExecFlags = 0;
 EWRAM_DATA u8 gBattlersCount = 0;
 EWRAM_DATA u16 gBattlerPartyIndexes[MAX_BATTLERS_COUNT] = {0};
+EWRAM_DATA u8 gPlayerPartyParticipantMask = 0;
 EWRAM_DATA u8 gBattlerPositions[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u8 gActionsByTurnOrder[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u8 gBattlerByTurnOrder[MAX_BATTLERS_COUNT] = {0};
@@ -657,6 +658,7 @@ static void CB2_InitBattleInternal(void)
 {
     s32 i;
 
+    gPlayerPartyParticipantMask = 0;
     SetHBlankCallback(NULL);
     SetVBlankCallback(NULL);
 

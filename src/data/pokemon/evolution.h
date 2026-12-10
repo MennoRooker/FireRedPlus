@@ -411,6 +411,11 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
     [SPECIES_BUIZEL] = {{EVO_LEVEL, 26, SPECIES_FLOATZEL}},
     [SPECIES_BURMY] = {{EVO_LEVEL, 20, SPECIES_MOTHIM, sBurmyMothimConditions},
                        {EVO_LEVEL, 20, SPECIES_WORMADAM, sBurmyWormadamConditions}},
+    // Burmy keeps its cloak: sandy/trash females become the matching Wormadam, males become Mothim
+    [SPECIES_BURMY_SANDY] = {{EVO_LEVEL, 20, SPECIES_MOTHIM, sBurmyMothimConditions},
+                             {EVO_LEVEL, 20, SPECIES_WORMADAM_SANDY, sBurmyWormadamConditions}},
+    [SPECIES_BURMY_TRASH] = {{EVO_LEVEL, 20, SPECIES_MOTHIM, sBurmyMothimConditions},
+                             {EVO_LEVEL, 20, SPECIES_WORMADAM_TRASH, sBurmyWormadamConditions}},
     [SPECIES_CHERUBI] = {{EVO_LEVEL, 25, SPECIES_CHERRIM_OVERCAST}},
     [SPECIES_CHIMCHAR] = {{EVO_LEVEL, 14, SPECIES_MONFERNO}},
     [SPECIES_CHINGLING] = {{EVO_FRIENDSHIP_NIGHT, 0, SPECIES_CHIMECHO}},

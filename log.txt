@@ -2239,3 +2239,12 @@ Field terrain removed (Grassy/Misty/Electric Terrain moves, EFFECT_TERRAIN, terr
 MOVES_COUNT 622 -> 619; move, effect, various and string IDs renumbered.
 Defog now follows pokeplatinum subscript_defog: lowers target evasion, then clears one screen/hazard
 from the TARGET side per message (Reflect, Light Screen, Mist, Safeguard, Spikes, Toxic Spikes, Stealth Rock, Sticky Web).
+
+Burmy/Wormadam/Shellos/Gastrodon forms (step 5, partial):
+- Sandy/Trash/East graphics rows added; Burmy Trash footprint placeholder fixed; Burmy Sandy/Trash coords set to plant size.
+- Burmy Sandy/Trash evolve to Wormadam Sandy/Trash (female) or Mothim (male) at Lv20.
+- Cloak changes at battle end only for party mons that were sent out (gPlayerPartyParticipantMask); link, Safari and Battle Tower/Factory battles skipped. Mapping from pokeplatinum BattleSystem_SetBurmyForm.
+- Dex: cloak families registered in sRegionalVariantFamilies; base-form seen bits (BASE_FORM_SEEN_*) gate Plant, Wormadam Plant, West and Gastrodon West; species number set by any form.
+- TM/HM and tutor lookups map forms to their base species (GetLearnsetSpecies).
+- DexScreen_GetFormEntry falls back to the base entry when a form has no row.
+- Not done: Unown letter gating, dex habitat cycling and L/R, default first-seen display.

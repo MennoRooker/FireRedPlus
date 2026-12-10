@@ -2609,6 +2609,24 @@ static u8 *GetDexFlagPointer(u8 *vanillaFlags, u8 *extraFlags, u8 index)
     return &extraFlags[index - DEX_FLAGS_VANILLA_NO];
 }
 
+// Base forms that need their own seen bit (see BASE_FORM_SEEN_* in pokedex.h)
+static u8 GetBaseFormSeenBit(u16 species)
+{
+    switch (species)
+    {
+    case SPECIES_BURMY:
+        return BASE_FORM_SEEN_BURMY;
+    case SPECIES_WORMADAM:
+        return BASE_FORM_SEEN_WORMADAM;
+    case SPECIES_SHELLOS:
+        return BASE_FORM_SEEN_SHELLOS;
+    case SPECIES_GASTRODON:
+        return BASE_FORM_SEEN_GASTRODON;
+    default:
+        return 0;
+    }
+}
+
 s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecies)
 {
     u16 species = nationalDexNo;
@@ -2666,6 +2684,8 @@ s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecie
             u8 *formSeen = &SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->pokedexRegionalFormsSeen[formIndex / 8];
             *formSeen |= 1 << (formIndex % 8);
         }
+        if (indexIsSpecies && GetBaseFormSeenBit(species))
+            SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->pokedexBaseFormsSeen |= GetBaseFormSeenBit(species);
         // Anticheat
         *seen1 |= mask;
         *seen2 |= mask;
@@ -2683,6 +2703,10 @@ s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecie
         if (!(*formSeen & formMask))
             retVal = 0;
     }
+
+    if (indexIsSpecies && caseId == FLAG_GET_SEEN && retVal && GetBaseFormSeenBit(species)
+     && !(SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->pokedexBaseFormsSeen & GetBaseFormSeenBit(species)))
+        retVal = 0;
 
     return retVal;
 }
@@ -2841,9 +2865,14 @@ static void DexScreen_DrawDataPageHeader(bool8 showVariantHints)
     CopyWindowToVram(0, COPYWIN_GFX);
 }
 
+// Returns NULL when the form has no entry of its own, so callers fall back to the base species
 static const struct PokedexFormEntry *DexScreen_GetFormEntry(u16 species)
 {
     if (GetRegionalBaseSpecies(species) == SPECIES_NONE)
+        return NULL;
+    if (species >= ARRAY_COUNT(gPokedexFormEntries))
+        return NULL;
+    if (gPokedexFormEntries[species].categoryName[0] == 0)
         return NULL;
 
     return &gPokedexFormEntries[species];

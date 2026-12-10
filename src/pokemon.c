@@ -6962,6 +6962,10 @@ static const u16 sRegionalVariantFamilies[][REGIONAL_VARIANT_FAMILY_SIZE] =
     {SPECIES_MAROWAK, SPECIES_MAROWAK_ALOLA},
     {SPECIES_WEEZING, SPECIES_WEEZING_GALAR},
     {SPECIES_MR_MIME, SPECIES_MR_MIME_GALAR},
+    {SPECIES_BURMY, SPECIES_BURMY_SANDY, SPECIES_BURMY_TRASH},
+    {SPECIES_WORMADAM, SPECIES_WORMADAM_SANDY, SPECIES_WORMADAM_TRASH},
+    {SPECIES_SHELLOS, SPECIES_SHELLOS_EAST},
+    {SPECIES_GASTRODON, SPECIES_GASTRODON_EAST},
     {SPECIES_TAUROS, SPECIES_TAUROS_PALDEA_COMBAT, SPECIES_TAUROS_PALDEA_BLAZE, SPECIES_TAUROS_PALDEA_AQUA},
     {SPECIES_ARTICUNO, SPECIES_ARTICUNO_GALAR},
     {SPECIES_ZAPDOS, SPECIES_ZAPDOS_GALAR},
@@ -7536,6 +7540,13 @@ bool8 TryIncrementMonLevel(struct Pokemon *mon)
     }
 }
 
+// Forms share their base species' TM/HM and tutor learnsets
+u16 GetLearnsetSpecies(u16 species)
+{
+    u16 baseSpecies = GetRegionalBaseSpecies(species);
+    return baseSpecies != SPECIES_NONE ? baseSpecies : species;
+}
+
 u32 CanMonLearnTMHM(struct Pokemon *mon, u8 tm)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, NULL);
@@ -7546,12 +7557,12 @@ u32 CanMonLearnTMHM(struct Pokemon *mon, u8 tm)
     else if (tm < 32)
     {
         u32 mask = 1 << tm;
-        return sTMHMLearnsets[species][0] & mask;
+        return sTMHMLearnsets[GetLearnsetSpecies(species)][0] & mask;
     }
     else
     {
         u32 mask = 1 << (tm - 32);
-        return sTMHMLearnsets[species][1] & mask;
+        return sTMHMLearnsets[GetLearnsetSpecies(species)][1] & mask;
     }
 }
 

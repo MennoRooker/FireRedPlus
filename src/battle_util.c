@@ -19,6 +19,8 @@
 #include "battle_ai_script_commands.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
+#include "pokedex.h"
+#include "pokedex_screen.h"
 #include "constants/items.h"
 #include "constants/weather.h"
 #include "constants/abilities.h"
@@ -2343,6 +2345,66 @@ bool8 TryBattleFormChange(u8 battler, u8 method, u16 param1, u16 param2, u16 par
     return TRUE;
 }
 
+// Burmy's cloak depends on the battle environment (pokeplatinum BattleSystem_SetBurmyForm).
+// Grass and anything unlisted is Plant; sand, plain, mountain and cave are Sandy; buildings,
+// gyms, Elite Four and Champion rooms are Trash.
+static u16 GetBurmyCloakForTerrain(u8 terrain)
+{
+    switch (terrain)
+    {
+    case BATTLE_TERRAIN_SAND:
+    case BATTLE_TERRAIN_PLAIN:
+    case BATTLE_TERRAIN_MOUNTAIN:
+    case BATTLE_TERRAIN_CAVE:
+        return SPECIES_BURMY_SANDY;
+    case BATTLE_TERRAIN_BUILDING:
+    case BATTLE_TERRAIN_GYM:
+    case BATTLE_TERRAIN_LEADER:
+    case BATTLE_TERRAIN_INDOOR_1:
+    case BATTLE_TERRAIN_INDOOR_2:
+    case BATTLE_TERRAIN_LORELEI:
+    case BATTLE_TERRAIN_BRUNO:
+    case BATTLE_TERRAIN_AGATHA:
+    case BATTLE_TERRAIN_LANCE:
+    case BATTLE_TERRAIN_CHAMPION:
+        return SPECIES_BURMY_TRASH;
+    default:
+        return SPECIES_BURMY;
+    }
+}
+
+// Only player party mons that took part in the battle change cloak. Link, Safari and
+// Battle Tower/Factory battles never change them.
+static void ApplyBurmyCloakAtBattleEnd(void)
+{
+    u8 partyIndex;
+
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_SAFARI | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_TRAINER_TOWER))
+        return;
+
+    for (partyIndex = 0; partyIndex < PARTY_SIZE; partyIndex++)
+    {
+        struct Pokemon *mon = &gPlayerParty[partyIndex];
+        u16 species;
+        u16 cloakSpecies;
+
+        if (!(gPlayerPartyParticipantMask & (1 << partyIndex)))
+            continue;
+
+        species = GetMonData(mon, MON_DATA_SPECIES);
+        if (species != SPECIES_BURMY && species != SPECIES_BURMY_SANDY && species != SPECIES_BURMY_TRASH)
+            continue;
+
+        cloakSpecies = GetBurmyCloakForTerrain(gBattleTerrain);
+        if (cloakSpecies != species)
+        {
+            SetMonData(mon, MON_DATA_SPECIES, &cloakSpecies);
+            CalculateMonStats(mon);
+        }
+        DexScreen_GetSetPokedexFlag(cloakSpecies, FLAG_SET_SEEN, TRUE);
+    }
+}
+
 void ApplyBattleFormChangesAtBattleEnd(void)
 {
     u8 battler;
@@ -2352,9 +2414,10 @@ void ApplyBattleFormChangesAtBattleEnd(void)
         if (gAbsentBattlerFlags & gBitTable[battler])
             continue;
 
-        TryBattleFormChange(battler, FORM_CHANGE_END_BATTLE_ENVIRONMENT, gBattleTerrain, 0, 0);
         TryBattleFormChange(battler, FORM_CHANGE_END_BATTLE, gBattleMons[battler].ability, 0, 0);
     }
+
+    ApplyBurmyCloakAtBattleEnd();
 }
 
 u8 CastformDataTypeChange(u8 battler)

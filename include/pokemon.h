@@ -410,6 +410,7 @@ u16 SpeciesToNationalPokedexNum(u16 species);
 u16 GetRegionalVariantSpecies(u16 species);
 u16 GetPreviousRegionalVariantSpecies(u16 species);
 u16 GetRegionalBaseSpecies(u16 species);
+u16 GetLearnsetSpecies(u16 species);
 u16 HoennToNationalOrder(u16 hoennNum);
 void DrawSpindaSpots(u16 species, u32 personality, u8 *dest, bool8 isFrontPic);
 void EvolutionRenameMon(struct Pokemon *mon, u16 oldSpecies, u16 newSpecies);
