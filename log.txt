@@ -2258,3 +2258,15 @@ Illusion (step 6):
 - Breaks on direct damage (ABILITYEFFECT_ON_DAMAGE) and before the faint animation (VARIOUS_TRY_ILLUSION_OFF in BattleScript_FaintAttacker/Target). BattleScript_IllusionOff reuses B_ANIM_FORM_CHANGE (TRANSFORM_TYPE_FORM_CHANGE), refreshes the healthbox name and marks the real species seen.
 - Transform and Imposter fail against an active disguise.
 - Not done: AI awareness (ShouldFailForIllusion/notice), "about to send out" nickname hack, per-battler Illusion for multi battles.
+
+Time-based wild encounters:
+- wild_encounters.json (Porymap) stays the day/default table. Time-of-day changes go in src/data/wild_encounter_overrides.json:
+  one entry per replaced slot (map, type, time EVO_TIME_*, slot index, species, optional min_level/max_level; levels inherit otherwise).
+  Overrides are keyed by map, so they apply to both the FireRed and LeafGreen tables.
+- jsonproc generates src/data/wild_encounter_overrides.h (template wild_encounter_overrides.json.txt, rule in json_data_rules.mk).
+- wild_encounter.c GetSlotWildMon() resolves the slot against the current map/area/GetDayNightTimeOfDay(); used for land, surf,
+  rock smash, fishing and the ambient cry (GetLocalWildMon/GetLocalWaterMon). The Pokedex area screen does not use the overrides yet.
+- Overview: slots with a night override render day+night species in the same cell; sections that have overrides get a Day/Night
+  toggle in the "Wild Encounters" heading (state saved per section). Overview mon sprites are now looked up by species token
+  instead of by position in front_pic_table.h, which had gone out of sync since forms were added.
+- First use: Route 1 at night, Rattata slots 1/3/9 -> Alolan Rattata, Zigzagoon slot 11 -> Galarian Zigzagoon.

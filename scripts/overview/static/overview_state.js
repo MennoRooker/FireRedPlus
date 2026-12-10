@@ -60,12 +60,45 @@
 			sectionStates[contentId] = toggle.getAttribute("aria-expanded") === "true";
 		}
 
+		const nightEncounterSections = [];
+		const nightEncounters = document.querySelectorAll(".encounters.is-night");
+		for (const encounters of nightEncounters) {
+			const sectionContent = encounters.closest(".section-content[id]");
+			if (sectionContent) {
+				nightEncounterSections.push(sectionContent.id);
+			}
+		}
+
 		return {
 			scrollY: Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)),
 			controls: controlStates,
 			starterToken,
 			sections: sectionStates,
+			nightEncounterSections,
 		};
+	}
+
+	function setEncounterTimeNight(encounters, isNight) {
+		encounters.classList.toggle("is-night", isNight);
+		const toggle = encounters.querySelector("[data-enc-time-toggle]");
+		if (toggle) {
+			toggle.setAttribute("aria-pressed", isNight ? "true" : "false");
+		}
+	}
+
+	function restoreEncounterTimes(state) {
+		const sectionIds = state && Array.isArray(state.nightEncounterSections) ? state.nightEncounterSections : null;
+		if (!sectionIds) {
+			return;
+		}
+
+		for (const sectionId of sectionIds) {
+			const sectionContent = document.getElementById(sectionId);
+			const encounters = sectionContent ? sectionContent.querySelector(".encounters.enc-has-time") : null;
+			if (encounters) {
+				setEncounterTimeNight(encounters, true);
+			}
+		}
 	}
 
 	function dispatchChange(input) {
@@ -182,6 +215,7 @@
 		restoreControls(state);
 		restoreStarterFilter(state);
 		restoreSectionStates(state);
+		restoreEncounterTimes(state);
 
 		// Run after layout so hidden/expanded state is reflected before scrolling.
 		requestAnimationFrame(() => {
@@ -207,6 +241,17 @@
 				return;
 			}
 			requestAnimationFrame(saveNow);
+		});
+
+		document.addEventListener("click", (event) => {
+			const target = event.target;
+			const toggle = target instanceof Element ? target.closest("[data-enc-time-toggle]") : null;
+			const encounters = toggle ? toggle.closest(".encounters") : null;
+			if (!encounters) {
+				return;
+			}
+			setEncounterTimeNight(encounters, !encounters.classList.contains("is-night"));
+			saveNow();
 		});
 
 		window.addEventListener("scroll", scheduleScrollSave, { passive: true });

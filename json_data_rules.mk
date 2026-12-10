@@ -7,6 +7,12 @@ $(DATA_SRC_SUBDIR)/wild_encounters.h: $(DATA_SRC_SUBDIR)/wild_encounters.json $(
 
 $(C_BUILDDIR)/wild_encounter.o: c_dep += $(DATA_SRC_SUBDIR)/wild_encounters.h
 
+AUTO_GEN_TARGETS += $(DATA_SRC_SUBDIR)/wild_encounter_overrides.h
+$(DATA_SRC_SUBDIR)/wild_encounter_overrides.h: $(DATA_SRC_SUBDIR)/wild_encounter_overrides.json $(DATA_SRC_SUBDIR)/wild_encounter_overrides.json.txt
+	$(JSONPROC) $^ $@
+
+$(C_BUILDDIR)/wild_encounter.o: c_dep += $(DATA_SRC_SUBDIR)/wild_encounter_overrides.h
+
 AUTO_GEN_TARGETS += $(DATA_SRC_SUBDIR)/region_map/region_map_entries.h
 $(DATA_SRC_SUBDIR)/region_map/region_map_entries.h: $(DATA_SRC_SUBDIR)/region_map/region_map_sections.json $(DATA_SRC_SUBDIR)/region_map/region_map_sections.entries.json.txt
 	$(JSONPROC) $^ $@

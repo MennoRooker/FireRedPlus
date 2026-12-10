@@ -1,0 +1,9 @@
+{
+  "_readme": "Time-of-day slot overrides applied on top of wild_encounters.json, whose tables are the day/default encounters. Each entry replaces one slot on one map while 'time' (EVO_TIME_*) is active. 'type' is one of land_mons, water_mons, rock_smash_mons, fishing_mons. 'slot' is the index in that map's mons array (land: 0-11, water/rock smash: 0-4, fishing: 0-9). 'min_level'/'max_level' are optional and default to the overridden slot's levels. Applies to both the FireRed and LeafGreen tables of the map. Also read by scripts/generate_overview.py.",
+  "overrides": [
+    { "map": "MAP_ROUTE1", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 1, "species": "SPECIES_RATTATA_ALOLA" },
+    { "map": "MAP_ROUTE1", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 3, "species": "SPECIES_RATTATA_ALOLA" },
+    { "map": "MAP_ROUTE1", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 9, "species": "SPECIES_RATTATA_ALOLA" },
+    { "map": "MAP_ROUTE1", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 11, "species": "SPECIES_ZIGZAGOON_GALAR" }
+  ]
+}

@@ -1343,9 +1343,13 @@ def parse_ordered_trainer_front_symbols() -> List[str]:
     return re.findall(r"TRAINER_SPRITE\([A-Z0-9_]+,\s*(gTrainerFrontPic_[A-Za-z0-9_]+)", text)
 
 
-def parse_ordered_species_front_symbols() -> List[str]:
+def parse_species_front_symbols() -> Dict[str, str]:
+    """Map SPECIES_* tokens to their gMonFrontPic_* symbol (forms included)."""
     text = read_text("src/data/pokemon_graphics/front_pic_table.h")
-    return re.findall(r"SPECIES_SPRITE\([A-Z0-9_]+,\s*(gMonFrontPic_[A-Za-z0-9_]+)", text)
+    return {
+        f"SPECIES_{name}": symbol
+        for name, symbol in re.findall(r"SPECIES_SPRITE\(([A-Z0-9_]+),\s*(gMonFrontPic_[A-Za-z0-9_]+)", text)
+    }
 
 
 def parse_type_icon_specs() -> Dict[str, Dict[str, int]]:
@@ -1390,9 +1394,36 @@ def parse_firered_encounters() -> Dict[str, object]:
             continue
         map_name = str(enc.get("map", ""))
         map_token = map_name[4:] if map_name.startswith("MAP_") else map_name
-        by_map[map_token] = {"map": map_name, "baseLabel": base_label, "types": type_data}
+        by_map[map_token] = {"map": map_name, "baseLabel": base_label, "types": type_data, "timeOverrides": {}}
+
+    for map_token, overrides in parse_encounter_time_overrides().items():
+        if map_token in by_map:
+            by_map[map_token]["timeOverrides"] = overrides
 
     return {"ratesByType": rates_by_type, "byMap": by_map}
+
+
+def parse_encounter_time_overrides() -> Dict[str, Dict[str, Dict[int, Dict[str, Dict[str, object]]]]]:
+    """Read src/data/wild_encounter_overrides.json as {map_token: {kind: {slot: {time: override}}}}.
+
+    time is the lowercase EVO_TIME_* suffix (e.g. 'night').
+    """
+    path = ROOT / "src/data/wild_encounter_overrides.json"
+    if not path.exists():
+        return {}
+    data = json.loads(read_text("src/data/wild_encounter_overrides.json"))
+    out: Dict[str, Dict[str, Dict[int, Dict[str, Dict[str, object]]]]] = {}
+    for override in data.get("overrides", []):
+        map_name = str(override.get("map", ""))
+        map_token = map_name[4:] if map_name.startswith("MAP_") else map_name
+        kind = str(override.get("type", ""))
+        time_token = str(override.get("time", ""))
+        time_key = time_token[len("EVO_TIME_"):].lower() if time_token.startswith("EVO_TIME_") else time_token.lower()
+        slot = int(override.get("slot", -1))
+        if not map_token or kind not in ENCOUNTER_KIND_ORDER or slot < 0 or not time_key:
+            continue
+        out.setdefault(map_token, {}).setdefault(kind, {}).setdefault(slot, {})[time_key] = override
+    return out
 
 
 @lru_cache(maxsize=1)

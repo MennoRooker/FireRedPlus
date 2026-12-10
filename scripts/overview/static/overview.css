@@ -443,6 +443,37 @@ h1 { margin: 0 0 8px 0; }
     letter-spacing: 1px;
     text-transform: uppercase;
 }
+.encounters.enc-has-time .enc-family-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.enc-time-toggle {
+    display: inline-flex;
+    padding: 0;
+    border: 2px solid var(--line);
+    background: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+.enc-time-opt {
+    padding: 1px 8px;
+    color: #8a7f72;
+}
+.encounters:not(.is-night) .enc-time-opt--day {
+    background: #f3d36b;
+    color: #3d3328;
+}
+.encounters.is-night .enc-time-opt--night {
+    background: #3f4a7a;
+    color: #ffffff;
+}
+.encounters:not(.is-night) .enc-night,
+.encounters.is-night .enc-day { display: none; }
+.encounters.is-night .enc-slot-timed td:not(.rarity) { background-color: #e4e7f5; }
 .trainer-group-head {
     grid-column: 1 / -1;
     border-top: 2px solid var(--line);

@@ -23,6 +23,9 @@ src/battle_main.c (1535)
 src/data/wild_encounters.json
 { .rate/255, mons.multiple_mons_of_the_same_name_increases_encounter_rate }
 
+- Time-of-day wild encounters (night/morning slot overrides; wild_encounters.json = day)
+src/data/wild_encounter_overrides.json
+
 - Overworld sprites
 graphics/object_events/pics/people/[.png]
 OBJ_EVENT_GFX_

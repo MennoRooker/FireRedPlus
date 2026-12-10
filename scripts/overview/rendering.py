@@ -10,7 +10,7 @@ import os
 import re
 from io import BytesIO
 from pathlib import Path
-from typing import Dict, List, Set
+from typing import Dict, List, Optional, Set
 
 from PIL import Image
 
@@ -125,6 +125,28 @@ def _vs_seeker_icon_url_for_stage(stage: int, asset_url) -> str:
     return asset_url(VS_SEEKER_ICON_PATH)
 
 
+def _normalized_mon_front_png_bytes(file_path: Path) -> Optional[bytes]:
+    """Return a cleaned-up copy of a Pokemon front pic, or None if it is fine as-is.
+
+    Some ported sprites are 64x128 sheets (two animation frames) and/or lack a
+    tRNS chunk, while the game always draws one 64x64 frame with palette index 0
+    transparent. Crop to the first frame and mark index 0 transparent.
+    """
+    image = Image.open(file_path)
+    needs_crop = image.height > image.width
+    needs_transparency = image.mode == "P" and image.info.get("transparency") is None
+    if not needs_crop and not needs_transparency:
+        return None
+    if needs_crop:
+        image = image.crop((0, 0, image.width, image.width))
+    buffer = BytesIO()
+    if image.mode == "P":
+        image.save(buffer, format="PNG", transparency=0)
+    else:
+        image.save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
 def _data_url_for_file(file_path: Path, rel_path: str) -> str:
     raw = file_path.read_bytes()
     mime_type, _ = mimetypes.guess_type(rel_path)
@@ -176,6 +198,10 @@ class AssetResolver:
             actual_path = fallback_path
 
         raw = actual_path.read_bytes()
+        if rel_path.startswith("graphics/pokemon/") and actual_path.name == "front.png":
+            normalized = _normalized_mon_front_png_bytes(actual_path)
+            if normalized is not None:
+                raw = normalized
         mime_type, _ = mimetypes.guess_type(rel_path)
         if not mime_type:
             mime_type = "application/octet-stream"
@@ -456,19 +482,36 @@ def render_encounter_panel(panel: Dict[str, object], asset_url, templates: Dict[
         fixed = {20: "rarity-very-low", 10: "rarity-low", 5: "rarity-mid", 4: "rarity-high", 1: "rarity-very-high"}
         return fixed.get(rarity, "rarity-other")
 
+    def render_species_cell(variant: Dict[str, object], extra_class: str = "") -> str:
+        species_name = html.escape(str(variant["speciesName"]))
+        sprite_url = html.escape(asset_url(str(variant["sprite"])))
+        class_attr = f"species-cell {extra_class}".strip()
+        return f"<div class='{class_attr}'><img src='{sprite_url}' alt='{species_name}'><span>{species_name}</span></div>"
+
     def render_slot_row(slot: Dict[str, object], slot_row_index: int) -> str:
         rarity = int(slot.get("rarity", 0))
         rarity_label = str(slot.get("rateLabel", "")).strip() or f"{rarity}%"
         row_stripe_class = "enc-slot-even" if (slot_row_index + 1) % 2 == 0 else "enc-slot-odd"
+        species_cell_html = render_species_cell(slot)
+        level_html = html.escape(str(slot["level"]))
+        night_variant = (slot.get("timeVariants") or {}).get("night")
+        if night_variant:
+            # Day (default) and night contents share the same cell; CSS shows one at a time.
+            row_stripe_class = f"{row_stripe_class} enc-slot-timed"
+            species_cell_html = render_species_cell(slot, "enc-day") + render_species_cell(night_variant, "enc-night")
+            if str(night_variant["level"]) != str(slot["level"]):
+                level_html = (
+                    f"<span class='enc-day'>{level_html}</span>"
+                    f"<span class='enc-night'>{html.escape(str(night_variant['level']))}</span>"
+                )
         return render_template(
             templates["encounter_slot_row"],
             {
                 "__ROW_STRIPE_CLASS__": row_stripe_class,
                 "__RARITY_CLASS__": get_rarity_class(rarity),
                 "__RARITY__": html.escape(rarity_label),
-                "__SPRITE_URL__": html.escape(asset_url(str(slot["sprite"]))),
-                "__SPECIES_NAME__": html.escape(str(slot["speciesName"])),
-                "__LEVEL__": html.escape(str(slot["level"])),
+                "__SPECIES_CELL__": species_cell_html,
+                "__LEVEL__": level_html,
             },
         )
 
@@ -497,7 +540,17 @@ def render_encounter_panel(panel: Dict[str, object], asset_url, templates: Dict[
 
 
 def render_encounters(encounters: Dict[str, object], asset_url, templates: Dict[str, str]) -> str:
-    chunks = ["<aside class='encounters'>", "<div class='enc-family-head'>Wild Encounters</div>"]
+    if encounters.get("hasTimeOverrides"):
+        chunks = [
+            "<aside class='encounters enc-has-time'>",
+            "<div class='enc-family-head'>Wild Encounters"
+            "<button type='button' class='enc-time-toggle' data-enc-time-toggle aria-pressed='false' title='Toggle day/night encounters'>"
+            "<span class='enc-time-opt enc-time-opt--day'>&#9728; Day</span>"
+            "<span class='enc-time-opt enc-time-opt--night'>&#9790; Night</span>"
+            "</button></div>",
+        ]
+    else:
+        chunks = ["<aside class='encounters'>", "<div class='enc-family-head'>Wild Encounters</div>"]
     if encounters.get("mode") == "dual":
         chunks.append("<div class='enc-columns'><div class='enc-col'>")
         for panel in encounters.get("leftPanels", []):

@@ -1,0 +1,20 @@
+{{ doNotModifyHeader }}
+
+static const struct WildEncounterOverride sWildEncounterOverrides[] =
+{
+## for override in overrides
+    {
+        .mapGroup = MAP_GROUP({{ override.map }}),
+        .mapNum = MAP_NUM({{ override.map }}),
+        .area = {% if override.type == "land_mons" %}WILD_AREA_LAND{% else if override.type == "water_mons" %}WILD_AREA_WATER{% else if override.type == "rock_smash_mons" %}WILD_AREA_ROCKS{% else %}WILD_AREA_FISHING{% endif %},
+        .timeOfDay = {{ override.time }},
+        .slot = {{ override.slot }},
+        .species = {{ override.species }},
+        .minLevel = {% if existsIn(override, "min_level") %}{{ override.min_level }}{% else %}0{% endif %},
+        .maxLevel = {% if existsIn(override, "max_level") %}{{ override.max_level }}{% else %}0{% endif %},
+    },
+## endfor
+    {
+        .species = SPECIES_NONE,
+    },
+};
