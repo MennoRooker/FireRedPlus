@@ -6327,6 +6327,14 @@ static bool8 IsSpeciesInPlayerParty(u16 species)
     return FALSE;
 }
 
+static bool8 IsCurrentMapsecInEvoRegion(u8 region)
+{
+    u8 mapsec = GetCurrentRegionMapSectionId();
+    bool8 isSevii = mapsec >= SEVII_MAPSEC_START && mapsec < MAPSEC_NONE;
+
+    return region == EVO_REGION_SEVII ? isSevii : !isSevii;
+}
+
 static bool8 IsEvolutionConditionMet(struct Pokemon *mon, const struct EvolutionCondition *condition, u8 evoType, u16 evolutionItem)
 {
     u16 heldItem;
@@ -6369,7 +6377,17 @@ static bool8 IsEvolutionConditionMet(struct Pokemon *mon, const struct Evolution
     case EVO_CONDITION_TIME_OF_DAY:
         return GetDayNightTimeOfDay() == condition->param;
     case EVO_CONDITION_REGION:
+        return IsCurrentMapsecInEvoRegion(condition->param);
     case EVO_CONDITION_NOT_REGION:
+        return !IsCurrentMapsecInEvoRegion(condition->param);
+    case EVO_CONDITION_KNOWS_MOVE_TYPE:
+        for (i = 0; i < MAX_MON_MOVES; i++)
+        {
+            u16 move = GetMonData(mon, MON_DATA_MOVE1 + i, NULL);
+            if (move != MOVE_NONE && gBattleMoves[move].type == condition->param)
+                return TRUE;
+        }
+        return FALSE;
     case EVO_CONDITION_IN_MAP:
     case EVO_CONDITION_TRADE_PARTNER_SPECIES:
     case EVO_CONDITION_BAG_ITEM_COUNT:

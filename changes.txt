@@ -47,6 +47,14 @@ Changed global exp curve from /7 to /6 (~17% increase)
 *Added newer abilities into the game
 *Gen 8 weather effects
 PC has 16 boxes (14 -> 16)
+Wild Pokemon redistributed by Pokedex habitat; Gen 4 Pokemon and regional forms found in Kanto and the Sevii Islands
+Gen 5+ Pokemon found on all Sevii Islands
+Dark, Ghost and darker regional forms appear at night (Alolan Rattata, Galarian Zigzagoon, Kricketot, Stunky, ...)
+LeafGreen wild tables now match FireRed
+Shellos/Gastrodon: West form on Pallet, Cinnabar, Routes 17 and 21 and One, Four and Seven Island; East form on Routes 12-15 and Three, Five and Six Island
+Burmy Sandy only in caves (Mt. Moon, Rock Tunnel)
+Burmy and Wormadam cloaks have their own Pokedex habitat pages (Plant: Forest, Sandy: Cave, Trash: Urban); L/R still switches forms
+New evolution methods for Alolan, Galarian and Hisuian forms, Sylveon, Kleavor, Sneasler, Overqwil, Farigiraf and Dudunsparce (see pkmn.txt)
 
 
 For additional documentation, look at:

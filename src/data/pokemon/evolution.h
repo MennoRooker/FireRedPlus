@@ -22,10 +22,102 @@ static const struct EvolutionCondition sMagneticPowerPlantConditions[] =
     {EVO_CONDITION_NONE, 0, 0},
 };
 
+static const struct EvolutionCondition sSeviiEvoConditions[] =
+{
+    {EVO_CONDITION_REGION, EVO_REGION_SEVII, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sNightEvoConditions[] =
+{
+    {EVO_CONDITION_TIME_OF_DAY, EVO_TIME_NIGHT, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sDayRazorClawEvoConditions[] =
+{
+    {EVO_CONDITION_TIME_OF_DAY, EVO_TIME_DAY, 0},
+    {EVO_CONDITION_HOLD_ITEM, ITEM_RAZOR_CLAW, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sRazorClawEvoConditions[] =
+{
+    {EVO_CONDITION_HOLD_ITEM, ITEM_RAZOR_CLAW, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sKingsRockEvoConditions[] =
+{
+    {EVO_CONDITION_HOLD_ITEM, ITEM_KINGS_ROCK, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sIcefallCaveEvoConditions[] =
+{
+    {EVO_CONDITION_IN_MAPSEC, MAPSEC_ICEFALL_CAVE, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sLostCaveEvoConditions[] =
+{
+    {EVO_CONDITION_IN_MAPSEC, MAPSEC_LOST_CAVE, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sSevaultCanyonEvoConditions[] =
+{
+    {EVO_CONDITION_IN_MAPSEC, MAPSEC_SEVAULT_CANYON, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sPatternBushEvoConditions[] =
+{
+    {EVO_CONDITION_IN_MAPSEC, MAPSEC_PATTERN_BUSH, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sTreasureBeachEvoConditions[] =
+{
+    {EVO_CONDITION_IN_MAPSEC, MAPSEC_TREASURE_BEACH, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sCeladonEvoConditions[] =
+{
+    {EVO_CONDITION_IN_MAPSEC, MAPSEC_CELADON_CITY, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sMansionEvoConditions[] =
+{
+    {EVO_CONDITION_IN_MAPSEC, MAPSEC_POKEMON_MANSION, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sSylveonEvoConditions[] =
+{
+    {EVO_CONDITION_MIN_FRIENDSHIP, 220, 0},
+    {EVO_CONDITION_KNOWS_MOVE_TYPE, TYPE_FAIRY, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sOverqwilEvoConditions[] =
+{
+    {EVO_CONDITION_KNOWS_MOVE, MOVE_POISON_JAB, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
+static const struct EvolutionCondition sDudunsparceEvoConditions[] =
+{
+    {EVO_CONDITION_KNOWS_MOVE, MOVE_DRILL_RUN, 0},
+    {EVO_CONDITION_NONE, 0, 0},
+};
+
 // Defaults for rock-location evolutions; these can be remapped later in data.
 static const struct EvolutionCondition sLeafeonEvoConditions[] =
 {
-    {EVO_CONDITION_IN_MAPSEC, MAPSEC_PETALBURG_WOODS, 0},
+    {EVO_CONDITION_IN_MAPSEC, MAPSEC_VIRIDIAN_FOREST, 0},
     {EVO_CONDITION_NONE, 0, 0},
 };
 
@@ -200,7 +292,8 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
     [SPECIES_RATTATA]    = {{EVO_LEVEL, 20, SPECIES_RATICATE}},
     [SPECIES_SPEAROW]    = {{EVO_LEVEL, 25, SPECIES_FEAROW}},
     [SPECIES_EKANS]      = {{EVO_LEVEL, 22, SPECIES_ARBOK}},
-    [SPECIES_PIKACHU]    = {{EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_RAICHU}},
+    [SPECIES_PIKACHU]    = {{EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_RAICHU_ALOLA, sSeviiEvoConditions},
+                            {EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_RAICHU}},
     [SPECIES_SANDSHREW]  = {{EVO_LEVEL, 22, SPECIES_SANDSLASH}},
     [SPECIES_NIDORAN_F]  = {{EVO_LEVEL, 16, SPECIES_NIDORINA}},
     [SPECIES_NIDORINA]   = {{EVO_ITEM, ITEM_MOON_STONE, SPECIES_NIDOQUEEN}},
@@ -249,9 +342,13 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
     [SPECIES_DROWZEE]    = {{EVO_LEVEL, 26, SPECIES_HYPNO}},
     [SPECIES_KRABBY]     = {{EVO_LEVEL, 28, SPECIES_KINGLER}},
     [SPECIES_VOLTORB]    = {{EVO_LEVEL, 30, SPECIES_ELECTRODE}},
-    [SPECIES_EXEGGCUTE]  = {{EVO_ITEM, ITEM_LEAF_STONE, SPECIES_EXEGGUTOR}},
-    [SPECIES_CUBONE]     = {{EVO_LEVEL, 28, SPECIES_MAROWAK}},
-    [SPECIES_KOFFING]    = {{EVO_LEVEL, 35, SPECIES_WEEZING}},
+    [SPECIES_EXEGGCUTE]  = {{EVO_ITEM, ITEM_LEAF_STONE, SPECIES_EXEGGUTOR_ALOLA, sTreasureBeachEvoConditions},
+                            {EVO_ITEM, ITEM_LEAF_STONE, SPECIES_EXEGGUTOR}},
+    [SPECIES_CUBONE]     = {{EVO_LEVEL, 28, SPECIES_MAROWAK},
+                            {EVO_LEVEL, 28, SPECIES_MAROWAK_ALOLA, sNightEvoConditions}},
+    [SPECIES_KOFFING]    = {{EVO_LEVEL, 35, SPECIES_WEEZING},
+                            {EVO_LEVEL, 35, SPECIES_WEEZING_GALAR, sCeladonEvoConditions},
+                            {EVO_LEVEL, 35, SPECIES_WEEZING_GALAR, sMansionEvoConditions}},
     [SPECIES_RHYHORN]    = {{EVO_LEVEL, 42, SPECIES_RHYDON}},
     [SPECIES_RHYDON]     = {{EVO_TRADE_ITEM, ITEM_PROTECTOR, SPECIES_RHYPERIOR}},
     [SPECIES_CHANSEY]    = {{EVO_FRIENDSHIP, 0, SPECIES_BLISSEY}},
@@ -259,7 +356,8 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
     [SPECIES_SEADRA]     = {{EVO_LEVEL, 48, SPECIES_KINGDRA}},
     [SPECIES_GOLDEEN]    = {{EVO_LEVEL, 33, SPECIES_SEAKING}},
     [SPECIES_STARYU]     = {{EVO_ITEM, ITEM_WATER_STONE, SPECIES_STARMIE}},
-    [SPECIES_SCYTHER]    = {{EVO_TRADE_ITEM, ITEM_METAL_COAT, SPECIES_SCIZOR}},
+    [SPECIES_SCYTHER]    = {{EVO_TRADE_ITEM, ITEM_METAL_COAT, SPECIES_SCIZOR},
+                            {EVO_LEVEL, 0, SPECIES_KLEAVOR, sRazorClawEvoConditions}},
     [SPECIES_MAGIKARP]   = {{EVO_LEVEL, 20, SPECIES_GYARADOS}},
     [SPECIES_EEVEE]      = {{EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_JOLTEON},
                             {EVO_ITEM, ITEM_WATER_STONE, SPECIES_VAPOREON},
@@ -267,7 +365,8 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
                             {EVO_LEVEL, 0, SPECIES_LEAFEON, sLeafeonEvoConditions},
                             {EVO_LEVEL, 0, SPECIES_GLACEON, sGlaceonEvoConditions},
                             {EVO_FRIENDSHIP_DAY, 0, SPECIES_ESPEON},
-                            {EVO_FRIENDSHIP_NIGHT, 0, SPECIES_UMBREON}},
+                            {EVO_FRIENDSHIP_NIGHT, 0, SPECIES_UMBREON},
+                            {EVO_LEVEL, 0, SPECIES_SYLVEON, sSylveonEvoConditions}},
     [SPECIES_PORYGON]    = {{EVO_TRADE_ITEM, ITEM_UP_GRADE, SPECIES_PORYGON2}},
     [SPECIES_PORYGON2]   = {{EVO_TRADE_ITEM, ITEM_DUBIOUS_DISC, SPECIES_PORYGON_Z}},
     [SPECIES_OMANYTE]    = {{EVO_LEVEL, 40, SPECIES_OMASTAR}},
@@ -277,7 +376,8 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
     [SPECIES_CHIKORITA]  = {{EVO_LEVEL, 16, SPECIES_BAYLEEF}},
     [SPECIES_BAYLEEF]    = {{EVO_LEVEL, 32, SPECIES_MEGANIUM}},
     [SPECIES_CYNDAQUIL]  = {{EVO_LEVEL, 14, SPECIES_QUILAVA}},
-    [SPECIES_QUILAVA]    = {{EVO_LEVEL, 36, SPECIES_TYPHLOSION}},
+    [SPECIES_QUILAVA]    = {{EVO_LEVEL, 36, SPECIES_TYPHLOSION},
+                            {EVO_LEVEL, 36, SPECIES_TYPHLOSION_HISUI, sLostCaveEvoConditions}},
     [SPECIES_TOTODILE]   = {{EVO_LEVEL, 18, SPECIES_CROCONAW}},
     [SPECIES_CROCONAW]   = {{EVO_LEVEL, 30, SPECIES_FERALIGATR}},
     [SPECIES_SENTRET]    = {{EVO_LEVEL, 15, SPECIES_FURRET}},
@@ -488,7 +588,8 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
     [SPECIES_PATRAT] = {{EVO_LEVEL, 20, SPECIES_WATCHOG}},
     [SPECIES_PAWNIARD] = {{EVO_LEVEL, 52, SPECIES_BISHARP}},
     [SPECIES_BISHARP] = {{EVO_BATTLE_END, 0, SPECIES_KINGAMBIT, sBisharpKingambitEvoConditions}},
-    [SPECIES_PETILIL] = {{EVO_ITEM, ITEM_SUN_STONE, SPECIES_LILLIGANT}},
+    [SPECIES_PETILIL] = {{EVO_ITEM, ITEM_SUN_STONE, SPECIES_LILLIGANT_HISUI, sPatternBushEvoConditions},
+                         {EVO_ITEM, ITEM_SUN_STONE, SPECIES_LILLIGANT}},
     [SPECIES_PIDOVE] = {{EVO_LEVEL, 21, SPECIES_TRANQUILL}},
     [SPECIES_PIGNITE] = {{EVO_LEVEL, 36, SPECIES_EMBOAR}},
     [SPECIES_PIPLUP] = {{EVO_LEVEL, 16, SPECIES_PRINPLUP}},
@@ -498,7 +599,8 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
     [SPECIES_RIOLU] = {{EVO_FRIENDSHIP_DAY, 0, SPECIES_LUCARIO}},
     [SPECIES_ROGGENROLA] = {{EVO_LEVEL, 25, SPECIES_BOLDORE}},
     [SPECIES_ROSELIA] = {{EVO_ITEM, ITEM_SHINY_STONE, SPECIES_ROSERADE}},
-    [SPECIES_RUFFLET] = {{EVO_LEVEL, 54, SPECIES_BRAVIARY}},
+    [SPECIES_RUFFLET] = {{EVO_LEVEL, 54, SPECIES_BRAVIARY},
+                         {EVO_LEVEL, 54, SPECIES_BRAVIARY_HISUI, sSevaultCanyonEvoConditions}},
     [SPECIES_SANDILE] = {{EVO_LEVEL, 29, SPECIES_KROKOROK}},
     [SPECIES_SCRAGGY] = {{EVO_LEVEL, 39, SPECIES_SCRAFTY}},
     [SPECIES_SERVINE] = {{EVO_LEVEL, 36, SPECIES_SERPERIOR}},
@@ -536,5 +638,17 @@ const struct Evolution gEvolutionTable[NUM_SPECIES_WITH_FORMS][EVOS_PER_MON] =
     [SPECIES_ZORUA] = {{EVO_LEVEL, 30, SPECIES_ZOROARK}},
     [SPECIES_ZORUA_HISUI] = {{EVO_LEVEL, 30, SPECIES_ZOROARK_HISUI}},
     [SPECIES_ZWEILOUS] = {{EVO_LEVEL, 64, SPECIES_HYDREIGON}},
+    [SPECIES_SANDSHREW_ALOLA] = {{EVO_LEVEL, 22, SPECIES_SANDSLASH_ALOLA, sIcefallCaveEvoConditions}},
+    [SPECIES_VULPIX_ALOLA] = {{EVO_ITEM, ITEM_MOON_STONE, SPECIES_NINETALES_ALOLA, sIcefallCaveEvoConditions}},
+    [SPECIES_MEOWTH_ALOLA] = {{EVO_LEVEL, 28, SPECIES_PERSIAN_ALOLA}},
+    [SPECIES_SLOWPOKE_GALAR] = {{EVO_LEVEL, 37, SPECIES_SLOWBRO_GALAR},
+                                {EVO_LEVEL, 37, SPECIES_SLOWKING_GALAR, sKingsRockEvoConditions}},
+    [SPECIES_DEWOTT] = {{EVO_LEVEL, 36, SPECIES_SAMUROTT},
+                        {EVO_LEVEL, 36, SPECIES_SAMUROTT_HISUI, sIcefallCaveEvoConditions}},
+    [SPECIES_DARUMAKA_GALAR] = {{EVO_LEVEL, 35, SPECIES_DARMANITAN_GALAR_STANDARD}},
+    [SPECIES_QWILFISH_HISUI] = {{EVO_LEVEL, 0, SPECIES_OVERQWIL, sOverqwilEvoConditions}},
+    [SPECIES_SNEASEL_HISUI] = {{EVO_LEVEL, 0, SPECIES_SNEASLER, sDayRazorClawEvoConditions}},
+    [SPECIES_GIRAFARIG] = {{EVO_LEVEL, 32, SPECIES_FARIGIRAF}},
+    [SPECIES_DUNSPARCE] = {{EVO_LEVEL, 0, SPECIES_DUDUNSPARCE, sDudunsparceEvoConditions}},
 
 };

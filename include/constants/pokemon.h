@@ -324,6 +324,11 @@
 #define EVO_CONDITION_RECOIL_DAMAGE_GE    19 // Deferred in FireRedPlus.
 #define EVO_CONDITION_DEFEAT_X_WITH_ITEMS 20 // Deferred in FireRedPlus.
 #define EVO_CONDITION_BAG_ITEM_COUNT      21 // Deferred in FireRedPlus.
+#define EVO_CONDITION_KNOWS_MOVE_TYPE     22
+
+// Params for EVO_CONDITION_REGION / EVO_CONDITION_NOT_REGION
+#define EVO_REGION_KANTO 0
+#define EVO_REGION_SEVII 1
 
 #define EVO_TIME_DAY   0
 #define EVO_TIME_NIGHT 1
