@@ -2718,8 +2718,8 @@ static u16 DexScreen_GetDexCount(u8 caseId, bool8 whichDex)
 
     switch (whichDex)
     {
-    case 0: // Kanto
-        for (i = 0; i < NATIONAL_DEX_COUNT; i++)
+    case 0: // Regional
+        for (i = 0; i < REGIONAL_DEX_COUNT; i++)
         {
             if (DexScreen_GetSetPokedexFlag(i + 1, caseId, FALSE))
                 count++;
