@@ -1348,7 +1348,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                 mon_obj["itemIconPath"] = ""
                 mon_obj["itemPalettePath"] = ""
             else:
-                item_name = item_names.get(item_token, pretty_token(item_token, "ITEM_"))
+                item_name = re.sub(r"^((?:TM|HM)\d{2}) - .*$", r"\1", item_names.get(item_token, pretty_token(item_token, "ITEM_")))
                 mon_obj["itemName"] = "-" if item_name and set(item_name) == {"?"} else item_name
 
                 icon_entry = item_icon_table.get(item_token, {})

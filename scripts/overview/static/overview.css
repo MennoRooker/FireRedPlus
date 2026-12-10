@@ -1318,26 +1318,25 @@ h1 { margin: 0 0 8px 0; }
 .mon-body .nature-effect { font-size: 0.75em; padding-bottom: 4px; white-space: normal; }
 .mon-body .item { font-size: 18px; }
 .item-row {
-  --item-icon-gap: 4px;
-  --item-icon-right-pad: 4px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: var(--item-icon-gap);
-  padding-right: var(--item-icon-right-pad);
+  --item-icon-size: 24px;
+  --item-icon-right-pad: -2px;
+  position: relative;
+  text-align: center;
+  /* Symmetric padding keeps the name centred in the card and clear of the icon. */
+  padding: 0 calc(var(--item-icon-size) + var(--item-icon-right-pad));
 }
 
 .item-row > .item-name {
-  grid-column: 1;
-  justify-self: center;
   min-width: 0;
 }
 
 .item-row > .item-icon {
-  grid-column: 2;
-  justify-self: end;
-  width: 24px;
-  height: 24px;
+  position: absolute;
+  top: 50%;
+  right: var(--item-icon-right-pad);
+  transform: translateY(-50%);
+  width: var(--item-icon-size);
+  height: var(--item-icon-size);
   image-rendering: pixelated;
 }
 

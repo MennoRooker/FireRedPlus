@@ -1325,26 +1325,25 @@ h1 { margin: 0 0 8px 0; }
 .mon-body .nature-effect { font-size: 0.75em; padding-bottom: 4px; white-space: normal; }
 .mon-body .item { font-size: 18px; }
 .item-row {
-  --item-icon-gap: 4px;
-  --item-icon-right-pad: 4px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: var(--item-icon-gap);
-  padding-right: var(--item-icon-right-pad);
+  --item-icon-size: 24px;
+  --item-icon-right-pad: -2px;
+  position: relative;
+  text-align: center;
+  /* Symmetric padding keeps the name centred in the card and clear of the icon. */
+  padding: 0 calc(var(--item-icon-size) + var(--item-icon-right-pad));
 }
 
 .item-row > .item-name {
-  grid-column: 1;
-  justify-self: center;
   min-width: 0;
 }
 
 .item-row > .item-icon {
-  grid-column: 2;
-  justify-self: end;
-  width: 24px;
-  height: 24px;
+  position: absolute;
+  top: 50%;
+  right: var(--item-icon-right-pad);
+  transform: translateY(-50%);
+  width: var(--item-icon-size);
+  height: var(--item-icon-size);
   image-rendering: pixelated;
 }
 
@@ -11955,7 +11954,7 @@ h1 { margin: 0 0 8px 0; }
 <div class='mon-body'>
 <div class='nature-line'>Hardy <span class='nature-effect'>(neutral)</span></div>
 <div>-</div>
-<div class='item item-row'><span class='item-name'>TM24 - Thunderbolt</span><img class='item-icon' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACOklEQVR4nLWWIbfiMBCFP/asQCIjIysjKysjkU9GIlciRyLfT4hEIiuRkZHIyEgkrivSlpaWt0/su+fkEJJw78xkMsPmcrnwk/j1o+zA7+8eDCF0t9uNlNJs3VpLXdebd7/b/CtE3vsupYS1brGXcwYgxhatNc65hdBbgRBC17btSCz7M2gHuwbQ/akrBIe0R2KM5BwRkZnIqsCUXPZn2GnY9mMmAJDKCI79ybLd3meeLC55Qf4lenKASjDGLO5oITCS2xM8+sP3VObD95E4lb17WRd7wlqH974b+GZZ5L3vlDKI/dOvqEI6hEc1hTRfy3wQHqBdkZ94MfMgpYQxZrKSe50Gkme/PyNyBeUg+adX0/GC0YMQwov1E6uSZ3+yHA77DYCI78RRPFmgXhe43W4Y0wBqfn6rkdZxOKw8phWLh7exEJgSjthp2GliDNS9YSGETqwHGsYQvkDrJ8cokFKiqnrSF6HL5cjHx7GrqgqxvtxJXk/hnDPGVN/wYFusHzLmfD6U+aPpY68WHkj7Sc6eun6+5vViN5CjQQlkecZ715TPe4IHM5EY4yw8MEnTcSP5J/lQEpSAljHPi5DuvVUT6+Oi4I0CzrlN23qkPc7JX7HTTy96EWk/aVuPtXZxfPbQtNbEGCE0jDXmHe4J8hW5fIzka31hUU1FpFPKYIwp9aj2lJRMZUSBR5qV6K+azmq5HpqMMcVlpdTsAeWcyTm+bTL/FBiw1ia11lRV9WWb/LbA/8CP/6v4C57+LV/4hn7nAAAAAElFTkSuQmCC' alt='TM24 - Thunderbolt' title='TM24 - Thunderbolt'></div>
+<div class='item item-row'><span class='item-name'>TM24</span><img class='item-icon' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACOklEQVR4nLWWIbfiMBCFP/asQCIjIysjKysjkU9GIlciRyLfT4hEIiuRkZHIyEgkrivSlpaWt0/su+fkEJJw78xkMsPmcrnwk/j1o+zA7+8eDCF0t9uNlNJs3VpLXdebd7/b/CtE3vsupYS1brGXcwYgxhatNc65hdBbgRBC17btSCz7M2gHuwbQ/akrBIe0R2KM5BwRkZnIqsCUXPZn2GnY9mMmAJDKCI79ybLd3meeLC55Qf4lenKASjDGLO5oITCS2xM8+sP3VObD95E4lb17WRd7wlqH974b+GZZ5L3vlDKI/dOvqEI6hEc1hTRfy3wQHqBdkZ94MfMgpYQxZrKSe50Gkme/PyNyBeUg+adX0/GC0YMQwov1E6uSZ3+yHA77DYCI78RRPFmgXhe43W4Y0wBqfn6rkdZxOKw8phWLh7exEJgSjthp2GliDNS9YSGETqwHGsYQvkDrJ8cokFKiqnrSF6HL5cjHx7GrqgqxvtxJXk/hnDPGVN/wYFusHzLmfD6U+aPpY68WHkj7Sc6eun6+5vViN5CjQQlkecZ715TPe4IHM5EY4yw8MEnTcSP5J/lQEpSAljHPi5DuvVUT6+Oi4I0CzrlN23qkPc7JX7HTTy96EWk/aVuPtXZxfPbQtNbEGCE0jDXmHe4J8hW5fIzka31hUU1FpFPKYIwp9aj2lJRMZUSBR5qV6K+azmq5HpqMMcVlpdTsAeWcyTm+bTL/FBiw1ia11lRV9WWb/LbA/8CP/6v4C57+LV/4hn7nAAAAAElFTkSuQmCC' alt='TM24' title='TM24'></div>
 </div>
 <div class='moves'>
 <div class='move-row'><span>Sonic Boom</span><span class='type-icon type-TYPE_NORMAL' title='TYPE_NORMAL'></span></div><div class='move-row'><span>Tackle</span><span class='type-icon type-TYPE_NORMAL' title='TYPE_NORMAL'></span></div><div class='move-row'><span>Screech</span><span class='type-icon type-TYPE_NORMAL' title='TYPE_NORMAL'></span></div><div class='move-row'><span>Shock Wave</span><span class='type-icon type-TYPE_ELECTRIC' title='TYPE_ELECTRIC'></span></div>
