@@ -200,7 +200,7 @@ def parse_level_up_learnsets_by_species() -> Dict[str, List[Dict[str, object]]]:
     pointers_text = read_text("src/data/pokemon/level_up_learnset_pointers.h")
 
     moves_by_symbol: Dict[str, List[Dict[str, object]]] = {}
-    learnset_re = re.compile(r"static const u16\s+(s[A-Za-z0-9_]+)\[\]\s*=\s*\{(.*?)\n\};", re.S)
+    learnset_re = re.compile(r"static const u(?:16|32)\s+(s[A-Za-z0-9_]+)\[\]\s*=\s*\{(.*?)\n\};", re.S)
     move_re = re.compile(r"LEVEL_UP_MOVE\(\s*(\d+)\s*,\s*(MOVE_[A-Z0-9_]+)\s*\)")
 
     for symbol, body in learnset_re.findall(learnsets_text):

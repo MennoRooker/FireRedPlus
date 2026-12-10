@@ -774,7 +774,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
         if not mods:
             return ""
 
-        stat_labels = ["atk", "def", "spd", "spatk", "spdef"]
+        stat_labels = ["atk", "def", "spatk", "spdef", "spd"]  # column order of sNatureStatTable
         raised = ""
         lowered = ""
         for idx, mod in enumerate(mods):
