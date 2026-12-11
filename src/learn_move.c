@@ -13,6 +13,7 @@
 #include "text_window.h"
 #include "pokemon_summary_screen.h"
 #include "graphics.h"
+#include "type_icons.h"
 #include "strings.h"
 #include "constants/songs.h"
 #include "constants/moves.h"
@@ -148,6 +149,7 @@ struct LearnMoveGfxResources
     u8 selectedIndex;
     u16 listMenuScrollPos;
     u16 listMenuScrollRow;
+    u8 typeIconSpriteId;
 };
 
 static EWRAM_DATA struct LearnMoveGfxResources * sMoveRelearner = NULL;
@@ -211,6 +213,8 @@ static const struct SpriteSheet sSpriteSheet_ListMenuScrollIndicators = {
 static const struct SpritePalette sSpritePalette_ListMenuScrollIndicators = {
     sLearnMoveInterfaceSpritesPalette, 5526
 };
+
+#define TAG_RELEARNER_TYPE_ICONS 5527 // tile tag; palettes use 5527 - 5529
 
 static const struct OamData sOamdata_MoveRelearnerListMenuScrollIndicators = {
     .shape = SPRITE_SHAPE(16x8),
@@ -744,6 +748,11 @@ static void SpawnListMenuScrollIndicatorSprites(void)
     gSprites[sMoveRelearner->spriteIds[0]].data[2] = 1;
     for (i = 0; i < 2; i++)
         gSprites[sMoveRelearner->spriteIds[i]].invisible = TRUE;
+
+    // Created after the scroll indicators, which are assumed to be sprites 0 and 1.
+    LoadTypeIconGfx(TAG_RELEARNER_TYPE_ICONS, TAG_RELEARNER_TYPE_ICONS);
+    sMoveRelearner->typeIconSpriteId = CreateTypeIconSprite(TYPE_MYSTERY, 0, 0, 0);
+    HideTypeIconSprite(sMoveRelearner->typeIconSpriteId);
 }
 
 static void MoveRelearnerInitListMenuBuffersEtc(void)
@@ -818,7 +827,9 @@ static void MoveLearnerInitListMenu(void)
 static void PrintMoveInfo(u16 move)
 {
     u8 buffer[50];
-    BlitMenuInfoIcon(2, gBattleMoves[move].type + 1, 1, 4);
+    // Window 2 is at tile (5, 0); the icon's top-left is (1, 4) in it.
+    FillWindowPixelBuffer(2, PIXEL_FILL(0));
+    SetTypeIconSprite(sMoveRelearner->typeIconSpriteId, gBattleMoves[move].type, 40 + 1 + 16, 4 + 6);
 
     if (gBattleMoves[move].power < 2)
     {
@@ -871,6 +882,7 @@ static void PrintMoveInfoHandleCancel_CopyToVram(void)
     }
     else
     {
+        HideTypeIconSprite(sMoveRelearner->typeIconSpriteId);
         for (i = 2; i < 6; i++)
         {
             FillWindowPixelBuffer(i, PIXEL_FILL(0));

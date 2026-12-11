@@ -56,6 +56,7 @@ Burmy Sandy only in caves (Mt. Moon, Rock Tunnel)
 Burmy and Wormadam cloaks have their own Pokedex habitat pages (Plant: Forest, Sandy: Cave, Trash: Urban); L/R still switches forms
 New evolution methods for Alolan, Galarian and Hisuian forms, Sylveon, Kleavor, Sneasler, Overqwil, Farigiraf and Dudunsparce (see pkmn.txt)
 
+Every type has its own icon colours (summary screen, Pokedex, TM Case, Move Relearner, Union Room trade board)
 
 For additional documentation, look at:
 - moves.txt (all the moves that were changed)

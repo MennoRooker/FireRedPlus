@@ -1388,3 +1388,11 @@ const u16 sEmptyPal[16] = {0};
 const u16 gBerryCrush_Crusher_Pal[] = INCBIN_U16("graphics/berry_crush/crusher.gbapal");
 const u32 gBerryCrush_Crusher_Gfx[] = INCBIN_U32("graphics/berry_crush/crusher.4bpp.lz");
 const u32 gBerryCrush_TextWindows_Tilemap[] = INCBIN_U32("graphics/berry_crush/text_windows.bin.lz");
+
+const u32 gTypeIcons_Gfx[] = INCBIN_U32("graphics/types/type_icons.4bpp.lz");
+const u16 gTypeIcons_Pal[3][16] =
+{
+    INCBIN_U16("graphics/types/move_types_1.gbapal"),
+    INCBIN_U16("graphics/types/move_types_2.gbapal"),
+    INCBIN_U16("graphics/types/move_types_3.gbapal"),
+};

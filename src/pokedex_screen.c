@@ -17,6 +17,7 @@
 #include "pokedex.h"
 #include "trainer_pokemon_sprites.h"
 #include "decompress.h"
+#include "type_icons.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
 #include "constants/abilities.h"
@@ -24,6 +25,14 @@
 #include "field_specials.h"
 
 #define TAG_AREA_MARKERS 2001
+#define TAG_DEX_TYPE_ICONS 2010    // tile tag; palettes use 2010 - 2012
+#define TAG_DEX_PAL_RESERVE 2020   // placeholder palette tags 2020 - 2035
+// OBJ palette slots the dex fills without a tag: mon pic (0), trainer pic and
+// scroll arrows (1), silhouette (2), area markers (3), category cursor (4).
+#define DEX_UNTAGGED_OBJ_PAL_SLOTS 0x1F
+#define DEX_LIST_TYPE_ICON_ROWS 9
+#define NUM_DEX_LIST_TYPE_ICONS (DEX_LIST_TYPE_ICON_ROWS * 2)
+#define NUM_DEX_AREA_TYPE_ICONS 2
 
 enum TextMode {
     TEXT_LEFT,
@@ -82,6 +91,10 @@ struct PokedexScreenData
     u16 numSeenNational;
     u16 numOwnedNational;
     u16 dexRegionalVariantSpecies;
+    u8 listTypeIconSpriteIds[NUM_DEX_LIST_TYPE_ICONS];
+    u8 areaTypeIconSpriteIds[NUM_DEX_AREA_TYPE_ICONS];
+    bool8 listTypeIconsActive;
+    bool8 areaTypeIconsActive;
 };
 
 enum
@@ -114,6 +127,11 @@ static u16 DexScreen_CountMonsInOrderedList(u8 orderIdx);
 static void DexScreen_InitListMenuForOrderedList(const struct ListMenuTemplate * template, u8 order);
 static u8 DexScreen_CreateDexOrderScrollArrows(void);
 static void DexScreen_DestroyDexOrderListMenu(u8 order);
+static void DexScreen_CreateListTypeIcons(void);
+static void DexScreen_UpdateListTypeIcons(void);
+static void DexScreen_DestroyListTypeIcons(void);
+static void DexScreen_CreateAreaTypeIcons(u16 species);
+static void DexScreen_DestroyAreaTypeIcons(void);
 static void Task_DexScreen_CategorySubmenu(u8 taskId);
 static u8 DexScreen_CreateCategoryMenuScrollArrows(void);
 static int DexScreen_InputHandler_GetArrowInput(void);
@@ -1370,6 +1388,8 @@ static void Task_DexScreen_NumericalOrder(u8 taskId)
     case 4:
         ShowBg(1);
         BeginNormalPaletteFade(~0x8000, 0, 16, 0, RGB_WHITEALPHA);
+        // Shown once the fade-in starts, so the icons don't flash on the white screen
+        DexScreen_UpdateListTypeIcons();
         sPokedexScreenData->state = 5;
         break;
     case 5:
@@ -1379,6 +1399,7 @@ static void Task_DexScreen_NumericalOrder(u8 taskId)
         break;
     case 6:
         sPokedexScreenData->characteristicMenuInput = ListMenu_ProcessInput(sPokedexScreenData->orderedListMenuTaskId);
+        DexScreen_UpdateListTypeIcons();
         ListMenuGetScrollAndRow(sPokedexScreenData->modeSelectListMenuId, &sPokedexScreenData->modeSelectCursorPosBak, NULL);
         if (JOY_NEW(A_BUTTON))
         {
@@ -1457,6 +1478,8 @@ static void Task_DexScreen_CharacteristicOrder(u8 taskId)
     case 4:
         ShowBg(1);
         BeginNormalPaletteFade(~0x8000, 0, 16, 0, RGB_WHITEALPHA);
+        // Shown once the fade-in starts, so the icons don't flash on the white screen
+        DexScreen_UpdateListTypeIcons();
         sPokedexScreenData->state = 5;
         break;
     case 5:
@@ -1466,6 +1489,7 @@ static void Task_DexScreen_CharacteristicOrder(u8 taskId)
         break;
     case 6:
         sPokedexScreenData->characteristicMenuInput = ListMenu_ProcessInput(sPokedexScreenData->orderedListMenuTaskId);
+        DexScreen_UpdateListTypeIcons();
         ListMenuGetScrollAndRow(sPokedexScreenData->modeSelectListMenuId, &sPokedexScreenData->modeSelectCursorPosBak, NULL);
         if (JOY_NEW(A_BUTTON))
         {
@@ -1653,10 +1677,12 @@ static void DexScreen_InitListMenuForOrderedList(const struct ListMenuTemplate *
         sPokedexScreenData->orderedListMenuTaskId = ListMenuInitInRect(template, sListMenuRects_OrderedList, sPokedexScreenData->nationalOrderMenuCursorPos, sPokedexScreenData->nationalOrderMenuItemsAbove);
         break;
     }
+    DexScreen_CreateListTypeIcons();
 }
 
 static void DexScreen_DestroyDexOrderListMenu(u8 order)
 {
+    DexScreen_DestroyListTypeIcons();
     switch (order)
     {
     default:
@@ -1692,22 +1718,144 @@ struct PokedexListItem
     bool8 caught:1;
 };
 
+// Type icons are sprites. The list ones are placed from the list's scroll
+// position every frame rather than in the print func, because scrolling
+// shifts the window's pixels without reprinting every row.
+static void DexScreen_CreateTypeIconSprites(u8 *spriteIds, u8 count)
+{
+    u8 i;
+
+    if (!sPokedexScreenData->listTypeIconsActive && !sPokedexScreenData->areaTypeIconsActive)
+    {
+        ReserveUntaggedSpritePaletteSlots(DEX_UNTAGGED_OBJ_PAL_SLOTS, TAG_DEX_PAL_RESERVE);
+        LoadTypeIconGfx(TAG_DEX_TYPE_ICONS, TAG_DEX_TYPE_ICONS);
+    }
+
+    for (i = 0; i < count; i++)
+    {
+        spriteIds[i] = CreateTypeIconSprite(TYPE_MYSTERY, 0, 0, 0);
+        if (spriteIds[i] != MAX_SPRITES)
+            HideTypeIconSprite(spriteIds[i]);
+    }
+}
+
+static void DexScreen_DestroyTypeIconSprites(u8 *spriteIds, u8 count)
+{
+    u8 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (spriteIds[i] != MAX_SPRITES)
+            DestroySprite(&gSprites[spriteIds[i]]);
+        spriteIds[i] = MAX_SPRITES;
+    }
+
+    if (!sPokedexScreenData->listTypeIconsActive && !sPokedexScreenData->areaTypeIconsActive)
+    {
+        FreeTypeIconGfx(TAG_DEX_TYPE_ICONS, TAG_DEX_TYPE_ICONS);
+        FreeUntaggedSpritePaletteSlots(TAG_DEX_PAL_RESERVE);
+    }
+}
+
+static void DexScreen_CreateListTypeIcons(void)
+{
+    if (sPokedexScreenData->listTypeIconsActive)
+        return;
+    DexScreen_CreateTypeIconSprites(sPokedexScreenData->listTypeIconSpriteIds, NUM_DEX_LIST_TYPE_ICONS);
+    sPokedexScreenData->listTypeIconsActive = TRUE;
+}
+
+static void DexScreen_DestroyListTypeIcons(void)
+{
+    if (!sPokedexScreenData->listTypeIconsActive)
+        return;
+    sPokedexScreenData->listTypeIconsActive = FALSE;
+    DexScreen_DestroyTypeIconSprites(sPokedexScreenData->listTypeIconSpriteIds, NUM_DEX_LIST_TYPE_ICONS);
+}
+
+static void DexScreen_SetListTypeIcon(u8 slot, bool8 show, u8 type, s16 x, s16 y)
+{
+    u8 spriteId = sPokedexScreenData->listTypeIconSpriteIds[slot];
+
+    if (spriteId == MAX_SPRITES)
+        return;
+    if (show)
+        SetTypeIconSprite(spriteId, type, x + 16, y + 6);
+    else
+        HideTypeIconSprite(spriteId);
+}
+
+static void DexScreen_UpdateListTypeIcons(void)
+{
+    u16 scroll;
+    u16 species;
+    u8 row, type1, type2, yMultiplier;
+    s16 x, y;
+    s32 itemId;
+    bool8 seen;
+
+    if (!sPokedexScreenData->listTypeIconsActive)
+        return;
+
+    ListMenuGetScrollAndRow(sPokedexScreenData->orderedListMenuTaskId, &scroll, NULL);
+    yMultiplier = GetFontAttribute(sListMenuTemplate_OrderedListMenu.fontId, FONTATTR_MAX_LETTER_HEIGHT) + sListMenuTemplate_OrderedListMenu.itemVerticalPadding;
+    x = sWindowTemplate_OrderedListMenu.tilemapLeft * 8;
+
+    for (row = 0; row < DEX_LIST_TYPE_ICON_ROWS; row++)
+    {
+        seen = FALSE;
+        species = SPECIES_NONE;
+        if (row < sListMenuTemplate_OrderedListMenu.maxShowed && scroll + row < sPokedexScreenData->orderedDexCount)
+        {
+            itemId = sPokedexScreenData->listItems[scroll + row].index;
+            species = itemId;
+            seen = (itemId >> 16) & 1;
+        }
+
+        // Same positions as the icons ItemPrintFunc_OrderedListMenu used to blit
+        y = sWindowTemplate_OrderedListMenu.tilemapTop * 8 + sListMenuTemplate_OrderedListMenu.upText_Y + row * yMultiplier;
+        type1 = gSpeciesInfo[species].types[0];
+        type2 = gSpeciesInfo[species].types[1];
+        DexScreen_SetListTypeIcon(row * 2, seen, type1, x + 0x78, y);
+        DexScreen_SetListTypeIcon(row * 2 + 1, seen && type1 != type2, type2, x + 0x98, y);
+    }
+}
+
+static void DexScreen_CreateAreaTypeIcons(u16 species)
+{
+    u8 x, y;
+
+    if (sPokedexScreenData->areaTypeIconsActive)
+        return;
+    DexScreen_CreateTypeIconSprites(sPokedexScreenData->areaTypeIconSpriteIds, NUM_DEX_AREA_TYPE_ICONS);
+    sPokedexScreenData->areaTypeIconsActive = TRUE;
+
+    // Same positions as the icons used to be blitted into the mon types window
+    x = sWindowTemplate_AreaMap_MonTypes.tilemapLeft * 8;
+    y = sWindowTemplate_AreaMap_MonTypes.tilemapTop * 8 + 1;
+    if (sPokedexScreenData->areaTypeIconSpriteIds[0] != MAX_SPRITES)
+        SetTypeIconSprite(sPokedexScreenData->areaTypeIconSpriteIds[0], gSpeciesInfo[species].types[0], x + 16, y + 6);
+    if (gSpeciesInfo[species].types[0] != gSpeciesInfo[species].types[1] && sPokedexScreenData->areaTypeIconSpriteIds[1] != MAX_SPRITES)
+        SetTypeIconSprite(sPokedexScreenData->areaTypeIconSpriteIds[1], gSpeciesInfo[species].types[1], x + 32 + 16, y + 6);
+}
+
+static void DexScreen_DestroyAreaTypeIcons(void)
+{
+    if (!sPokedexScreenData->areaTypeIconsActive)
+        return;
+    sPokedexScreenData->areaTypeIconsActive = FALSE;
+    DexScreen_DestroyTypeIconSprites(sPokedexScreenData->areaTypeIconSpriteIds, NUM_DEX_AREA_TYPE_ICONS);
+}
+
 static void ItemPrintFunc_OrderedListMenu(u8 windowId, u32 itemId, u8 y)
 {
     u16 species = itemId;
     bool8 seen = (itemId >> 16) & 1;  // not used but required to match
     bool8 caught = (itemId >> 17) & 1;
-    u8 type1;
     DexScreen_PrintMonDexNo(sPokedexScreenData->numericalOrderWindowId, FONT_SMALL, species, 12, y);
     if (caught)
         BlitMenuInfoIcon(sPokedexScreenData->numericalOrderWindowId, MENU_INFO_ICON_CAUGHT, 0x28, y);
-    if (seen)
-    {
-        type1 = gSpeciesInfo[species].types[0];
-        BlitMenuInfoIcon(sPokedexScreenData->numericalOrderWindowId, type1 + 1, 0x78, y);
-        if (type1 != gSpeciesInfo[species].types[1])
-            BlitMenuInfoIcon(sPokedexScreenData->numericalOrderWindowId, gSpeciesInfo[species].types[1] + 1, 0x98, y);
-    }
+    // Type icons are sprites; see DexScreen_UpdateListTypeIcons
 }
 
 static void Task_DexScreen_CategorySubmenu(u8 taskId)
@@ -3975,11 +4123,7 @@ u8 DexScreen_DrawMonAreaPage(void)
     ListMenuLoadStdPalAt(BG_PLTT_ID(11), 1);
 
     if (monIsCaught)
-    {
-        BlitMenuInfoIcon(sPokedexScreenData->windowIds[12], 1 + gSpeciesInfo[species].types[0], 0, 1);
-        if (gSpeciesInfo[species].types[0] != gSpeciesInfo[species].types[1])
-            BlitMenuInfoIcon(sPokedexScreenData->windowIds[12], 1 + gSpeciesInfo[species].types[1], 32, 1);
-    }
+        DexScreen_CreateAreaTypeIcons(species);
     PutWindowTilemap(sPokedexScreenData->windowIds[12]);
     CopyWindowToVram(sPokedexScreenData->windowIds[12], COPYWIN_GFX);
 
@@ -4039,6 +4183,7 @@ u8 DexScreen_DestroyAreaScreenResources(void)
     int i;
 
     DestroyPokedexAreaMarkers(sPokedexScreenData->areaMarkersTaskId);
+    DexScreen_DestroyAreaTypeIcons();
 
     for (i = 0; i < 13; i++)
         DexScreen_RemoveWindow(&sPokedexScreenData->windowIds[i]);

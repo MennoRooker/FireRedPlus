@@ -221,7 +221,7 @@ class AssetResolver:
             actual_path = fallback_path
 
         raw = actual_path.read_bytes()
-        if rel_path.startswith("graphics/pokemon/") and actual_path.name == "front.png":
+        if (rel_path.startswith("graphics/pokemon/") and actual_path.name == "front.png") or rel_path.startswith("graphics/types/"):
             normalized = _normalized_mon_front_png_bytes(actual_path)
             if normalized is not None:
                 raw = normalized
@@ -287,16 +287,18 @@ def render_template(content: str, replacements: Dict[str, str]) -> str:
     return content
 
 
-def render_type_icon_css(type_icons: Dict[str, Dict[str, int]]) -> str:
+def render_type_icon_css(type_icons: Dict[str, Dict[str, object]], asset_url) -> str:
     lines = []
     for type_token, spec in sorted(type_icons.items()):
         lines.append(
-            f".type-{type_token} {{ width:{spec['w']}px; height:{spec['h']}px; background-position:-{spec['x']}px -{spec['y']}px; }}"
+            f".type-{type_token} {{ width:{spec['w']}px; height:{spec['h']}px; "
+            f"background-image:url(\"{asset_url(spec['path'])}\"); "
+            f"background-position:-{spec['x']}px -{spec['y']}px; }}"
         )
     return "\n".join(lines)
 
 
-def render_type_icons_html(type_tokens: List[str], type_icons: Dict[str, Dict[str, int]]) -> str:
+def render_type_icons_html(type_tokens: List[str], type_icons: Dict[str, Dict[str, object]]) -> str:
     icons = []
     for type_token in type_tokens:
         if type_token in type_icons:
@@ -304,7 +306,7 @@ def render_type_icons_html(type_tokens: List[str], type_icons: Dict[str, Dict[st
     return "".join(icons)
 
 
-def render_move_rows(moves: List[Dict[str, object]], type_icons: Dict[str, Dict[str, int]], templates: Dict[str, str]) -> str:
+def render_move_rows(moves: List[Dict[str, object]], type_icons: Dict[str, Dict[str, object]], templates: Dict[str, str]) -> str:
     if not moves:
         return "<div class='move-row'><span>-</span></div>"
 
@@ -373,7 +375,7 @@ def _npc_icon_data_url(gfx_token: str) -> str:
     return f"data:image/png;base64,{payload}"
 
 
-def render_mon_card(mon: Dict[str, object], type_icons: Dict[str, Dict[str, int]], asset_url, templates: Dict[str, str]) -> str:
+def render_mon_card(mon: Dict[str, object], type_icons: Dict[str, Dict[str, object]], asset_url, templates: Dict[str, str]) -> str:
     nature_effect = str(mon.get("natureEffect", ""))
     item_name = str(mon.get("itemName", "-"))
     item_icon_html = ""
@@ -402,7 +404,7 @@ def render_mon_card(mon: Dict[str, object], type_icons: Dict[str, Dict[str, int]
     )
 
 
-def render_trainer_card(trainer: Dict[str, object], type_icons: Dict[str, Dict[str, int]], asset_url, templates: Dict[str, str]) -> str:
+def render_trainer_card(trainer: Dict[str, object], type_icons: Dict[str, Dict[str, object]], asset_url, templates: Dict[str, str]) -> str:
     mons_html = "".join(render_mon_card(mon, type_icons, asset_url, templates) for mon in trainer["mons"])
     trainer_card_class = "trainer-card--major" if trainer.get("isMajor") else "trainer-card--compact"
     trainer_theme = str(trainer.get("theme", "default")).strip().lower()
@@ -591,7 +593,7 @@ def render_encounters(encounters: Dict[str, object], asset_url, templates: Dict[
 
 def render_trainer_cards(
     section: Dict[str, object],
-    type_icons: Dict[str, Dict[str, int]],
+    type_icons: Dict[str, Dict[str, object]],
     asset_url,
     templates: Dict[str, str],
 ) -> str:
@@ -970,7 +972,7 @@ def render_trade_gifts_panel(trade_gifts: List[Dict[str, object]], has_trainers:
     )
 
 
-def render_section(section: Dict[str, object], type_icons: Dict[str, Dict[str, int]], asset_url, templates: Dict[str, str]) -> str:
+def render_section(section: Dict[str, object], type_icons: Dict[str, Dict[str, object]], asset_url, templates: Dict[str, str]) -> str:
     encounters = section.get("encounters")
     items = section.get("items")
     shops = section.get("shops")
@@ -1046,7 +1048,7 @@ def render_section(section: Dict[str, object], type_icons: Dict[str, Dict[str, i
     )
 
 
-def render_sections_html(sections: List[Dict[str, object]], type_icons: Dict[str, Dict[str, int]], asset_url, templates: Dict[str, str]) -> str:
+def render_sections_html(sections: List[Dict[str, object]], type_icons: Dict[str, Dict[str, object]], asset_url, templates: Dict[str, str]) -> str:
     return "\n".join(render_section(section, type_icons, asset_url, templates) for section in sections)
 
 
@@ -1289,8 +1291,7 @@ def render_html(model: Dict[str, object], out_path: Path, embed_assets: bool = T
     }
 
     css = read_overview_source("static", "overview.css")
-    css = css.replace("__TYPE_ICON_URL__", asset_url("graphics/interface/menu_info.png"))
-    css = "\n".join((css, render_type_icon_css(model["typeIcons"])))
+    css = "\n".join((css, render_type_icon_css(model["typeIcons"], asset_url)))
     map_render_data = build_map_render_data(model["sections"], asset_url)
     map_render_data_json = json.dumps(map_render_data, separators=(",", ":")).replace("</", "<\\/")
     map_render_script = read_overview_source("static", "overview_map_renderer.js")

@@ -1361,15 +1361,29 @@ def parse_species_front_symbols() -> Dict[str, str]:
     }
 
 
-def parse_type_icon_specs() -> Dict[str, Dict[str, int]]:
-    text = read_text("src/list_menu.c")
-    out: Dict[str, Dict[str, int]] = {}
-    icon_re = re.compile(r"\[(TYPE_[A-Z0-9_]+)\s*\+\s*1\]\s*=\s*\{\s*(\d+)\s*,\s*(\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*\}", re.M)
-    for type_token, width_s, height_s, offset_s in icon_re.findall(text):
-        width = int(width_s)
-        height = int(height_s)
-        offset = int(offset_s, 0)
-        out[type_token] = {"w": width, "h": height, "x": (offset % 16) * 8, "y": (offset // 16) * 8}
+def parse_type_icon_specs() -> Dict[str, Dict[str, object]]:
+    """Map TYPE_* constants to their sprite icon PNG in graphics/types/.
+
+    The PNG order comes from the `type_icons :=` list in graphics_file_rules.mk,
+    which is ordered by type id (see src/type_icons.c).
+    """
+    rules = read_text("graphics_file_rules.mk")
+    list_match = re.search(r"^type_icons\s*:=\s*(.+)$", rules, re.M)
+    if not list_match:
+        return {}
+    names = list_match.group(1).split()
+
+    type_ids: Dict[int, str] = {}
+    for type_token, value_s in re.findall(r"^#define\s+(TYPE_[A-Z0-9_]+)\s+(\d+)\s*$", read_text("include/constants/pokemon.h"), re.M):
+        type_ids.setdefault(int(value_s), type_token)
+
+    out: Dict[str, Dict[str, object]] = {}
+    for type_id, name in enumerate(names):
+        type_token = type_ids.get(type_id)
+        if type_token is None:
+            continue
+        # 32x16 sprite; the icon art occupies rows 2-13
+        out[type_token] = {"w": 32, "h": 12, "x": 0, "y": 2, "path": f"graphics/types/{name}.png"}
     return out
 
 

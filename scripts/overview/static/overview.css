@@ -1302,7 +1302,6 @@ h1 { margin: 0 0 8px 0; }
   transform: scale(1.35);
   transform-origin: center;
   image-rendering: pixelated;
-  background-image: url("__TYPE_ICON_URL__");
   background-repeat: no-repeat;
 }
 .mon-body {

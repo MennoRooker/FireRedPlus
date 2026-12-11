@@ -21,6 +21,7 @@
 #include "scanline_effect.h"
 #include "strings.h"
 #include "menu_indicators.h"
+#include "type_icons.h"
 #include "constants/items.h"
 #include "constants/songs.h"
 #include "constants/quest_log.h"
@@ -73,6 +74,7 @@ enum {
 #define DISC_Y_MOVE 10 // The number of pixels a disc travels vertically per movement step
 
 #define TAG_DISC 400
+#define TAG_TYPE_ICONS 401 // tile tag; palettes use 401 - 403
 
 #define DISC_HIDDEN 0xFF // When no TM/HM is selected, hide the disc sprite
 
@@ -105,7 +107,8 @@ static EWRAM_DATA struct {
     const u8 * menuActionIndices;
     u8 numMenuActions;
     s16 seqId;
-    u8 unused[8];
+    u8 typeIconSpriteId;
+    u8 unused[7];
 } * sTMCaseDynamicResources = NULL;
 
 // Save the player's bag state when the Pokedude's bag is being shown
@@ -422,6 +425,7 @@ void InitTMCase(u8 type, void (* exitCallback)(void), bool8 allowSelectClose)
     sTMCaseDynamicResources->nextScreenCallback = NULL;
     sTMCaseDynamicResources->scrollArrowsTaskId = TASK_NONE;
     sTMCaseDynamicResources->contextMenuWindowId = WINDOW_NONE;
+    sTMCaseDynamicResources->typeIconSpriteId = MAX_SPRITES;
     if (type != TMCASE_REOPENING)
         sTMCaseStaticResources.menuType = type;
     if (exitCallback != NULL)
@@ -525,6 +529,10 @@ static bool8 DoSetUpTMCaseUI(void)
         break;
     case 11:
         DrawMoveInfoLabels();
+        LoadTypeIconGfx(TAG_TYPE_ICONS, TAG_TYPE_ICONS);
+        sTMCaseDynamicResources->typeIconSpriteId = CreateTypeIconSprite(TYPE_MYSTERY, 0, 0, 0);
+        if (sTMCaseDynamicResources->typeIconSpriteId != MAX_SPRITES)
+            HideTypeIconSprite(sTMCaseDynamicResources->typeIconSpriteId);
         gMain.state++;
         break;
     case 12:
@@ -866,7 +874,14 @@ static void TMCaseSetup_UpdateVisualMenuOffset(void)
 static void DestroyTMCaseBuffers(void)
 {
     if (sTMCaseDynamicResources != NULL)
+    {
+        if (sTMCaseDynamicResources->typeIconSpriteId != MAX_SPRITES)
+        {
+            DestroySprite(&gSprites[sTMCaseDynamicResources->typeIconSpriteId]);
+            FreeTypeIconGfx(TAG_TYPE_ICONS, TAG_TYPE_ICONS);
+        }
         Free(sTMCaseDynamicResources);
+    }
     if (sTilemapBuffer != NULL)
         Free(sTilemapBuffer);
     if (sListMenuItemsBuffer != NULL)
@@ -1559,6 +1574,8 @@ static void PrintMoveInfo(u16 itemId)
     FillWindowPixelRect(WIN_MOVE_INFO, 0, 0, 0, 40, 48);
     if (itemId == ITEM_NONE)
     {
+        if (sTMCaseDynamicResources->typeIconSpriteId != MAX_SPRITES)
+            HideTypeIconSprite(sTMCaseDynamicResources->typeIconSpriteId);
         for (i = 0; i < 4; i++)
             TMCase_Print(WIN_MOVE_INFO, FONT_NORMAL_COPY_2, gText_ThreeHyphens, 7, 12 * i, 0, 0, TEXT_SKIP_DRAW, COLOR_MOVE_INFO);
         CopyWindowToVram(WIN_MOVE_INFO, COPYWIN_GFX);
@@ -1566,8 +1583,10 @@ static void PrintMoveInfo(u16 itemId)
     else
     {
         // Draw type icon
+        // Move info window is at tile (7, 13); the icon's top-left is (0, 0) in it.
         move = ItemIdToBattleMoveId(itemId);
-        BlitMenuInfoIcon(WIN_MOVE_INFO, gBattleMoves[move].type + 1, 0, 0);
+        if (sTMCaseDynamicResources->typeIconSpriteId != MAX_SPRITES)
+            SetTypeIconSprite(sTMCaseDynamicResources->typeIconSpriteId, gBattleMoves[move].type, 7 * 8 + 16, 13 * 8 + 6);
 
         // Print power
         if (gBattleMoves[move].power < 2)
