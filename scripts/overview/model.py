@@ -36,6 +36,8 @@ from .parsing import (
     parse_ordered_trainer_front_symbols,
     parse_parties,
     parse_species_info_types_and_abilities,
+    canonical_species_token,
+    parse_species_in_game_names,
     parse_species_names,
     parse_trainer_class_names,
     parse_trainer_symbol_to_png_path,
@@ -565,6 +567,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
     parties = parties_data["parties"]
     party_section_order = parties_data["sectionOrder"]
     species_names = parse_species_names()
+    species_in_game_names = parse_species_in_game_names()
     move_names = parse_move_names()
     trainer_class_names = parse_trainer_class_names()
     move_types = parse_move_types()
@@ -917,7 +920,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                     if not isinstance(raw_slot, dict):
                         continue
 
-                    species_token = str(raw_slot.get("speciesToken", "")).strip()
+                    species_token = canonical_species_token(str(raw_slot.get("speciesToken", "")))
                     species_name = str(raw_slot.get("speciesName", "")).strip()
                     sprite_path = str(raw_slot.get("spritePath", "")).strip()
                     if species_token:
@@ -1044,7 +1047,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                 rates = wild_encounters["ratesByType"].get(encounter_kind, [])
                 kind_time_overrides = chosen.get("timeOverrides", {}).get(encounter_kind, {})
                 for idx, mon in enumerate(kind_data.get("mons", [])):
-                    species_token = str(mon.get("species", "SPECIES_NONE"))
+                    species_token = canonical_species_token(str(mon.get("species", "SPECIES_NONE")))
                     min_level = int(mon.get("min_level", 0))
                     max_level = int(mon.get("max_level", 0))
                     slot_entry: Dict[str, object] = {
@@ -1055,7 +1058,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                     }
                     time_variants: Dict[str, Dict[str, object]] = {}
                     for time_key, override in kind_time_overrides.get(idx, {}).items():
-                        override_species = str(override.get("species", species_token))
+                        override_species = canonical_species_token(str(override.get("species", species_token)))
                         override_min = int(override.get("min_level", 0) or min_level)
                         override_max = int(override.get("max_level", 0) or max_level)
                         time_variants[time_key] = {
@@ -1289,7 +1292,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
         trainer_name_hash_text = str(trainer.get("trainerName", ""))
 
         for mon in party["mons"]:
-            species_token = str(mon.get("species", "SPECIES_NONE"))
+            species_token = canonical_species_token(str(mon.get("species", "SPECIES_NONE")))
             level_s = str(mon.get("lvl", "0"))
             try:
                 mon_level = int(level_s, 10)
@@ -1305,7 +1308,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
 
             if not has_nature_ability:
                 generated_name_hash = (generated_name_hash + encode_string_for_name_hash(trainer_name_hash_text)) & 0xFFFFFFFF
-                generated_name_hash = (generated_name_hash + encode_string_for_name_hash(species_names.get(species_token, ""))) & 0xFFFFFFFF
+                generated_name_hash = (generated_name_hash + encode_string_for_name_hash(species_in_game_names.get(species_token, ""))) & 0xFFFFFFFF
                 generated_personality = (generated_personality_base + ((generated_name_hash << 8) & 0xFFFFFFFF)) & 0xFFFFFFFF
                 generated_nature = nature_constants.get(generated_personality % 25, "")
                 if not nature_token:
@@ -1789,12 +1792,12 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                 for manual_row in manual_trade_gifts:
                     if not isinstance(manual_row, dict):
                         continue
-                    received_species_token = str(manual_row.get("receivedSpeciesToken", "")).strip()
+                    received_species_token = canonical_species_token(str(manual_row.get("receivedSpeciesToken", "")))
                     if not received_species_token:
                         continue
 
                     method = str(manual_row.get("method", "gift")).strip().lower() or "gift"
-                    requested_species_token = str(manual_row.get("requestedSpeciesToken", "")).strip()
+                    requested_species_token = canonical_species_token(str(manual_row.get("requestedSpeciesToken", "")))
                     try:
                         cost = int(manual_row.get("cost", 0) or 0)
                     except (TypeError, ValueError):

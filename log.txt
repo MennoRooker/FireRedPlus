@@ -2349,3 +2349,18 @@ Sprite type icons:
   list scrolling shifts window pixels without reprinting every row.
 - Type frames removed from graphics/interface/menu_info.png and sMenuInfoIcons; only the caught ball and TYPE/POWER/ACCURACY/PP/EFFECT
   labels are still blitted. The overview (scripts/overview) now uses graphics/types/*.png as well.
+
+Trainer redistribution (up to Leader Blaine):
+- Gen 4 mons and regional forms of Gen 1-4 mons added to trainer parties in src/data/trainer_parties.h, from the start of the FRLG
+  parties up to and including sParty_LeaderBlaine. Only .species was changed; parties with custom .moves were left alone entirely,
+  as were trainers whose rematch parties have custom moves (Luca, Susie, Alicia, Ruben, Jaxon).
+- Swaps target the most overused families (Pidgey/Spearow -> Starly line, Chatot, Honchkrow; Rattata/Ekans/Zubat/Koffing/Grimer ->
+  Bidoof, Stunky line, Croagunk, regional forms; Poliwag/Tentacool/Staryu -> Buizel, Shellos/Gastrodon, Finneon/Lumineon, Qwilfish-H).
+- Rematch parties swap the same slot to the matching evolution. Trainers with only 1-2 mons got an extra Gen 4 mon matching their class.
+- No Gen 5, custom 650+ or Gen 5 regional forms before Sevii.
+- Rematch parties (up to Blaine) now gain mons as you rematch: usually +1 at the first rematch tier and +1-2 at the post-League /
+  post-Sapphire tiers (max 6), and a mon added at one tier carries over (evolved) into the later tiers. Gen 5 and custom 650+ species only
+  appear in AfterLeague/AfterSapphire rematches, since those come after the National Dex. Custom-move additions use moves that are
+  legal from the species' level-up (incl. pre-evolutions), TM/HM, tutor or egg learnsets.
+- Restored the commented-out Gen 4 placeholders in rematches (Gliscor, Magmortar, Probopass, Lickilicky x2, Rhyperior) with real movesets.
+  Herman's post-Sapphire Weavile became Sneasler to follow his Sneasel-H. Mark's post-Sapphire Ampharos had no moves; it has a moveset now.

@@ -143,12 +143,40 @@ def parse_nature_constants() -> Dict[int, str]:
     return out
 
 
-def parse_species_names() -> Dict[str, str]:
-    """Map SPECIES_* tokens to display names. Forms share their base species' name."""
+@lru_cache(maxsize=1)
+def parse_species_aliases() -> Dict[str, str]:
+    """Map alias tokens (e.g. SPECIES_BURMY_PLANT -> SPECIES_BURMY) from species.h to the species they stand for."""
+    text = read_text("include/constants/species.h")
+    aliases = dict(re.findall(r"^#define\s+(SPECIES_[A-Z0-9_]+)\s+(SPECIES_[A-Z0-9_]+)\s*$", text, re.M))
+    resolved: Dict[str, str] = {}
+    for alias in aliases:
+        target = aliases[alias]
+        seen = {alias}
+        while target in aliases and target not in seen:
+            seen.add(target)
+            target = aliases[target]
+        resolved[alias] = target
+    return resolved
+
+
+def canonical_species_token(token: str) -> str:
+    """Resolve a species alias to the token the data tables are keyed by; other tokens pass through."""
+    token = token.strip()
+    return parse_species_aliases().get(token, token)
+
+
+def parse_species_in_game_names() -> Dict[str, str]:
+    """Map SPECIES_* tokens to the raw gSpeciesNames strings (e.g. "TOXICROAK"), as hashed by CreateNPCTrainerParty."""
     text = read_text("src/data/text/species_names.h")
     in_game: Dict[str, str] = {}
     for key, name in re.findall(r"\[(SPECIES_[A-Z0-9_]+)\]\s*=\s*_\(\"([^\"]*)\"\)", text):
         in_game[key] = name
+    return in_game
+
+
+def parse_species_names() -> Dict[str, str]:
+    """Map SPECIES_* tokens to display names. Forms share their base species' name."""
+    in_game = parse_species_in_game_names()
 
     # The base species is the shortest token that shares the in-game name
     base_for_name: Dict[str, str] = {}
@@ -269,7 +297,8 @@ def parse_move_types() -> Dict[str, str]:
 def parse_species_info_types_and_abilities() -> Dict[str, Dict[str, object]]:
     text = read_text("src/data/pokemon/species_info.h")
     out: Dict[str, Dict[str, object]] = {}
-    start_re = re.compile(r"^\s*\[(SPECIES_[A-Z0-9_]+)\]\s*=\s*\{\s*$", re.M)
+    # Entries look like `[SPECIES_BULBASAUR /* 1 */] =` with the opening brace on the next line
+    start_re = re.compile(r"^\s*\[(SPECIES_[A-Z0-9_]+)\s*(?:/\*.*?\*/)?\s*\]\s*=\s*\{", re.M)
 
     for match in start_re.finditer(text):
         species = match.group(1)
@@ -618,7 +647,7 @@ def parse_shops_by_section_map_token() -> Dict[str, List[Dict[str, object]]]:
             r"setvar\s+VAR_TEMP_1,\s*(SPECIES_[A-Z0-9_]+)\s*\n\s*setvar\s+VAR_TEMP_2,\s*(\d+)",
             scripts_text,
         ):
-            mon_offers[token] = int(cost_s)
+            mon_offers[canonical_species_token(token)] = int(cost_s)
 
         if tm_offers:
             out.setdefault(section_token, []).append(
@@ -999,8 +1028,8 @@ def parse_trade_gift_pokemon_by_section_map_token() -> Dict[str, List[Dict[str, 
         if not received_match:
             continue
         trade_defs[trade_token] = {
-            "receivedSpeciesToken": received_match.group(1),
-            "requestedSpeciesToken": requested_match.group(1) if requested_match else "",
+            "receivedSpeciesToken": canonical_species_token(received_match.group(1)),
+            "requestedSpeciesToken": canonical_species_token(requested_match.group(1)) if requested_match else "",
             "traderName": trader_name_match.group(1).strip() if trader_name_match else "",
         }
 
@@ -1870,7 +1899,7 @@ def parse_party_mon(mon_block: str) -> Dict[str, object]:
         out["moves"] = []
 
     out.setdefault("lvl", "0")
-    out.setdefault("species", "SPECIES_NONE")
+    out["species"] = canonical_species_token(str(out.get("species", "SPECIES_NONE")))
     out.setdefault("nature", "")
     out.setdefault("ability", "")
     out.setdefault("heldItem", "ITEM_NONE")
