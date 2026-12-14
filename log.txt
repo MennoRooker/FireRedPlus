@@ -2069,11 +2069,26 @@ Shellos East:
 - Five Island
 - Six Island
 
-Burmy Sandy should only be in caves.
-Burmy should have different entries in the habitat
-section in the pokedex. That means it doesn't need to
-cycle between sprites. I'll put Mothim with the plant
-cloak for posterity.
+Burmy Sandy should only be in caves. Burmy should have 
+different entries in the habitatsection in the pokedex. 
+That means it doesn't need to cycle between sprites. I'll 
+put Mothim with the plant cloak for posterity.
+
+With Night encounters taking up enough complexity as it is
+I want to not add morning overrides or morning logic in 
+general. That being said, I do intend to have visual cues
+in place for what time of day it is. After night time it
+should not go to full brightness just yet. Only after some
+more minutes of playtime do we get into the regular colors.
+Same goes for twilight colors right before Night.
+I also want to add a top-right banner with Day/Night icons
+that indicate when it is day or night during transition or
+when leaving a building after a transition.
+I think the Scarlet/Violet day/night/morning timings make
+most sense.
+
+With Bill/Celio giving the NatDex we can also give gen 5+
+cave encounters in Victory Road and Cerulean Cave.
 
 
 TO DO:

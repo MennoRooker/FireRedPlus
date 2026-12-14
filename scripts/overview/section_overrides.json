@@ -55,7 +55,7 @@
       "mapToken": "ROUTE2",
       "crop": { "y0": 0, "y1": 0.54 },
       "fullHeight": true,
-      "hideItems": [1],
+      "hideItems": [1, 2],
       "tradeGiftMapTokens": [
         "ROUTE2_HOUSE"
       ],
@@ -92,7 +92,10 @@
       "fullHeight": true
     },
     "Mt. Moon B2F": {
-      "fullHeight": true
+      "fullHeight": true,
+      "pinItemsLast": [
+        "ITEM_EXP_CANDY_S"
+      ]
     },
     "Route 4 East": {
       "mapToken": "ROUTE4",
@@ -189,6 +192,9 @@
         "SSANNE_B1F_ROOM4",
         "SSANNE_B1F_ROOM5"
       ]
+    },
+    "S.S. Anne Deck": {
+      "mapScaleMax": 0.65
     },
     "S.S. Anne 2F": {
       "itemMapTokens": [

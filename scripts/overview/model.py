@@ -1595,7 +1595,23 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                         }
                     )
 
-        return aggregate_item_entries(section_items)
+        items = aggregate_item_entries(section_items)
+
+        # pinItemsLast: move the listed item tokens after the other visible items
+        # (hidden entries still render last). Items are otherwise sorted by name.
+        pin_cfg = section_overrides.get(section_name, {})
+        pin_tokens = pin_cfg.get("pinItemsLast") if isinstance(pin_cfg, dict) else None
+        if isinstance(pin_tokens, (list, tuple)) and pin_tokens:
+            pinned = [str(t).strip() for t in pin_tokens]
+
+            def _pin_rank(item: Dict[str, object]) -> int:
+                if item.get("isHidden"):
+                    return 2
+                return 1 if str(item.get("itemToken", "")) in pinned else 0
+
+            items.sort(key=lambda item: (_pin_rank(item), pinned.index(str(item.get("itemToken", ""))) if str(item.get("itemToken", "")) in pinned else 0))
+
+        return items
 
     def section_map_token(section_name: str) -> str:
         record = resolve_section_map_record(section_name)
