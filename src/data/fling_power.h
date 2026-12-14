@@ -229,5 +229,9 @@ static const u16 sFlingPowerTable[][2] =
     {ITEM_OLD_AMBER, 100},
     {ITEM_HELIX_FOSSIL, 100},
     {ITEM_DOME_FOSSIL, 100},
+    {ITEM_SKULL_FOSSIL, 100},
+    {ITEM_ARMOR_FOSSIL, 100},
+    {ITEM_COVER_FOSSIL, 100},
+    {ITEM_PLUME_FOSSIL, 100},
     {ITEM_REPEL, 30},
 };

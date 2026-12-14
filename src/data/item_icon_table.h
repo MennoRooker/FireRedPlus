@@ -120,7 +120,6 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_ZAP_PLATE]        = {gItemIcon_Plate, gItemIconPalette_ZapPlate},
     [ITEM_MEADOW_PLATE]     = {gItemIcon_Plate, gItemIconPalette_MeadowPlate},
     [ITEM_PIXIE_PLATE]      = {gItemIcon_Plate, gItemIconPalette_PixiePlate},
-    // ????????
     [ITEM_REVEAL_GLASS]     = {gItemIcon_RevealGlass, gItemIconPalette_RevealGlass},
     [ITEM_DOUSE_DRIVE]      = {gItemIcon_Drive, gItemIconPalette_DouseDrive},
     [ITEM_SHOCK_DRIVE]      = {gItemIcon_Drive, gItemIconPalette_ShockDrive},
@@ -269,10 +268,9 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_REAPER_CLOTH]     = {gItemIcon_ReaperCloth, gItemIconPalette_ReaperCloth},
     [ITEM_RAZOR_CLAW]       = {gItemIcon_RazorClaw, gItemIconPalette_RazorClaw},
     [ITEM_RAZOR_FANG]       = {gItemIcon_RazorFang, gItemIconPalette_RazorFang},
-    // ????????
     [ITEM_HONEY]            = {gItemIcon_Honey, gItemIconPalette_Honey},
-    [ITEM_101]              = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
-    [ITEM_102]              = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
+    [ITEM_SKULL_FOSSIL] = {gItemIcon_SkullFossil, gItemIconPalette_SkullFossil},
+    [ITEM_ARMOR_FOSSIL] = {gItemIcon_ArmorFossil, gItemIconPalette_ArmorFossil},
     // Key items
     [ITEM_MACH_BIKE]        = {gItemIcon_MachBike, gItemIconPalette_MachBike},
     [ITEM_COIN_CASE]        = {gItemIcon_CoinCase, gItemIconPalette_CoinCase},
@@ -394,6 +392,8 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_SAPPHIRE]         = {gItemIcon_Gem, gItemIconPalette_Sapphire},
     [ITEM_BUGSYS_NET]       = {gItemIcon_BugsysNet, gItemIconPalette_BugsysNet},
     [ITEM_REPEL]            = {gItemIcon_Repel, gItemIconPalette_Repel},
+    [ITEM_COVER_FOSSIL] = {gItemIcon_CoverFossil, gItemIconPalette_CoverFossil},
+    [ITEM_PLUME_FOSSIL] = {gItemIcon_PlumeFossil, gItemIconPalette_PlumeFossil},
     // Return to field arrow
     [ITEMS_COUNT]         = {gItemIcon_ReturnToFieldArrow, gItemIconPalette_ReturnToFieldArrow},
 };

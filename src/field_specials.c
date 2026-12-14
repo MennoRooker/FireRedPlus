@@ -12,6 +12,7 @@
 #include "battle.h"
 #include "fieldmap.h"
 #include "field_specials.h"
+#include "item.h"
 #include "region_map.h"
 #include "task.h"
 #include "battle_tower.h"
@@ -62,6 +63,8 @@ static void Task_ElevatorShake(u8 taskId);
 static void AnimateElevatorWindowView(u16 nfloors, bool8 direction);
 static void Task_AnimateElevatorWindowView(u8 taskId);
 static void Task_CreateScriptListMenu(u8 taskId);
+static u8 CountOwnedFossils(void);
+static void CreateFossilListMenuItems(void);
 static void CreateScriptListMenu(void);
 static void ScriptListMenuMoveCursorFunction(s32 nothing, bool8 is, struct ListMenu * used);
 static void Task_ListMenuHandleInput(u8 taskId);
@@ -1244,6 +1247,16 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_FOSSILS:
+        task->data[1] = CountOwnedFossils() + 1; // +1 for Exit
+        task->data[0] = min(task->data[1], 5);
+        task->data[2] = 1;
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = (task->data[0] * 7 + 3) / 4;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1327,6 +1340,55 @@ static const u8 *const sListMenuLabels[][12] = {
     }
 };
 
+static const u16 sFossilItems[] = {
+    ITEM_HELIX_FOSSIL,
+    ITEM_DOME_FOSSIL,
+    ITEM_OLD_AMBER,
+    ITEM_ROOT_FOSSIL,
+    ITEM_CLAW_FOSSIL,
+    ITEM_SKULL_FOSSIL,
+    ITEM_ARMOR_FOSSIL,
+    ITEM_COVER_FOSSIL,
+    ITEM_PLUME_FOSSIL,
+};
+
+static u8 CountOwnedFossils(void)
+{
+    u8 i;
+    u8 count = 0;
+
+    for (i = 0; i < NELEMS(sFossilItems); i++)
+    {
+        if (CheckBagHasItem(sFossilItems[i], 1))
+            count++;
+    }
+    return count;
+}
+
+bool8 HasFossilToRevive(void)
+{
+    return CountOwnedFossils() != 0;
+}
+
+// The list index of each entry is its item ID, which ends up in VAR_RESULT
+static void CreateFossilListMenuItems(void)
+{
+    u8 i;
+    u8 count = 0;
+
+    for (i = 0; i < NELEMS(sFossilItems); i++)
+    {
+        if (CheckBagHasItem(sFossilItems[i], 1))
+        {
+            sListMenuItems[count].label = ItemId_GetName(sFossilItems[i]);
+            sListMenuItems[count].index = sFossilItems[i];
+            count++;
+        }
+    }
+    sListMenuItems[count].label = gOtherText_Exit;
+    sListMenuItems[count].index = 0x7F; // Same result as pressing B
+}
+
 static void Task_CreateScriptListMenu(u8 taskId)
 {
     struct WindowTemplate template;
@@ -1342,11 +1404,16 @@ static void Task_CreateScriptListMenu(u8 taskId)
         sListMenuLastScrollPosition = 0;
     sListMenuItems = AllocZeroed(task->data[1] * sizeof(struct ListMenuItem));
     CreateScriptListMenu();
+    if (gSpecialVar_0x8004 == LISTMENU_FOSSILS)
+        CreateFossilListMenuItems();
     mwidth = 0;
     for (i = 0; i < task->data[1]; i++)
     {
-        sListMenuItems[i].label = sListMenuLabels[gSpecialVar_0x8004][i];
-        sListMenuItems[i].index = i;
+        if (gSpecialVar_0x8004 != LISTMENU_FOSSILS)
+        {
+            sListMenuItems[i].label = sListMenuLabels[gSpecialVar_0x8004][i];
+            sListMenuItems[i].index = i;
+        }
         width = GetStringWidth(FONT_NORMAL, sListMenuItems[i].label, 0);
         if (width > mwidth)
             mwidth = width;
