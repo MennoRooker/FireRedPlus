@@ -2378,3 +2378,17 @@ Summary moves page type icon fix:
 - The first move's type icon on the Moves page was clipped to its bottom row, because sprites are only drawn inside
   WIN1 (y 32-135, vanilla mon pic clipping) and that icon starts at y 21. A WIN0 over the right pane (x 120-240, y 16-160) with OBJ
   enabled now lets the type icons show there; WIN0 is toggled together with WIN1 in PokeSum_UpdateWin1ActiveFlag.
+
+Physical/special split:
+- struct BattleMove has a new u8 category field (DAMAGE_CATEGORY_PHYSICAL/SPECIAL/STATUS = 0/1/2, include/constants/pokemon.h).
+  IS_TYPE_PHYSICAL/IS_TYPE_SPECIAL were replaced by IS_MOVE_PHYSICAL(move)/IS_MOVE_SPECIAL(move)/IS_MOVE_STATUS(move) in
+  include/battle.h. Call sites: CalculateBaseDamage (damage branch, type-boost items, Muscle Band/Wise Glasses, Toxic/Flare Boost),
+  Hustle in Cmd_accuracycheck, Counter/Mirror Coat damage tracking in Cmd_datahpupdate (uses gCurrentMove; status-category damage
+  now counts as neither), Weak Armor. Moves that change type (Hidden Power, Weather Ball, Normalize/Pixilate) keep their table category.
+- Categories filled by scripts/import_move_categories_from_expansion.py (reads ../pokeemerald-expansion/src/data/moves_info.h,
+  inserts .category after .type, can be re-run; --check lists moves that changed side vs. the old type split).
+- AI: new command get_move_category_from_result (0x52, was nullsub) used by the Counter/Mirror Coat scoring. The fallback that
+  guesses from the target's own types (AI_CV_Counter_PhysicalTypeList / AI_CV_MirrorCoat_SpecialTypeList) is unchanged.
+- Category icons: graphics/interface/category_icons.png (from expansion, 16x48, Physical/Special/Status frames). Module
+  src/category_icons.c / include/category_icons.h, same pattern as type_icons. Shown in the Summary move details
+  (PokeSum_PrintSelectedMoveStats), TM Case (PrintMoveInfo) and Move Relearner (PrintMoveInfo).

@@ -42,7 +42,7 @@ Replenishing held items
 
 
 
-Dark and Dragon are now physical, Ghost is special
+Physical/special split per move (Gen 4+), with category icons in the Summary, TM Case and Move Relearner
 Changed global exp curve from /7 to /6 (~17% increase)
 *Added newer abilities into the game
 *Gen 8 weather effects

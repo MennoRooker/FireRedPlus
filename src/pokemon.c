@@ -3494,7 +3494,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         if (attackerHoldEffect == sHoldEffectToType[i][0]
             && type == sHoldEffectToType[i][1])
         {
-            if (IS_TYPE_PHYSICAL(type))
+            if (IS_MOVE_PHYSICAL(move))
                 attack = (attack * (attackerHoldEffectParam + 100)) / 100;
             else
                 spAttack = (spAttack * (attackerHoldEffectParam + 100)) / 100;
@@ -3590,11 +3590,11 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         attack = (150 * attack) / 100;
     if (attacker->ability == ABILITY_TOXIC_BOOST
      && (attacker->status1 & (STATUS1_POISON | STATUS1_TOXIC_POISON))
-     && IS_TYPE_PHYSICAL(type))
+     && IS_MOVE_PHYSICAL(move))
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_FLARE_BOOST
      && (attacker->status1 & STATUS1_BURN)
-     && IS_TYPE_SPECIAL(type))
+     && IS_MOVE_SPECIAL(move))
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (defender->ability == ABILITY_MARVEL_SCALE && defender->status1)
         defense = (150 * defense) / 100;
@@ -3615,9 +3615,9 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
      && (gBattleWeather & B_WEATHER_SANDSTORM)
      && (type == TYPE_ROCK || type == TYPE_GROUND || type == TYPE_STEEL))
         gBattleMovePower = (130 * gBattleMovePower) / 100;
-    if (attackerHoldEffect == HOLD_EFFECT_MUSCLE_BAND && IS_TYPE_PHYSICAL(type))
+    if (attackerHoldEffect == HOLD_EFFECT_MUSCLE_BAND && IS_MOVE_PHYSICAL(move))
         gBattleMovePower = (4505 * gBattleMovePower) / 4096;
-    if (attackerHoldEffect == HOLD_EFFECT_WISE_GLASSES && IS_TYPE_SPECIAL(type))
+    if (attackerHoldEffect == HOLD_EFFECT_WISE_GLASSES && IS_MOVE_SPECIAL(move))
         gBattleMovePower = (4505 * gBattleMovePower) / 4096;
     if (attackerHoldEffect == HOLD_EFFECT_LIFE_ORB)
         gBattleMovePower = (5324 * gBattleMovePower) / 4096;
@@ -3681,7 +3681,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
             defenderSpDefStage = DEFAULT_STAT_STAGE;
         }
 
-    if (IS_TYPE_PHYSICAL(type))
+    if (IS_MOVE_PHYSICAL(move))
     {
         if (gIsCriticalHit)
         {
@@ -3742,7 +3742,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (type == TYPE_MYSTERY)
         damage = 0; // is ??? type. does 0 damage.
 
-    if (IS_TYPE_SPECIAL(type))
+    if (IS_MOVE_SPECIAL(move))
     {
         if (gIsCriticalHit)
         {

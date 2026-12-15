@@ -3195,7 +3195,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                 if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
                  && TARGET_TURN_DAMAGED
                  && gBattleMons[battler].hp != 0
-                 && IS_TYPE_PHYSICAL(gBattleMoves[move].type))
+                 && IS_MOVE_PHYSICAL(move))
                 {
                     if (gBattleMons[battler].statStages[STAT_DEF] > MIN_STAT_STAGE)
                         gBattleMons[battler].statStages[STAT_DEF]--;

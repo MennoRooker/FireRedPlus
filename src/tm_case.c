@@ -22,6 +22,7 @@
 #include "strings.h"
 #include "menu_indicators.h"
 #include "type_icons.h"
+#include "category_icons.h"
 #include "constants/items.h"
 #include "constants/songs.h"
 #include "constants/quest_log.h"
@@ -75,6 +76,7 @@ enum {
 
 #define TAG_DISC 400
 #define TAG_TYPE_ICONS 401 // tile tag; palettes use 401 - 403
+#define TAG_CATEGORY_ICON 404 // tile and palette tag
 
 #define DISC_HIDDEN 0xFF // When no TM/HM is selected, hide the disc sprite
 
@@ -108,6 +110,7 @@ static EWRAM_DATA struct {
     u8 numMenuActions;
     s16 seqId;
     u8 typeIconSpriteId;
+    u8 categoryIconSpriteId;
     u8 unused[7];
 } * sTMCaseDynamicResources = NULL;
 
@@ -426,6 +429,7 @@ void InitTMCase(u8 type, void (* exitCallback)(void), bool8 allowSelectClose)
     sTMCaseDynamicResources->scrollArrowsTaskId = TASK_NONE;
     sTMCaseDynamicResources->contextMenuWindowId = WINDOW_NONE;
     sTMCaseDynamicResources->typeIconSpriteId = MAX_SPRITES;
+    sTMCaseDynamicResources->categoryIconSpriteId = MAX_SPRITES;
     if (type != TMCASE_REOPENING)
         sTMCaseStaticResources.menuType = type;
     if (exitCallback != NULL)
@@ -533,6 +537,8 @@ static bool8 DoSetUpTMCaseUI(void)
         sTMCaseDynamicResources->typeIconSpriteId = CreateTypeIconSprite(TYPE_MYSTERY, 0, 0, 0);
         if (sTMCaseDynamicResources->typeIconSpriteId != MAX_SPRITES)
             HideTypeIconSprite(sTMCaseDynamicResources->typeIconSpriteId);
+        LoadCategoryIconGfx(TAG_CATEGORY_ICON, TAG_CATEGORY_ICON);
+        sTMCaseDynamicResources->categoryIconSpriteId = CreateCategoryIconSprite(0);
         gMain.state++;
         break;
     case 12:
@@ -879,6 +885,11 @@ static void DestroyTMCaseBuffers(void)
         {
             DestroySprite(&gSprites[sTMCaseDynamicResources->typeIconSpriteId]);
             FreeTypeIconGfx(TAG_TYPE_ICONS, TAG_TYPE_ICONS);
+        }
+        if (sTMCaseDynamicResources->categoryIconSpriteId != MAX_SPRITES)
+        {
+            DestroySprite(&gSprites[sTMCaseDynamicResources->categoryIconSpriteId]);
+            FreeCategoryIconGfx(TAG_CATEGORY_ICON, TAG_CATEGORY_ICON);
         }
         Free(sTMCaseDynamicResources);
     }
@@ -1576,6 +1587,8 @@ static void PrintMoveInfo(u16 itemId)
     {
         if (sTMCaseDynamicResources->typeIconSpriteId != MAX_SPRITES)
             HideTypeIconSprite(sTMCaseDynamicResources->typeIconSpriteId);
+        if (sTMCaseDynamicResources->categoryIconSpriteId != MAX_SPRITES)
+            HideCategoryIconSprite(sTMCaseDynamicResources->categoryIconSpriteId);
         for (i = 0; i < 4; i++)
             TMCase_Print(WIN_MOVE_INFO, FONT_NORMAL_COPY_2, gText_ThreeHyphens, 7, 12 * i, 0, 0, TEXT_SKIP_DRAW, COLOR_MOVE_INFO);
         CopyWindowToVram(WIN_MOVE_INFO, COPYWIN_GFX);
@@ -1587,6 +1600,9 @@ static void PrintMoveInfo(u16 itemId)
         move = ItemIdToBattleMoveId(itemId);
         if (sTMCaseDynamicResources->typeIconSpriteId != MAX_SPRITES)
             SetTypeIconSprite(sTMCaseDynamicResources->typeIconSpriteId, gBattleMoves[move].type, 7 * 8 + 16, 13 * 8 + 6);
+        // Category icon right of the power/accuracy values, between their rows.
+        if (sTMCaseDynamicResources->categoryIconSpriteId != MAX_SPRITES)
+            SetCategoryIconSprite(sTMCaseDynamicResources->categoryIconSpriteId, gBattleMoves[move].category, 7 * 8 + 33, 13 * 8 + 24);
 
         // Print power
         if (gBattleMoves[move].power < 2)

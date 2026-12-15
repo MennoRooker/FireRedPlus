@@ -4768,6 +4768,8 @@ extern const u16 gMenuInfoElements1_Pal[];
 extern const u16 gMenuInfoElements2_Pal[];
 extern const u32 gTypeIcons_Gfx[];
 extern const u16 gTypeIcons_Pal[3][16];
+extern const u32 gCategoryIcons_Gfx[];
+extern const u16 gCategoryIcons_Pal[];
 
 extern const u32 gItemIcon_QuestionMark[];
 extern const u32 gItemIconPalette_QuestionMark[];

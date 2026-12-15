@@ -1,7 +1,26 @@
 MOVE CHANGES
 
-Dark and Dragon type moves are now all physical
-Ghost type moves are all special
+Physical/special split: every move now has its own category (Physical/Special/Status) as in Gen 4+,
+instead of being decided by its type. Category icons are shown in the Summary, TM Case and Move Relearner.
+
+Now physical (54):
+Fire Punch, Ice Punch, Thunder Punch, Vine Whip, Razor Leaf, Lick, Waterfall, Clamp, Crabhammer,
+Flame Wheel, Spark, Sacred Fire, Dive, Blaze Kick, Ice Ball, Needle Arm, Astonish, Shadow Punch,
+Bullet Seed, Icicle Spear, Volt Tackle, Leaf Blade, Flare Blitz, Aqua Tail, Seed Bomb, Avalanche,
+Ice Shard, Shadow Claw, Shadow Sneak, Psycho Cut, Zen Headbutt, Power Whip, Wood Hammer, Aqua Jet,
+Shadow Force, Flame Charge, Wild Charge, Heart Stamp, Horn Leech, Razor Shell, Heat Crash,
+Bolt Strike, Freeze Shock, Icicle Crash, V Create, Fusion Bolt, Phantom Force, Petal Blizzard,
+Play Rough, Nuzzle, Wave Crash, Fire Fang, Thunder Fang, Ice Fang
+
+Now special (64):
+Razor Wind, Gust, Sonic Boom, Acid, Hyper Beam, Dragon Rage, Smog, Sludge, Swift, Tri Attack, Snore,
+Aeroblast, Sludge Bomb, Mud Slap, Dragon Breath, Hidden Power, Twister, Ancient Power, Uproar,
+Spit Up, Hyper Voice, Weather Ball, Air Cutter, Silver Wind, Signal Beam, Mud Shot, Doom Desire,
+Trump Card, Wring Out, Aura Sphere, Dark Pulse, Air Slash, Bug Buzz, Dragon Pulse, Power Gem,
+Vacuum Wave, Focus Blast, Earth Power, Mud Bomb, Mirror Shot, Flash Cannon, Draco Meteor, Chatter,
+Judgment, Roar Of Time, Spacial Rend, Venoshock, Sludge Wave, Acid Spray, Round, Echoed Voice,
+Clear Smog, Final Gambit, Struggle Bug, Night Daze, Hurricane, Techno Blast, Relic Song,
+Secret Sword, Snarl, Belch, Boomburst, Infestation, Oblivion Wing
 
 - Mega Punch
 85% -> 95%
