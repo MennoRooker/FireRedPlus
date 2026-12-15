@@ -5050,7 +5050,7 @@ const struct Trainer gTrainers[] = {
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_YoungsterTimmyRematchAfterSapphire),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_YoungsterTimmyRematchAfterSapphire),
     },
     [TRAINER_YOUNGSTER_CHAD_REMATCH_AFTER_FUCHSIA] = {
         .trainerClass = TRAINER_CLASS_YOUNGSTER,

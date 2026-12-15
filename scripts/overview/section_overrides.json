@@ -356,7 +356,7 @@
           "placement": "left",
           "slots": [
             {
-              "speciesToken": "SPECIES_MAROWAK",
+              "speciesToken": "SPECIES_MAROWAK_ALOLA",
               "level": "45"
             }
           ]
@@ -579,7 +579,7 @@
     "Kindle Road North": {
       "mapToken": "ONE_ISLAND_KINDLE_ROAD",
       "crop": { "y0": 0.0, "y1": 0.54 },
-      "hideEncounters": ["land_mons", "rock_smash_mons"],
+      "hideEncounters": ["land_mons"],
       "stretchedHeight": 1.6,
       "manualItems": [
         {
@@ -595,6 +595,8 @@
       "mapToken": "MT_EMBER_SUMMIT_PATH_2F"
     },
     "Mt. Ember Summit": {
+      "hideEncounters": ["land_mons"],
+      "fullHeight": true,
       "manualEncounters": [
         {
           "kind": "static_mons",

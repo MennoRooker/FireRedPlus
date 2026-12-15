@@ -2090,6 +2090,15 @@ most sense.
 With Bill/Celio giving the NatDex we can also give gen 5+
 cave encounters in Victory Road and Cerulean Cave.
 
+I want to give the player an obscure way to get more of the
+Kanto starters. I am thinking of removing them from all 
+wild areas and only allowing the player to trade Kanto
+starter for Kanto starter. That way if you picked a starter
+you can breed it and trade that Kanto starter for another.
+
+We need seasonal logic for Deerling/Sawsbuck as well or we 
+can just leave it be.
+
 
 TO DO:
 x Force SET mode

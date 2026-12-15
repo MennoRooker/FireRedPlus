@@ -790,85 +790,85 @@ static const u16 sDexCategory_CavePkmn_Page11[] = {
     SPECIES_REGIGIGAS,
 };
 
-static const u16 sDexCategory_CavePkmn_BurmySandy[] = {
+static const u16 sDexCategory_CavePkmn_Page12[] = {
     SPECIES_BURMY_SANDY,
     SPECIES_WORMADAM_SANDY,
 };
 
-static const u16 sDexCategory_CavePkmn_Page12[] = {
+static const u16 sDexCategory_CavePkmn_Page13[] = {
     SPECIES_DRIFLOON,
     SPECIES_DRIFBLIM,
     SPECIES_BRONZOR,
     SPECIES_BRONZONG,
 };
 
-static const u16 sDexCategory_CavePkmn_Page13[] = {
+static const u16 sDexCategory_CavePkmn_Page14[] = {
     SPECIES_GIBLE,
     SPECIES_GABITE,
     SPECIES_GARCHOMP,
 };
 
-static const u16 sDexCategory_CavePkmn_Page14[] = {
+static const u16 sDexCategory_CavePkmn_Page15[] = {
     SPECIES_SKORUPI,
     SPECIES_DRAPION,
     SPECIES_SNOVER,
     SPECIES_ABOMASNOW,
 };
 
-static const u16 sDexCategory_CavePkmn_Page15[] = {
+static const u16 sDexCategory_CavePkmn_Page16[] = {
     SPECIES_SPIRITOMB,
     SPECIES_ZORUA,
     SPECIES_ZOROARK,
 };
 
-static const u16 sDexCategory_CavePkmn_Page16[] = {
+static const u16 sDexCategory_CavePkmn_Page17[] = {
     SPECIES_ROGGENROLA,
     SPECIES_BOLDORE,
     SPECIES_GIGALITH,
 };
 
-static const u16 sDexCategory_CavePkmn_Page17[] = {
+static const u16 sDexCategory_CavePkmn_Page18[] = {
     SPECIES_WOOBAT,
     SPECIES_SWOOBAT,
     SPECIES_DRILBUR,
     SPECIES_EXCADRILL,
 };
 
-static const u16 sDexCategory_CavePkmn_Page18[] = {
+static const u16 sDexCategory_CavePkmn_Page19[] = {
     SPECIES_YAMASK,
     SPECIES_COFAGRIGUS,
     SPECIES_RUNERIGUS,
 };
 
-static const u16 sDexCategory_CavePkmn_Page19[] = {
+static const u16 sDexCategory_CavePkmn_Page20[] = {
     SPECIES_ELGYEM,
     SPECIES_BEHEEYEM,
     SPECIES_CRYOGONAL,
 };
 
-static const u16 sDexCategory_CavePkmn_Page20[] = {
+static const u16 sDexCategory_CavePkmn_Page21[] = {
     SPECIES_LITWICK,
     SPECIES_LAMPENT,
     SPECIES_CHANDELURE,
 };
 
-static const u16 sDexCategory_CavePkmn_Page21[] = {
+static const u16 sDexCategory_CavePkmn_Page22[] = {
     SPECIES_GOLETT,
     SPECIES_GOLURK,
 };
 
-static const u16 sDexCategory_CavePkmn_Page22[] = {
+static const u16 sDexCategory_CavePkmn_Page23[] = {
     SPECIES_JOLTIK,
     SPECIES_GALVANTULA,
 };
 
-static const u16 sDexCategory_CavePkmn_Page23[] = {
+static const u16 sDexCategory_CavePkmn_Page24[] = {
     SPECIES_TYNAMO,
     SPECIES_EELEKTRIK,
     SPECIES_EELEKTROSS,
 };
 
-static const u16 sDexCategory_CavePkmn_Page24[] = {
+static const u16 sDexCategory_CavePkmn_Page25[] = {
     SPECIES_LARVESTA,
     SPECIES_VOLCARONA,
 };
@@ -1224,41 +1224,41 @@ static const u16 sDexCategory_UrbanPkmn_Page12[] = {
     SPECIES_SYLVEON,
 };
 
-static const u16 sDexCategory_UrbanPkmn_BurmyTrash[] = {
+static const u16 sDexCategory_UrbanPkmn_Page13[] = {
     SPECIES_BURMY_TRASH,
     SPECIES_WORMADAM_TRASH,
 };
 
-static const u16 sDexCategory_UrbanPkmn_Page13[] = {
+static const u16 sDexCategory_UrbanPkmn_Page14[] = {
     SPECIES_STUNKY,
     SPECIES_SKUNTANK,
     SPECIES_TRUBBISH,
     SPECIES_GARBODOR,
 };
 
-static const u16 sDexCategory_UrbanPkmn_Page14[] = {
+static const u16 sDexCategory_UrbanPkmn_Page15[] = {
     SPECIES_PORYGON,
     SPECIES_PORYGON2,
     SPECIES_PORYGON_Z,
 };
 
-static const u16 sDexCategory_UrbanPkmn_Page15[] = {
+static const u16 sDexCategory_UrbanPkmn_Page16[] = {
     SPECIES_ROTOM,
 };
 
-static const u16 sDexCategory_UrbanPkmn_Page16[] = {
+static const u16 sDexCategory_UrbanPkmn_Page17[] = {
     SPECIES_GOTHITA,
     SPECIES_GOTHORITA,
     SPECIES_GOTHITELLE,
 };
 
-static const u16 sDexCategory_UrbanPkmn_Page17[] = {
+static const u16 sDexCategory_UrbanPkmn_Page18[] = {
     SPECIES_SOLOSIS,
     SPECIES_DUOSION,
     SPECIES_REUNICLUS,
 };
 
-static const u16 sDexCategory_UrbanPkmn_Page18[] = {
+static const u16 sDexCategory_UrbanPkmn_Page19[] = {
     SPECIES_KLINK,
     SPECIES_KLANG,
     SPECIES_KLINKLANG,
@@ -1486,7 +1486,6 @@ static const struct PokedexCategoryPage sDexCategory_CavePkmn[] = {
     DEX_CATEGORY(CavePkmn_Page9),
     DEX_CATEGORY(CavePkmn_Page10),    
     DEX_CATEGORY(CavePkmn_Page11),
-    DEX_CATEGORY(CavePkmn_BurmySandy),
     DEX_CATEGORY(CavePkmn_Page12),
     DEX_CATEGORY(CavePkmn_Page13),
     DEX_CATEGORY(CavePkmn_Page14),
@@ -1500,6 +1499,7 @@ static const struct PokedexCategoryPage sDexCategory_CavePkmn[] = {
     DEX_CATEGORY(CavePkmn_Page22),
     DEX_CATEGORY(CavePkmn_Page23),
     DEX_CATEGORY(CavePkmn_Page24),
+    DEX_CATEGORY(CavePkmn_Page25),
 };
 
 static const struct PokedexCategoryPage sDexCategory_MountainPkmn[] = {
@@ -1566,14 +1566,14 @@ static const struct PokedexCategoryPage sDexCategory_UrbanPkmn[] = {
     DEX_CATEGORY(UrbanPkmn_Page9),
     DEX_CATEGORY(UrbanPkmn_Page10),
     DEX_CATEGORY(UrbanPkmn_Page11),
-    DEX_CATEGORY(UrbanPkmn_Page12),    
-    DEX_CATEGORY(UrbanPkmn_BurmyTrash),
+    DEX_CATEGORY(UrbanPkmn_Page12),
     DEX_CATEGORY(UrbanPkmn_Page13),
     DEX_CATEGORY(UrbanPkmn_Page14),
     DEX_CATEGORY(UrbanPkmn_Page15),
     DEX_CATEGORY(UrbanPkmn_Page16),
     DEX_CATEGORY(UrbanPkmn_Page17),
     DEX_CATEGORY(UrbanPkmn_Page18),
+    DEX_CATEGORY(UrbanPkmn_Page19),
 };
 
 static const struct PokedexCategoryPage sDexCategory_RarePkmn[] = {

@@ -70,8 +70,6 @@
     { "map": "MAP_POKEMON_MANSION_1F", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 5, "species": "SPECIES_GRIMER_ALOLA" },
     { "map": "MAP_POKEMON_MANSION_3F", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 8, "species": "SPECIES_MUK_ALOLA" },
     { "map": "MAP_POKEMON_MANSION_B1F", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 8, "species": "SPECIES_MUK_ALOLA" },
-    { "map": "MAP_POKEMON_TOWER_6F", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 10, "species": "SPECIES_MAROWAK_ALOLA", "min_level": 28, "max_level": 30 },
-    { "map": "MAP_POKEMON_TOWER_7F", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 10, "species": "SPECIES_MAROWAK_ALOLA", "min_level": 28, "max_level": 30 },
     { "map": "MAP_ONE_ISLAND_KINDLE_ROAD", "type": "land_mons", "time": "EVO_TIME_NIGHT", "slot": 9, "species": "SPECIES_PERSIAN_ALOLA" },
     { "map": "MAP_ONE_ISLAND_KINDLE_ROAD", "type": "fishing_mons", "time": "EVO_TIME_NIGHT", "slot": 5, "species": "SPECIES_QWILFISH_HISUI" },
     { "map": "MAP_ONE_ISLAND", "type": "fishing_mons", "time": "EVO_TIME_NIGHT", "slot": 5, "species": "SPECIES_QWILFISH_HISUI" },

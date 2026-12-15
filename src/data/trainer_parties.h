@@ -1314,33 +1314,39 @@ static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterTimmyRematchAft
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterTimmyRematchAfterSapphire[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_YoungsterTimmyRematchAfterSapphire[] = {
     {
         .iv = 12,
         .lvl = 52,
         .species = SPECIES_FURRET,
+        .moves = {MOVE_SUCKER_PUNCH, MOVE_AMNESIA, MOVE_ME_FIRST, MOVE_SLAM},
     },
     {
         .iv = 12,
         .lvl = 52,
         .species = SPECIES_SKUNTANK,
-    },
-    {
-        .iv = 12,
-        .lvl = 52,
-        .species = SPECIES_CROBAT,
-    },
-    {
-        .iv = 12,
-        .lvl = 52,
-        .species = SPECIES_ARCANINE,
+        .moves = {MOVE_ACID_SPRAY, MOVE_FLAMETHROWER, MOVE_NIGHT_SLASH, MOVE_SLASH}
     },
     {
         .iv = 12,
         .lvl = 52,
         .species = SPECIES_ZOROARK,
+        .moves = {MOVE_DARK_PULSE, MOVE_AGILITY, MOVE_U_TURN, MOVE_GRASS_KNOT},
+    },
+    {
+        .iv = 12,
+        .lvl = 52,
+        .species = SPECIES_ARCANINE,
+        .moves = {MOVE_THUNDER_FANG, MOVE_CRUNCH, MOVE_EXTREME_SPEED, MOVE_FLARE_BLITZ},
+    },
+    {
+        .iv = 12,
+        .lvl = 52,
+        .species = SPECIES_CROBAT,
+        .moves = {MOVE_POISON_FANG, MOVE_WING_ATTACK, MOVE_HAZE, MOVE_VENOSHOCK},
     },
 };
+
 static const struct TrainerMonNoItemDefaultMoves sParty_LassReli[] = {
     {
         .iv = 0,
@@ -2312,6 +2318,11 @@ static const struct TrainerMonNoItemDefaultMoves sParty_LassAnn[] = {
         .iv = 3,
         .lvl = 19,
         .species = SPECIES_GLAMEOW,
+    },
+    {
+        .iv = 3,
+        .lvl = 19,
+        .species = SPECIES_BURMY_TRASH,
     },
 };
 
@@ -4508,7 +4519,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGruntRonan[] =
     {
         .iv = 5,
         .lvl = 32,
-        .species = SPECIES_MAROWAK_ALOLA,
+        .species = SPECIES_MAROWAK,
     },
     {
         .iv = 5,
@@ -4653,7 +4664,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGruntKendrick[
     },
     {
         .iv = 5,
-        .lvl = 33,
+        .lvl = 34,
         .species = SPECIES_SKUNTANK,
     },
 };
@@ -7636,7 +7647,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_ChannelerTasha[] = {
     {
         .iv = 15,
         .lvl = 44,
-        .species = SPECIES_MISDREAVUS,
+        .species = SPECIES_MISMAGIUS,
         .moves = {MOVE_PSYBEAM, MOVE_SHADOW_BALL, MOVE_PAIN_SPLIT, MOVE_CONFUSE_RAY},
     },
     {

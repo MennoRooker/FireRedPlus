@@ -526,6 +526,9 @@ GROUND -> GROUND/FIRE
 - RAYQUAZA
 spd:	95 -> 115
 
+- GROTLE
+!Evolves into TORTERRA at lvl 36
+
 - KRICKETOT
 def:	51 -> 63
 spdef:	51 -> 63
