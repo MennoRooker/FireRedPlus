@@ -2373,3 +2373,8 @@ Trainer redistribution (up to Leader Blaine):
   legal from the species' level-up (incl. pre-evolutions), TM/HM, tutor or egg learnsets.
 - Restored the commented-out Gen 4 placeholders in rematches (Gliscor, Magmortar, Probopass, Lickilicky x2, Rhyperior) with real movesets.
   Herman's post-Sapphire Weavile became Sneasler to follow his Sneasel-H. Mark's post-Sapphire Ampharos had no moves; it has a moveset now.
+
+Summary moves page type icon fix:
+- The first move's type icon on the Moves page was clipped to its bottom row, because sprites are only drawn inside
+  WIN1 (y 32-135, vanilla mon pic clipping) and that icon starts at y 21. A WIN0 over the right pane (x 120-240, y 16-160) with OBJ
+  enabled now lets the type icons show there; WIN0 is toggled together with WIN1 in PokeSum_UpdateWin1ActiveFlag.

@@ -2492,14 +2492,19 @@ static void PokeSum_Setup_InitGpu(void)
 
     DeactivateAllTextPrinters();
 
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON | DISPCNT_WIN1_ON);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
 
     PokeSum_UpdateWin1ActiveFlag(sMonSummaryScreen->curPageIndex);
 
-    SetGpuReg(REG_OFFSET_WININ, (WININ_WIN0_OBJ | WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_BG3) << 8);
+    // WIN1 clips sprites (the mon pic) to the left pane area; WIN0 lets
+    // sprites (type icons) show anywhere in the right pane below the header.
+    SetGpuReg(REG_OFFSET_WININ, ((WININ_WIN0_OBJ | WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_BG3) << 8)
+                              | (WININ_WIN0_OBJ | WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_BG3));
     SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3);
     SetGpuReg(REG_OFFSET_WIN1V, 32 << 8 | 135);
     SetGpuReg(REG_OFFSET_WIN1H, 2 << 8 | 240);
+    SetGpuReg(REG_OFFSET_WIN0V, 16 << 8 | 160);
+    SetGpuReg(REG_OFFSET_WIN0H, 120 << 8 | 240);
 
     SetBgTilemapBuffer(1, sMonSummaryScreen->bg1TilemapBuffer);
     SetBgTilemapBuffer(2, sMonSummaryScreen->bg2TilemapBuffer);
@@ -5383,14 +5388,14 @@ static void Task_PokeSum_SwitchDisplayedPokemon(u8 taskId)
 
 static void PokeSum_UpdateWin1ActiveFlag(u8 curPageIndex)
 {
-    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN1_ON);
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
 
     switch (curPageIndex)
     {
     case PSS_PAGE_INFO:
     case PSS_PAGE_SKILLS:
     case PSS_PAGE_MOVES:
-        SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_WIN1_ON);
+        SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
         break;
     default:
         break;
