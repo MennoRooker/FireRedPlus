@@ -11,6 +11,21 @@ Text_JustMistaken::
     .string "…No…\n"
     .string "I was just mistaken.$"
 
+Text_ICanTeachPledgeMove::
+    .string "…But wait.\n"
+    .string "That {STR_VAR_1} of yours…\p"
+    .string "It isn't ready for my ultimate\n"
+    .string "move, but I can sense its spirit.\p"
+    .string "I could teach a POKéMON like it\n"
+    .string "{STR_VAR_2} instead.\p"
+    .string "Will you allow it?$"
+
+Text_TaughtPledgeMove::
+    .string "When POKéMON combine their PLEDGE\n"
+    .string "moves, their power multiplies.\p"
+    .string "Find partners for it, and grow\n"
+    .string "strong enough for my ultimate move!$"
+
 Text_AllowMeToTeachMonUltimateMove::
     .string "Oh! This is the one!\n"
     .string "This is the POKéMON!\p"

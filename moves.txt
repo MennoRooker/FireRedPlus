@@ -169,6 +169,10 @@ Now has a 20% chance to flinch
 70% -> 100%
 NORMAL -> ELECTRIC
 
+- Rock Slide
+90% -> 95%
+30% Flinch -> 20% Flinch
+
 - Fury Swipes
 80% -> 95%
 

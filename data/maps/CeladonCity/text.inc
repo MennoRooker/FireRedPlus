@@ -90,16 +90,14 @@ Text_SoftboiledTeach::
     .string "It must be good luck that brought\n"
     .string "us together finally.\p"
     .string "I'd like to celebrate by teaching\n"
-    .string "you the move SOFTBOILED.$"
+    .string "your POKéMON a move.\p"
+    .string "I know SOFTBOILED and a few\n"
+    .string "other gentle moves.$"
 
 Text_SoftboiledDeclined::
     .string "I'll always be keeping an eye out\n"
     .string "for you.\p"
     .string "I hope we can chat again.$"
-
-Text_SoftboiledWhichMon::
-    .string "So, who's the POKéMON that gets\n"
-    .string "the chance to learn SOFTBOILED?$"
 
 Text_SoftboiledTaught::
     .string "I wish you the best of luck!$"

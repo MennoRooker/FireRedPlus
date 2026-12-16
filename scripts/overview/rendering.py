@@ -725,6 +725,45 @@ def render_shops_panel(shops: List[Dict[str, object]], has_trainers: bool) -> st
     )
 
 
+def _render_tutor_move_list(tutor_moves: List[Dict[str, object]], asset_url) -> str:
+    # One column per move: name on top, shard costs side by side below it
+    lines: List[str] = []
+    for tutor_move in tutor_moves:
+        if not isinstance(tutor_move, dict):
+            continue
+        move_name = html.escape(str(tutor_move.get("moveName", "")))
+        cost_parts: List[str] = []
+        for cost in tutor_move.get("costs", []) or []:
+            if not isinstance(cost, dict):
+                continue
+            cost_name = str(cost.get("itemName", "")).strip()
+            cost_count = int(cost.get("count", 1) or 1)
+            cost_icon_path = str(cost.get("iconPath", "")).strip()
+            cost_palette_path = str(cost.get("palettePath", "")).strip()
+            cost_icon_html = ""
+            if cost_icon_path:
+                cost_icon_html = (
+                    f"<img class='tutor-payment-icon' src='{html.escape(render_item_icon(cost_icon_path, cost_palette_path, asset_url))}' "
+                    f"alt='{html.escape(cost_name)}' title='{html.escape(cost_name)}'>"
+                )
+            cost_parts.append(
+                "<span class='tutor-payment-option'>"
+                f"{cost_icon_html}<span>{html.escape(f'{cost_count}x')}</span>"
+                "</span>"
+            )
+        costs_html = "".join(cost_parts) if cost_parts else "<span class='tutor-payment-option'>Free</span>"
+        note = str(tutor_move.get("note", "")).strip()
+        note_html = f"<span class='tutor-notes'>{html.escape(note)}</span>" if note else ""
+        lines.append(
+            "<div class='tutor-move-line'>"
+            f"<span class='tutor-move'>{move_name}</span>"
+            f"<div class='tutor-move-costs'>{costs_html}</div>"
+            f"{note_html}"
+            "</div>"
+        )
+    return f"<div class='tutor-move-list'>{''.join(lines)}</div>"
+
+
 def render_move_tutors_panel(move_tutors: List[Dict[str, object]], has_trainers: bool, asset_url) -> str:
     if not move_tutors:
         return ""
@@ -789,6 +828,18 @@ def render_move_tutors_panel(move_tutors: List[Dict[str, object]], has_trainers:
 
         notes = str(tutor.get("notes", "")).strip()
         notes_html = f"<span class='tutor-notes'>{html.escape(notes)}</span>" if notes else ""
+        tutor_moves = tutor.get("moves")
+        if isinstance(tutor_moves, list) and tutor_moves:
+            rows.append(
+                "<div class='tutor-row'>"
+                f"{npc_icon_html}"
+                "<div class='tutor-content'>"
+                f"{_render_tutor_move_list(tutor_moves, asset_url)}"
+                f"{notes_html}"
+                "</div>"
+                "</div>"
+            )
+            continue
         rows.append(
             "<div class='tutor-row'>"
             f"{npc_icon_html}"

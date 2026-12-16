@@ -461,4 +461,7 @@ gSpecials::
 	def_special LoopWingFlapSound
 	def_special CreateEnemyEventMon
 	def_special HasFossilToRevive
+	def_special BufferMoveTutorMoveAndCost
+	def_special CanAffordMoveTutorMove
+	def_special PayMoveTutorMove
 gSpecialsEnd::

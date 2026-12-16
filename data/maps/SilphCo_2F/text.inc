@@ -50,23 +50,19 @@ Text_ThunderWaveTeach::
     .string "Oh, you're not with TEAM ROCKET.\n"
     .string "I'm sorry, I thought…\p"
     .string "Will you forgive me if I teach\n"
-    .string "you the THUNDER WAVE technique?$"
+    .string "your POKéMON a handy move?\p"
+    .string "I know THUNDER WAVE and a few\n"
+    .string "other useful techniques.$"
 
 Text_ThunderWaveDeclined::
     .string "Oh…\n"
-    .string "But THUNDER WAVE is convenient…$"
-
-Text_ThunderWaveWhichMon::
-    .string "Which POKéMON should I teach\n"
-    .string "THUNDER WAVE?$"
+    .string "But they're all so convenient…$"
 
 Text_ThunderWaveTaught::
-    .string "THUNDER WAVE causes paralysis in\n"
-    .string "the target POKéMON.\p"
-    .string "A paralyzed POKéMON may be unable\n"
-    .string "to move in battle.\p"
-    .string "It's an ELECTRIC-type move, so it\n"
-    .string "won't work on some POKéMON.$"
+    .string "Moves like that come in handy\n"
+    .string "when you're in a pinch.\p"
+    .string "Please, do something about\n"
+    .string "TEAM ROCKET!$"
 
 SilphCo_2F_Text_FloorSign::
     .string "SILPH CO. HEAD OFFICE\n"

@@ -3,17 +3,11 @@ VictoryRoad_2F_EventScript_DoubleEdgeTutor::
 	faceplayer
 	msgbox Text_DoubleEdgeTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_DoubleEdgeDeclined
-	setvar VAR_0x8005, MOVETUTOR_DOUBLE_EDGE
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_DoubleEdgeDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_DoubleEdgeWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_DoubleEdgeDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_DoubleEdgeTaught
+	setvar VAR_0x8006, MOVE_TUTOR_DOUBLE_EDGE
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_DoubleEdgeTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_DoubleEdgeDeclined
+	release
 	end
 
 EventScript_DoubleEdgeDeclined::
@@ -31,17 +25,11 @@ EventScript_ThunderWaveTutor::
 	faceplayer
 	msgbox Text_ThunderWaveTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_ThunderWaveDeclined
-	setvar VAR_0x8005, MOVETUTOR_THUNDER_WAVE
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_ThunderWaveDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_ThunderWaveWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_ThunderWaveDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_ThunderWaveTaught
+	setvar VAR_0x8006, MOVE_TUTOR_THUNDER_WAVE
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_ThunderWaveTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_ThunderWaveDeclined
+	release
 	end
 
 EventScript_ThunderWaveDeclined::
@@ -59,17 +47,11 @@ RockTunnel_B1F_EventScript_RockSlideTutor::
 	faceplayer
 	msgbox Text_RockSlideTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_RockSlideDeclined
-	setvar VAR_0x8005, MOVETUTOR_ROCK_SLIDE
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_RockSlideDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_RockSlideWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_RockSlideDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_RockSlideTaught
+	setvar VAR_0x8006, MOVE_TUTOR_ROCK_SLIDE
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_RockSlideTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_RockSlideDeclined
+	release
 	end
 
 EventScript_RockSlideDeclined::
@@ -87,17 +69,11 @@ MtEmber_Exterior_EventScript_ExplosionTutor::
 	faceplayer
 	msgbox Text_ExplosionTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_ExplosionDeclined
-	setvar VAR_0x8005, MOVETUTOR_EXPLOSION
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_ExplosionDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_ExplosionWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_ExplosionDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_ExplosionTaught
+	setvar VAR_0x8006, MOVE_TUTOR_EXPLOSION
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_ExplosionTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_ExplosionDeclined
+	release
 	end
 
 EventScript_ExplosionDeclined::
@@ -115,17 +91,11 @@ Route4_EventScript_MegaPunchTutor::
 	faceplayer
 	msgbox Text_MegaPunchTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MegaPunchDeclined
-	setvar VAR_0x8005, MOVETUTOR_MEGA_PUNCH
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_MegaPunchDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_MegaPunchWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MegaPunchDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_MegaPunchTaught
+	setvar VAR_0x8006, MOVE_TUTOR_MEGA_PUNCH
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_MegaPunchTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_MegaPunchDeclined
+	release
 	end
 
 EventScript_MegaPunchDeclined::
@@ -143,17 +113,11 @@ Route4_EventScript_MegaKickTutor::
 	faceplayer
 	msgbox Text_MegaKickTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MegaKickDeclined
-	setvar VAR_0x8005, MOVETUTOR_MEGA_KICK
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_MegaKickDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_MegaKickWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MegaKickDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_MegaKickTaught
+	setvar VAR_0x8006, MOVE_TUTOR_MEGA_KICK
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_MegaKickTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_MegaKickDeclined
+	release
 	end
 
 EventScript_MegaKickDeclined::
@@ -171,17 +135,11 @@ EventScript_DreamEaterTutor::
 	faceplayer
 	msgbox Text_DreamEaterTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_DreamEaterDeclined
-	setvar VAR_0x8005, MOVETUTOR_DREAM_EATER
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_DreamEaterDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_DreamEaterWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_DreamEaterDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_DreamEaterTaught
+	setvar VAR_0x8006, MOVE_TUTOR_DREAM_EATER
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_DreamEaterTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_DreamEaterDeclined
+	release
 	end
 
 EventScript_DreamEaterDeclined::
@@ -199,17 +157,11 @@ EventScript_SoftboiledTutor::
 	faceplayer
 	msgbox Text_SoftboiledTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SoftboiledDeclined
-	setvar VAR_0x8005, MOVETUTOR_SOFT_BOILED
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_SoftboiledDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_SoftboiledWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_SoftboiledDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_SoftboiledTaught
+	setvar VAR_0x8006, MOVE_TUTOR_SOFT_BOILED
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_SoftboiledTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_SoftboiledDeclined
+	release
 	end
 
 EventScript_SoftboiledDeclined::
@@ -227,17 +179,11 @@ FuchsiaCity_EventScript_SubstituteTutor::
 	faceplayer
 	msgbox Text_SubstituteTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
-	setvar VAR_0x8005, MOVETUTOR_SUBSTITUTE
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_SubstituteWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_SubstituteDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_SubstituteTaught
+	setvar VAR_0x8006, MOVE_TUTOR_SUBSTITUTE
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_SubstituteTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_SubstituteDeclined
+	release
 	end
 
 EventScript_SubstituteDeclined::
@@ -255,17 +201,11 @@ SevenIsland_EventScript_SwordsDanceTutor::
 	faceplayer
 	msgbox Text_SwordsDanceTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SwordsDanceDeclined
-	setvar VAR_0x8005, MOVETUTOR_SWORDS_DANCE
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_SwordsDanceDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_SwordsDanceWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_SwordsDanceDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_SwordsDanceTaught
+	setvar VAR_0x8006, MOVE_TUTOR_SWORDS_DANCE
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_SwordsDanceTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_SwordsDanceDeclined
+	release
 	end
 
 EventScript_SwordsDanceDeclined::
@@ -283,17 +223,11 @@ PewterCity_Museum_1F_EventScript_SeismicTossTutor::
 	faceplayer
 	msgbox Text_SeismicTossTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SeismicTossDeclined
-	setvar VAR_0x8005, MOVETUTOR_SEISMIC_TOSS
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_SeismicTossDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_SeismicTossWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_SeismicTossDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_SeismicTossTaught
+	setvar VAR_0x8006, MOVE_TUTOR_SEISMIC_TOSS
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_SeismicTossTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_SeismicTossDeclined
+	release
 	end
 
 EventScript_SeismicTossDeclined::
@@ -311,17 +245,11 @@ EventScript_CounterTutor::
 	faceplayer
 	msgbox Text_CounterTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_CounterDeclined
-	setvar VAR_0x8005, MOVETUTOR_COUNTER
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_CounterDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_CounterWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_CounterDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_CounterTaught
+	setvar VAR_0x8006, MOVE_TUTOR_COUNTER
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_CounterTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_CounterDeclined
+	release
 	end
 
 EventScript_CounterDeclined::
@@ -339,17 +267,11 @@ EventScript_MetronomeTutor::
 	faceplayer
 	msgbox Text_MetronomeTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MetronomeDeclined
-	setvar VAR_0x8005, MOVETUTOR_METRONOME
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_MetronomeDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_MetronomeWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MetronomeDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_MetronomeTaught
+	setvar VAR_0x8006, MOVE_TUTOR_METRONOME
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_MetronomeTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_MetronomeDeclined
+	release
 	end
 
 EventScript_MetronomeDeclined::
@@ -401,17 +323,11 @@ FourIsland_House1_EventScript_BodySlamTutor::
 	faceplayer
 	msgbox Text_BodySlamTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_BodySlamDeclined
-	setvar VAR_0x8005, MOVETUTOR_BODY_SLAM
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
-	goto_if_eq VAR_RESULT, NO, EventScript_BodySlamDeclined
-	call EventScript_CheckMoveTutorShard
-	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
-	msgbox Text_BodySlamWhichMon
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_BodySlamDeclined
-	call EventScript_RemoveMoveTutorShard
-	goto EventScript_BodySlamTaught
+	setvar VAR_0x8006, MOVE_TUTOR_BODY_SLAM
+	call EventScript_RunMoveTutor
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, EventScript_BodySlamTaught
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, EventScript_BodySlamDeclined
+	release
 	end
 
 EventScript_BodySlamDeclined::
@@ -432,18 +348,20 @@ TwoIsland_CapeBrink_House_EventScript_StarterTutor::
 	bufferleadmonspeciesname STR_VAR_1
 	msgbox Text_UltimateMoveThatMon
 	specialvar VAR_RESULT, CapeBrinkGetMoveToTeachLeadPokemon
-	goto_if_eq VAR_RESULT, FALSE, CapeBrinkTutor_EventScript_NoLeadStarter
+	goto_if_eq VAR_RESULT, CAPE_BRINK_NO_STARTER, CapeBrinkTutor_EventScript_NoLeadStarter
+	goto_if_eq VAR_RESULT, CAPE_BRINK_PLEDGE_MOVE, CapeBrinkTutor_EventScript_PledgeMove
 	call_if_eq VAR_FACING, DIR_NORTH, CapeBrinkTutor_EventScript_JumpInPlaceDown
 	call_if_eq VAR_FACING, DIR_SOUTH, CapeBrinkTutor_EventScript_JumpInPlaceUp
 	call_if_eq VAR_FACING, DIR_EAST, CapeBrinkTutor_EventScript_JumpInPlaceLeft
 	call_if_eq VAR_FACING, DIR_WEST, CapeBrinkTutor_EventScript_JumpInPlaceRight
 	msgbox Text_AllowMeToTeachMonUltimateMove, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CapeBrinkTutor_EventScript_DeclineMove
-	call EventScript_PrepareMoveTutorShard
-	call EventScript_ConfirmMoveTutorShard
+	special BufferMoveTutorMoveAndCost
+	msgbox Text_MoveTutorTeachForCost, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CapeBrinkTutor_EventScript_DeclineMove
-	call EventScript_CheckMoveTutorShard
+	specialvar VAR_RESULT, CanAffordMoveTutorMove
 	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNoShard
+	bufferleadmonspeciesname STR_VAR_1
 	msgbox Text_LetMeConferUltimateMove
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -456,7 +374,7 @@ CapeBrinkTutor_EventScript_FadeTaughtMove::
 	end
 
 CapeBrinkTutor_EventScript_TaughtMove::
-	call EventScript_RemoveMoveTutorShard
+	special PayMoveTutorMove
 	msgbox Text_TaughtMove
 	release
 	end
@@ -497,6 +415,23 @@ CapeBrinkTutor_EventScript_NoLeadStarter::
 	release
 	end
 
+@ Not a max friendship Kanto starter in front, but another starter is in the party:
+@ VAR_0x8005 = its Pledge move, STR_VAR_1 = its species, STR_VAR_2 = move name
+CapeBrinkTutor_EventScript_PledgeMove::
+	msgbox Text_JustMistaken
+	msgbox Text_ICanTeachPledgeMove, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CapeBrinkTutor_EventScript_DeclineMove
+	call EventScript_TeachTutorMove
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_TAUGHT, CapeBrinkTutor_EventScript_TaughtPledge
+	goto_if_eq VAR_RESULT, MOVE_TUTOR_DECLINED, CapeBrinkTutor_EventScript_DeclineMove
+	release
+	end
+
+CapeBrinkTutor_EventScript_TaughtPledge::
+	msgbox Text_TaughtPledgeMove
+	release
+	end
+
 EventScript_ChooseMoveTutorMon::
 	special ChooseMonForMoveTutor
 	waitstate
@@ -504,63 +439,45 @@ EventScript_ChooseMoveTutorMon::
 	faceplayer
 	return
 
-EventScript_PrepareMoveTutorShard::
-	call EventScript_SetMoveTutorShard
-	bufferitemname STR_VAR_3, VAR_0x800A
+@ Input:  VAR_0x8006 = MOVE_TUTOR_*
+@ Output: VAR_RESULT = MOVE_TUTOR_TAUGHT, MOVE_TUTOR_DECLINED or MOVE_TUTOR_NO_SHARDS
+EventScript_RunMoveTutor::
+	message Text_MoveTutorWhichMove
+	waitmessage
+	setvar VAR_0x8004, LISTMENU_MOVE_TUTOR
+	special ListMenu
+	waitstate
+	goto_if_eq VAR_RESULT, 0x7F, EventScript_MoveTutorDeclined
+	copyvar VAR_0x8005, VAR_RESULT
+	call EventScript_TeachTutorMove
 	return
 
-EventScript_ConfirmMoveTutorShard::
-	msgbox Text_MoveTutorTeachForShard, MSGBOX_YESNO
+@ Input:  VAR_0x8005 = TUTOR_MOVE_*
+@ Output: VAR_RESULT = MOVE_TUTOR_TAUGHT, MOVE_TUTOR_DECLINED or MOVE_TUTOR_NO_SHARDS
+EventScript_TeachTutorMove::
+	special BufferMoveTutorMoveAndCost
+	msgbox Text_MoveTutorTeachForCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_MoveTutorDeclined
+	specialvar VAR_RESULT, CanAffordMoveTutorMove
+	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorNotEnoughShards
+	msgbox Text_MoveTutorWhichMon
+	call EventScript_ChooseMoveTutorMon
+	goto_if_eq VAR_RESULT, FALSE, EventScript_MoveTutorDeclined
+	special PayMoveTutorMove
+	setvar VAR_RESULT, MOVE_TUTOR_TAUGHT
 	return
 
-EventScript_CheckMoveTutorShard::
-	checkitem VAR_0x800A
+EventScript_MoveTutorDeclined::
+	setvar VAR_RESULT, MOVE_TUTOR_DECLINED
 	return
 
-EventScript_RemoveMoveTutorShard::
-	removeitem VAR_0x800A
-	return
-
-EventScript_SetMoveTutorShard::
-	switch VAR_0x8005
-	case MOVETUTOR_DOUBLE_EDGE, EventScript_SetRedShard
-	case MOVETUTOR_ROCK_SLIDE, EventScript_SetRedShard
-	case MOVETUTOR_EXPLOSION, EventScript_SetRedShard
-	case MOVETUTOR_MEGA_PUNCH, EventScript_SetRedShard
-	case MOVETUTOR_MEGA_KICK, EventScript_SetRedShard
-	case MOVETUTOR_BODY_SLAM, EventScript_SetRedShard
-	case MOVETUTOR_BLAST_BURN, EventScript_SetRedShard
-	case MOVETUTOR_DREAM_EATER, EventScript_SetBlueShard
-	case MOVETUTOR_HYDRO_CANNON, EventScript_SetBlueShard
-	case MOVETUTOR_THUNDER_WAVE, EventScript_SetYellowShard
-	case MOVETUTOR_SEISMIC_TOSS, EventScript_SetYellowShard
-	case MOVETUTOR_COUNTER, EventScript_SetYellowShard
-	case MOVETUTOR_METRONOME, EventScript_SetYellowShard
-	case MOVETUTOR_SOFT_BOILED, EventScript_SetGreenShard
-	case MOVETUTOR_SUBSTITUTE, EventScript_SetGreenShard
-	case MOVETUTOR_SWORDS_DANCE, EventScript_SetGreenShard
-	case MOVETUTOR_FRENZY_PLANT, EventScript_SetGreenShard
-	setvar VAR_0x800A, ITEM_NONE
-	return
-
-EventScript_SetRedShard::
-	setvar VAR_0x800A, ITEM_RED_SHARD
-	return
-
-EventScript_SetBlueShard::
-	setvar VAR_0x800A, ITEM_BLUE_SHARD
-	return
-
-EventScript_SetYellowShard::
-	setvar VAR_0x800A, ITEM_YELLOW_SHARD
-	return
-
-EventScript_SetGreenShard::
-	setvar VAR_0x800A, ITEM_GREEN_SHARD
+EventScript_MoveTutorNotEnoughShards::
+	msgbox Text_MoveTutorNeedShards
+	setvar VAR_RESULT, MOVE_TUTOR_NO_SHARDS
 	return
 
 EventScript_MoveTutorNoShard::
-	msgbox Text_MoveTutorNeedShard
+	msgbox Text_MoveTutorNeedShards
 	release
 	end
 
@@ -589,9 +506,18 @@ Movement_JumpInPlaceRight:
 	jump_in_place_right
 	step_end
 
-Text_MoveTutorTeachForShard::
-	.string "I'll teach it to your POKéMON for a\n"
-	.string "{STR_VAR_3}. Is that okay?$"
+Text_MoveTutorWhichMove::
+	.string "Which move should I teach?$"
 
-Text_MoveTutorNeedShard::
-	.string "You don't have a {STR_VAR_3}.$"
+Text_MoveTutorTeachForCost::
+	.string "{STR_VAR_2} costs these shards:\n"
+	.string "{STR_VAR_1}.\p"
+	.string "Is that okay?$"
+
+Text_MoveTutorNeedShards::
+	.string "You don't have enough shards\n"
+	.string "for {STR_VAR_2}.$"
+
+Text_MoveTutorWhichMon::
+	.string "Which POKéMON should learn\n"
+	.string "{STR_VAR_2}?$"

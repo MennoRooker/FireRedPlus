@@ -4,20 +4,17 @@ Text_ExplosionTeach::
     .string "The explosion would be the end of\n"
     .string "us. How terrifying is that?\p"
     .string "While we're terrified, would you\n"
-    .string "like me to teach EXPLOSION?$"
+    .string "like me to teach a fierce move?\p"
+    .string "I know EXPLOSION and a few other\n"
+    .string "moves as fierce as this volcano.$"
 
 Text_ExplosionDeclined::
     .string "Yeah, you're right.\n"
     .string "It is too terrifying.$"
 
-Text_ExplosionWhichMon::
-    .string "You're terribly brave!\p"
-    .string "Which POKéMON should I teach\n"
-    .string "EXPLOSION?$"
-
 Text_ExplosionTaught::
-    .string "Using EXPLOSION while on this\n"
-    .string "volcano…\p"
+    .string "Using a move like that while on\n"
+    .string "this volcano…\p"
     .string "What a terrifying thrill!$"
 
 @ Below 4 are unused JP versions of the above texts

@@ -695,46 +695,50 @@ def parse_shops_by_section_map_token() -> Dict[str, List[Dict[str, object]]]:
     return out
 
 
-MOVETUTOR_MOVE_TOKEN: Dict[str, str] = {
-    "MOVETUTOR_MEGA_PUNCH": "MOVE_MEGA_PUNCH",
-    "MOVETUTOR_SWORDS_DANCE": "MOVE_SWORDS_DANCE",
-    "MOVETUTOR_MEGA_KICK": "MOVE_MEGA_KICK",
-    "MOVETUTOR_BODY_SLAM": "MOVE_BODY_SLAM",
-    "MOVETUTOR_DOUBLE_EDGE": "MOVE_DOUBLE_EDGE",
-    "MOVETUTOR_COUNTER": "MOVE_COUNTER",
-    "MOVETUTOR_SEISMIC_TOSS": "MOVE_SEISMIC_TOSS",
-    "MOVETUTOR_MIMIC": "MOVE_MIMIC",
-    "MOVETUTOR_METRONOME": "MOVE_METRONOME",
-    "MOVETUTOR_SOFT_BOILED": "MOVE_SOFT_BOILED",
-    "MOVETUTOR_DREAM_EATER": "MOVE_DREAM_EATER",
-    "MOVETUTOR_THUNDER_WAVE": "MOVE_THUNDER_WAVE",
-    "MOVETUTOR_EXPLOSION": "MOVE_EXPLOSION",
-    "MOVETUTOR_ROCK_SLIDE": "MOVE_ROCK_SLIDE",
-    "MOVETUTOR_SUBSTITUTE": "MOVE_SUBSTITUTE",
-    "MOVETUTOR_FRENZY_PLANT": "MOVE_FRENZY_PLANT",
-    "MOVETUTOR_BLAST_BURN": "MOVE_BLAST_BURN",
-    "MOVETUTOR_HYDRO_CANNON": "MOVE_HYDRO_CANNON",
-}
+SHARD_ITEM_TOKENS: List[str] = ["ITEM_RED_SHARD", "ITEM_BLUE_SHARD", "ITEM_YELLOW_SHARD", "ITEM_GREEN_SHARD"]
 
-MOVETUTOR_PAYMENT_ITEM: Dict[str, str] = {
-    "MOVETUTOR_DOUBLE_EDGE": "ITEM_RED_SHARD",
-    "MOVETUTOR_ROCK_SLIDE": "ITEM_RED_SHARD",
-    "MOVETUTOR_EXPLOSION": "ITEM_RED_SHARD",
-    "MOVETUTOR_MEGA_PUNCH": "ITEM_RED_SHARD",
-    "MOVETUTOR_MEGA_KICK": "ITEM_RED_SHARD",
-    "MOVETUTOR_BODY_SLAM": "ITEM_RED_SHARD",
-    "MOVETUTOR_BLAST_BURN": "ITEM_RED_SHARD",
-    "MOVETUTOR_DREAM_EATER": "ITEM_BLUE_SHARD",
-    "MOVETUTOR_HYDRO_CANNON": "ITEM_BLUE_SHARD",
-    "MOVETUTOR_THUNDER_WAVE": "ITEM_YELLOW_SHARD",
-    "MOVETUTOR_SEISMIC_TOSS": "ITEM_YELLOW_SHARD",
-    "MOVETUTOR_COUNTER": "ITEM_YELLOW_SHARD",
-    "MOVETUTOR_METRONOME": "ITEM_YELLOW_SHARD",
-    "MOVETUTOR_SOFT_BOILED": "ITEM_GREEN_SHARD",
-    "MOVETUTOR_SUBSTITUTE": "ITEM_GREEN_SHARD",
-    "MOVETUTOR_SWORDS_DANCE": "ITEM_GREEN_SHARD",
-    "MOVETUTOR_FRENZY_PLANT": "ITEM_GREEN_SHARD",
-}
+
+@lru_cache(maxsize=1)
+def parse_move_tutor_data() -> tuple[Dict[str, List[int]], Dict[str, List[str]]]:
+    """Reads src/data/move_tutors.h.
+
+    Returns (costs, lists):
+      costs: TUTOR_MOVE_* -> [red, blue, yellow, green] shard counts
+      lists: MOVE_TUTOR_* -> [TUTOR_MOVE_*, ...] in menu order
+    """
+    text = read_text("src/data/move_tutors.h")
+    costs: Dict[str, List[int]] = {}
+    for token, values in re.findall(r"\[(TUTOR_MOVE_[A-Z0-9_]+)\]\s*=\s*\{([^{}]*)\}", text):
+        costs[token] = [int(v) for v in re.findall(r"\d+", values)][:4]
+    list_by_symbol: Dict[str, List[str]] = {}
+    for symbol, body in re.findall(r"static const u8 (sMoveTutorList_\w+)\[\]\s*=\s*\{(.*?)\};", text, re.S):
+        list_by_symbol[symbol] = re.findall(r"TUTOR_MOVE_[A-Z0-9_]+", body)
+    lists: Dict[str, List[str]] = {}
+    for tutor_token, symbol in re.findall(r"\[(MOVE_TUTOR_[A-Z0-9_]+)\]\s*=\s*(sMoveTutorList_\w+)", text):
+        lists[tutor_token] = list_by_symbol.get(symbol, [])
+    return costs, lists
+
+
+def _tutor_move_entry(tutor_move: str, move_names: Dict[str, str], item_names: Dict[str, str], note: str = "") -> Dict[str, object]:
+    costs, _ = parse_move_tutor_data()
+    move_token = "MOVE_" + tutor_move[len("TUTOR_MOVE_"):]
+    cost_rows: List[Dict[str, object]] = []
+    for item_token, count in zip(SHARD_ITEM_TOKENS, costs.get(tutor_move, [])):
+        if count <= 0:
+            continue
+        cost_rows.append(
+            {
+                "itemToken": item_token,
+                "itemName": item_names.get(item_token, pretty_token(item_token, "ITEM_")),
+                "count": count,
+            }
+        )
+    return {
+        "moveToken": move_token,
+        "moveName": move_names.get(move_token, pretty_token(move_token, "MOVE_")),
+        "costs": cost_rows,
+        "note": note,
+    }
 
 
 def _map_token_from_script_label_prefix(label_prefix: str) -> str:
@@ -813,21 +817,26 @@ def parse_move_tutors_by_section_map_token() -> Dict[str, List[Dict[str, object]
             return "", ""
         return gfx_token, _npc_gfx_png_path(gfx_token)
 
+    _, tutor_lists = parse_move_tutor_data()
     tutor_by_target_label: Dict[str, Dict[str, object]] = {}
     for label, body in tutor_blocks.items():
-        tutor_match = re.search(r"setvar\s+VAR_0x8005,\s*(MOVETUTOR_[A-Z_]+)", body)
-        if tutor_match:
-            tutor_token = tutor_match.group(1)
-            move_token = MOVETUTOR_MOVE_TOKEN.get(tutor_token, "")
-            payment_item = MOVETUTOR_PAYMENT_ITEM.get(tutor_token, "ITEM_NONE")
-            tutor_by_target_label[label] = {
-                "moveToken": move_token,
-                "moveName": move_names.get(move_token, pretty_token(move_token, "MOVE_")) if move_token else "Move Tutor",
-                "paymentItemToken": payment_item,
-                "paymentItemName": item_names.get(payment_item, pretty_token(payment_item, "ITEM_")) if payment_item != "ITEM_NONE" else "",
-                "paymentCount": 1,
-                "notes": "",
-            }
+        tutor_match = re.search(r"setvar\s+VAR_0x8006,\s*(MOVE_TUTOR_[A-Z_]+)", body)
+        if not tutor_match:
+            continue
+        tutor_moves = tutor_lists.get(tutor_match.group(1), [])
+        if not tutor_moves:
+            continue
+        moves = [_tutor_move_entry(tutor_move, move_names, item_names) for tutor_move in tutor_moves]
+        tutor_by_target_label[label] = {
+            # The first move is the tutor's vanilla move; used for sorting and dedupe
+            "moveToken": moves[0]["moveToken"],
+            "moveName": moves[0]["moveName"],
+            "paymentItemToken": "ITEM_NONE",
+            "paymentItemName": "",
+            "paymentCount": 1,
+            "moves": moves,
+            "notes": "",
+        }
 
     tutor_by_target_label["EventScript_MimicTutor"] = {
         "moveToken": "MOVE_MIMIC",
@@ -967,27 +976,29 @@ def parse_move_tutors_by_section_map_token() -> Dict[str, List[Dict[str, object]
         cape_brink_script_label = next(iter(cape_brink_script_map.keys()))
     cape_brink_gfx_token, cape_brink_icon_path = _resolve_npc_for_script("TWO_ISLAND_CAPE_BRINK_HOUSE", cape_brink_script_label)
 
-    starter_rows = [
-        ("MOVE_FRENZY_PLANT", "ITEM_GREEN_SHARD", "Lead Venusaur with max friendship"),
-        ("MOVE_BLAST_BURN", "ITEM_RED_SHARD", "Lead Charizard with max friendship"),
-        ("MOVE_HYDRO_CANNON", "ITEM_BLUE_SHARD", "Lead Blastoise with max friendship"),
+    cape_brink_moves = [
+        _tutor_move_entry("TUTOR_MOVE_FRENZY_PLANT", move_names, item_names, "Lead Venusaur with max friendship"),
+        _tutor_move_entry("TUTOR_MOVE_BLAST_BURN", move_names, item_names, "Lead Charizard with max friendship"),
+        _tutor_move_entry("TUTOR_MOVE_HYDRO_CANNON", move_names, item_names, "Lead Blastoise with max friendship"),
+        _tutor_move_entry("TUTOR_MOVE_GRASS_PLEDGE", move_names, item_names, "Otherwise: first starter in party is Grass"),
+        _tutor_move_entry("TUTOR_MOVE_FIRE_PLEDGE", move_names, item_names, "Otherwise: first starter in party is Fire"),
+        _tutor_move_entry("TUTOR_MOVE_WATER_PLEDGE", move_names, item_names, "Otherwise: first starter in party is Water"),
     ]
-    for move_token, payment_item, notes in starter_rows:
-        key = (cape_brink_section, "TWO_ISLAND_CAPE_BRINK_HOUSE", move_token, payment_item)
-        if key in seen:
-            continue
+    key = (cape_brink_section, "TWO_ISLAND_CAPE_BRINK_HOUSE", "MOVE_FRENZY_PLANT", "ITEM_NONE")
+    if key not in seen:
         seen.add(key)
         out.setdefault(cape_brink_section, []).append(
             {
                 "locationLabel": cape_brink_location,
                 "npcGfxToken": cape_brink_gfx_token,
                 "npcIconPath": cape_brink_icon_path,
-                "moveToken": move_token,
-                "moveName": move_names.get(move_token, pretty_token(move_token, "MOVE_")),
-                "paymentItemToken": payment_item,
-                "paymentItemName": item_names.get(payment_item, pretty_token(payment_item, "ITEM_")),
+                "moveToken": "MOVE_FRENZY_PLANT",
+                "moveName": "Ultimate moves",
+                "paymentItemToken": "ITEM_NONE",
+                "paymentItemName": "",
                 "paymentCount": 1,
-                "notes": notes,
+                "moves": cape_brink_moves,
+                "notes": "Any Gen 1-5 starter can learn the Pledge of its type",
             }
         )
 

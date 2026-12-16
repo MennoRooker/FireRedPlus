@@ -80,6 +80,7 @@
 #define LISTMENU_BERRY_POWDER              5
 #define LISTMENU_TRAINER_TOWER_FLOORS      6
 #define LISTMENU_FOSSILS                   7
+#define LISTMENU_MOVE_TUTOR                8 // VAR_0x8006 = MOVE_TUTOR_*
 
 // Std String Ids
 #define STDSTRING_COOL              0

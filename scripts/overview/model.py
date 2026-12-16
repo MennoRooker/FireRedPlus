@@ -1760,6 +1760,28 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                     normalized_options.append(normalized_option)
                 normalized["paymentOptions"] = normalized_options
 
+            tutor_moves = normalized.get("moves")
+            if isinstance(tutor_moves, list):
+                normalized_moves: List[Dict[str, object]] = []
+                for tutor_move in tutor_moves:
+                    if not isinstance(tutor_move, dict):
+                        continue
+                    normalized_move = dict(tutor_move)
+                    normalized_costs: List[Dict[str, object]] = []
+                    for cost in tutor_move.get("costs", []) or []:
+                        if not isinstance(cost, dict):
+                            continue
+                        cost_token = str(cost.get("itemToken", "")).strip()
+                        if not cost_token:
+                            continue
+                        normalized_cost = dict(cost)
+                        normalized_cost["iconPath"] = get_item_icon_path(cost_token)
+                        normalized_cost["palettePath"] = get_item_palette_path(cost_token)
+                        normalized_costs.append(normalized_cost)
+                    normalized_move["costs"] = normalized_costs
+                    normalized_moves.append(normalized_move)
+                normalized["moves"] = normalized_moves
+
             normalized_rows.append(normalized)
 
         rows = normalized_rows

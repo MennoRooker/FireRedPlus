@@ -870,6 +870,48 @@ h1 { margin: 0 0 8px 0; }
   padding: 0 2px;
 }
 
+/* A tutor sells at most 6 moves: one column each, filling the space next to the NPC */
+.tutor-move-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  padding-top: 6px;
+  container-type: inline-size; /* lets the shard costs scale with the column width */
+}
+
+.tutor-move-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  text-align: center;
+  border-left: 1px dashed var(--line);
+}
+
+.tutor-move-line:first-child {
+  border-left: none;
+}
+
+/* Costs sit side by side. Sized so that all four shard colours just fit in one column (cqi = 1% of the move list) */
+.tutor-move-costs {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: min(4px, 0.3cqi);
+  font-size: min(14px, 1.12cqi);
+  font-weight: 700;
+}
+
+.tutor-move-costs .tutor-payment-option {
+  gap: min(2px, 0.15cqi);
+}
+
+.tutor-move-costs .tutor-payment-icon {
+  width: min(26px, 2.1cqi);
+  height: min(26px, 2.1cqi);
+}
+
 .tutor-notes {
   font-size: 12px;
   color: #6b5b43;

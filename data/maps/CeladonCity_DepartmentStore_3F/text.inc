@@ -52,19 +52,15 @@ Text_CounterTeach::
     .string "I finally finished POKéMON.\p"
     .string "Not done yet? How about I teach\n"
     .string "you a good move?\p"
-    .string "The move I have in mind is\n"
-    .string "COUNTER.\p"
-    .string "Not like the one I'm leaning on,\n"
-    .string "mind you!$"
+    .string "I know COUNTER, and a sneakier\n"
+    .string "move, too.\p"
+    .string "Not like the counter I'm leaning\n"
+    .string "on, mind you!$"
 
 Text_CounterDeclined::
     .string "You're not interested? Come see\n"
     .string "me if you change your mind.$"
 
-Text_CounterWhichMon::
-    .string "Which POKéMON should I teach\n"
-    .string "COUNTER to?$"
-
 Text_CounterTaught::
-    .string "Are you using that COUNTER move\n"
-    .string "I taught your POKéMON?$"
+    .string "Are you using that move I taught\n"
+    .string "your POKéMON?$"

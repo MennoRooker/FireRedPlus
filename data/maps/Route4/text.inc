@@ -26,18 +26,14 @@ Text_MegaPunchTeach::
     .string "A punch of roaring ferocity!\p"
     .string "Packed with destructive power!\p"
     .string "When the chips are down,\n"
-    .string "MEGA PUNCH is the ultimate attack!\l"
+    .string "punching is the ultimate attack!\l"
     .string "You agree, yes?\p"
-    .string "Now!\n"
-    .string "Let me teach it to your POKéMON!$"
+    .string "I know every punch there is!\n"
+    .string "Let me teach one to your POKéMON!$"
 
 Text_MegaPunchDeclined::
     .string "You'll be back when you understand\n"
-    .string "the worth of MEGA PUNCH.$"
-
-Text_MegaPunchWhichMon::
-    .string "Fine!\n"
-    .string "Which POKéMON will learn it?$"
+    .string "the worth of punching.$"
 
 Text_MegaPunchTaught::
     .string "Now, we are comrades in the way of\n"
@@ -50,18 +46,14 @@ Text_MegaKickTeach::
     .string "A kick of brutal ferocity!\p"
     .string "Packed with destructive power!\p"
     .string "When you get right down to it,\n"
-    .string "MEGA KICK is the ultimate attack!\l"
+    .string "kicking is the ultimate attack!\l"
     .string "Don't you agree?\p"
-    .string "Okay!\n"
-    .string "I'll teach it to your POKéMON!$"
+    .string "I know every kick there is!\n"
+    .string "I'll teach one to your POKéMON!$"
 
 Text_MegaKickDeclined::
     .string "You'll come crawling back when you\n"
-    .string "realize the value of MEGA KICK.$"
-
-Text_MegaKickWhichMon::
-    .string "All right!\n"
-    .string "Which POKéMON wants to learn it?$"
+    .string "realize the value of kicking.$"
 
 Text_MegaKickTaught::
     .string "Now, we are soul mates in the way\n"
