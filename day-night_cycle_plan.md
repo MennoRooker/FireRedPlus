@@ -16,15 +16,22 @@ Visual work at the front of implementation:
 - Encounter-related palette bleed fixes
 
 ## Target gameplay clock
-- Platinum-style buckets:
-  - Morning: **04:00-10:00**
-  - Day: **10:00-18:00**
-  - Evening: **18:00-21:00** (visual twilight only; gameplay = day)
-  - Night: **21:00-04:00**
-- Time speed:
-  - **2 real minutes = 1 in-game hour**
-  - **48 real minutes = full 24h cycle**
-- New save starts at **10:00 day** (offset from raw playtime).
+- Buckets (in-game time, final real-time lengths):
+  - Morning: **06:00-10:00** (8 min, visual only; gameplay = day)
+  - Day: **10:00-19:00** (18 min)
+  - Evening: **19:00-21:00** (4 min, visual only; gameplay = day)
+  - Night: **21:00-06:00** (18 min)
+- Time speed: `DAY_NIGHT_TIME_SCALE` in `src/day_night.c`
+  - Final: **30** (1 real minute = 30 in-game minutes, 48 real minutes per day)
+  - Test profile: **300** (1 real second = 5 in-game minutes, ~4.8 real minutes per day)
+- New save starts at **10:00 day** (`DAY_NIGHT_START_SECONDS`).
+- Sun popup at 06:00 (morning = day mechanics), moon popup at 21:00 (top right, `src/day_night_popup.c`).
+
+## Palettes (Platinum reference: pokeplatinum `res/field/lighting/lighting_set_000.json`)
+- Platinum sun light: night (11,11,16), morning (15,15,22) cool pale blue, midday (24,24,20),
+  evening (19,16,12)->(17,13,10) warm orange, dusk (11,12,15).
+- Our keyframes (1/256 blend toward a colour): day untinted, evening RGB(8,10,20) @ 32, night RGB(8,10,20) @ 80,
+  morning RGB(22,28,31) @ 48. Platinum's orange evening was tried and dropped (looks poor on GBA palettes). Steps: day->evening 4, evening->night 6, night->morning 6, morning->day 4.
 
 ## Phase order
 1. **Stabilize visual system first** (already in progress)

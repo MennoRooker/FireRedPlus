@@ -25,6 +25,7 @@
 #include "link_rfu.h"
 #include "load_save.h"
 #include "m4a.h"
+#include "day_night_popup.h"
 #include "map_name_popup.h"
 #include "map_preview_screen.h"
 #include "metatile_behavior.h"
@@ -1427,6 +1428,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
                 QL_RecordFieldInput(&gFieldInputRecord);
             LockPlayerFieldControls();
             DismissMapNamePopup();
+            DismissDayNightPopup();
         }
         else
         {
@@ -1452,6 +1454,7 @@ static void DoCB1_Overworld_QuestLogPlayback(void)
         {
             LockPlayerFieldControls();
             DismissMapNamePopup();
+            DismissDayNightPopup();
         }
         else
         {

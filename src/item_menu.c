@@ -16,6 +16,7 @@
 #include "list_menu.h"
 #include "load_save.h"
 #include "mail_data.h"
+#include "day_night_popup.h"
 #include "map_name_popup.h"
 #include "menu.h"
 #include "menu_indicators.h"
@@ -2057,6 +2058,7 @@ bool8 UseRegisteredKeyItemOnField(void)
     if (InUnionRoom() == TRUE)
         return FALSE;
     DismissMapNamePopup();
+    DismissDayNightPopup();
     ChangeBgY(0, 0, 0);
     if (gSaveBlock1Ptr->registeredItem != ITEM_NONE)
     {

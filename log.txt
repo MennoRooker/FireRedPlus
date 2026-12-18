@@ -2466,3 +2466,18 @@ Multi-move tutors:
   (regional forms count) in the party -> "I was just mistaken" followed by an offer of its type's Pledge (1 matching shard); any
   starter of that type can be chosen in the party menu. No starter -> "I was just mistaken" only.
 - Overview: one row per tutor with all its moves, costs stacked per shard colour (read from src/data/move_tutors.h).
+
+Day/night morning and evening:
+- Clock is now in-game seconds from playtime seconds: DAY_NIGHT_TIME_SCALE in-game seconds per real second (30 = final 48 real
+  minutes per day, 300 = test profile ~4.8 minutes). A new game starts at 10:00 (DAY_NIGHT_START_SECONDS).
+- Visual phases: morning 06-10, day 10-19, evening 19-21, night 21-06. Gameplay (GetDayNightTimeOfDay, encounters, evolutions)
+  only sees night 21-06; morning and evening count as day.
+- Tint is a 20-step circular track with keyframes in 1/256 units: day (step 0, untinted), evening (4, night colour at 32/256),
+  night (10, RGB(8,10,20) at 80/256), morning (16, light cool haze RGB(22,28,31) at 48/256). Steps between keyframes crossfade the two
+  tinted results. Steps only move forward and keep advancing indoors. Colours are modelled on Platinum's outdoor lighting
+  (res/field/lighting/lighting_set_000.json in pokeplatinum) for the cool pale-blue morning; Platinum's orange evening did
+  not suit GBA palettes, so evening is a lighter night tint.
+- Sun/moon popup: src/day_night_popup.c, a 32x32 sprite (graphics/day_night/{sun,moon}.png, popup.pal) that drops down in the
+  top-right when night (21:00) or morning (06:00, day mechanics) starts. Queued in RAM if the player is indoors and shown once they are outdoors and
+  the fade-in has finished; dropped again if the clock comes back round to the phase the player
+  last saw outdoors. Dismissed together with the map name popup. DayNight_ForgetObjPaletteSlot keeps it untinted.

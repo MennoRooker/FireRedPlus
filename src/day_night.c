@@ -1,5 +1,6 @@
 #include "global.h"
 #include "day_night.h"
+#include "day_night_popup.h"
 #include "battle_transition.h"
 #include "overworld.h"
 #include "palette.h"
@@ -8,17 +9,81 @@
 #include "constants/quest_log.h"
 #include "constants/rgb.h"
 
-#define DAY_NIGHT_CYCLE_MINUTES     2
-#define DAY_NIGHT_DAY_MINUTES       1
+// In-game clock: in-game seconds that pass per real (playtime) second.
+// 30  -> 1 real minute = 30 in-game minutes (48 real minutes per day).
+// 300 -> test profile, 1 real second = 5 in-game minutes (~4.8 real minutes per day).
+// Must divide 86400.
+#define DAY_NIGHT_TIME_SCALE        30
+#define DAY_NIGHT_SECONDS_PER_DAY   86400
+#define DAY_NIGHT_START_SECONDS     (10 * 3600) // New game starts at 10:00
+
+// Visual phase boundaries (in-game hours).
+#define DAY_NIGHT_HOUR_MORNING      6
+#define DAY_NIGHT_HOUR_DAY          10
+#define DAY_NIGHT_HOUR_EVENING      19
+#define DAY_NIGHT_HOUR_NIGHT        21
+
+enum {
+    DAY_NIGHT_PHASE_MORNING,
+    DAY_NIGHT_PHASE_DAY,
+    DAY_NIGHT_PHASE_EVENING,
+    DAY_NIGHT_PHASE_NIGHT,
+};
 
 #define DAY_NIGHT_BG_PALETTES           0x00001FFF
 // Bits for only the secondary tileset's BG palette slots (7-12).
 #define DAY_NIGHT_SECONDARY_BG_PALETTES 0x00001F80
-#define DAY_NIGHT_MAX_BLEND         5
-#define DAY_NIGHT_TRANSITION_STEPS  10
+
+// Tint keyframes on a circular track of transition steps.  Coefficients are
+// in 1/256 units (blend strength toward the keyframe colour).
+#define DAY_NIGHT_STEP_DAY          0
+#define DAY_NIGHT_STEP_EVENING      4   // day -> evening: 4 steps
+#define DAY_NIGHT_STEP_NIGHT        10  // evening -> night: 6 steps
+#define DAY_NIGHT_STEP_MORNING      16  // night -> morning: 6 steps
+#define DAY_NIGHT_TRACK_STEPS       20  // morning -> day: 4 steps (wraps to 0)
 #define DAY_NIGHT_STEP_FRAMES       15
+
+// Night color
 #define DAY_NIGHT_NIGHT_COLOR       RGB(8, 10, 20)
+#define DAY_NIGHT_NIGHT_COEFF       80  // 5/16
+
+// Evening is a lighter version of the night tint (same colour, 2/16 of 5/16).
+#define DAY_NIGHT_EVENING_COLOR     DAY_NIGHT_NIGHT_COLOR
+#define DAY_NIGHT_EVENING_COEFF     32  // 2/16
+
+// Platinum-style morning: a light, cool haze that lifts the shadows (night
+// darkens them).  The tint colour keeps a high green channel so grass stays
+// close to its day colours instead of turning teal.
+#define DAY_NIGHT_MORNING_COLOR     RGB(22, 28, 31)
+#define DAY_NIGHT_MORNING_COEFF     48  // 3/16
+
 #define OBJ_PALETTE_COUNT           16
+
+struct DayNightKeyframe
+{
+    u8 step;
+    u16 coeff;
+    u16 color;
+};
+
+// Blend parameters for one step: out = src + ((p - src * coeff) >> 8),
+// where p = keyframe colour * coeff (premultiplied, crossfaded between keyframes).
+struct DayNightTint
+{
+    s32 coeff;
+    s32 pr;
+    s32 pg;
+    s32 pb;
+};
+
+static const struct DayNightKeyframe sDayNightKeyframes[] =
+{
+    {DAY_NIGHT_STEP_DAY,     0,                       RGB_BLACK},
+    {DAY_NIGHT_STEP_EVENING, DAY_NIGHT_EVENING_COEFF, DAY_NIGHT_EVENING_COLOR},
+    {DAY_NIGHT_STEP_NIGHT,   DAY_NIGHT_NIGHT_COEFF,   DAY_NIGHT_NIGHT_COLOR},
+    {DAY_NIGHT_STEP_MORNING, DAY_NIGHT_MORNING_COEFF, DAY_NIGHT_MORNING_COLOR},
+    {DAY_NIGHT_TRACK_STEPS,  0,                       RGB_BLACK},
+};
 
 static bool8 sVisualStateInitialized;
 static u8 sCurrentTransitionStep;
@@ -26,6 +91,14 @@ static u8 sTargetTransitionStep;
 static u8 sTransitionFrameCounter;
 static u8 sLastAppliedBgStep;
 static u8 sLastAppliedObjStep;
+// Last visual phase seen by UpdateDayNightVisuals, and the sun/moon popup
+// waiting to be shown (shown once the player is outdoors).  RAM only.
+static u8 sLastVisualPhase;
+static u8 sPendingPopup;
+// Visual phase the player last saw while outdoors.  If the clock comes all the
+// way back round to it while they are indoors, nothing changed from their
+// point of view, so the pending popup is dropped.
+static u8 sLastOutdoorPhase;
 // TRUE from DayNight_BeginWarpTransition to DayNight_EndWarpTransition (any
 // warp regardless of destination).  Prevents ReapplyAllObjTint from running
 // in the gap between fade-out complete and new map fading in, which would
@@ -43,28 +116,93 @@ static bool8 sWarpTransitionSuppressed;
 static bool8 sObjSlotHasBackup[OBJ_PALETTE_COUNT];
 static u16   sObjPaletteBackup[OBJ_PALETTE_COUNT][16];
 
-static u8 GetDayNightBlendForStep(u8 step)
+static u32 GetDayNightClockSeconds(void)
 {
-    if (step >= DAY_NIGHT_TRANSITION_STEPS)
-        return DAY_NIGHT_MAX_BLEND;
+    u32 realSeconds = gSaveBlock2Ptr->playTimeHours * 3600
+                    + gSaveBlock2Ptr->playTimeMinutes * 60
+                    + gSaveBlock2Ptr->playTimeSeconds;
 
-    return (step * DAY_NIGHT_MAX_BLEND + (DAY_NIGHT_TRANSITION_STEPS / 2)) / DAY_NIGHT_TRANSITION_STEPS;
+    realSeconds %= DAY_NIGHT_SECONDS_PER_DAY / DAY_NIGHT_TIME_SCALE;
+    return (realSeconds * DAY_NIGHT_TIME_SCALE + DAY_NIGHT_START_SECONDS) % DAY_NIGHT_SECONDS_PER_DAY;
+}
+
+static u8 GetDayNightVisualPhase(void)
+{
+    u32 hour = GetDayNightClockSeconds() / 3600;
+
+    if (hour >= DAY_NIGHT_HOUR_NIGHT || hour < DAY_NIGHT_HOUR_MORNING)
+        return DAY_NIGHT_PHASE_NIGHT;
+    if (hour < DAY_NIGHT_HOUR_DAY)
+        return DAY_NIGHT_PHASE_MORNING;
+    if (hour < DAY_NIGHT_HOUR_EVENING)
+        return DAY_NIGHT_PHASE_DAY;
+    return DAY_NIGHT_PHASE_EVENING;
+}
+
+static u8 GetTargetStepForPhase(u8 phase)
+{
+    switch (phase)
+    {
+    case DAY_NIGHT_PHASE_MORNING:
+        return DAY_NIGHT_STEP_MORNING;
+    case DAY_NIGHT_PHASE_EVENING:
+        return DAY_NIGHT_STEP_EVENING;
+    case DAY_NIGHT_PHASE_NIGHT:
+        return DAY_NIGHT_STEP_NIGHT;
+    case DAY_NIGHT_PHASE_DAY:
+    default:
+        return DAY_NIGHT_STEP_DAY;
+    }
+}
+
+// Crossfade between the two keyframes surrounding the step: interpolating the
+// coefficient and the premultiplied colour linearly blends the two tinted
+// results, so colour changes (evening -> night, night -> morning) stay smooth.
+static void GetTintForStep(u8 step, struct DayNightTint *tint)
+{
+    const struct DayNightKeyframe *from;
+    const struct DayNightKeyframe *to;
+    s32 span, t;
+    u8 i;
+
+    step %= DAY_NIGHT_TRACK_STEPS;
+    for (i = 0; sDayNightKeyframes[i + 1].step <= step; i++)
+        ;
+    from = &sDayNightKeyframes[i];
+    to = &sDayNightKeyframes[i + 1];
+    span = to->step - from->step;
+    t = step - from->step;
+
+    tint->coeff = (from->coeff * (span - t) + to->coeff * t) / span;
+    tint->pr = (GET_R(from->color) * from->coeff * (span - t) + GET_R(to->color) * to->coeff * t) / span;
+    tint->pg = (GET_G(from->color) * from->coeff * (span - t) + GET_G(to->color) * to->coeff * t) / span;
+    tint->pb = (GET_B(from->color) * from->coeff * (span - t) + GET_B(to->color) * to->coeff * t) / span;
+}
+
+static u16 TintColor(u16 raw, const struct DayNightTint *tint)
+{
+    struct PlttData *src = (struct PlttData *)&raw;
+    s32 r = src->r + ((tint->pr - src->r * tint->coeff) >> 8);
+    s32 g = src->g + ((tint->pg - src->g * tint->coeff) >> 8);
+    s32 b = src->b + ((tint->pb - src->b * tint->coeff) >> 8);
+
+    return (u16)(r | (g << 5) | (b << 10));
 }
 
 static void EnsureVisualStateInitialized(void)
 {
     if (!sVisualStateInitialized)
     {
-        u32 totalMinutes = gSaveBlock2Ptr->playTimeHours * 60 + gSaveBlock2Ptr->playTimeMinutes;
-        u8 timeOfDay = ((totalMinutes % DAY_NIGHT_CYCLE_MINUTES) < DAY_NIGHT_DAY_MINUTES)
-                         ? EVO_TIME_DAY : EVO_TIME_NIGHT;
-        sTargetTransitionStep = (timeOfDay == EVO_TIME_NIGHT) ? DAY_NIGHT_TRANSITION_STEPS : 0;
+        sLastVisualPhase = GetDayNightVisualPhase();
+        sLastOutdoorPhase = sLastVisualPhase;
+        sTargetTransitionStep = GetTargetStepForPhase(sLastVisualPhase);
         sCurrentTransitionStep = sTargetTransitionStep;
+        sPendingPopup = DAY_NIGHT_POPUP_NONE;
         sVisualStateInitialized = TRUE;
     }
 }
 
-static bool8 TryGetBattleNightBlendCoeff(u8 *blendCoeff)
+static bool8 TryGetBattleTint(struct DayNightTint *tint)
 {
     // Called from battle startup paths where gMain.inBattle is not yet set.
     if (gGlobalFieldTintMode != QL_TINT_NONE)
@@ -75,8 +213,8 @@ static bool8 TryGetBattleNightBlendCoeff(u8 *blendCoeff)
     if (!IsMapTypeOutdoors(GetCurrentMapType()))
         return FALSE;
 
-    *blendCoeff = GetDayNightBlendForStep(sCurrentTransitionStep);
-    return (*blendCoeff != 0);
+    GetTintForStep(sCurrentTransitionStep, tint);
+    return (tint->coeff != 0);
 }
 
 // Tint one range of BG palette entries.
@@ -92,65 +230,56 @@ static bool8 TryGetBattleNightBlendCoeff(u8 *blendCoeff)
 //    preventing the one-frame raw-palette flash (bug #3).
 //  - After returning from battle (no FadeInFromBlack), faded is immediately
 //    correct so sprites appear tinted on the first visible frame.
-static void TintBgPaletteEntries(u16 paletteOffset, u16 count, u8 blendCoeff)
+static void TintBgPaletteEntries(u16 paletteOffset, u16 count, const struct DayNightTint *tint)
 {
-    s32 nr = (s32)GET_R(DAY_NIGHT_NIGHT_COLOR);
-    s32 ng = (s32)GET_G(DAY_NIGHT_NIGHT_COLOR);
-    s32 nb = (s32)GET_B(DAY_NIGHT_NIGHT_COLOR);
     u16 i;
 
     for (i = 0; i < count; i++)
     {
         u16 index = paletteOffset + i;
-        struct PlttData *src;
-        s32 r, g, b;
         u16 color;
 
         if (index == 0)
             continue;
-        src = (struct PlttData *)&gPlttBufferUnfaded[index];
-        r = src->r + (((s32)(nr - src->r) * blendCoeff) >> 4);
-        g = src->g + (((s32)(ng - src->g) * blendCoeff) >> 4);
-        b = src->b + (((s32)(nb - src->b) * blendCoeff) >> 4);
-        color = (u16)(r | (g << 5) | (b << 10));
+        color = TintColor(gPlttBufferUnfaded[index], tint);
         gPlttBufferUnfaded[index] = color;
         gPlttBufferFaded[index] = color;
     }
 }
 
 // Tint one OBJ palette slot from its raw backup into BOTH palette buffers.
-// At blendCoeff == 0 this restores the unmodified day colours.
-static void TintObjSlotFromBackup(u8 slot, u8 blendCoeff)
+// At coeff == 0 this restores the unmodified day colours.
+static void TintObjSlotFromBackup(u8 slot, const struct DayNightTint *tint)
 {
     u16 base = OBJ_PLTT_ID(slot);
-    s32 nr = (s32)GET_R(DAY_NIGHT_NIGHT_COLOR);
-    s32 ng = (s32)GET_G(DAY_NIGHT_NIGHT_COLOR);
-    s32 nb = (s32)GET_B(DAY_NIGHT_NIGHT_COLOR);
     u16 i;
 
     for (i = 0; i < 16; i++)
     {
-        u16 raw = sObjPaletteBackup[slot][i];
-        struct PlttData *src = (struct PlttData *)&raw;
-        s32 r = src->r + (((s32)(nr - src->r) * blendCoeff) >> 4);
-        s32 g = src->g + (((s32)(ng - src->g) * blendCoeff) >> 4);
-        s32 b = src->b + (((s32)(nb - src->b) * blendCoeff) >> 4);
-        u16 color = (u16)(r | (g << 5) | (b << 10));
+        u16 color = TintColor(sObjPaletteBackup[slot][i], tint);
         gPlttBufferUnfaded[base + i] = color;
         gPlttBufferFaded[base + i] = color;
     }
 }
 
-// Re-tint every OBJ palette slot that has a backup at the given coefficient.
-static void ReapplyAllObjTint(u8 blendCoeff)
+// Re-tint every OBJ palette slot that has a backup with the given tint.
+static void ReapplyAllObjTint(const struct DayNightTint *tint)
 {
     u8 slot;
     for (slot = 0; slot < OBJ_PALETTE_COUNT; slot++)
     {
         if (sObjSlotHasBackup[slot])
-            TintObjSlotFromBackup(slot, blendCoeff);
+            TintObjSlotFromBackup(slot, tint);
     }
     sLastAppliedObjStep = sCurrentTransitionStep;
+}
+
+// Stop day/night from managing an OBJ palette slot (used by UI sprites such as
+// the sun/moon popup that must never be tinted).
+void DayNight_ForgetObjPaletteSlot(u8 paletteSlot)
+{
+    if (paletteSlot < OBJ_PALETTE_COUNT)
+        sObjSlotHasBackup[paletteSlot] = FALSE;
 }
 
 void DayNight_BeginWarpTransition(bool8 destinationIsOutdoors)
@@ -170,15 +299,13 @@ void DayNight_EndWarpTransition(void)
     sWarpInProgress = FALSE;
 }
 
+// Gameplay time of day.  Morning and evening are visual only and count as day.
 u8 GetDayNightTimeOfDay(void)
 {
-    u32 totalMinutes = gSaveBlock2Ptr->playTimeHours * 60 + gSaveBlock2Ptr->playTimeMinutes;
-    u32 phase = totalMinutes % DAY_NIGHT_CYCLE_MINUTES;
+    if (GetDayNightVisualPhase() == DAY_NIGHT_PHASE_NIGHT)
+        return EVO_TIME_NIGHT;
 
-    if (phase < DAY_NIGHT_DAY_MINUTES)
-        return EVO_TIME_DAY;
-
-    return EVO_TIME_NIGHT;
+    return EVO_TIME_DAY;
 }
 
 bool8 IsNightTime(void)
@@ -198,7 +325,7 @@ static void ApplyDayNightTintToMapPalettesInternal(void)
 {
     u32 selectedPalettes;
     u16 paletteOffset;
-    u8 blendCoeff;
+    struct DayNightTint tint;
 
     if (gGlobalFieldTintMode != QL_TINT_NONE)
         return;
@@ -210,8 +337,8 @@ static void ApplyDayNightTintToMapPalettesInternal(void)
 
     sLastAppliedBgStep = sCurrentTransitionStep;
 
-    blendCoeff = GetDayNightBlendForStep(sCurrentTransitionStep);
-    if (blendCoeff == 0)
+    GetTintForStep(sCurrentTransitionStep, &tint);
+    if (tint.coeff == 0)
         return;
 
     selectedPalettes = DAY_NIGHT_BG_PALETTES;
@@ -219,7 +346,7 @@ static void ApplyDayNightTintToMapPalettesInternal(void)
     while (selectedPalettes)
     {
         if (selectedPalettes & 1)
-            TintBgPaletteEntries(paletteOffset, 16, blendCoeff);
+            TintBgPaletteEntries(paletteOffset, 16, &tint);
         selectedPalettes >>= 1;
         paletteOffset += 16;
     }
@@ -252,7 +379,7 @@ void ApplyDayNightTintToSecondaryMapPalette(void)
 {
     u32 selectedPalettes;
     u16 paletteOffset;
-    u8 blendCoeff;
+    struct DayNightTint tint;
 
     if (gGlobalFieldTintMode != QL_TINT_NONE)
         return;
@@ -264,8 +391,8 @@ void ApplyDayNightTintToSecondaryMapPalette(void)
     // does not schedule an unnecessary full-palette reload.
     sLastAppliedBgStep = sCurrentTransitionStep;
 
-    blendCoeff = GetDayNightBlendForStep(sCurrentTransitionStep);
-    if (blendCoeff == 0)
+    GetTintForStep(sCurrentTransitionStep, &tint);
+    if (tint.coeff == 0)
         return;
 
     selectedPalettes = DAY_NIGHT_SECONDARY_BG_PALETTES;
@@ -273,7 +400,7 @@ void ApplyDayNightTintToSecondaryMapPalette(void)
     while (selectedPalettes)
     {
         if (selectedPalettes & 1)
-            TintBgPaletteEntries(paletteOffset, 16, blendCoeff);
+            TintBgPaletteEntries(paletteOffset, 16, &tint);
         selectedPalettes >>= 1;
         paletteOffset += 16;
     }
@@ -298,7 +425,7 @@ void ApplyDayNightTintToSecondaryMapPalette(void)
 void ApplyDayNightTintToObjPaletteSlot(u8 paletteSlot)
 {
     u16 base = OBJ_PLTT_ID(paletteSlot);
-    u8 blendCoeff;
+    struct DayNightTint tint;
     u16 i;
 
     if (gGlobalFieldTintMode != QL_TINT_NONE)
@@ -315,33 +442,33 @@ void ApplyDayNightTintToObjPaletteSlot(u8 paletteSlot)
     // ReapplyAllObjTint only fires when the step actually changes later.
     sLastAppliedObjStep = sCurrentTransitionStep;
 
-    blendCoeff = GetDayNightBlendForStep(sCurrentTransitionStep);
-    if (blendCoeff == 0)
+    GetTintForStep(sCurrentTransitionStep, &tint);
+    if (tint.coeff == 0)
         return; // Daytime: leave both buffers holding the raw day colours.
 
     // Write tint to BOTH buffers.
     // VBlank is cleared during map loading so there is no flash risk.
     // FadeInFromBlack (called later in the state machine) will zero faded
     // before the VBlank callback is restored, so the warp path is also safe.
-    TintObjSlotFromBackup(paletteSlot, blendCoeff);
+    TintObjSlotFromBackup(paletteSlot, &tint);
 }
 
 void ApplyDayNightTintToBattlePaletteRange(u16 paletteOffset, u16 count)
 {
-    u8 blendCoeff;
+    struct DayNightTint tint;
 
-    if (!TryGetBattleNightBlendCoeff(&blendCoeff))
+    if (!TryGetBattleTint(&tint))
         return;
 
-    TintBgPaletteEntries(paletteOffset, count, blendCoeff);
+    TintBgPaletteEntries(paletteOffset, count, &tint);
 }
 
 void UpdateDayNightVisuals(void)
 {
-    u8 timeOfDay;
+    u8 phase;
     u8 mapType;
     bool8 isOutdoors;
-    u8 blendCoeff;
+    struct DayNightTint tint;
 
     if (gGlobalFieldTintMode != QL_TINT_NONE)
         return;
@@ -353,34 +480,58 @@ void UpdateDayNightVisuals(void)
     if (sWarpInProgress)
         return;
 
-    timeOfDay = GetDayNightTimeOfDay();
+    phase = GetDayNightVisualPhase();
     mapType = GetCurrentMapType();
     isOutdoors = IsMapTypeOutdoors(mapType);
 
-    sTargetTransitionStep = (timeOfDay == EVO_TIME_NIGHT) ? DAY_NIGHT_TRANSITION_STEPS : 0;
-
     if (!sVisualStateInitialized)
     {
-        sCurrentTransitionStep = sTargetTransitionStep;
-        sVisualStateInitialized = TRUE;
+        EnsureVisualStateInitialized();
         return;
     }
 
+    sTargetTransitionStep = GetTargetStepForPhase(phase);
+
+    // Queue the sun/moon popup when gameplay switches: night starts at 21:00,
+    // day mechanics start with the morning at 06:00.  Day/evening clear any
+    // stale pending popup.
+    if (phase != sLastVisualPhase)
+    {
+        if (phase == DAY_NIGHT_PHASE_NIGHT)
+            sPendingPopup = DAY_NIGHT_POPUP_MOON;
+        else if (phase == DAY_NIGHT_PHASE_MORNING)
+            sPendingPopup = DAY_NIGHT_POPUP_SUN;
+        else
+            sPendingPopup = DAY_NIGHT_POPUP_NONE;
+
+        // Indoors for a full cycle: back at the phase the player left in.
+        if (phase == sLastOutdoorPhase)
+            sPendingPopup = DAY_NIGHT_POPUP_NONE;
+        sLastVisualPhase = phase;
+    }
+    if (isOutdoors)
+        sLastOutdoorPhase = phase;
+
+    // Steps only move forward around the track (day -> evening -> night ->
+    // morning -> day).  They keep advancing indoors, so walking outside after
+    // a change shows the final palette without stepping.
     if (sCurrentTransitionStep != sTargetTransitionStep)
     {
         if (++sTransitionFrameCounter >= DAY_NIGHT_STEP_FRAMES)
         {
             sTransitionFrameCounter = 0;
-
-            if (sCurrentTransitionStep < sTargetTransitionStep)
-                sCurrentTransitionStep++;
-            else
-                sCurrentTransitionStep--;
+            sCurrentTransitionStep = (sCurrentTransitionStep + 1) % DAY_NIGHT_TRACK_STEPS;
         }
     }
     else
     {
         sTransitionFrameCounter = 0;
+    }
+
+    if (sPendingPopup != DAY_NIGHT_POPUP_NONE && isOutdoors && !gPaletteFade.active)
+    {
+        ShowDayNightPopup(sPendingPopup);
+        sPendingPopup = DAY_NIGHT_POPUP_NONE;
     }
 
     if (!isOutdoors)
@@ -392,7 +543,7 @@ void UpdateDayNightVisuals(void)
     if (sWarpTransitionSuppressed)
         return;
 
-    blendCoeff = GetDayNightBlendForStep(sCurrentTransitionStep);
+    GetTintForStep(sCurrentTransitionStep, &tint);
 
     // BG: reload from ROM and re-bake when the step changes mid-game.
     // bufferTransferDisabled prevents VBlank from copying the brief raw-
@@ -418,6 +569,6 @@ void UpdateDayNightVisuals(void)
     if (!gPaletteFade.active && !sWarpInProgress && !IsWildBattleTransitionIntroActive())
     {
         if (sCurrentTransitionStep != sLastAppliedObjStep)
-            ReapplyAllObjTint(blendCoeff);
+            ReapplyAllObjTint(&tint);
     }
 }
