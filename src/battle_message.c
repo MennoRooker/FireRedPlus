@@ -449,9 +449,9 @@ const u8 *const gStatNamesTable[] = {
     sText_HP2,
     sText_Attack2,
     sText_Defense2,
-    sText_Speed,
     sText_SpAtk2,
     sText_SpDef2,
+    sText_Speed,
     sText_Accuracy,
     sText_Evasiveness
 };
