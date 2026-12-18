@@ -2039,8 +2039,8 @@ static void Task_DexScreen_CategorySubmenu(u8 taskId)
         sPokedexScreenData->dexSpecies = DexScreen_GetFirstSeenRegionalVariant(sPokedexScreenData->pageSpecies[sPokedexScreenData->categoryCursorPosInPage]);
         sPokedexScreenData->detailEntrySource = DETAIL_ENTRY_CATEGORY_PAGE;
         PlaySE(SE_SELECT);
-        gTasks[taskId].func = Task_DexScreen_ShowMonPage;
-        sPokedexScreenData->state = 0;
+        // Zoom the dex page in from the category page (states 14-16), as in vanilla.
+        sPokedexScreenData->state = 14;
         break;
     case 13:
         RemoveDexPageWindows();
@@ -2079,7 +2079,9 @@ static void Task_DexScreen_CategorySubmenu(u8 taskId)
             CopyBgTilemapBufferToVram(0);
             PlayCry_NormalNoDucking(sPokedexScreenData->dexSpecies, 0, CRY_VOLUME_RS, CRY_PRIORITY_NORMAL);
             sPokedexScreenData->data[0] = 0;
-            sPokedexScreenData->state = 17;
+            // The page is drawn and shown: continue in the shared data page input handler.
+            gTasks[taskId].func = Task_DexScreen_ShowMonPage;
+            sPokedexScreenData->state = 5;
         }
         break;
     case 17:

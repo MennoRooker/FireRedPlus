@@ -2002,7 +2002,7 @@ should move it into a mountainous region.
 
 Thing that still need to be implemented in expand-pokedex:
 - Up the height on LR button hints
-- Gen 4+ descriptions
+x Gen 4+ descriptions
 - Per-variant cries, map data and descriptions
 - Variant distinctions on habitat pages
 - Gen 6+ evos in habitat pages (if relevant)
@@ -2481,3 +2481,10 @@ Day/night morning and evening:
   top-right when night (21:00) or morning (06:00, day mechanics) starts. Queued in RAM if the player is indoors and shown once they are outdoors and
   the fade-in has finished; dropped again if the clock comes back round to the phase the player
   last saw outdoors. Dismissed together with the map name popup. DayNight_ForgetObjPaletteSlot keeps it untinted.
+
+Gen 4+ dex descriptions:
+- The 281 species that still used gDummyPokedexText (Gen 4, Gen 5 and the custom Gen 6+ entries) now have flavor text,
+  ported from pokeemerald-expansion and condensed by hand to the FRLG layout (3 lines, max 240 px with FONT_NORMAL).
+  The same text is used in pokedex_text_fr.h and pokedex_text_lg.h.
+- scripts/import_dex_text_from_expansion.py: `draft` pulls and reflows expansion text, `apply` inserts a hand-edited draft
+  for a dex range and repoints pokedex_entries.h, `check` validates line count and pixel width of all dex texts.

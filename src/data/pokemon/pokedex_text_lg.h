@@ -2709,3 +2709,1969 @@ const u8 gDeoxysPokedexText[] = _(
     "cellular structure.");
 
 const u8 gDeoxysPokedexTextUnused[] = _("");
+
+const u8 gTurtwigPokedexText[] = _(
+    "The shell on its back is made of soil. On a\n"
+    "healthy TURTWIG, the shell feels moist.\n"
+    "Its leaf wilts if it is thirsty.");
+
+const u8 gTurtwigPokedexTextUnused[] = _("");
+
+const u8 gGrotlePokedexText[] = _(
+    "A GROTLE living in a forest is said to have\n"
+    "its own secret spring. It carries fellow\n"
+    "POKéMON there on its back.");
+
+const u8 gGrotlePokedexTextUnused[] = _("");
+
+const u8 gTorterraPokedexText[] = _(
+    "Some POKéMON spend their entire lives on\n"
+    "its back. Ancient people imagined a\n"
+    "gigantic TORTERRA under the ground.");
+
+const u8 gTorterraPokedexTextUnused[] = _("");
+
+const u8 gChimcharPokedexText[] = _(
+    "Its fiery rear is fueled by gas made in its\n"
+    "belly. Before it goes to sleep, it puts out\n"
+    "the flame to prevent fires.");
+
+const u8 gChimcharPokedexTextUnused[] = _("");
+
+const u8 gMonfernoPokedexText[] = _(
+    "It skillfully controls the intensity of the\n"
+    "flame on its tail to keep its foes at an\n"
+    "adequate distance.");
+
+const u8 gMonfernoPokedexTextUnused[] = _("");
+
+const u8 gInfernapePokedexText[] = _(
+    "Its crown of fire shows its fiery nature. It\n"
+    "uses a special martial art that involves\n"
+    "all of its limbs.");
+
+const u8 gInfernapePokedexTextUnused[] = _("");
+
+const u8 gPiplupPokedexText[] = _(
+    "A poor walker, it often falls down. Its\n"
+    "strong pride makes it puff up its chest and\n"
+    "ignore its TRAINER.");
+
+const u8 gPiplupPokedexTextUnused[] = _("");
+
+const u8 gPrinplupPokedexText[] = _(
+    "Every PRINPLUP considers itself the most\n"
+    "important, so they can never form a group.\n"
+    "It hunts in icy seas.");
+
+const u8 gPrinplupPokedexTextUnused[] = _("");
+
+const u8 gEmpoleonPokedexText[] = _(
+    "Its three horns attest to its power. It\n"
+    "avoids needless fights, but decimates\n"
+    "anything that hurts its pride.");
+
+const u8 gEmpoleonPokedexTextUnused[] = _("");
+
+const u8 gStarlyPokedexText[] = _(
+    "They flock in fields and mountains, chasing\n"
+    "bug POKéMON. Their singing is noisy and\n"
+    "quite annoying.");
+
+const u8 gStarlyPokedexTextUnused[] = _("");
+
+const u8 gStaraviaPokedexText[] = _(
+    "Aware of their own weakness, they form\n"
+    "huge flocks. Fierce scuffles often break\n"
+    "out between rival flocks.");
+
+const u8 gStaraviaPokedexTextUnused[] = _("");
+
+const u8 gStaraptorPokedexText[] = _(
+    "Once evolved, it leaves the flock to live\n"
+    "alone. It has a savage nature and\n"
+    "challenges much larger foes.");
+
+const u8 gStaraptorPokedexTextUnused[] = _("");
+
+const u8 gBidoofPokedexText[] = _(
+    "Its front teeth grow as fast as RATTATA's.\n"
+    "It constantly gnaws on logs and rocks to\n"
+    "whittle them down.");
+
+const u8 gBidoofPokedexTextUnused[] = _("");
+
+const u8 gBibarelPokedexText[] = _(
+    "It dams streams with bark and mud to make\n"
+    "its nest. A river dammed by BIBAREL will\n"
+    "never overflow its banks.");
+
+const u8 gBibarelPokedexTextUnused[] = _("");
+
+const u8 gKricketotPokedexText[] = _(
+    "It shakes its head, making its antennae hit\n"
+    "each other and sound like a xylophone. The\n"
+    "sound heralds fall.");
+
+const u8 gKricketotPokedexTextUnused[] = _("");
+
+const u8 gKricketunePokedexText[] = _(
+    "It signals its emotions with its melodies.\n"
+    "One village holds a contest based on its\n"
+    "variable cries.");
+
+const u8 gKricketunePokedexTextUnused[] = _("");
+
+const u8 gShinxPokedexText[] = _(
+    "It flexes its muscles to make electricity.\n"
+    "Its body shines if it is endangered,\n"
+    "blinding the foe as it flees.");
+
+const u8 gShinxPokedexTextUnused[] = _("");
+
+const u8 gLuxioPokedexText[] = _(
+    "Strong electricity courses through its\n"
+    "sharp claws. A light scratch is enough to\n"
+    "make its foes faint.");
+
+const u8 gLuxioPokedexTextUnused[] = _("");
+
+const u8 gLuxrayPokedexText[] = _(
+    "Its eyes can see through anything, even\n"
+    "solid objects. This comes in handy when it\n"
+    "is scouting for danger.");
+
+const u8 gLuxrayPokedexTextUnused[] = _("");
+
+const u8 gBudewPokedexText[] = _(
+    "It closes its bud and endures the winter\n"
+    "cold. The bud is said to bloom when it\n"
+    "feels the sun's warm touch.");
+
+const u8 gBudewPokedexTextUnused[] = _("");
+
+const u8 gRoseradePokedexText[] = _(
+    "Its sweet aroma attracts prey. With a\n"
+    "dancer's grace, it strikes with whips lined\n"
+    "with poison thorns.");
+
+const u8 gRoseradePokedexTextUnused[] = _("");
+
+const u8 gCranidosPokedexText[] = _(
+    "It lived in jungles 100 million years ago.\n"
+    "Its skull is as hard as iron and could snap\n"
+    "trees in a headbutt.");
+
+const u8 gCranidosPokedexTextUnused[] = _("");
+
+const u8 gRampardosPokedexText[] = _(
+    "Repeated headbutts made its skull thick\n"
+    "and hard. However, its brain has shrunk\n"
+    "compared with CRANIDOS's.");
+
+const u8 gRampardosPokedexTextUnused[] = _("");
+
+const u8 gShieldonPokedexText[] = _(
+    "It lived in primeval jungles. Few enemies\n"
+    "would have dared to square off against its\n"
+    "heavily armored face.");
+
+const u8 gShieldonPokedexTextUnused[] = _("");
+
+const u8 gBastiodonPokedexText[] = _(
+    "Its rock-hard face protects it from frontal\n"
+    "attacks. When attacked, they form a wall\n"
+    "to shield their young.");
+
+const u8 gBastiodonPokedexTextUnused[] = _("");
+
+const u8 gBurmyPokedexText[] = _(
+    "If its cloak is damaged, it repairs it with\n"
+    "whatever is at hand. The POKéMON inside is\n"
+    "scrawny and frail.");
+
+const u8 gBurmyPokedexTextUnused[] = _("");
+
+const u8 gWormadamPokedexText[] = _(
+    "Its appearance depends on where BURMY\n"
+    "evolved. Materials on hand became part of\n"
+    "its body.");
+
+const u8 gWormadamPokedexTextUnused[] = _("");
+
+const u8 gMothimPokedexText[] = _(
+    "It does not keep a nest. It loves floral\n"
+    "honey, but won't gather any itself. It\n"
+    "steals honey from COMBEE.");
+
+const u8 gMothimPokedexTextUnused[] = _("");
+
+const u8 gCombeePokedexText[] = _(
+    "A POKéMON formed by three others. It\n"
+    "gathers honey to please VESPIQUEN. At\n"
+    "night, they form a hive to sleep.");
+
+const u8 gCombeePokedexTextUnused[] = _("");
+
+const u8 gVespiquenPokedexText[] = _(
+    "It houses its grubs in its body and\n"
+    "releases pheromones to command them. There\n"
+    "is only one per colony.");
+
+const u8 gVespiquenPokedexTextUnused[] = _("");
+
+const u8 gPachirisuPokedexText[] = _(
+    "Pairs rub their cheek pouches together to\n"
+    "share electricity. It stores it with\n"
+    "BERRIES in tree holes.");
+
+const u8 gPachirisuPokedexTextUnused[] = _("");
+
+const u8 gBuizelPokedexText[] = _(
+    "It inflates its flotation sac to keep its\n"
+    "face above water. It swims by rotating its\n"
+    "two tails like a screw.");
+
+const u8 gBuizelPokedexTextUnused[] = _("");
+
+const u8 gFloatzelPokedexText[] = _(
+    "Its flotation sac can double as a rubber\n"
+    "raft. It is known to help rescue people\n"
+    "from drowning.");
+
+const u8 gFloatzelPokedexTextUnused[] = _("");
+
+const u8 gCherubiPokedexText[] = _(
+    "The small ball holds nutrients needed for\n"
+    "evolution. It is very sweet, so STARLY and\n"
+    "TAILLOW try to peck it.");
+
+const u8 gCherubiPokedexTextUnused[] = _("");
+
+const u8 gCherrimPokedexText[] = _(
+    "It barely moves, but many POKéMON gather\n"
+    "around it, drawn by the scent from its\n"
+    "folded petals.");
+
+const u8 gCherrimPokedexTextUnused[] = _("");
+
+const u8 gShellosPokedexText[] = _(
+    "It oozes a purple fluid to deter enemies.\n"
+    "The fluid is harmless, but awfully sticky.");
+
+const u8 gShellosPokedexTextUnused[] = _("");
+
+const u8 gGastrodonPokedexText[] = _(
+    "It eats sand on shallow beaches. If two\n"
+    "GASTRODON of different colors meet, a\n"
+    "fierce battle ensues.");
+
+const u8 gGastrodonPokedexTextUnused[] = _("");
+
+const u8 gAmbipomPokedexText[] = _(
+    "It lives in large trees. Its two tails are\n"
+    "so adept at handling things that it rarely\n"
+    "uses its hands now.");
+
+const u8 gAmbipomPokedexTextUnused[] = _("");
+
+const u8 gDrifloonPokedexText[] = _(
+    "An old folktale calls it a “Signpost for\n"
+    "Wandering Spirits.” Children holding them\n"
+    "sometimes vanish.");
+
+const u8 gDrifloonPokedexTextUnused[] = _("");
+
+const u8 gDrifblimPokedexText[] = _(
+    "Large flocks of DRIFBLIM flying at dusk\n"
+    "inexplicably disappear from view. No one\n"
+    "knows where they go.");
+
+const u8 gDrifblimPokedexTextUnused[] = _("");
+
+const u8 gBunearyPokedexText[] = _(
+    "You can tell how it feels by its ears. When\n"
+    "it is scared, both ears are rolled up. It\n"
+    "perks them up at danger.");
+
+const u8 gBunearyPokedexTextUnused[] = _("");
+
+const u8 gLopunnyPokedexText[] = _(
+    "An extremely cautious POKéMON. It is very\n"
+    "conscious of its looks and never fails to\n"
+    "groom its ears.");
+
+const u8 gLopunnyPokedexTextUnused[] = _("");
+
+const u8 gMismagiusPokedexText[] = _(
+    "Its cries sound like incantations that cause\n"
+    "headaches and hallucinations. It appears\n"
+    "when least expected.");
+
+const u8 gMismagiusPokedexTextUnused[] = _("");
+
+const u8 gHonchkrowPokedexText[] = _(
+    "It becomes active at night, swarming with\n"
+    "MURKROW in tow. It never forgives the\n"
+    "mistakes of its cronies.");
+
+const u8 gHonchkrowPokedexTextUnused[] = _("");
+
+const u8 gGlameowPokedexText[] = _(
+    "A very fickle POKéMON. It claws its\n"
+    "TRAINER's nose if it isn't fed, but purrs\n"
+    "when it is affectionate.");
+
+const u8 gGlameowPokedexTextUnused[] = _("");
+
+const u8 gPuruglyPokedexText[] = _(
+    "A brazen brute that claims the nests of\n"
+    "other POKéMON. It binds its body with its\n"
+    "tails to look bigger.");
+
+const u8 gPuruglyPokedexTextUnused[] = _("");
+
+const u8 gChinglingPokedexText[] = _(
+    "When it hops, the orb inside its mouth\n"
+    "bounces around and rings. It can cry for\n"
+    "an awfully long time.");
+
+const u8 gChinglingPokedexTextUnused[] = _("");
+
+const u8 gStunkyPokedexText[] = _(
+    "It protects itself by spraying a stinky\n"
+    "fluid from its rear at attackers. The\n"
+    "stench lingers for 24 hours.");
+
+const u8 gStunkyPokedexTextUnused[] = _("");
+
+const u8 gSkuntankPokedexText[] = _(
+    "It sprays a horribly smelly fluid from the\n"
+    "tip of its tail. The fluid smells worse the\n"
+    "longer it festers.");
+
+const u8 gSkuntankPokedexTextUnused[] = _("");
+
+const u8 gBronzorPokedexText[] = _(
+    "Implements shaped like it were found in\n"
+    "ancient tombs. Some believe it was used as\n"
+    "a mirror long ago.");
+
+const u8 gBronzorPokedexTextUnused[] = _("");
+
+const u8 gBronzongPokedexText[] = _(
+    "Once revered as a bringer of rain, one was\n"
+    "dug up at a construction site after a\n"
+    "2000-year sleep.");
+
+const u8 gBronzongPokedexTextUnused[] = _("");
+
+const u8 gBonslyPokedexText[] = _(
+    "It prefers an arid climate. It exudes water\n"
+    "from its eyes to adjust its body fluids, so\n"
+    "it seems to be crying.");
+
+const u8 gBonslyPokedexTextUnused[] = _("");
+
+const u8 gMimeJrPokedexText[] = _(
+    "It confuses foes by mimicking their\n"
+    "movements. Once mimicked, the foe cannot\n"
+    "take its eyes off it.");
+
+const u8 gMimeJrPokedexTextUnused[] = _("");
+
+const u8 gHappinyPokedexText[] = _(
+    "It carries a round white rock in its belly\n"
+    "pouch. It may give the rock to someone it\n"
+    "gets along with.");
+
+const u8 gHappinyPokedexTextUnused[] = _("");
+
+const u8 gChatotPokedexText[] = _(
+    "It mimics the cries of other POKéMON so\n"
+    "they won't attack it. It can also learn and\n"
+    "speak human words.");
+
+const u8 gChatotPokedexTextUnused[] = _("");
+
+const u8 gSpiritombPokedexText[] = _(
+    "It was formed by 108 spirits. Due to its\n"
+    "misdeeds, it was bound to an ODD KEYSTONE\n"
+    "by a mysterious spell.");
+
+const u8 gSpiritombPokedexTextUnused[] = _("");
+
+const u8 gGiblePokedexText[] = _(
+    "It nests in holes warmed by geothermal\n"
+    "heat. Foes who stray too close can expect\n"
+    "to be pounced on and bitten.");
+
+const u8 gGiblePokedexTextUnused[] = _("");
+
+const u8 gGabitePokedexText[] = _(
+    "Shiny objects are its passion. It sits in\n"
+    "its cave, barely moving, its gaze fixed on\n"
+    "the jewels it has amassed.");
+
+const u8 gGabitePokedexTextUnused[] = _("");
+
+const u8 gGarchompPokedexText[] = _(
+    "When it folds its body and spreads its\n"
+    "wings, it looks like a jet plane. It can\n"
+    "fly at high speeds.");
+
+const u8 gGarchompPokedexTextUnused[] = _("");
+
+const u8 gMunchlaxPokedexText[] = _(
+    "It swallows anything that looks edible\n"
+    "whole without hesitation. That is why it\n"
+    "gets fatter day by day.");
+
+const u8 gMunchlaxPokedexTextUnused[] = _("");
+
+const u8 gRioluPokedexText[] = _(
+    "It can read the physical and emotional\n"
+    "states of people, POKéMON, and nature from\n"
+    "the shape of their auras.");
+
+const u8 gRioluPokedexTextUnused[] = _("");
+
+const u8 gLucarioPokedexText[] = _(
+    "It understands human speech. By sensing\n"
+    "auras, it can detect foes that it could not\n"
+    "otherwise see.");
+
+const u8 gLucarioPokedexTextUnused[] = _("");
+
+const u8 gHippopotasPokedexText[] = _(
+    "It shuts its nostrils tight when it travels\n"
+    "through sand. Instead of sweat, it expels\n"
+    "grains of sand.");
+
+const u8 gHippopotasPokedexTextUnused[] = _("");
+
+const u8 gHippowdonPokedexText[] = _(
+    "It is quick to anger. It shows off its\n"
+    "gaping mouth and raises vast quantities of\n"
+    "sand when it attacks.");
+
+const u8 gHippowdonPokedexTextUnused[] = _("");
+
+const u8 gSkorupiPokedexText[] = _(
+    "It grips prey with its tail claws and\n"
+    "injects poison, hanging on until it takes.\n"
+    "It can go a year without food.");
+
+const u8 gSkorupiPokedexTextUnused[] = _("");
+
+const u8 gDrapionPokedexText[] = _(
+    "It takes pride in its sturdy build. Its\n"
+    "clawed arms have the power to turn a car\n"
+    "into scrap.");
+
+const u8 gDrapionPokedexTextUnused[] = _("");
+
+const u8 gCroagunkPokedexText[] = _(
+    "It rarely fights fairly. It inflates its\n"
+    "poison sacs to make an odd sound, then\n"
+    "jabs flinching foes.");
+
+const u8 gCroagunkPokedexTextUnused[] = _("");
+
+const u8 gToxicroakPokedexText[] = _(
+    "Swaying and dodging its foes' attacks, it\n"
+    "weaves its body in close, then lunges with\n"
+    "its poisonous claws.");
+
+const u8 gToxicroakPokedexTextUnused[] = _("");
+
+const u8 gCarnivinePokedexText[] = _(
+    "It hangs from branches by its tentacles,\n"
+    "looking like a plant. It lures prey with\n"
+    "sweet saliva, then chomps.");
+
+const u8 gCarnivinePokedexTextUnused[] = _("");
+
+const u8 gFinneonPokedexText[] = _(
+    "Its double tail fins propel its energetic\n"
+    "jumps. WINGULL swoop down to grab it when\n"
+    "it breaks the surface.");
+
+const u8 gFinneonPokedexTextUnused[] = _("");
+
+const u8 gLumineonPokedexText[] = _(
+    "In the deep sea, LUMINEON look like stars\n"
+    "shining in the night sky. It competes for\n"
+    "food with LANTURN.");
+
+const u8 gLumineonPokedexTextUnused[] = _("");
+
+const u8 gMantykePokedexText[] = _(
+    "People on ships can see the pattern on its\n"
+    "back when it swims near the surface. It\n"
+    "often swims with REMORAID.");
+
+const u8 gMantykePokedexTextUnused[] = _("");
+
+const u8 gSnoverPokedexText[] = _(
+    "In cold seasons, it migrates to lower\n"
+    "slopes. Curious about people, it gathers\n"
+    "around footprints in the snow.");
+
+const u8 gSnoverPokedexTextUnused[] = _("");
+
+const u8 gAbomasnowPokedexText[] = _(
+    "It lives quietly on snowy peaks, hiding\n"
+    "itself by whipping up blizzards. It is known\n"
+    "as “The Ice Monster.”");
+
+const u8 gAbomasnowPokedexTextUnused[] = _("");
+
+const u8 gWeavilePokedexText[] = _(
+    "They travel in groups of four or five,\n"
+    "leaving signs on trees and rocks. They\n"
+    "bring prey down as a team.");
+
+const u8 gWeavilePokedexTextUnused[] = _("");
+
+const u8 gMagnezonePokedexText[] = _(
+    "As it zooms through the sky, it seems to\n"
+    "receive signals of unknown origin and send\n"
+    "signals of its own.");
+
+const u8 gMagnezonePokedexTextUnused[] = _("");
+
+const u8 gLickilickyPokedexText[] = _(
+    "Its long tongue is soggy with slobber. Its\n"
+    "saliva contains a solvent that causes\n"
+    "numbness.");
+
+const u8 gLickilickyPokedexTextUnused[] = _("");
+
+const u8 gRhyperiorPokedexText[] = _(
+    "It can launch rocks held in its hands like\n"
+    "missiles by flexing its muscles. At rare\n"
+    "times, it shoots GEODUDE.");
+
+const u8 gRhyperiorPokedexTextUnused[] = _("");
+
+const u8 gTangrowthPokedexText[] = _(
+    "It ensnares prey with arms made of vines.\n"
+    "If one of its arms is eaten, it quickly\n"
+    "regenerates.");
+
+const u8 gTangrowthPokedexTextUnused[] = _("");
+
+const u8 gElectivirePokedexText[] = _(
+    "When excited, it thumps its chest. With\n"
+    "every thud, thunder roars and blue sparks\n"
+    "crackle between its horns.");
+
+const u8 gElectivirePokedexTextUnused[] = _("");
+
+const u8 gMagmortarPokedexText[] = _(
+    "A single pair of MAGMORTAR lives in each\n"
+    "volcano. It launches fireballs hotter than\n"
+    "3,600 degrees F.");
+
+const u8 gMagmortarPokedexTextUnused[] = _("");
+
+const u8 gTogekissPokedexText[] = _(
+    "It visits peaceful regions, bringing gifts\n"
+    "of kindness and blessings. It never appears\n"
+    "where there is strife.");
+
+const u8 gTogekissPokedexTextUnused[] = _("");
+
+const u8 gYanmegaPokedexText[] = _(
+    "This six-legged POKéMON can easily carry\n"
+    "an adult in flight. It bites apart foes\n"
+    "while flying at high speed.");
+
+const u8 gYanmegaPokedexTextUnused[] = _("");
+
+const u8 gLeafeonPokedexText[] = _(
+    "Its cells are closer to those of a plant\n"
+    "than an animal. It uses photosynthesis to\n"
+    "make energy instead of eating.");
+
+const u8 gLeafeonPokedexTextUnused[] = _("");
+
+const u8 gGlaceonPokedexText[] = _(
+    "It can control its body temperature at\n"
+    "will. It freezes moisture in the air,\n"
+    "creating flurries of diamond dust.");
+
+const u8 gGlaceonPokedexTextUnused[] = _("");
+
+const u8 gGliscorPokedexText[] = _(
+    "It watches prey while hanging upside down\n"
+    "from branches. Its flight is soundless. At\n"
+    "the right chance, it swoops!");
+
+const u8 gGliscorPokedexTextUnused[] = _("");
+
+const u8 gMamoswinePokedexText[] = _(
+    "A frozen MAMOSWINE was dug from ice dating\n"
+    "back 10,000 years. It woke up, to\n"
+    "everyone's amazement.");
+
+const u8 gMamoswinePokedexTextUnused[] = _("");
+
+const u8 gPorygonZPokedexText[] = _(
+    "An extra program was installed to make it\n"
+    "more advanced, but a defect apparently\n"
+    "made it move oddly.");
+
+const u8 gPorygonZPokedexTextUnused[] = _("");
+
+const u8 gGalladePokedexText[] = _(
+    "A master of courtesy and swordsmanship, it\n"
+    "fights with the swords on its elbows to\n"
+    "protect others.");
+
+const u8 gGalladePokedexTextUnused[] = _("");
+
+const u8 gProbopassPokedexText[] = _(
+    "It controls three units called MINI-NOSES\n"
+    "using magnetic force. It can attack foes\n"
+    "from three directions.");
+
+const u8 gProbopassPokedexTextUnused[] = _("");
+
+const u8 gDusknoirPokedexText[] = _(
+    "It is said to travel to unknown worlds.\n"
+    "Some believe it takes lost spirits into its\n"
+    "body and guides them home.");
+
+const u8 gDusknoirPokedexTextUnused[] = _("");
+
+const u8 gFroslassPokedexText[] = _(
+    "When it finds people or POKéMON it likes,\n"
+    "it freezes them and takes them to its den\n"
+    "as decorations.");
+
+const u8 gFroslassPokedexTextUnused[] = _("");
+
+const u8 gRotomPokedexText[] = _(
+    "Its body is made of plasma, and it loves\n"
+    "to surprise others. It can slip into\n"
+    "machines and use their power.");
+
+const u8 gRotomPokedexTextUnused[] = _("");
+
+const u8 gUxiePokedexText[] = _(
+    "Known as “The Being of Knowledge,” it is\n"
+    "said to have given people the intelligence\n"
+    "to solve problems.");
+
+const u8 gUxiePokedexTextUnused[] = _("");
+
+const u8 gMespritPokedexText[] = _(
+    "It sleeps at the bottom of a lake, but its\n"
+    "spirit is said to flit above the water. It\n"
+    "taught humans emotion.");
+
+const u8 gMespritPokedexTextUnused[] = _("");
+
+const u8 gAzelfPokedexText[] = _(
+    "It is said to have given humans the will to\n"
+    "act. UXIE, MESPRIT and AZELF may have\n"
+    "come from the same egg.");
+
+const u8 gAzelfPokedexTextUnused[] = _("");
+
+const u8 gDialgaPokedexText[] = _(
+    "A POKéMON spoken of in legend. It\n"
+    "completely controls the flow of time and\n"
+    "can travel through past and future.");
+
+const u8 gDialgaPokedexTextUnused[] = _("");
+
+const u8 gPalkiaPokedexText[] = _(
+    "It has the ability to distort space. It can\n"
+    "transport itself to faraway places and even\n"
+    "other dimensions.");
+
+const u8 gPalkiaPokedexTextUnused[] = _("");
+
+const u8 gHeatranPokedexText[] = _(
+    "Blood like magma flows through its body.\n"
+    "It dwells in volcanic caves, crawling on\n"
+    "the ceilings and walls.");
+
+const u8 gHeatranPokedexTextUnused[] = _("");
+
+const u8 gRegigigasPokedexText[] = _(
+    "An enduring legend states that it shaped\n"
+    "REGIROCK, REGICE, and REGISTEEL from\n"
+    "clay, ice, and magma.");
+
+const u8 gRegigigasPokedexTextUnused[] = _("");
+
+const u8 gGiratinaPokedexText[] = _(
+    "It is said to live in a distorted world on\n"
+    "the reverse side of ours. It was banished\n"
+    "for its violence.");
+
+const u8 gGiratinaPokedexTextUnused[] = _("");
+
+const u8 gCresseliaPokedexText[] = _(
+    "Those who sleep holding one of its\n"
+    "feathers are assured joyful dreams. It\n"
+    "represents the crescent moon.");
+
+const u8 gCresseliaPokedexTextUnused[] = _("");
+
+const u8 gPhionePokedexText[] = _(
+    "When the water warms, they inflate their\n"
+    "head sacs and drift on the sea in packs. It\n"
+    "returns to where it was born.");
+
+const u8 gPhionePokedexTextUnused[] = _("");
+
+const u8 gManaphyPokedexText[] = _(
+    "Water makes up 80% of its body. It is born\n"
+    "with a wondrous power that lets it bond\n"
+    "with any POKéMON.");
+
+const u8 gManaphyPokedexTextUnused[] = _("");
+
+const u8 gDarkraiPokedexText[] = _(
+    "It chases people and POKéMON from its\n"
+    "territory by trapping them in nightmares.\n"
+    "However, it means no harm.");
+
+const u8 gDarkraiPokedexTextUnused[] = _("");
+
+const u8 gShayminPokedexText[] = _(
+    "Its flowers bloom when it is hugged and\n"
+    "senses gratitude. It dissolves toxins in the\n"
+    "air to turn ruined land into flower fields.");
+
+const u8 gShayminPokedexTextUnused[] = _("");
+
+const u8 gArceusPokedexText[] = _(
+    "Mythology tells that it emerged from an\n"
+    "egg and shaped all there is in this world,\n"
+    "before the universe existed.");
+
+const u8 gArceusPokedexTextUnused[] = _("");
+
+const u8 gVictiniPokedexText[] = _(
+    "This POKéMON brings victory. It is said\n"
+    "that TRAINERS with VICTINI always win, no\n"
+    "matter the encounter.");
+
+const u8 gVictiniPokedexTextUnused[] = _("");
+
+const u8 gSnivyPokedexText[] = _(
+    "It is very intelligent and calm. Lots of\n"
+    "sunlight makes it move more swiftly. Its\n"
+    "tail droops if it feels unwell.");
+
+const u8 gSnivyPokedexTextUnused[] = _("");
+
+const u8 gServinePokedexText[] = _(
+    "Dirty leaves can't photosynthesize, so it\n"
+    "always keeps clean. It avoids attacks by\n"
+    "sinking into thick foliage.");
+
+const u8 gServinePokedexTextUnused[] = _("");
+
+const u8 gSerperiorPokedexText[] = _(
+    "Its noble glare can freeze foes. It only\n"
+    "gives its all against powerful foes who are\n"
+    "unfazed by its eyes.");
+
+const u8 gSerperiorPokedexTextUnused[] = _("");
+
+const u8 gTepigPokedexText[] = _(
+    "It loves to eat roasted BERRIES, but\n"
+    "sometimes it gets too excited and burns\n"
+    "them to a crisp.");
+
+const u8 gTepigPokedexTextUnused[] = _("");
+
+const u8 gPignitePokedexText[] = _(
+    "The more it eats, the stronger the fire in\n"
+    "its stomach becomes. When it is angered,\n"
+    "the flame intensifies.");
+
+const u8 gPignitePokedexTextUnused[] = _("");
+
+const u8 gEmboarPokedexText[] = _(
+    "It can throw fire punches by setting its\n"
+    "fists alight with its fiery chin. It cares\n"
+    "deeply about its friends.");
+
+const u8 gEmboarPokedexTextUnused[] = _("");
+
+const u8 gOshawottPokedexText[] = _(
+    "It fights with the scalchop on its stomach,\n"
+    "and also uses it to break open hard\n"
+    "BERRIES.");
+
+const u8 gOshawottPokedexTextUnused[] = _("");
+
+const u8 gDewottPokedexText[] = _(
+    "Strict training lets it master its flowing\n"
+    "double-scalchop technique. Its style\n"
+    "differs from one DEWOTT to another.");
+
+const u8 gDewottPokedexTextUnused[] = _("");
+
+const u8 gSamurottPokedexText[] = _(
+    "One swing of the seamitars on its armor can\n"
+    "fell a foe. A simple glare is enough to\n"
+    "intimidate most enemies.");
+
+const u8 gSamurottPokedexTextUnused[] = _("");
+
+const u8 gPatratPokedexText[] = _(
+    "Extremely cautious, they take shifts\n"
+    "watching their nest. With food in their\n"
+    "cheeks, they can keep watch for days.");
+
+const u8 gPatratPokedexTextUnused[] = _("");
+
+const u8 gWatchogPokedexText[] = _(
+    "It makes its body glow with luminescent\n"
+    "matter to stun attacking foes. Its keen\n"
+    "eyes let it see in the dark.");
+
+const u8 gWatchogPokedexTextUnused[] = _("");
+
+const u8 gLillipupPokedexText[] = _(
+    "It faces strong foes with great courage.\n"
+    "As it doesn't yelp, it is popular with\n"
+    "TRAINERS living in apartments.");
+
+const u8 gLillipupPokedexTextUnused[] = _("");
+
+const u8 gHerdierPokedexText[] = _(
+    "Its dense black fur grows continuously. The\n"
+    "cost of grooming its hard fur makes it\n"
+    "troublesome to raise.");
+
+const u8 gHerdierPokedexTextUnused[] = _("");
+
+const u8 gStoutlandPokedexText[] = _(
+    "Intelligent, good-natured, and valiant, it\n"
+    "would never attack people. Some parents\n"
+    "even trust it to babysit.");
+
+const u8 gStoutlandPokedexTextUnused[] = _("");
+
+const u8 gPurrloinPokedexText[] = _(
+    "Its cute act is the perfect ruse. It steals\n"
+    "from people for fun, but its victims can't\n"
+    "help but forgive it.");
+
+const u8 gPurrloinPokedexTextUnused[] = _("");
+
+const u8 gLiepardPokedexText[] = _(
+    "Many TRAINERS are drawn to its beautiful\n"
+    "fur. It vanishes and appears unexpectedly,\n"
+    "running silently at night.");
+
+const u8 gLiepardPokedexTextUnused[] = _("");
+
+const u8 gPansagePokedexText[] = _(
+    "It dwells deep in forests and is good at\n"
+    "finding BERRIES. It is kind enough to share\n"
+    "them with its friends.");
+
+const u8 gPansagePokedexTextUnused[] = _("");
+
+const u8 gSimisagePokedexText[] = _(
+    "Ill tempered, it fights by swinging its\n"
+    "barbed tail around wildly. The leaf growing\n"
+    "on its head is very bitter.");
+
+const u8 gSimisagePokedexTextUnused[] = _("");
+
+const u8 gPansearPokedexText[] = _(
+    "The fire in the tuft on its head can reach\n"
+    "600 degrees F. It is smart and roasts\n"
+    "BERRIES before eating them.");
+
+const u8 gPansearPokedexTextUnused[] = _("");
+
+const u8 gSimisearPokedexText[] = _(
+    "Sweets fuel the fire burning inside its\n"
+    "body. It scatters embers from its head and\n"
+    "tail to sear its foes.");
+
+const u8 gSimisearPokedexTextUnused[] = _("");
+
+const u8 gPanpourPokedexText[] = _(
+    "The water in its head tuft is rich in\n"
+    "nutrients. Plants that it waters using its\n"
+    "tail grow large.");
+
+const u8 gPanpourPokedexTextUnused[] = _("");
+
+const u8 gSimipourPokedexText[] = _(
+    "It shoots water from its tail with enough\n"
+    "power to break through concrete walls. It\n"
+    "prefers clean water.");
+
+const u8 gSimipourPokedexTextUnused[] = _("");
+
+const u8 gMunnaPokedexText[] = _(
+    "It appears before people and POKéMON\n"
+    "having nightmares and eats those dreams. It\n"
+    "always floats in the air.");
+
+const u8 gMunnaPokedexTextUnused[] = _("");
+
+const u8 gMusharnaPokedexText[] = _(
+    "The mist from its forehead is packed with\n"
+    "dreams. It changes colors depending on the\n"
+    "dream that was eaten.");
+
+const u8 gMusharnaPokedexTextUnused[] = _("");
+
+const u8 gPidovePokedexText[] = _(
+    "This very forgetful POKéMON will wait for\n"
+    "new orders even after receiving some.\n"
+    "Flocks gather in parks.");
+
+const u8 gPidovePokedexTextUnused[] = _("");
+
+const u8 gTranquillPokedexText[] = _(
+    "It always knows where its nest is, so it\n"
+    "can return to its TRAINER from any\n"
+    "distance, anywhere in the world.");
+
+const u8 gTranquillPokedexTextUnused[] = _("");
+
+const u8 gUnfezantPokedexText[] = _(
+    "Males have plumage on their heads, but\n"
+    "females are the better fliers. It only\n"
+    "grows close to its TRAINER.");
+
+const u8 gUnfezantPokedexTextUnused[] = _("");
+
+const u8 gBlitzlePokedexText[] = _(
+    "Its mane shines when it discharges\n"
+    "electricity. The rhythm of these flashes\n"
+    "lets them talk to each other.");
+
+const u8 gBlitzlePokedexTextUnused[] = _("");
+
+const u8 gZebstrikaPokedexText[] = _(
+    "It runs with the sound of thunder. When it\n"
+    "is angry, it shoots lightning from its mane\n"
+    "in all directions.");
+
+const u8 gZebstrikaPokedexTextUnused[] = _("");
+
+const u8 gRoggenrolaPokedexText[] = _(
+    "The hexagonal hole is its ear. It walks\n"
+    "toward sounds it hears, but if they cease,\n"
+    "it panics and topples over.");
+
+const u8 gRoggenrolaPokedexTextUnused[] = _("");
+
+const u8 gBoldorePokedexText[] = _(
+    "Its orange crystals are masses of energy.\n"
+    "One fragment could fuel a hundred dump\n"
+    "trucks.");
+
+const u8 gBoldorePokedexTextUnused[] = _("");
+
+const u8 gGigalithPokedexText[] = _(
+    "It blasts terrifying energy made from\n"
+    "sunbeams. However, it cannot fire its blasts\n"
+    "at night or on rainy days.");
+
+const u8 gGigalithPokedexTextUnused[] = _("");
+
+const u8 gWoobatPokedexText[] = _(
+    "It lives in dark forests and caves. It\n"
+    "sleeps stuck to cave walls by its nose,\n"
+    "leaving a heart-shaped mark.");
+
+const u8 gWoobatPokedexTextUnused[] = _("");
+
+const u8 gSwoobatPokedexText[] = _(
+    "Anyone exposed to the ultrasonic waves of\n"
+    "a courting male experiences a positive\n"
+    "shift in mood.");
+
+const u8 gSwoobatPokedexTextUnused[] = _("");
+
+const u8 gDrilburPokedexText[] = _(
+    "By spinning its body, it can dig through\n"
+    "the ground at 30 mph, fast enough to race\n"
+    "a car aboveground.");
+
+const u8 gDrilburPokedexTextUnused[] = _("");
+
+const u8 gExcadrillPokedexText[] = _(
+    "It builds mazelike nests over 300 feet\n"
+    "underground. It can damage subway tunnels,\n"
+    "but also aids construction.");
+
+const u8 gExcadrillPokedexTextUnused[] = _("");
+
+const u8 gAudinoPokedexText[] = _(
+    "Its hearing is astounding. With the feelers\n"
+    "on its ears, it senses how someone feels or\n"
+    "when an EGG will hatch.");
+
+const u8 gAudinoPokedexTextUnused[] = _("");
+
+const u8 gTimburrPokedexText[] = _(
+    "It appears at building sites to help with\n"
+    "construction. It always carries a log, and\n"
+    "larger ones as it grows.");
+
+const u8 gTimburrPokedexTextUnused[] = _("");
+
+const u8 gGurdurrPokedexText[] = _(
+    "It trains by carrying steel beams. It is so\n"
+    "muscular that a group of wrestlers could\n"
+    "not make it budge.");
+
+const u8 gGurdurrPokedexTextUnused[] = _("");
+
+const u8 gConkeldurrPokedexText[] = _(
+    "It uses concrete pillars as canes. It\n"
+    "masters moves that use the centrifugal\n"
+    "force of spinning concrete.");
+
+const u8 gConkeldurrPokedexTextUnused[] = _("");
+
+const u8 gTympolePokedexText[] = _(
+    "Its vibrating cheeks emit sound waves\n"
+    "inaudible to humans. It uses them to talk\n"
+    "and warn others of danger.");
+
+const u8 gTympolePokedexTextUnused[] = _("");
+
+const u8 gPalpitoadPokedexText[] = _(
+    "Vibrating the bumps on its head makes\n"
+    "waves in water or earthquake-like tremors\n"
+    "on land.");
+
+const u8 gPalpitoadPokedexTextUnused[] = _("");
+
+const u8 gSeismitoadPokedexText[] = _(
+    "It powers up its punches by vibrating the\n"
+    "bumps on its fists. It shoots paralyzing\n"
+    "liquid from its head.");
+
+const u8 gSeismitoadPokedexTextUnused[] = _("");
+
+const u8 gThrohPokedexText[] = _(
+    "It grows stronger when it tightens its belt.\n"
+    "Wild THROH weave belts from vines and\n"
+    "change them as they grow.");
+
+const u8 gThrohPokedexTextUnused[] = _("");
+
+const u8 gSawkPokedexText[] = _(
+    "The sound of SAWK punching trees and\n"
+    "boulders echoes from the mountains.\n"
+    "Disturbing its training angers it.");
+
+const u8 gSawkPokedexTextUnused[] = _("");
+
+const u8 gSewaddlePokedexText[] = _(
+    "It sews leaves with sticky thread from its\n"
+    "mouth to make its own clothes. It is a\n"
+    "mascot for fashion designers.");
+
+const u8 gSewaddlePokedexTextUnused[] = _("");
+
+const u8 gSwadloonPokedexText[] = _(
+    "Forests where it lives have superb foliage,\n"
+    "as the nutrients it makes from fallen\n"
+    "leaves nourish the plants.");
+
+const u8 gSwadloonPokedexTextUnused[] = _("");
+
+const u8 gLeavannyPokedexText[] = _(
+    "It warms its eggs with fermenting leaves\n"
+    "and weaves warm wrappings for SEWADDLE\n"
+    "using silk from its mouth.");
+
+const u8 gLeavannyPokedexTextUnused[] = _("");
+
+const u8 gVenipedePokedexText[] = _(
+    "Its feelers pick up vibrations in the air to\n"
+    "find prey and determine its state. It is\n"
+    "brutally aggressive.");
+
+const u8 gVenipedePokedexTextUnused[] = _("");
+
+const u8 gWhirlipedePokedexText[] = _(
+    "It sits still to store energy for evolution.\n"
+    "When attacked, it spins like a wheel and\n"
+    "crashes into its foe.");
+
+const u8 gWhirlipedePokedexTextUnused[] = _("");
+
+const u8 gScolipedePokedexText[] = _(
+    "It chases down foes, attacking with its\n"
+    "horns until it prevails. It then finishes\n"
+    "them off with deadly poison.");
+
+const u8 gScolipedePokedexTextUnused[] = _("");
+
+const u8 gCottoneePokedexText[] = _(
+    "When it finds others of its kind, they stick\n"
+    "together. A big enough mass resembles a\n"
+    "cumulonimbus cloud.");
+
+const u8 gCottoneePokedexTextUnused[] = _("");
+
+const u8 gWhimsicottPokedexText[] = _(
+    "It rides the wind into people's homes, fills\n"
+    "a room with cotton, then giggles to itself\n"
+    "and takes off.");
+
+const u8 gWhimsicottPokedexTextUnused[] = _("");
+
+const u8 gPetililPokedexText[] = _(
+    "Regularly pruning the leaves on its head\n"
+    "helps it grow plump. The bitter leaves\n"
+    "refresh those who eat them.");
+
+const u8 gPetililPokedexTextUnused[] = _("");
+
+const u8 gLilligantPokedexText[] = _(
+    "Even veteran TRAINERS struggle to make its\n"
+    "flower bloom. It withers if its TRAINER\n"
+    "does not care for it well.");
+
+const u8 gLilligantPokedexTextUnused[] = _("");
+
+const u8 gBasculinPokedexText[] = _(
+    "It used to be a common food source, and\n"
+    "its red-striped meat is fatty. It has a\n"
+    "vicious, aggressive temper.");
+
+const u8 gBasculinPokedexTextUnused[] = _("");
+
+const u8 gSandilePokedexText[] = _(
+    "It hides in the sand and chomps on the\n"
+    "legs of prey that walk over it. Its\n"
+    "favorite food is TRAPINCH.");
+
+const u8 gSandilePokedexTextUnused[] = _("");
+
+const u8 gKrokorokPokedexText[] = _(
+    "They move in small groups. A special\n"
+    "membrane over its eyes lets it see clearly,\n"
+    "even in the dead of night.");
+
+const u8 gKrokorokPokedexTextUnused[] = _("");
+
+const u8 gKrookodilePokedexText[] = _(
+    "It is a very violent POKéMON that never\n"
+    "lets prey escape. Its jaws can crush the\n"
+    "body of an automobile.");
+
+const u8 gKrookodilePokedexTextUnused[] = _("");
+
+const u8 gDarumakaPokedexText[] = _(
+    "When its internal fire burns, it runs around\n"
+    "restlessly. When the fire dwindles, it pulls\n"
+    "in its limbs and sleeps.");
+
+const u8 gDarumakaPokedexTextUnused[] = _("");
+
+const u8 gDarmanitanPokedexText[] = _(
+    "When injured in a fierce battle, it turns\n"
+    "into a stone statue. Then it sharpens its\n"
+    "mind and fights mentally.");
+
+const u8 gDarmanitanPokedexTextUnused[] = _("");
+
+const u8 gMaractusPokedexText[] = _(
+    "It lives in arid regions. When it moves\n"
+    "rhythmically, it makes a sound like maracas\n"
+    "that startles POKéMON.");
+
+const u8 gMaractusPokedexTextUnused[] = _("");
+
+const u8 gDwebblePokedexText[] = _(
+    "It makes a hole in a suitable stone to live\n"
+    "in. If the rock breaks, it stays agitated\n"
+    "until it finds another.");
+
+const u8 gDwebblePokedexTextUnused[] = _("");
+
+const u8 gCrustlePokedexText[] = _(
+    "CRUSTLE fight viciously over territory. The\n"
+    "one whose boulder is broken loses the\n"
+    "battle and grows weak.");
+
+const u8 gCrustlePokedexTextUnused[] = _("");
+
+const u8 gScraggyPokedexText[] = _(
+    "It pulls up its rubbery skin to its neck to\n"
+    "reduce damage. Its skull is massively\n"
+    "thick.");
+
+const u8 gScraggyPokedexTextUnused[] = _("");
+
+const u8 gScraftyPokedexText[] = _(
+    "Groups of them beat up anything that\n"
+    "enters their territory. The one with the\n"
+    "biggest crest is the leader.");
+
+const u8 gScraftyPokedexTextUnused[] = _("");
+
+const u8 gSigilyphPokedexText[] = _(
+    "The guardian of an ancient city, it flies\n"
+    "the same route to watch for invaders and\n"
+    "attacks with psychic power.");
+
+const u8 gSigilyphPokedexTextUnused[] = _("");
+
+const u8 gYamaskPokedexText[] = _(
+    "It arose from the spirit of a person buried\n"
+    "long ago. It carries a mask that was once\n"
+    "its face as a human.");
+
+const u8 gYamaskPokedexTextUnused[] = _("");
+
+const u8 gCofagrigusPokedexText[] = _(
+    "Its body is covered in pure gold. Grave\n"
+    "robbers who mistake it for a coffin end up\n"
+    "trapped inside it.");
+
+const u8 gCofagrigusPokedexTextUnused[] = _("");
+
+const u8 gTirtougaPokedexText[] = _(
+    "Said to be the ancestor of most turtle\n"
+    "POKéMON, it lived in warm seas 100 million\n"
+    "years ago.");
+
+const u8 gTirtougaPokedexTextUnused[] = _("");
+
+const u8 gCarracostaPokedexText[] = _(
+    "It can live in the sea and on land. Its\n"
+    "jaws can chew up steel beams and rocks\n"
+    "along with its prey.");
+
+const u8 gCarracostaPokedexTextUnused[] = _("");
+
+const u8 gArchenPokedexText[] = _(
+    "Said to be the ancestor of all bird\n"
+    "POKéMON, it could not fly, but hopped from\n"
+    "treetop to treetop.");
+
+const u8 gArchenPokedexTextUnused[] = _("");
+
+const u8 gArcheopsPokedexText[] = _(
+    "It is intelligent and cooperates to catch\n"
+    "prey. When one corners the prey, another\n"
+    "swoops in on it.");
+
+const u8 gArcheopsPokedexTextUnused[] = _("");
+
+const u8 gTrubbishPokedexText[] = _(
+    "It gorges on trash, then belches toxic\n"
+    "gas. An unlucky whiff of this gas will put\n"
+    "a person in the hospital.");
+
+const u8 gTrubbishPokedexTextUnused[] = _("");
+
+const u8 gGarbodorPokedexText[] = _(
+    "Beware the poisonous liquid it shoots from\n"
+    "its right arm. Even a little exposes you to\n"
+    "an unknown toxin.");
+
+const u8 gGarbodorPokedexTextUnused[] = _("");
+
+const u8 gZoruaPokedexText[] = _(
+    "It hides its true identity by transforming\n"
+    "into people and POKéMON. It often turns\n"
+    "into a silent child.");
+
+const u8 gZoruaPokedexTextUnused[] = _("");
+
+const u8 gZoroarkPokedexText[] = _(
+    "Its pack has very strong bonds. It\n"
+    "protects its pack by tricking foes, and\n"
+    "defends its lair with illusions.");
+
+const u8 gZoroarkPokedexTextUnused[] = _("");
+
+const u8 gMinccinoPokedexText[] = _(
+    "It prefers a tidy habitat. They greet one\n"
+    "another by rubbing their tails, which are\n"
+    "always kept well groomed.");
+
+const u8 gMinccinoPokedexTextUnused[] = _("");
+
+const u8 gCinccinoPokedexText[] = _(
+    "Its white fur feels amazing to touch. A\n"
+    "special oil coats its body, repelling dust\n"
+    "and deflecting attacks.");
+
+const u8 gCinccinoPokedexTextUnused[] = _("");
+
+const u8 gGothitaPokedexText[] = _(
+    "It intently watches TRAINERS and POKéMON,\n"
+    "but it seems to be looking at something\n"
+    "only it can see.");
+
+const u8 gGothitaPokedexTextUnused[] = _("");
+
+const u8 gGothoritaPokedexText[] = _(
+    "Starlight is the source of its power. Tales\n"
+    "of it hypnotizing people and leading them\n"
+    "astray are told everywhere.");
+
+const u8 gGothoritaPokedexTextUnused[] = _("");
+
+const u8 gGothitellePokedexText[] = _(
+    "Its psychic power distorts space to reveal\n"
+    "distant starry skies. It can foresee the\n"
+    "future of its TRAINER.");
+
+const u8 gGothitellePokedexTextUnused[] = _("");
+
+const u8 gSolosisPokedexText[] = _(
+    "Its body is wrapped in a special liquid, so\n"
+    "it can live in any environment. It uses\n"
+    "telepathy to talk to others.");
+
+const u8 gSolosisPokedexTextUnused[] = _("");
+
+const u8 gDuosionPokedexText[] = _(
+    "Its brain is divided in two. When both\n"
+    "halves think the same thoughts, its psychic\n"
+    "power is maximized.");
+
+const u8 gDuosionPokedexTextUnused[] = _("");
+
+const u8 gReuniclusPokedexText[] = _(
+    "It controls its arms made of special liquid\n"
+    "with psychic power. When two shake hands,\n"
+    "their brains link up.");
+
+const u8 gReuniclusPokedexTextUnused[] = _("");
+
+const u8 gDucklettPokedexText[] = _(
+    "It is an excellent diver and swims better\n"
+    "than it flies. It happily eats peat moss,\n"
+    "its favorite food, underwater.");
+
+const u8 gDucklettPokedexTextUnused[] = _("");
+
+const u8 gSwannaPokedexText[] = _(
+    "Despite its elegant look, it can flap its\n"
+    "wings strongly and fly thousands of miles.\n"
+    "It leads from the middle of the flock.");
+
+const u8 gSwannaPokedexTextUnused[] = _("");
+
+const u8 gVanillitePokedexText[] = _(
+    "Its breath is -58 degrees F. It creates\n"
+    "snow crystals and makes snow fall around\n"
+    "it.");
+
+const u8 gVanillitePokedexTextUnused[] = _("");
+
+const u8 gVanillishPokedexText[] = _(
+    "It has existed since the Ice Age. It\n"
+    "controls ice particles to freeze foes, then\n"
+    "shatters them with a headbutt.");
+
+const u8 gVanillishPokedexTextUnused[] = _("");
+
+const u8 gVanilluxePokedexText[] = _(
+    "When the brains in its two heads agree, it\n"
+    "attacks foes with a violent blizzard. It\n"
+    "makes snow clouds in its body.");
+
+const u8 gVanilluxePokedexTextUnused[] = _("");
+
+const u8 gDeerlingPokedexText[] = _(
+    "Its scent changes with the seasons. In\n"
+    "early spring, it gives off a delicate,\n"
+    "sweet, and calming scent.");
+
+const u8 gDeerlingPokedexTextUnused[] = _("");
+
+const u8 gSawsbuckPokedexText[] = _(
+    "The plants on its horns change with the\n"
+    "seasons, so it is called a harbinger of\n"
+    "spring. The leader has magnificent horns.");
+
+const u8 gSawsbuckPokedexTextUnused[] = _("");
+
+const u8 gEmolgaPokedexText[] = _(
+    "It glides using its cape-like membrane. It\n"
+    "grills BERRIES and bug POKéMON with\n"
+    "electric shocks to eat them.");
+
+const u8 gEmolgaPokedexTextUnused[] = _("");
+
+const u8 gKarrablastPokedexText[] = _(
+    "It spits acid when threatened. For some\n"
+    "reason, it evolves when it is in the same\n"
+    "place as SHELMET.");
+
+const u8 gKarrablastPokedexTextUnused[] = _("");
+
+const u8 gEscavalierPokedexText[] = _(
+    "It wears the shell it stole from SHELMET\n"
+    "and attacks with two lances. The steel\n"
+    "armor protects its whole body.");
+
+const u8 gEscavalierPokedexTextUnused[] = _("");
+
+const u8 gFoongusPokedexText[] = _(
+    "It lures POKéMON with its POKé BALL\n"
+    "pattern, then releases poison spores. Why\n"
+    "it looks like a POKé BALL is unknown.");
+
+const u8 gFoongusPokedexTextUnused[] = _("");
+
+const u8 gAmoongussPokedexText[] = _(
+    "It lures prey by dancing and waving its arm\n"
+    "caps, which look like POKé BALLS. Very few\n"
+    "POKéMON are fooled.");
+
+const u8 gAmoongussPokedexTextUnused[] = _("");
+
+const u8 gFrillishPokedexText[] = _(
+    "If its veil-like arms stun and wrap a foe,\n"
+    "it is dragged five miles under the sea to\n"
+    "its lair, never to return.");
+
+const u8 gFrillishPokedexTextUnused[] = _("");
+
+const u8 gJellicentPokedexText[] = _(
+    "It propels itself by expelling seawater.\n"
+    "There is said to be a castle of ships it\n"
+    "has sunk on the seafloor.");
+
+const u8 gJellicentPokedexTextUnused[] = _("");
+
+const u8 gAlomomolaPokedexText[] = _(
+    "It embraces wounded POKéMON and brings\n"
+    "them to shore. The membrane covering its\n"
+    "body can heal wounds.");
+
+const u8 gAlomomolaPokedexTextUnused[] = _("");
+
+const u8 gJoltikPokedexText[] = _(
+    "It can't make its own electricity, so it\n"
+    "clings to large POKéMON and absorbs static,\n"
+    "which it stores in a pouch.");
+
+const u8 gJoltikPokedexTextUnused[] = _("");
+
+const u8 gGalvantulaPokedexText[] = _(
+    "It spins electrified silk barriers that stun\n"
+    "foes. It then leisurely consumes the\n"
+    "paralyzed prey.");
+
+const u8 gGalvantulaPokedexTextUnused[] = _("");
+
+const u8 gFerroseedPokedexText[] = _(
+    "It clings to cave ceilings and absorbs iron\n"
+    "from the rock. When threatened, it shoots a\n"
+    "barrage of spikes.");
+
+const u8 gFerroseedPokedexTextUnused[] = _("");
+
+const u8 gFerrothornPokedexText[] = _(
+    "It fights by swinging its three spiky\n"
+    "feelers. A hit from its steel spikes can\n"
+    "reduce a boulder to rubble.");
+
+const u8 gFerrothornPokedexTextUnused[] = _("");
+
+const u8 gKlinkPokedexText[] = _(
+    "Its two bodies are a fixed pair. The\n"
+    "minigears that mesh are predetermined, and\n"
+    "they repel any other gear.");
+
+const u8 gKlinkPokedexTextUnused[] = _("");
+
+const u8 gKlangPokedexText[] = _(
+    "Its body is a minigear and a big gear. It\n"
+    "fires spinning minigears at foes. It is in\n"
+    "danger if they don't return.");
+
+const u8 gKlangPokedexTextUnused[] = _("");
+
+const u8 gKlinklangPokedexText[] = _(
+    "Its red core is an energy tank. It spins\n"
+    "rapidly to charge energy, which it then\n"
+    "fires from its spikes.");
+
+const u8 gKlinklangPokedexTextUnused[] = _("");
+
+const u8 gTynamoPokedexText[] = _(
+    "It moves in schools. One alone emits only a\n"
+    "trickle of electricity, so they gather to\n"
+    "unleash powerful shocks.");
+
+const u8 gTynamoPokedexTextUnused[] = _("");
+
+const u8 gEelektrikPokedexText[] = _(
+    "It has a big appetite. It wraps itself\n"
+    "around prey and paralyzes it with\n"
+    "electricity, then chomps.");
+
+const u8 gEelektrikPokedexTextUnused[] = _("");
+
+const u8 gEelektrossPokedexText[] = _(
+    "It crawls out of the sea using its arms. It\n"
+    "attacks prey on shore and drags it into the\n"
+    "sea with its sucker mouth.");
+
+const u8 gEelektrossPokedexTextUnused[] = _("");
+
+const u8 gElgyemPokedexText[] = _(
+    "It squeezes its foe's brain with psychic\n"
+    "power, causing headaches. It is linked to a\n"
+    "UFO crash 50 years ago.");
+
+const u8 gElgyemPokedexTextUnused[] = _("");
+
+const u8 gBeheeyemPokedexText[] = _(
+    "It can manipulate memories. It seems to\n"
+    "talk by flashing its three fingers, but the\n"
+    "patterns aren't decoded.");
+
+const u8 gBeheeyemPokedexTextUnused[] = _("");
+
+const u8 gLitwickPokedexText[] = _(
+    "It pretends to be a guide with its light,\n"
+    "while absorbing the life force of those who\n"
+    "follow it as fuel.");
+
+const u8 gLitwickPokedexTextUnused[] = _("");
+
+const u8 gLampentPokedexText[] = _(
+    "This ominous POKéMON wanders cities,\n"
+    "searching for the spirits of the fallen.\n"
+    "They fuel its baleful fire.");
+
+const u8 gLampentPokedexTextUnused[] = _("");
+
+const u8 gChandelurePokedexText[] = _(
+    "Its flame burns up the spirit and leaves\n"
+    "the body behind. Waving its flames puts\n"
+    "foes into a trance.");
+
+const u8 gChandelurePokedexTextUnused[] = _("");
+
+const u8 gAxewPokedexText[] = _(
+    "It marks its territory by gashing trees with\n"
+    "its tusks. A broken tusk quickly grows back\n"
+    "harder than before.");
+
+const u8 gAxewPokedexTextUnused[] = _("");
+
+const u8 gFraxurePokedexText[] = _(
+    "Its tusks can shatter rocks. A broken tusk\n"
+    "won't grow back, so it sharpens them on\n"
+    "river rocks after battle.");
+
+const u8 gFraxurePokedexTextUnused[] = _("");
+
+const u8 gHaxorusPokedexText[] = _(
+    "It is kind but relentless when defending its\n"
+    "territory. Its sturdy tusks stay sharp even\n"
+    "when cutting steel.");
+
+const u8 gHaxorusPokedexTextUnused[] = _("");
+
+const u8 gCubchooPokedexText[] = _(
+    "Its nose is always running. Its snot is a\n"
+    "barometer of health. When it is sticky, its\n"
+    "ice moves are stronger.");
+
+const u8 gCubchooPokedexTextUnused[] = _("");
+
+const u8 gBearticPokedexText[] = _(
+    "It freezes its breath into fangs and claws\n"
+    "of ice to fight. It swims in northern seas\n"
+    "and catches prey.");
+
+const u8 gBearticPokedexTextUnused[] = _("");
+
+const u8 gCryogonalPokedexText[] = _(
+    "Born in snow clouds, it turns into steam and\n"
+    "vanishes when it warms up, and returns to\n"
+    "ice when it cools.");
+
+const u8 gCryogonalPokedexTextUnused[] = _("");
+
+const u8 gShelmetPokedexText[] = _(
+    "It closes the lid of its shell to defend\n"
+    "itself. It evolves when bathed in\n"
+    "electric-like energy with KARRABLAST.");
+
+const u8 gShelmetPokedexTextUnused[] = _("");
+
+const u8 gAccelgorPokedexText[] = _(
+    "It weakens if it dries out, so it wraps\n"
+    "itself in thin membranes. It is very light\n"
+    "and fights like a ninja.");
+
+const u8 gAccelgorPokedexTextUnused[] = _("");
+
+const u8 gStunfiskPokedexText[] = _(
+    "It hides in the mud of the seashore and\n"
+    "shocks prey that touch it. It smiles when\n"
+    "it releases electricity.");
+
+const u8 gStunfiskPokedexTextUnused[] = _("");
+
+const u8 gMienfooPokedexText[] = _(
+    "It has mastered elegant combos. What it\n"
+    "lacks in power, it makes up for with swift,\n"
+    "precise strikes.");
+
+const u8 gMienfooPokedexTextUnused[] = _("");
+
+const u8 gMienshaoPokedexText[] = _(
+    "It whips foes with the long fur on its\n"
+    "arms. Its arm attacks come so fast that\n"
+    "they cannot even be seen.");
+
+const u8 gMienshaoPokedexTextUnused[] = _("");
+
+const u8 gDruddigonPokedexText[] = _(
+    "It warms its body by absorbing sunlight\n"
+    "with its wings. If its body temperature\n"
+    "falls, it can't move.");
+
+const u8 gDruddigonPokedexTextUnused[] = _("");
+
+const u8 gGolettPokedexText[] = _(
+    "It is thought to have been created by the\n"
+    "science of an ancient civilization. It has\n"
+    "been active for millennia.");
+
+const u8 gGolettPokedexTextUnused[] = _("");
+
+const u8 gGolurkPokedexText[] = _(
+    "It was made by an ancient people to\n"
+    "protect them. Removing the seal on its\n"
+    "chest makes its energy go out of control.");
+
+const u8 gGolurkPokedexTextUnused[] = _("");
+
+const u8 gPawniardPokedexText[] = _(
+    "Ignoring their injuries, they attack in\n"
+    "groups with the blades on their bodies. It\n"
+    "hones them on river stones.");
+
+const u8 gPawniardPokedexTextUnused[] = _("");
+
+const u8 gBisharpPokedexText[] = _(
+    "It leads a group of PAWNIARD to hound\n"
+    "prey. It battles to be the boss, but is\n"
+    "driven out of the group if it loses.");
+
+const u8 gBisharpPokedexTextUnused[] = _("");
+
+const u8 gBouffalantPokedexText[] = _(
+    "Its fluffy fur absorbs the impact of its\n"
+    "fierce headbutts, which are strong enough\n"
+    "to derail a train.");
+
+const u8 gBouffalantPokedexTextUnused[] = _("");
+
+const u8 gRuffletPokedexText[] = _(
+    "It pierces prey with its sharp claws, then\n"
+    "pecks at it. It also eats BERRIES, but it\n"
+    "is a carnivore at heart.");
+
+const u8 gRuffletPokedexTextUnused[] = _("");
+
+const u8 gBraviaryPokedexText[] = _(
+    "This brave warrior of the sky never stops\n"
+    "battling for its friends, even if injured.\n"
+    "It can carry a car in flight.");
+
+const u8 gBraviaryPokedexTextUnused[] = _("");
+
+const u8 gVullabyPokedexText[] = _(
+    "It cannot fly until its wings grow. It\n"
+    "guards its rear with bones gathered by\n"
+    "MANDIBUZZ.");
+
+const u8 gVullabyPokedexTextUnused[] = _("");
+
+const u8 gMandibuzzPokedexText[] = _(
+    "It adorns itself with bones, supposedly to\n"
+    "attract males, but no male MANDIBUZZ has\n"
+    "ever been found.");
+
+const u8 gMandibuzzPokedexTextUnused[] = _("");
+
+const u8 gHeatmorPokedexText[] = _(
+    "It draws in air through its tail and turns\n"
+    "it into a fiery tongue. It burns through\n"
+    "DURANT's steel bodies.");
+
+const u8 gHeatmorPokedexTextUnused[] = _("");
+
+const u8 gDurantPokedexText[] = _(
+    "It digs nests in mountains. Each one plays\n"
+    "a role in driving away HEATMOR, its natural\n"
+    "predator.");
+
+const u8 gDurantPokedexTextUnused[] = _("");
+
+const u8 gDeinoPokedexText[] = _(
+    "It cannot see, so it bumps into things and\n"
+    "eats anything that moves. Approaching it\n"
+    "carelessly is dangerous.");
+
+const u8 gDeinoPokedexTextUnused[] = _("");
+
+const u8 gZweilousPokedexText[] = _(
+    "After eating up all the food in its\n"
+    "territory, it moves on. Whichever head eats\n"
+    "more becomes the leader.");
+
+const u8 gZweilousPokedexTextUnused[] = _("");
+
+const u8 gHydreigonPokedexText[] = _(
+    "This brutal POKéMON flies on six wings. The\n"
+    "heads on its arms have no brains. It\n"
+    "consumes and destroys all.");
+
+const u8 gHydreigonPokedexTextUnused[] = _("");
+
+const u8 gLarvestaPokedexText[] = _(
+    "It was believed to be born from the sun.\n"
+    "It spews fire from its horns and evolves in\n"
+    "a cocoon of fire.");
+
+const u8 gLarvestaPokedexTextUnused[] = _("");
+
+const u8 gVolcaronaPokedexText[] = _(
+    "When volcanic ash darkened the sky, its\n"
+    "fire replaced the sun and saved POKéMON\n"
+    "from freezing.");
+
+const u8 gVolcaronaPokedexTextUnused[] = _("");
+
+const u8 gCobalionPokedexText[] = _(
+    "It has a body and heart of steel. This\n"
+    "legend battled humans to protect POKéMON.\n"
+    "It is calm and composed.");
+
+const u8 gCobalionPokedexTextUnused[] = _("");
+
+const u8 gTerrakionPokedexText[] = _(
+    "In legend, it destroyed a castle to\n"
+    "protect POKéMON that had lost their homes\n"
+    "in a war among humans.");
+
+const u8 gTerrakionPokedexTextUnused[] = _("");
+
+const u8 gVirizionPokedexText[] = _(
+    "Its head sprouts horns as sharp as blades.\n"
+    "Legends say it moved like a whirlwind to\n"
+    "cut foes swiftly.");
+
+const u8 gVirizionPokedexTextUnused[] = _("");
+
+const u8 gTornadusPokedexText[] = _(
+    "It causes severe storms that can blow away\n"
+    "entire houses. It zooms through the sky at\n"
+    "200 mph.");
+
+const u8 gTornadusPokedexTextUnused[] = _("");
+
+const u8 gThundurusPokedexText[] = _(
+    "The spikes on its tail discharge huge bolts\n"
+    "of lightning. Charred remains mark the\n"
+    "places it has passed.");
+
+const u8 gThundurusPokedexTextUnused[] = _("");
+
+const u8 gReshiramPokedexText[] = _(
+    "A legendary POKéMON whose tail flames burn\n"
+    "up everything. It helps those who want to\n"
+    "build a world of truth.");
+
+const u8 gReshiramPokedexTextUnused[] = _("");
+
+const u8 gZekromPokedexText[] = _(
+    "A legendary POKéMON that can scorch the\n"
+    "world with lightning from its tail. It\n"
+    "assists those with strong ideals.");
+
+const u8 gZekromPokedexTextUnused[] = _("");
+
+const u8 gLandorusPokedexText[] = _(
+    "Energy from its tail enriches the soil,\n"
+    "granting bountiful crops. It is hailed as\n"
+    "“The Guardian of the Fields.”");
+
+const u8 gLandorusPokedexTextUnused[] = _("");
+
+const u8 gKyuremPokedexText[] = _(
+    "Its body froze when its energy leaked out.\n"
+    "It waits for a hero to fill in its missing\n"
+    "parts with truth or ideals.");
+
+const u8 gKyuremPokedexTextUnused[] = _("");
+
+const u8 gKeldeoPokedexText[] = _(
+    "When it is resolute, its body fills with\n"
+    "power. It crosses the world, running over\n"
+    "the surfaces of seas and rivers.");
+
+const u8 gKeldeoPokedexTextUnused[] = _("");
+
+const u8 gMeloettaPokedexText[] = _(
+    "Its melodies can make POKéMON happy or\n"
+    "sad. Many famous songs have been inspired\n"
+    "by its tunes.");
+
+const u8 gMeloettaPokedexTextUnused[] = _("");
+
+const u8 gGenesectPokedexText[] = _(
+    "300 million years ago, it was feared as the\n"
+    "strongest of hunters. It was altered and\n"
+    "fitted with a cannon.");
+
+const u8 gGenesectPokedexTextUnused[] = _("");
+
+const u8 gSylveonPokedexText[] = _(
+    "Its ribbonlike feelers give off an aura\n"
+    "that makes prey let down their guard. A\n"
+    "moment later, it pounces.");
+
+const u8 gSylveonPokedexTextUnused[] = _("");
+
+const u8 gObstagoonPokedexText[] = _(
+    "Its voice is staggering in volume. It takes\n"
+    "a threatening posture and shouts, a move\n"
+    "known as OBSTRUCT.");
+
+const u8 gObstagoonPokedexTextUnused[] = _("");
+
+const u8 gPerrserkerPokedexText[] = _(
+    "What appears to be an iron helmet is\n"
+    "actually hardened hair. This POKéMON lives\n"
+    "for the thrill of battle.");
+
+const u8 gPerrserkerPokedexTextUnused[] = _("");
+
+const u8 gCursolaPokedexText[] = _(
+    "Its shell overflows with otherworldly\n"
+    "energy. The ectoplasm serves to protect\n"
+    "its core spirit.");
+
+const u8 gCursolaPokedexTextUnused[] = _("");
+
+const u8 gSirfetchdPokedexText[] = _(
+    "Only FARFETCH'D that have survived many\n"
+    "battles evolve into it. When its leek\n"
+    "withers, it retires from combat.");
+
+const u8 gSirfetchdPokedexTextUnused[] = _("");
+
+const u8 gMrRimePokedexText[] = _(
+    "It is highly skilled at tap-dancing. It\n"
+    "waves its cane of ice in time with its\n"
+    "graceful movements.");
+
+const u8 gMrRimePokedexTextUnused[] = _("");
+
+const u8 gRunerigusPokedexText[] = _(
+    "A powerful curse was woven into an ancient\n"
+    "painting. After absorbing a YAMASK's spirit,\n"
+    "it began to move.");
+
+const u8 gRunerigusPokedexTextUnused[] = _("");
+
+const u8 gWyrdeerPokedexText[] = _(
+    "Its black orbs shine when it erects\n"
+    "invisible barriers. Fur shed from its beard\n"
+    "is used for winter clothing.");
+
+const u8 gWyrdeerPokedexTextUnused[] = _("");
+
+const u8 gKleavorPokedexText[] = _(
+    "A violent creature that fells trees with\n"
+    "crude stone axes. If you meet it in the\n"
+    "wild, your only option is to flee.");
+
+const u8 gKleavorPokedexTextUnused[] = _("");
+
+const u8 gUrsalunaPokedexText[] = _(
+    "Swampy terrain gave it a burly physique\n"
+    "and the newfound ability to manipulate peat\n"
+    "at will.");
+
+const u8 gUrsalunaPokedexTextUnused[] = _("");
+
+const u8 gBasculegionPokedexText[] = _(
+    "It clads itself in the souls of comrades\n"
+    "that perished before reaching the\n"
+    "upstream. No river fish is its equal.");
+
+const u8 gBasculegionPokedexTextUnused[] = _("");
+
+const u8 gSneaslerPokedexText[] = _(
+    "With its wicked poison and physical\n"
+    "prowess, it rules frozen highlands. It\n"
+    "prefers solitude and forms no packs.");
+
+const u8 gSneaslerPokedexTextUnused[] = _("");
+
+const u8 gOverqwilPokedexText[] = _(
+    "Its lancelike spikes and savage temper\n"
+    "have earned it the nickname “Sea Fiend.”\n"
+    "It slurps up poison as food.");
+
+const u8 gOverqwilPokedexTextUnused[] = _("");
+
+const u8 gAnnihilapePokedexText[] = _(
+    "When its anger rose past a critical point,\n"
+    "it gained power unfettered by the limits of\n"
+    "its physical body.");
+
+const u8 gAnnihilapePokedexTextUnused[] = _("");
+
+const u8 gClodsirePokedexText[] = _(
+    "When attacked, it retaliates by sticking out\n"
+    "thick spines from its body. It is a risky,\n"
+    "all-or-nothing move.");
+
+const u8 gClodsirePokedexTextUnused[] = _("");
+
+const u8 gFarigirafPokedexText[] = _(
+    "Its head and tail now have synced brain\n"
+    "waves, so its psychic power is 10 times\n"
+    "stronger than GIRAFARIG's.");
+
+const u8 gFarigirafPokedexTextUnused[] = _("");
+
+const u8 gDudunsparcePokedexText[] = _(
+    "It uses its hard tail to bore nests into\n"
+    "bedrock deep underground. Its nests can\n"
+    "reach over six miles long.");
+
+const u8 gDudunsparcePokedexTextUnused[] = _("");
+
+const u8 gKingambitPokedexText[] = _(
+    "It commands a massive army, but it is no\n"
+    "good at complex strategies. It just keeps\n"
+    "pushing with brute strength.");
+
+const u8 gKingambitPokedexTextUnused[] = _("");
