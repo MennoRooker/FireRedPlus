@@ -582,16 +582,16 @@ static const struct TrainerMonNoItemDefaultMoves sParty_BurglarKelvin[] = {
 // ======================================================================================= //
 static const struct TrainerMonNoItemCustomMoves sParty_CamperLiam[] = {
     {
-        .iv = 3,
+        .iv = 0,
         .lvl = 10,
-        .species = SPECIES_SANDSHREW,
-        .moves = {MOVE_SCRATCH, MOVE_DEFENSE_CURL, MOVE_SAND_ATTACK, MOVE_NONE},
+        .species = SPECIES_SHIELDON,
+        .moves = {MOVE_ROCK_TOMB, MOVE_METAL_SOUND, MOVE_TAUNT, MOVE_TACKLE},
     },
     {
-        .iv = 3,
+        .iv = 0,
         .lvl = 11,
         .species = SPECIES_GEODUDE,
-        .moves = {MOVE_TACKLE, MOVE_DEFENSE_CURL, MOVE_NONE, MOVE_NONE},
+        .moves = {MOVE_ROLLOUT, MOVE_DEFENSE_CURL, MOVE_ROCK_POLISH, MOVE_TACKLE},
     },
 };
 
@@ -599,8 +599,8 @@ static const struct TrainerMonItemCustomMovesNatureAbility sParty_LeaderBrock[] 
     {
         .iv = 3,
         .lvl = 12,
-        .species = SPECIES_GEODUDE,
-        .moves = {MOVE_ROCK_THROW, MOVE_DEFENSE_CURL, MOVE_TACKLE, MOVE_MUD_SPORT},
+        .species = SPECIES_BONSLY,
+        .moves = {MOVE_ROCK_THROW, MOVE_LOW_KICK, MOVE_FAKE_TEARS, MOVE_FLAIL},
         .heldItem = ITEM_NONE,
         .nature = NATURE_HARDY,
         .abilitySlot = 0,
@@ -1717,12 +1717,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_LassHaley[] = {
 // ======================================================================================== //
 static const struct TrainerMonNoItemDefaultMoves sParty_SwimmerMaleLuis[] = {
     {
-        .iv = 6,
+        .iv = 0,
         .lvl = 20,
         .species = SPECIES_PSYDUCK,
     },
     {
-        .iv = 6,
+        .iv = 0,
         .lvl = 20,
         .species = SPECIES_BUIZEL,
     },
@@ -1730,12 +1730,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_SwimmerMaleLuis[] = {
 
 static const struct TrainerMonNoItemDefaultMoves sParty_PicnickerDiana[] = {
     {
-        .iv = 6,
+        .iv = 0,
         .lvl = 20,
         .species = SPECIES_GOLDEEN,
     },
     {
-        .iv = 6,
+        .iv = 0,
         .lvl = 20,
         .species = SPECIES_SHELLOS_WEST,
     },
@@ -1755,8 +1755,16 @@ static const struct TrainerMonNoItemCustomMovesNatureAbility sParty_LeaderMisty[
         .lvl = 21,
         .species = SPECIES_POLIWHIRL,
         .moves = {MOVE_POUND, MOVE_HYPNOSIS, MOVE_BUBBLE_BEAM, MOVE_DOUBLE_SLAP},
-        .nature = NATURE_SERIOUS,
+        .nature = NATURE_QUIRKY,
         .abilitySlot = 0,
+    },
+    {
+        .iv = 6,
+        .lvl = 21,
+        .species = SPECIES_PRINPLUP,
+        .moves = {MOVE_BUBBLE_BEAM, MOVE_METAL_CLAW, MOVE_PLUCK, MOVE_ICY_WIND},
+        .nature = NATURE_SERIOUS,
+        .abilitySlot = 1,
     },
     {
         .iv = 6,
@@ -2696,17 +2704,17 @@ static const struct TrainerMonItemCustomMovesNatureAbility sParty_RivalSsAnneCha
 static const struct TrainerMonNoItemDefaultMoves sParty_EngineerBaily[] = {
     {
         .iv = 3,
-        .lvl = 24,
+        .lvl = 25,
         .species = SPECIES_ELEKID,
     },
     {
         .iv = 3,
-        .lvl = 24,
+        .lvl = 25,
         .species = SPECIES_LUXIO,
     },
     {
         .iv = 3,
-        .lvl = 24,
+        .lvl = 25,
         .species = SPECIES_MAGNEMITE,
     },
 };
@@ -2714,12 +2722,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_EngineerBaily[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_GentlemanTucker[] = {
     {
         .iv = 3,
-        .lvl = 25,
+        .lvl = 26,
         .species = SPECIES_PACHIRISU,
     },
     {
         .iv = 3,
-        .lvl = 26,
+        .lvl = 27,
         .species = SPECIES_JOLTEON,
     },
 };
@@ -2730,7 +2738,7 @@ static const struct TrainerMonItemCustomMovesNatureAbility sParty_LeaderLtSurge[
         .lvl = 26,
         .species = SPECIES_VOLTORB,
         .heldItem = ITEM_TM24,
-        .moves = {MOVE_SONIC_BOOM, MOVE_TACKLE, MOVE_SCREECH, MOVE_SHOCK_WAVE},
+        .moves = {MOVE_SONIC_BOOM, MOVE_CHARGE_BEAM, MOVE_SCREECH, MOVE_VOLT_SWITCH},
         .nature = NATURE_HARDY,
         .abilitySlot = 0,
     },
@@ -2739,36 +2747,36 @@ static const struct TrainerMonItemCustomMovesNatureAbility sParty_LeaderLtSurge[
         .lvl = 26,
         .species = SPECIES_PIKACHU,
         .heldItem = ITEM_LIGHT_BALL,
-        .moves = {MOVE_THUNDERBOLT, MOVE_HIDDEN_POWER, MOVE_QUICK_ATTACK, MOVE_SURF},
+        .moves = {MOVE_THUNDERBOLT, MOVE_DOUBLE_TEAM, MOVE_QUICK_ATTACK, MOVE_SURF},
         .nature = NATURE_JOLLY,
         .abilitySlot = 0,
     },
     {
         .iv = 9,
-        .lvl = 27,
+        .lvl = 28,
         .species = SPECIES_RAICHU,
         .heldItem = ITEM_SITRUS_BERRY,
-        .moves = {MOVE_QUICK_ATTACK, MOVE_THUNDER_WAVE, MOVE_DOUBLE_TEAM, MOVE_SHOCK_WAVE},
+        .moves = {MOVE_QUICK_ATTACK, MOVE_THUNDER_WAVE, MOVE_HIDDEN_POWER, MOVE_SHOCK_WAVE}, // Hidden Power FAIRY
         .nature = NATURE_LONELY,
         .abilitySlot = 0,
     },
     {
         .iv = 9,
-        .lvl = 28,
-        .species = SPECIES_MANECTRIC,
+        .lvl = 30,
+        .species = SPECIES_LUXRAY,
         .heldItem = ITEM_LEFTOVERS,
-        .moves = {MOVE_SHOCK_WAVE, MOVE_FLAMETHROWER, MOVE_BITE, MOVE_ROAR},
-        .nature = NATURE_MILD,
-        .abilitySlot = 0,
+        .moves = {MOVE_THUNDER_FANG, MOVE_FIRE_FANG, MOVE_FACADE, MOVE_ROAR},
+        .nature = NATURE_IMPISH,
+        .abilitySlot = 1,
     },
     {
         .iv = 9,
-        .lvl = 30,
+        .lvl = 31,
         .species = SPECIES_MAGNETON,
         .heldItem = ITEM_MAGNET,
         .moves = {MOVE_TRI_ATTACK, MOVE_THUNDER_WAVE, MOVE_METAL_SOUND, MOVE_SHOCK_WAVE},
         .nature = NATURE_GENTLE,
-        .abilitySlot = 0,    
+        .abilitySlot = 1,    
     },
 };
 
@@ -9983,7 +9991,7 @@ static const struct TrainerMonItemCustomMovesNatureAbility sParty_LeaderGiovanni
         .heldItem = ITEM_LIFE_ORB,
         .moves = {MOVE_THRASH, MOVE_THUNDERBOLT, MOVE_ICE_BEAM, MOVE_FLAMETHROWER},
         .nature = NATURE_RASH,
-        .abilitySlot = 0,
+        .abilitySlot = 1,
     },
     {
         .iv = 24,

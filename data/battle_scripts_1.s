@@ -1649,6 +1649,16 @@ BattleScript_StatDown::
 	playanimation BS_EFFECT_BATTLER, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
 	printfromtable gStatDownStringIds
 	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_TryDefiantMessage
+	return
+
+BattleScript_TryDefiantMessage::
+	jumpifbyte CMP_EQUAL, gDefiantCompetitivePending, FALSE, BattleScript_TryDefiantMessageEnd
+	setbyte gDefiantCompetitivePending, FALSE
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_PKMNRAISEDSTATWITHABILITY
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TryDefiantMessageEnd::
 	return
 
 BattleScript_EffectHaze::
@@ -5676,6 +5686,7 @@ BattleScript_IntimidateActivationAnimLoop::
 	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
 	printstring STRINGID_PKMNCUTSATTACKWITH
 	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_TryDefiantMessage
 BattleScript_IntimidateFail::
 	addbyte gBattlerTarget, 1
 	goto BattleScript_IntimidateActivationAnimLoop

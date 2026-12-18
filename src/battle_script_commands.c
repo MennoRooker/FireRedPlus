@@ -53,6 +53,8 @@ static void TrySetDestinyBondToHappen(void);
 static u8 AttacksThisTurn(u8 battlerId, u16 move); // Note: returns 1 if it's a charging turn, otherwise 2.
 static void CheckWonderGuardAndLevitate(void);
 static u8 ChangeStatBuffs(s8 statValue, u8 statId, u8, const u8 *BS_ptr);
+
+EWRAM_DATA u8 gDefiantCompetitivePending = 0; // set when Defiant/Competitive triggers; consumed by BattleScript_TryDefiantMessage
 static void InitLevelUpBanner(void);
 static bool8 SlideInLevelUpBanner(void);
 static bool8 SlideOutLevelUpBanner(void);
@@ -8796,6 +8798,7 @@ static u8 ChangeStatBuffs(s8 statValue, u8 statId, u8 flags, const u8 *BS_ptr)
     }
 
     PREPARE_STAT_BUFFER(gBattleTextBuff1, statId)
+    gDefiantCompetitivePending = 0;
 
     if (statValue <= -1) // Stat decrease.
     {
@@ -8948,17 +8951,25 @@ static u8 ChangeStatBuffs(s8 statValue, u8 statId, u8 flags, const u8 *BS_ptr)
         return STAT_CHANGE_DIDNT_WORK;
 
     if (statValue < 0
-     && gBattleMons[gActiveBattler].ability == ABILITY_DEFIANT
+     && (gBattleMons[gActiveBattler].ability == ABILITY_DEFIANT
+      || gBattleMons[gActiveBattler].ability == ABILITY_COMPETITIVE)
      && GetBattlerSide(gActiveBattler) != GetBattlerSide(gBattlerAttacker)
-     && !gSpecialStatuses[gActiveBattler].statLowered
-     && gBattleMons[gActiveBattler].statStages[STAT_ATK] < MAX_STAT_STAGE)
+     && !gSpecialStatuses[gActiveBattler].statLowered)
     {
-        gBattleMons[gActiveBattler].statStages[STAT_ATK] += 2;
-        if (gBattleMons[gActiveBattler].statStages[STAT_ATK] > MAX_STAT_STAGE)
-            gBattleMons[gActiveBattler].statStages[STAT_ATK] = MAX_STAT_STAGE;
-        gSpecialStatuses[gActiveBattler].statLowered = 1;
-        gLastUsedAbility = ABILITY_DEFIANT;
-        RecordAbilityBattle(gActiveBattler, ABILITY_DEFIANT);
+        u8 boostStat = (gBattleMons[gActiveBattler].ability == ABILITY_DEFIANT) ? STAT_ATK : STAT_SPATK;
+
+        if (gBattleMons[gActiveBattler].statStages[boostStat] < MAX_STAT_STAGE)
+        {
+            gBattleMons[gActiveBattler].statStages[boostStat] += 2;
+            if (gBattleMons[gActiveBattler].statStages[boostStat] > MAX_STAT_STAGE)
+                gBattleMons[gActiveBattler].statStages[boostStat] = MAX_STAT_STAGE;
+            gSpecialStatuses[gActiveBattler].statLowered = 1;
+            gLastUsedAbility = gBattleMons[gActiveBattler].ability;
+            RecordAbilityBattle(gActiveBattler, gLastUsedAbility);
+            PREPARE_STAT_BUFFER(gBattleTextBuff2, boostStat)
+            gBattleScripting.battler = gActiveBattler;
+            gDefiantCompetitivePending = TRUE;
+        }
     }
 
     return STAT_CHANGE_WORKED;

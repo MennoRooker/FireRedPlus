@@ -170,6 +170,7 @@ static const u8 sWanderingSpiritDescription[] = _("Swaps abilities on contact.")
 static const u8 sWindRiderDescription[] = _("Wind moves raise ATK and don't hurt.");
 static const u8 sArmorTailDescription[] = _("Blocks priority on allies.");
 static const u8 sPixilateDescription[] = _("No description yet.");
+static const u8 sCompetitiveDescription[] = _("Lowered stats boost SP. ATK.");
 static const u8 sVenomousDescription[] = _("Biting moves may cause poisoning.");
 
 const u8 *const gAbilityDescriptionPointers[ABILITIES_COUNT] =
@@ -346,6 +347,7 @@ const u8 *const gAbilityDescriptionPointers[ABILITIES_COUNT] =
     [ABILITY_WIND_RIDER] = sWindRiderDescription,
     [ABILITY_ARMOR_TAIL] = sArmorTailDescription,
     [ABILITY_PIXILATE] = sPixilateDescription,
+    [ABILITY_COMPETITIVE] = sCompetitiveDescription,
     [ABILITY_VENOMOUS] = sVenomousDescription
 };
 
@@ -523,5 +525,6 @@ const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
     [ABILITY_WIND_RIDER] = _("WIND RIDER"),
     [ABILITY_ARMOR_TAIL] = _("ARMOR TAIL"),
     [ABILITY_PIXILATE] = _("PIXILATE"),
+    [ABILITY_COMPETITIVE] = _("COMPETITIVE"),
     [ABILITY_VENOMOUS] = _("VENOMOUS")
 };

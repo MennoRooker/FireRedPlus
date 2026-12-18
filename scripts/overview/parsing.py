@@ -844,6 +844,20 @@ def parse_move_tutors_by_section_map_token() -> Dict[str, List[Dict[str, object]
         "paymentItemToken": "ITEM_POKE_DOLL",
         "paymentItemName": item_names.get("ITEM_POKE_DOLL", "Poke Doll"),
         "paymentCount": 1,
+        "moves": [
+            {
+                "moveToken": "MOVE_MIMIC",
+                "moveName": move_names.get("MOVE_MIMIC", "Mimic"),
+                "costs": [
+                    {
+                        "itemToken": "ITEM_POKE_DOLL",
+                        "itemName": item_names.get("ITEM_POKE_DOLL", "Poke Doll"),
+                        "count": 1,
+                    }
+                ],
+                "note": "",
+            }
+        ],
         "notes": "",
     }
 
@@ -879,14 +893,14 @@ def parse_move_tutors_by_section_map_token() -> Dict[str, List[Dict[str, object]
             source_labels = [
                 label_name
                 for label_name, body in label_blocks.items()
-                if re.search(rf"\bgoto\s+{re.escape(target_label)}\b", body)
+                if re.search(rf"\bgoto(?:_if_\w+)?\s+(?:[^,\n]+,\s*)*{re.escape(target_label)}\b", body)
             ]
             for source_label in source_labels:
                 if source_label in map_npc_gfx_by_script.get(map_token, {}):
                     return source_label
             return source_labels[0] if source_labels else ""
 
-        for target in re.findall(r"\bgoto\s+([A-Za-z0-9_]*Tutor)\b", scripts_text):
+        for target in re.findall(r"\bgoto(?:_if_\w+)?\s+(?:[^,\n]+,\s*)*([A-Za-z0-9_]*Tutor)\b", scripts_text):
             meta = tutor_by_target_label.get(target)
             if not meta:
                 continue

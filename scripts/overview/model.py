@@ -1235,7 +1235,6 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
         if trainer_id in {
             "TRAINER_BOSS_GIOVANNI_ROCKET_HIDEOUT",
             "TRAINER_BOSS_GIOVANNI_SILPH_CO",
-            "TRAINER_LEADER_GIOVANNI",
         }:
             trainer_class_display = "Team Rocket Boss"
 

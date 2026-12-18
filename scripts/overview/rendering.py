@@ -777,10 +777,13 @@ def render_move_tutors_panel(move_tutors: List[Dict[str, object]], has_trainers:
         if not npc_icon_src and npc_icon_path:
             npc_icon_src = asset_url(npc_icon_path)
         npc_label = npc_gfx_token or "Move tutor NPC"
+        npc_icon_class = "tutor-npc-icon"
+        if npc_gfx_token == "OBJ_EVENT_GFX_LITTLE_GIRL":
+            npc_icon_class += " tutor-npc-icon--small"
         npc_icon_html = "<span class='tutor-npc-icon tutor-npc-icon--empty' aria-hidden='true'></span>"
         if npc_icon_src:
             npc_icon_html = (
-                f"<img class='tutor-npc-icon' src='{html.escape(npc_icon_src)}' "
+                f"<img class='{npc_icon_class}' src='{html.escape(npc_icon_src)}' "
                 f"alt='{html.escape(npc_label)}' title='{html.escape(npc_label)}'>"
             )
         payment_options = tutor.get("paymentOptions")

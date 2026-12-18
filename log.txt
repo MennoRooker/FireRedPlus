@@ -2162,6 +2162,19 @@ the player like in Platinum. These prices should be displayed
 horizontally in the overview with different shard color under
 one another.
 
+- Add Body Press probably
+- Liam Shieldon instead of Sandslash
+- Brock Bonsly instead of Geodude
+- Brock mentions fossils in general
+- Shieldon Bulldoze
+- Add Bulldoze to tutors (Ember)
+- No sudowoodo for Erika probably
+- Gallade to Sabrina
+- Leader Giovanni
+- Giovanni can have gen 5+
+- Round 2 new E4
+- Bugsy with Volcarona
+
 
 TO DO:
 x Force SET mode
@@ -2277,27 +2290,7 @@ x Icy Rock
 / Light Clay
 
 MOVES TO ADD:
-x Quiver Dance
-x Bulldoze
-x Ice Fang
-x Thunder Fang
-x Fire Fang
-- Iron Head
-- X-Scissor
-- Bug Bite
-- Air Slash
-- Close Combat
-- Brave Bird/Dragon Ascent
-- Aurora Veil
-- Poison Jab
-- Rock Polish (Erika's sudowoodo)
-- Freeze Dry
-- Dark Pulse
-- Focus Blast
-- Aura Sphere
-- Draco Meteor
-- Dragon Pulse
-- High Horsepower
+- Body Press
 
 ABILITIES TO ADD:
 x Snow Warning

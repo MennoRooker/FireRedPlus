@@ -597,6 +597,7 @@ static const u8 sText_GravityEnds[] = _("GRAVITY returned to normal!");
 static const u8 sText_TailwindEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nTAILWIND petered out!");
 static const u8 sText_LuckyChantEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nLUCKY CHANT wore off!");
 static const u8 sText_PkmnNoLongerFloating[] = _("{B_ATK_NAME_WITH_PREFIX}'s electromagnetism\nwore off!");
+static const u8 sText_PkmnRaisedStatWithAbility[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\nraised its {B_BUFF2}!");
 static const u8 sText_IllusionWoreOff[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s\nillusion wore off!");
 static const u8 sText_DefogBlewAway[] = _("{B_ATK_NAME_WITH_PREFIX} blew away\n{B_BUFF1}!");
 
@@ -1057,6 +1058,7 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_PKMNNOLONGERFLOATING - BATTLESTRINGS_TABLE_START] = sText_PkmnNoLongerFloating,
     [STRINGID_DEFOGBLEWAWAY - BATTLESTRINGS_TABLE_START] = sText_DefogBlewAway,
     [STRINGID_ILLUSIONWOREOFF - BATTLESTRINGS_TABLE_START] = sText_IllusionWoreOff,
+    [STRINGID_PKMNRAISEDSTATWITHABILITY - BATTLESTRINGS_TABLE_START] = sText_PkmnRaisedStatWithAbility,
 };
 
 const u16 gMissStringIds[] =
