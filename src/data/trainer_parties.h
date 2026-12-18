@@ -240,7 +240,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_RivalOaksLabCharmander[]
 static const struct TrainerMonNoItemDefaultMoves sParty_CamperMax[] = {
     {
         .iv = 0,
-        .lvl = 6,
+        .lvl = 5,
         .species = SPECIES_ZIGZAGOON,
     },
     {
