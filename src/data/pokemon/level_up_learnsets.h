@@ -8900,6 +8900,7 @@ static const u32 sEmpoleonLevelUpLearnset[] = {
 static const u32 sStarlyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
+    LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(5, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(9, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_DOUBLE_TEAM),
@@ -8916,7 +8917,7 @@ static const u32 sStarlyLevelUpLearnset[] = {
 static const u32 sStaraviaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(5, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(9, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(13, MOVE_DOUBLE_TEAM),
@@ -8933,7 +8934,7 @@ static const u32 sStaraviaLevelUpLearnset[] = {
 static const u32 sStaraptorLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(5, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(9, MOVE_WING_ATTACK),
