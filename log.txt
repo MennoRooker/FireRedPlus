@@ -2484,7 +2484,9 @@ Day/night morning and evening:
 
 Gen 4+ dex descriptions:
 - The 281 species that still used gDummyPokedexText (Gen 4, Gen 5 and the custom Gen 6+ entries) now have flavor text,
-  ported from pokeemerald-expansion and condensed by hand to the FRLG layout (3 lines, max 240 px with FONT_NORMAL).
+  ported from pokeemerald-expansion and condensed by hand to the FRLG layout (3 lines of max 228 px with FONT_NORMAL;
+  the window is 240 px wide, but fuller lines touch the frame).
   The same text is used in pokedex_text_fr.h and pokedex_text_lg.h.
 - scripts/import_dex_text_from_expansion.py: `draft` pulls and reflows expansion text, `apply` inserts a hand-edited draft
-  for a dex range and repoints pokedex_entries.h, `check` validates line count and pixel width of all dex texts.
+  for a dex range and repoints pokedex_entries.h, `reflow` rewraps ported texts to the target width,
+  `check` validates line count and pixel width of all dex texts.

@@ -3,20 +3,26 @@
 Port Pokedex flavor text for species that still use gDummyPokedexText.
 
 The FRLG flavor window fits 3 lines of at most 240 px (FONT_NORMAL; Latin text
-advances by the glyph width only, letterSpacing is ignored), while pokeemerald-expansion descriptions are laid out
-for 4 lines. Porting therefore happens in two steps:
+advances by the glyph width only, letterSpacing is ignored), while
+pokeemerald-expansion descriptions are laid out for 4 lines. Lines that fill the
+whole 240 px touch the window frame, so new text targets 228 px instead. Porting therefore happens in two steps:
 
   draft  Pull the expansion text for every stubbed species, convert it to
          FRLG style (CAPS species names, POKeMON, ASCII quotes) and reflow it
-         to 240 px lines. Writes an editable draft file; entries that need
+         to 228 px lines. Writes an editable draft file; entries that need
          more than 3 lines are marked "OVERFLOW" and must be condensed by hand.
 
   apply  Read a (hand-edited) draft file and, for the given national dex
          range, append the texts to pokedex_text_fr.h / pokedex_text_lg.h and
          repoint the entries in pokedex_entries.h.
 
+  reflow Rewrap already ported texts for a national dex range to the target
+         width (both pokedex_text_fr.h and _lg.h). Texts that would need
+         more than 3 lines are reported and left untouched.
+
   check  Validate every g*PokedexText in pokedex_text_fr.h / _lg.h
-         (at most 3 lines, each at most 240 px wide).
+         (at most 3 lines, each at most 240 px wide; some vanilla lines go up
+         to 234 px). Use --width 228 to check against the target width.
 
 Draft file format: one block per species, separated by blank lines.
 
@@ -46,7 +52,8 @@ CHARMAP = REPO_ROOT / "charmap.txt"
 TEXT_C = REPO_ROOT / "src/text.c"
 
 MAX_LINES = 3
-MAX_LINE_WIDTH = 240
+MAX_LINE_WIDTH = 240     # flavor window width
+TARGET_LINE_WIDTH = 228  # width new text is wrapped to, to keep clear of the frame
 # RenderText (src/text.c) ignores letterSpacing for non-Japanese glyphs.
 LETTER_SPACING = 0
 
@@ -67,7 +74,11 @@ def parse_args() -> argparse.Namespace:
     apply.add_argument("draft", type=Path)
     apply.add_argument("--first", type=int, required=True, help="first national dex number (inclusive)")
     apply.add_argument("--last", type=int, required=True, help="last national dex number (inclusive)")
-    sub.add_parser("check", help="validate line count and width of all dex texts")
+    reflow_cmd = sub.add_parser("reflow", help="rewrap ported texts to the target width")
+    reflow_cmd.add_argument("--first", type=int, required=True, help="first national dex number (inclusive)")
+    reflow_cmd.add_argument("--last", type=int, required=True, help="last national dex number (inclusive)")
+    check = sub.add_parser("check", help="validate line count and width of all dex texts")
+    check.add_argument("--width", type=int, default=MAX_LINE_WIDTH, help=f"max line width in px (default {MAX_LINE_WIDTH})")
     return parser.parse_args()
 
 
@@ -101,12 +112,12 @@ def line_width(line: str, widths: dict[str, int]) -> int:
     return total
 
 
-def reflow(text: str, widths: dict[str, int]) -> list[str]:
+def reflow(text: str, widths: dict[str, int], max_width: int = TARGET_LINE_WIDTH) -> list[str]:
     lines: list[str] = []
     current = ""
     for word in text.split():
         candidate = word if not current else current + " " + word
-        if current and line_width(candidate, widths) > MAX_LINE_WIDTH:
+        if current and line_width(candidate, widths) > max_width:
             lines.append(current)
             current = word
         else:
@@ -116,7 +127,7 @@ def reflow(text: str, widths: dict[str, int]) -> list[str]:
     return lines
 
 
-def validate_lines(lines: list[str], widths: dict[str, int]) -> list[str]:
+def validate_lines(lines: list[str], widths: dict[str, int], max_width: int = TARGET_LINE_WIDTH) -> list[str]:
     problems = []
     if len(lines) > MAX_LINES:
         problems.append(f"{len(lines)} lines (max {MAX_LINES})")
@@ -126,7 +137,7 @@ def validate_lines(lines: list[str], widths: dict[str, int]) -> list[str]:
         except ValueError as err:
             problems.append(str(err))
             continue
-        if width > MAX_LINE_WIDTH:
+        if width > max_width:
             problems.append(f"{width} px: {line!r}")
     return problems
 
@@ -312,21 +323,58 @@ def cmd_apply(draft: Path, first: int, last: int) -> int:
     return 0
 
 
+# --- Reflow ----------------------------------------------------------------
+
+def cmd_reflow(first: int, last: int) -> int:
+    widths = load_glyph_widths()
+    numbers = load_dex_numbers()
+    symbols = {f"g{camel_case(c)}PokedexText": n for c, n in numbers.items()}
+    changed = 0
+    overflow: set[str] = set()
+    for path in POKEDEX_TEXT_FILES:
+        text = path.read_text(encoding="utf-8")
+        for symbol, lines in read_text_symbols(text):
+            if not first <= symbols.get(symbol, -1) <= last:
+                continue
+            new_lines = reflow(" ".join(lines), widths)
+            if new_lines == lines:
+                continue
+            if validate_lines(new_lines, widths):
+                overflow.add(f"{symbol}: {' '.join(lines)}")
+                continue
+            body = "\\n\"\n    \"".join(line.replace('"', '\\"') for line in new_lines)
+            pattern = re.compile(r"(const u8 " + symbol + r"\[\] = _\()(.*?)(\);)", re.S)
+            text, count = pattern.subn(lambda m: m.group(1) + "\n    \"" + body + "\"" + m.group(3), text, count=1)
+            if count != 1:
+                raise SystemExit(f"could not rewrite {symbol} in {path}")
+            changed += 1
+        path.write_text(text, encoding="utf-8")
+    for line in sorted(overflow):
+        print(f"OVERFLOW (needs condensing): {line}")
+    print(f"Rewrapped {changed} text(s), {len(overflow)} need condensing.")
+    return 1 if overflow else 0
+
+
 # --- Check -----------------------------------------------------------------
 
-def cmd_check() -> int:
+def read_text_symbols(text: str) -> list[tuple[str, list[str]]]:
+    """Return (symbol, lines) for every g*PokedexText, first #if branch only."""
+    text = re.sub(r"^\s*#\s*else\b.*?^\s*#\s*endif\b", "", text, flags=re.S | re.M)
+    text = re.sub(r"^\s*#.*$", "", text, flags=re.M)
+    symbols = []
+    for m in re.finditer(r"const u8 (g\w+PokedexText)\[\] = _\((.*?)\);", text, re.S):
+        content = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)))
+        symbols.append((m.group(1), content.replace('\\"', '"').split("\\n")))
+    return symbols
+
+
+def cmd_check(max_width: int) -> int:
     widths = load_glyph_widths()
     errors = 0
     for path in POKEDEX_TEXT_FILES:
-        text = path.read_text(encoding="utf-8")
-        # Only check the first branch of #if/#else blocks (e.g. REVISION).
-        text = re.sub(r"^\s*#\s*else\b.*?^\s*#\s*endif\b", "", text, flags=re.S | re.M)
-        text = re.sub(r"^\s*#.*$", "", text, flags=re.M)
-        for m in re.finditer(r"const u8 (g\w+PokedexText)\[\] = _\((.*?)\);", text, re.S):
-            content = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2)))
-            lines = content.replace('\\"', '"').split("\\n")
-            for problem in validate_lines(lines, widths):
-                print(f"{path.name}: {m.group(1)}: {problem}")
+        for symbol, lines in read_text_symbols(path.read_text(encoding="utf-8")):
+            for problem in validate_lines(lines, widths, max_width):
+                print(f"{path.name}: {symbol}: {problem}")
                 errors += 1
     print(f"{errors} problem(s)")
     return 1 if errors else 0
@@ -338,7 +386,9 @@ def main() -> int:
         return cmd_draft(args.output)
     if args.command == "apply":
         return cmd_apply(args.draft, args.first, args.last)
-    return cmd_check()
+    if args.command == "reflow":
+        return cmd_reflow(args.first, args.last)
+    return cmd_check(args.width)
 
 
 if __name__ == "__main__":
