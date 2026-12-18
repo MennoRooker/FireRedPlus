@@ -6183,7 +6183,6 @@ static const u32 sLotadLevelUpLearnset[] = {
     LEVEL_UP_MOVE(3, MOVE_GROWL),
     LEVEL_UP_MOVE(6, MOVE_ABSORB),
     LEVEL_UP_MOVE(9, MOVE_BUBBLE),
-    LEVEL_UP_MOVE(10, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(12, MOVE_NATURAL_GIFT),
     LEVEL_UP_MOVE(15, MOVE_MIST),
     LEVEL_UP_MOVE(17, MOVE_MEGA_DRAIN),
@@ -6202,7 +6201,6 @@ static const u32 sLombreLevelUpLearnset[] = {
     LEVEL_UP_MOVE(3, MOVE_GROWL),
     LEVEL_UP_MOVE(6, MOVE_ABSORB),
     LEVEL_UP_MOVE(9, MOVE_BUBBLE),
-    LEVEL_UP_MOVE(10, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(12, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(16, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(20, MOVE_WATER_SPORT),
@@ -9154,6 +9152,7 @@ static const u32 sBastiodonLevelUpLearnset[] = {
 
 static const u32 sBurmyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
+    LEVEL_UP_MOVE(1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(10, MOVE_TACKLE),
     LEVEL_UP_MOVE(15, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(20, MOVE_HIDDEN_POWER),
@@ -9162,6 +9161,7 @@ static const u32 sBurmyLevelUpLearnset[] = {
 
 static const u32 sBurmySandyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
+    LEVEL_UP_MOVE(1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(10, MOVE_TACKLE),
     LEVEL_UP_MOVE(15, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(20, MOVE_HIDDEN_POWER),
@@ -9170,6 +9170,7 @@ static const u32 sBurmySandyLevelUpLearnset[] = {
 
 static const u32 sBurmyTrashLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
+    LEVEL_UP_MOVE(1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(10, MOVE_TACKLE),
     LEVEL_UP_MOVE(15, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(20, MOVE_HIDDEN_POWER),
