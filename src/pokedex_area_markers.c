@@ -240,12 +240,20 @@ u8 CreatePokedexAreaMarkers(u16 species, u16 tilesTag, u8 palIdx, u8 y)
     return taskId;
 }
 
-void DestroyPokedexAreaMarkers(u8 taskId)
+// Frees the markers but leaves the GPU registers and BG1 as they are. For redrawing the
+// area page in place, where CreatePokedexAreaMarkers sets them up again right away.
+void FreePokedexAreaMarkers(u8 taskId)
 {
     struct PAM_TaskData * data = (void *)gTasks[taskId].data;
     FreeSpriteTilesByTag(data->tilesTag);
     DestroySprite(&gSprites[data->spriteId]);
     Free(data->buffer);
+    DestroyTask(taskId);
+}
+
+void DestroyPokedexAreaMarkers(u8 taskId)
+{
+    FreePokedexAreaMarkers(taskId);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
     SetGpuReg(REG_OFFSET_BLDY, 0);
@@ -257,7 +265,6 @@ void DestroyPokedexAreaMarkers(u8 taskId)
     FillBgTilemapBufferRect_Palette0(1, 0x000, 0, 0, 30, 20);
     CopyBgTilemapBufferToVram(1);
     ShowBg(1);
-    DestroyTask(taskId);
 }
 
 void GetAreaMarkerSubsprite(s32 i, s32 dexArea, struct Subsprite * subsprites)

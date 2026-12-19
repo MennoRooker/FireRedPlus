@@ -180,7 +180,7 @@ static int DexScreen_CanShowMonInDex(u16 species);
 static u8 DexScreen_GetPageLimitsForCategory(u8 category);
 static bool8 DexScreen_LookUpCategoryBySpecies(u16 species);
 u8 DexScreen_DestroyAreaScreenResources(void);
-static void DexScreen_HideAreaMarkersBg(void);
+static void DexScreen_FreeAreaScreenResources(bool8 redrawInPlace);
 void DexScreen_CreateCategoryPageSpeciesList(u8 category, u8 pageNum);
 static u8 DexScreen_PageNumberToRenderablePages(u16 page);
 void DexScreen_InputHandler_StartToCry(void);
@@ -2444,15 +2444,13 @@ static void Task_DexScreen_ShowMonPage(u8 taskId)
         }
         else if (JOY_NEW(R_BUTTON) && DexScreen_TrySwitchRegionalVariant(TRUE))
         {
-            DexScreen_DestroyAreaScreenResources();
-            DexScreen_HideAreaMarkersBg();
+            DexScreen_FreeAreaScreenResources(TRUE);
             DexScreen_DrawMonAreaPage();
             sPokedexScreenData->state = 11;
         }
         else if (JOY_NEW(L_BUTTON) && DexScreen_TrySwitchRegionalVariant(FALSE))
         {
-            DexScreen_DestroyAreaScreenResources();
-            DexScreen_HideAreaMarkersBg();
+            DexScreen_FreeAreaScreenResources(TRUE);
             DexScreen_DrawMonAreaPage();
             sPokedexScreenData->state = 11;
         }
@@ -2488,8 +2486,7 @@ static void Task_DexScreen_ShowMonPage(u8 taskId)
         sPokedexScreenData->state = 9;
         break;
     case 18:
-        DexScreen_DestroyAreaScreenResources();
-        DexScreen_HideAreaMarkersBg();
+        DexScreen_FreeAreaScreenResources(TRUE);
         sPokedexScreenData->dexSpecies = DexScreen_GetFirstSeenRegionalVariant(sPokedexScreenData->characteristicMenuInput);
         DexScreen_DrawMonAreaPage();
         sPokedexScreenData->state = 11;
@@ -4273,22 +4270,18 @@ u8 DexScreen_DrawMonAreaPage(void)
 }
 
 
-// For redrawing the area page in place. Task code runs at the start of VBlank, so
-// DestroyPokedexAreaMarkers' GPU register writes (BG1 shown everywhere, char base 2)
-// apply at once, while drawing the new page takes long enough that the register writes
-// of CreatePokedexAreaMarkers are held until the next VBlank. Hide BG1 in between, or a
-// frame shows BG1's stale marker tilemap over the whole page. CreatePokedexAreaMarkers
-// shows BG1 again.
-static void DexScreen_HideAreaMarkersBg(void)
-{
-    HideBg(1);
-}
-
-u8 DexScreen_DestroyAreaScreenResources(void)
+// redrawInPlace: for redrawing the area page right away (switching mons/variants). The
+// markers' GPU register and BG1 setup is kept, since CreatePokedexAreaMarkers sets the same
+// values again. Tearing it down in between let a frame show BG1's marker overlay opaque over
+// the whole page, as those register writes can take effect before the redraw's do.
+static void DexScreen_FreeAreaScreenResources(bool8 redrawInPlace)
 {
     int i;
 
-    DestroyPokedexAreaMarkers(sPokedexScreenData->areaMarkersTaskId);
+    if (redrawInPlace)
+        FreePokedexAreaMarkers(sPokedexScreenData->areaMarkersTaskId);
+    else
+        DestroyPokedexAreaMarkers(sPokedexScreenData->areaMarkersTaskId);
     DexScreen_DestroyAreaTypeIcons();
 
     for (i = 0; i < 13; i++)
@@ -4297,6 +4290,11 @@ u8 DexScreen_DestroyAreaScreenResources(void)
         FreeAndDestroyTrainerPicSprite(sPokedexScreenData->windowIds[15]);
     if (sPokedexScreenData->windowIds[14] != 0xff)
         FreeAndDestroyMonPicSprite(sPokedexScreenData->windowIds[14]);
+}
+
+u8 DexScreen_DestroyAreaScreenResources(void)
+{
+    DexScreen_FreeAreaScreenResources(FALSE);
     return 0;
 }
 
