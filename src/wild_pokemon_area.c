@@ -275,6 +275,9 @@ static bool32 IsSpeciesOnMap(const struct WildPokemonHeader * data, s32 species)
         return TRUE;
     if (IsSpeciesInEncounterTable(data->rockSmashMonsInfo, species, ROCK_WILD_COUNT))
         return TRUE;
+    // Time-of-day encounters (e.g. night-only mons and regional variants)
+    if (IsSpeciesInWildEncounterOverrides(data, species))
+        return TRUE;
 
     return FALSE;
 }
