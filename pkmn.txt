@@ -187,9 +187,11 @@ Pressure -> Pressure/Drought
 Overgrow -> Overgrow/Chlorophyll
 
 - BAYLEAF
+!Evolves into MEGANIUM at lvl 34
 Overgrow -> Overgrow/Chlorophyll
 
 - MEGANIUM
+spatk:	83 -> 93
 Overgrow -> Overgrow/Chlorophyll
 
 - CYNDAQUIL
@@ -205,6 +207,7 @@ Blaze -> Blaze/Flash Fire
 Torrent -> Torrent/Strong Jaw
 
 - CROCONAW
+!Evolves into FERALIGATR at lvl 36
 Torrent -> Torrent/Strong Jaw
 
 - FERALIGATR

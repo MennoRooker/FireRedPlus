@@ -171,10 +171,10 @@ PalletTown_ProfessorOaksLab_Text_ReceivedPokedexFromOak::
     .string "from PROF. OAK.$"
 
 PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese::
-    .string "OAK: You can't get detailed data\n"
+    .string "OAK: You can get detailed data\n"
     .string "on POKéMON by just seeing them.\p"
-    .string "You must catch them to obtain\n"
-    .string "complete data.\p"
+    .string "But in order to train and evolve\n"
+    .string "them you must first catch them.\p"
     .string "So, here are some tools for\n"
     .string "catching wild POKéMON.$"
 

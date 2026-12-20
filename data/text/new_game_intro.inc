@@ -163,22 +163,22 @@ gOakSpeech_Text_AskPlayerGender::
 
 gPikachuIntro_Text_Page1::
     .string "This version of POKéMON Fire Red has\n"
-    .string "an increased variety of mons from\n"
-    .string "the first 3 generations.\n"
+    .string "an increased variety of POKéMON from\n"
+    .string "the first 5 generations.\n"
     .string "\n"
-    .string "This is not intended to be a high-\n"
-    .string "difficulty ROM hack, though it is \n"
-    .string "still harder than the vanilla\n"
-    .string "version of Fire Red.$"
+    .string "Until the national dex is obtained you\n"
+    .string "can only encounter POKéMON from the\n"
+    .string "first 4 generations, along with their\n"
+    .string "regional variants.$"
 
 gPikachuIntro_Text_Page2::
-    .string "My intention is to eventually include\n"
-    .string "mons up until gen V, but this is still\n"
-    .string "just a DEMO of what is to be.\n"
-    .string "\n"
-    .string "Many QoL updates are included in the\n"
-    .string "current DEMO already, along with some\n"
-    .string "unique new features.$"
+    .string "This is not intended to be a high-\n"
+    .string "difficulty ROM hack, though it is\n"
+    .string "still harder than the vanilla\n"
+    .string "version of Fire Red.\n"
+    .string "Many Quality of Life updates are\n"
+    .string "included in the game, along with\n"
+    .string "some unique new features.$"
 
 gPikachuIntro_Text_Page3::
     .string "HMs do not need to be taught to any\n"
