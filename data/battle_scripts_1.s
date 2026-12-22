@@ -624,6 +624,7 @@ BattleScript_EffectGeomancy::
 	jumpifword CMP_COMMON_BITS, gHitMarker, HITMARKER_NO_ATTACKSTRING, BattleScript_GeomancySecondTurn
 	setbyte sTWOTURN_STRINGID, B_MSG_TURN1_GEOMANCY
 	call BattleScriptFirstChargingTurn
+	trypowerherb BattleScript_GeomancySecondTurn
 	goto BattleScript_MoveEnd
 BattleScript_GeomancySecondTurn::
 	attackcanceler
@@ -1281,6 +1282,7 @@ BattleScript_EffectTwoTurnsAttack::
 	setbyte sTWOTURN_STRINGID, B_MSG_TURN1_FLY @ uses generic semi-invulnerable flying message
 	call BattleScriptFirstChargingTurn
 	setsemiinvulnerablebit
+	trypowerherb BattleScript_ShadowForceSecondTurn
 	goto BattleScript_MoveEnd
 BattleScript_ShadowForceSecondTurn::
 	goto BattleScript_SecondTurnSemiInvulnerable
@@ -1879,6 +1881,7 @@ BattleScript_EffectRazorWind::
 	jumpifword CMP_COMMON_BITS, gHitMarker, HITMARKER_NO_ATTACKSTRING, BattleScript_TwoTurnMovesSecondTurn
 	setbyte sTWOTURN_STRINGID, B_MSG_TURN1_RAZOR_WIND
 	call BattleScriptFirstChargingTurn
+	trypowerherb BattleScript_TwoTurnMovesSecondTurn
 	goto BattleScript_MoveEnd
 
 BattleScript_TwoTurnMovesSecondTurn::
@@ -2192,6 +2195,7 @@ BattleScript_EffectSkyAttack::
 	jumpifword CMP_COMMON_BITS, gHitMarker, HITMARKER_NO_ATTACKSTRING, BattleScript_TwoTurnMovesSecondTurn
 	setbyte sTWOTURN_STRINGID, B_MSG_TURN1_SKY_ATTACK
 	call BattleScriptFirstChargingTurn
+	trypowerherb BattleScript_TwoTurnMovesSecondTurn
 	goto BattleScript_MoveEnd
 
 BattleScript_EffectConfuseHit::
@@ -2946,6 +2950,7 @@ BattleScript_EffectSkullBash::
 	printfromtable gStatUpStringIds
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_SkullBashEnd::
+	trypowerherb BattleScript_TwoTurnMovesSecondTurn
 	goto BattleScript_MoveEnd
 
 BattleScript_EffectTwister::
@@ -3034,6 +3039,7 @@ BattleScript_SolarBeamDecideTurn::
 	jumpifword CMP_COMMON_BITS, gHitMarker, HITMARKER_NO_ATTACKSTRING, BattleScript_TwoTurnMovesSecondTurn
 	setbyte sTWOTURN_STRINGID, B_MSG_TURN1_SOLAR_BEAM
 	call BattleScriptFirstChargingTurn
+	trypowerherb BattleScript_TwoTurnMovesSecondTurn
 	goto BattleScript_MoveEnd
 BattleScript_SolarBeamOnFirstTurn::
 	orword gHitMarker, HITMARKER_CHARGING
@@ -3112,6 +3118,7 @@ BattleScript_FirstTurnFly::
 BattleScript_FirstTurnSemiInvulnerable::
 	call BattleScriptFirstChargingTurn
 	setsemiinvulnerablebit
+	trypowerherb BattleScript_SecondTurnSemiInvulnerable
 	goto BattleScript_MoveEnd
 
 BattleScript_SecondTurnSemiInvulnerable::
@@ -6127,6 +6134,44 @@ BattleScript_RockyHelmetActivates::
 	printstring STRINGID_PKMNHURTBYITEM
 	waitmessage B_WAIT_TIME_LONG
 	tryfaintmon BS_ATTACKER
+	return
+
+@ Black Sludge (non-Poison holder) / Sticky Barb end-of-turn damage
+BattleScript_ItemHurtEnd2::
+	printstring STRINGID_PKMNHURTBYITSITEM
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_DoTurnDmg
+
+@ Sticky Barb moved from the target to the attacker on contact
+BattleScript_StickyBarbTransfer::
+	printstring STRINGID_ITEMLATCHEDONTOPKMN
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_FlameOrbEnd2::
+	waitstate
+	statusanimation BS_ATTACKER
+	printstring STRINGID_PKMNBURNEDBYITEM
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_ATTACKER
+	waitstate
+	end2
+
+BattleScript_ToxicOrbEnd2::
+	waitstate
+	statusanimation BS_ATTACKER
+	printstring STRINGID_PKMNBADLYPOISONEDBYITEM
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_ATTACKER
+	waitstate
+	end2
+
+@ Power Herb: skip the charging turn of a two-turn move
+BattleScript_PowerHerbActivation::
+	playanimation BS_ATTACKER, B_ANIM_HELD_ITEM_EFFECT
+	printstring STRINGID_PKMNCHARGEDBYITEM
+	waitmessage B_WAIT_TIME_LONG
+	removeitem BS_ATTACKER
 	return
 
 BattleScript_FocusBandActivates::

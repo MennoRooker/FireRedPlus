@@ -1303,6 +1303,16 @@
 	.endm
 
 @ Gen 4+ move-effect macros
+	@ Power Herb: after the charging turn, consume the herb and run the attack turn immediately
+	.macro trypowerherb secondturnptr:req
+	various BS_ATTACKER, VARIOUS_TRY_POWER_HERB
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, 1f
+	call BattleScript_PowerHerbActivation
+	orword gHitMarker, HITMARKER_NO_PPDEDUCT
+	goto \secondturnptr
+1:
+	.endm
+
 	.macro setaquaring battler:req, failptr:req
 	various \battler, VARIOUS_SET_AQUA_RING
 	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, \failptr

@@ -46,6 +46,7 @@
 #define ITEMEFFECT_MOVE_END                     3
 #define ITEMEFFECT_KINGSROCK_SHELLBELL          4
 #define ITEMEFFECT_ON_DAMAGE_TARGET             5 // target's item reacts to being hit (Rocky Helmet, Air Balloon)
+#define ITEMEFFECT_ORBS                         6 // Flame Orb / Toxic Orb, last step of the end turn
 
 #define WEATHER_HAS_EFFECT ((!AbilityBattleEffects(ABILITYEFFECT_CHECK_ON_FIELD, 0, ABILITY_CLOUD_NINE, 0, 0) && !AbilityBattleEffects(ABILITYEFFECT_CHECK_ON_FIELD, 0, ABILITY_AIR_LOCK, 0, 0)))
 #define WEATHER_HAS_EFFECT2 ((!AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, ABILITY_CLOUD_NINE, 0, 0) && !AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, ABILITY_AIR_LOCK, 0, 0)))
@@ -103,6 +104,7 @@ u8 GetBattlerHoldEffectParam(u8 battlerId);
 bool8 IsBattlerFloatingOnAirBalloon(u8 battlerId);
 bool8 IsBattlerForcedGrounded(u8 battlerId);
 bool8 IsBattlerGrounded(u8 battlerId);
+bool8 HoldsShedShell(u8 battlerId);
 bool8 IsBattlerHealBlocked(u8 battlerId);
 bool8 IsMoveBlockedByGravity(u16 move);
 bool8 HasBattlerEatenBerry(u8 battlerId);

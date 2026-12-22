@@ -262,6 +262,7 @@ struct DisableStruct
     /*0x19*/ u8 rechargeTimer;
     /*0x1A*/ u8 spiderWebTrapTimer;
     /*0x1B*/ u8 isEscapePreventionUserDependent;
+    /*0x1C*/ u8 metronomeItemCounter; // consecutive successful uses of gLastResultingMoves (Metronome item)
 };
 
 extern struct DisableStruct gDisableStructs[MAX_BATTLERS_COUNT];

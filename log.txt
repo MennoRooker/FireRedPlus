@@ -2490,3 +2490,22 @@ Gen 4+ dex descriptions:
 - scripts/import_dex_text_from_expansion.py: `draft` pulls and reflows expansion text, `apply` inserts a hand-edited draft
   for a dex range and repoints pokedex_entries.h, `reflow` rewraps ported texts to the target width,
   `check` validates line count and pixel width of all dex texts.
+
+Gen 4 held items:
+- 12 items appended after the fossils so existing saves keep their item IDs: ITEM_EXPERT_BELT (379) .. ITEM_TOXIC_ORB (390),
+  ITEMS_COUNT 391, HOLD_EFFECT_EXPERT_BELT (87) .. HOLD_EFFECT_TOXIC_ORB (98). Icons copied from pokeemerald-expansion
+  (palettes extracted with gbagfx png -> pal), Fling powers from the expansion. Not distributed yet (price placeholder 4000).
+- Expert Belt: Cmd_typecalc, x1.2 when gTypeEffectivenessMultiplier >= 20 (after Freeze-Dry).
+- Zoom Lens: accuracy x1.2 next to Wide Lens when the target has already moved this turn (GetBattlerTurnOrderNum).
+- Iron Ball: halves speed in GetWhoStrikesFirst and counts in IsBattlerForcedGrounded (Ground moves hit Flying/Levitate).
+- Lagging Tail: holder's speed forced to 0 after the Trick Room swap in GetWhoStrikesFirst, so it moves last in its bracket.
+- Grip Claw: binding moves set STATUS2_WRAPPED_TURN(7) instead of 3-6.
+- Shed Shell: HoldsShedShell() skips the trapping checks for switching (party switch, jumpifcantswitch, AI ShouldSwitch), not for running.
+- Black Sludge / Sticky Barb: ITEMEFFECT_NORMAL end of turn (Black Sludge heals Poison types 1/16, otherwise 1/8 damage like
+  Sticky Barb; Magic Guard blocks the damage). Sticky Barb moves to an item-less attacker on contact (ITEMEFFECT_ON_DAMAGE_TARGET).
+- Flame Orb / Toxic Orb: new ENDTURN_ORBS step (last per-battler end-turn step) -> ItemBattleEffects(ITEMEFFECT_ORBS).
+  Flung Orbs burn / badly poison the target.
+- Metronome: DisableStruct.metronomeItemCounter counts consecutive successful uses (reset on fail/miss/other move/switch),
+  CalculateBaseDamage adds 20% per count, max x2.
+- Power Herb: VARIOUS_TRY_POWER_HERB + `trypowerherb <secondTurn>` macro after the charging turn of Razor Wind, Sky Attack,
+  Solar Beam, Skull Bash, Fly/Dig/Dive, Shadow/Phantom Force and Geomancy (not Sky Drop or Bounce).

@@ -1465,6 +1465,10 @@ static void Cmd_accuracycheck(void)
 
         if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_WIDE_LENS)
             calc = (calc * (100 + GetBattlerHoldEffectParam(gBattlerAttacker))) / 100;
+        // Zoom Lens: accuracy boost if the target already moved this turn
+        if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_ZOOM_LENS
+         && GetBattlerTurnOrderNum(gBattlerTarget) < GetBattlerTurnOrderNum(gBattlerAttacker))
+            calc = (calc * (100 + GetBattlerHoldEffectParam(gBattlerAttacker))) / 100;
         // pokeplatinum: Gravity multiplies accuracy by 10/6
         if (gFieldStatuses & STATUS_FIELD_GRAVITY)
             calc = (calc * 10) / 6;
@@ -1979,6 +1983,12 @@ static void Cmd_typecalc(void)
             ModulateDmgByType(TYPE_MUL_SUPER_EFFECTIVE);
         }
     }
+
+    // Expert Belt: boosts super effective moves
+    if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+     && GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_EXPERT_BELT
+     && gTypeEffectivenessMultiplier >= 20)
+        gBattleMoveDamage = gBattleMoveDamage * (100 + GetBattlerHoldEffectParam(gBattlerAttacker)) / 100;
 
     if (gBattleMons[gBattlerTarget].ability == ABILITY_TELEPATHY
      && gBattlerTarget != gBattlerAttacker
@@ -3394,7 +3404,10 @@ void SetMoveEffect(bool8 primary, u8 certain)
                 }
                 else
                 {
-                    gBattleMons[gEffectBattler].status2 |= STATUS2_WRAPPED_TURN((Random() & 3) + 3); // 3-6 turns
+                    if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_GRIP_CLAW)
+                        gBattleMons[gEffectBattler].status2 |= STATUS2_WRAPPED_TURN(7); // Grip Claw: max duration
+                    else
+                        gBattleMons[gEffectBattler].status2 |= STATUS2_WRAPPED_TURN((Random() & 3) + 3); // 3-6 turns
 
                     *(gBattleStruct->wrappedMove + gEffectBattler * 2 + 0) = gCurrentMove;
                     *(gBattleStruct->wrappedMove + gEffectBattler * 2 + 1) = gCurrentMove >> 8;
@@ -5260,6 +5273,16 @@ static void Cmd_moveend(void)
             {
                 if (gHitMarker & HITMARKER_OBEYS)
                 {
+                    // Metronome item: count consecutive successful uses of the same move
+                    if (gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+                        gDisableStructs[gBattlerAttacker].metronomeItemCounter = 0;
+                    else if (gLastResultingMoves[gBattlerAttacker] == gCurrentMove)
+                    {
+                        if (gDisableStructs[gBattlerAttacker].metronomeItemCounter < 5)
+                            gDisableStructs[gBattlerAttacker].metronomeItemCounter++;
+                    }
+                    else
+                        gDisableStructs[gBattlerAttacker].metronomeItemCounter = 1;
                     gLastMoves[gBattlerAttacker] = gChosenMove;
                     gLastResultingMoves[gBattlerAttacker] = gCurrentMove;
                 }
@@ -5610,6 +5633,7 @@ static void Cmd_jumpifcantswitch(void)
 
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1] & ~SWITCH_IGNORE_ESCAPE_PREVENTION);
     if (!(gBattlescriptCurrInstr[1] & SWITCH_IGNORE_ESCAPE_PREVENTION)
+        && !HoldsShedShell(gActiveBattler)
         && ((gBattleMons[gActiveBattler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION))
             || (gStatuses3[gActiveBattler] & STATUS3_ROOTED)))
     {
@@ -7478,9 +7502,24 @@ static void Cmd_various(void)
                     if (gLastUsedItem == ITEM_POISON_BARB)
                         gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_POISON | MOVE_EFFECT_CERTAIN;
                     break;
+                case HOLD_EFFECT_FLAME_ORB:
+                    gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_BURN | MOVE_EFFECT_CERTAIN;
+                    break;
+                case HOLD_EFFECT_TOXIC_ORB:
+                    gBattleCommunication[MOVE_EFFECT_BYTE] = MOVE_EFFECT_TOXIC | MOVE_EFFECT_CERTAIN;
+                    break;
                 }
                 gBattleCommunication[0] = 1;
             }
+        }
+        break;
+    case VARIOUS_TRY_POWER_HERB:
+        gBattleCommunication[0] = 0;
+        if (GetBattlerHoldEffect(gActiveBattler) == HOLD_EFFECT_POWER_HERB)
+        {
+            gLastUsedItem = gBattleMons[gActiveBattler].item;
+            gPotentialItemEffectBattler = gActiveBattler;
+            gBattleCommunication[0] = 1;
         }
         break;
     case VARIOUS_CHECK_BELCH: // Belch only works once the user has eaten a held Berry this battle

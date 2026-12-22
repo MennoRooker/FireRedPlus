@@ -1163,6 +1163,7 @@ enum
     ENDTURN_ROOST,
     // Gen 5 per-battler volatile effects
     ENDTURN_TELEKINESIS,
+    ENDTURN_ORBS,
     ENDTURN_BATTLER_COUNT
 };
 
@@ -1689,6 +1690,11 @@ u8 DoBattlerEndTurnEffects(void)
                     if (--gTelekinesisTimers(gActiveBattler) == 0)
                         gStatuses3[gActiveBattler] &= ~STATUS3_TELEKINESIS;
                 }
+                gBattleStruct->turnEffectsTracker++;
+                break;
+            case ENDTURN_ORBS: // Flame Orb / Toxic Orb activate after this turn's status damage
+                if (ItemBattleEffects(ITEMEFFECT_ORBS, gActiveBattler, FALSE))
+                    effect++;
                 gBattleStruct->turnEffectsTracker++;
                 break;
             } // end switch
@@ -3981,11 +3987,13 @@ bool8 IsMoveBlockedByHealBlock(u16 move)
     return IsMoveInTable(sMovesBlockedByHealBlock, move);
 }
 
-// Gravity, Ingrain and Smack Down pin a battler to the ground, overriding Flying type, Levitate,
+// Gravity, Ingrain, Smack Down and Iron Ball pin a battler to the ground, overriding Flying type, Levitate,
 // Magnet Rise, Telekinesis and Air Balloon (pokeplatinum BattlerIsGrounded).
 bool8 IsBattlerForcedGrounded(u8 battlerId)
 {
-    return (gFieldStatuses & STATUS_FIELD_GRAVITY) || (gStatuses3[battlerId] & (STATUS3_ROOTED | STATUS3_SMACKED_DOWN));
+    return (gFieldStatuses & STATUS_FIELD_GRAVITY)
+        || (gStatuses3[battlerId] & (STATUS3_ROOTED | STATUS3_SMACKED_DOWN))
+        || GetBattlerHoldEffect(battlerId) == HOLD_EFFECT_IRON_BALL;
 }
 
 bool8 IsBattlerGrounded(u8 battlerId)
@@ -4001,6 +4009,12 @@ bool8 IsBattlerGrounded(u8 battlerId)
     if (IsBattlerFloatingOnAirBalloon(battlerId))
         return FALSE;
     return TRUE;
+}
+
+// Shed Shell: the holder can always switch out, ignoring trapping moves and abilities (not running away).
+bool8 HoldsShedShell(u8 battlerId)
+{
+    return GetBattlerHoldEffect(battlerId) == HOLD_EFFECT_SHED_SHELL;
 }
 
 bool8 IsBattlerHealBlocked(u8 battlerId)
@@ -4204,6 +4218,37 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                         gBattleMoveDamage = gBattleMons[battlerId].maxHP - gBattleMons[battlerId].hp;
                     gBattleMoveDamage *= -1;
                     BattleScriptExecute(BattleScript_ItemHealHP_End2);
+                    effect = ITEM_HP_CHANGE;
+                    RecordItemEffectBattle(battlerId, battlerHoldEffect);
+                }
+                break;
+            case HOLD_EFFECT_BLACK_SLUDGE: // heals Poison types like Leftovers, hurts everything else
+                if (moveTurn)
+                    break;
+                if (IS_BATTLER_OF_TYPE(battlerId, TYPE_POISON))
+                {
+                    if (gBattleMons[battlerId].hp < gBattleMons[battlerId].maxHP && !IsBattlerHealBlocked(battlerId))
+                    {
+                        gBattleMoveDamage = gBattleMons[battlerId].maxHP / 16;
+                        if (gBattleMoveDamage == 0)
+                            gBattleMoveDamage = 1;
+                        if (gBattleMons[battlerId].hp + gBattleMoveDamage > gBattleMons[battlerId].maxHP)
+                            gBattleMoveDamage = gBattleMons[battlerId].maxHP - gBattleMons[battlerId].hp;
+                        gBattleMoveDamage *= -1;
+                        BattleScriptExecute(BattleScript_ItemHealHP_End2);
+                        effect = ITEM_HP_CHANGE;
+                        RecordItemEffectBattle(battlerId, battlerHoldEffect);
+                    }
+                    break;
+                }
+                // fallthrough: non-Poison types are hurt like by Sticky Barb
+            case HOLD_EFFECT_STICKY_BARB:
+                if (!moveTurn && gBattleMons[battlerId].ability != ABILITY_MAGIC_GUARD)
+                {
+                    gBattleMoveDamage = gBattleMons[battlerId].maxHP / 8;
+                    if (gBattleMoveDamage == 0)
+                        gBattleMoveDamage = 1;
+                    BattleScriptExecute(BattleScript_ItemHurtEnd2);
                     effect = ITEM_HP_CHANGE;
                     RecordItemEffectBattle(battlerId, battlerHoldEffect);
                 }
@@ -4805,6 +4850,45 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
             }
         }
         break;
+    case ITEMEFFECT_ORBS:
+        if (gBattleMons[battlerId].hp != 0
+         && !(gBattleMons[battlerId].status1 & STATUS1_ANY)
+         && !(gBattleMons[battlerId].ability == ABILITY_LEAF_GUARD
+              && WEATHER_HAS_EFFECT && (gBattleWeather & B_WEATHER_SUN)))
+        {
+            switch (battlerHoldEffect)
+            {
+            case HOLD_EFFECT_FLAME_ORB:
+                if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_FIRE)
+                 && gBattleMons[battlerId].ability != ABILITY_WATER_VEIL)
+                {
+                    gBattleMons[battlerId].status1 |= STATUS1_BURN;
+                    BattleScriptExecute(BattleScript_FlameOrbEnd2);
+                    effect = ITEM_STATUS_CHANGE;
+                }
+                break;
+            case HOLD_EFFECT_TOXIC_ORB:
+                if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_POISON)
+                 && !IS_BATTLER_OF_TYPE(battlerId, TYPE_STEEL)
+                 && gBattleMons[battlerId].ability != ABILITY_IMMUNITY)
+                {
+                    gBattleMons[battlerId].status1 |= STATUS1_TOXIC_POISON;
+                    BattleScriptExecute(BattleScript_ToxicOrbEnd2);
+                    effect = ITEM_STATUS_CHANGE;
+                }
+                break;
+            }
+            if (effect != 0)
+            {
+                gBattleScripting.battler = battlerId;
+                gPotentialItemEffectBattler = battlerId;
+                gActiveBattler = gBattlerAttacker = battlerId;
+                RecordItemEffectBattle(battlerId, battlerHoldEffect);
+                BtlController_EmitSetMonData(BUFFER_A, REQUEST_STATUS_BATTLE, 0, 4, &gBattleMons[battlerId].status1);
+                MarkBattlerForControllerExec(gActiveBattler);
+            }
+        }
+        break;
     case ITEMEFFECT_ON_DAMAGE_TARGET: // battlerId = target
         if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
          && TARGET_TURN_DAMAGED
@@ -4824,6 +4908,34 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                     gPotentialItemEffectBattler = battlerId;
                     BattleScriptPushCursor();
                     gBattlescriptCurrInstr = BattleScript_RockyHelmetActivates;
+                    effect = ITEM_EFFECT_OTHER;
+                }
+                break;
+            case HOLD_EFFECT_STICKY_BARB: // latches on to an item-less attacker that makes contact
+                if (gBattleMons[gBattlerAttacker].hp != 0
+                 && gBattleMons[gBattlerAttacker].item == ITEM_NONE
+                 && (gBattleMoves[gCurrentMove].flags & FLAG_MAKES_CONTACT))
+                {
+                    gLastUsedItem = gBattleMons[battlerId].item;
+                    gBattleMons[gBattlerAttacker].item = gLastUsedItem;
+                    gBattleMons[battlerId].item = ITEM_NONE;
+                    gBattleStruct->changedItems[gBattlerAttacker] = gLastUsedItem;
+                    gBattleStruct->changedItems[battlerId] = ITEM_NONE;
+
+                    gActiveBattler = gBattlerAttacker;
+                    BtlController_EmitSetMonData(BUFFER_A, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[gBattlerAttacker].item), &gBattleMons[gBattlerAttacker].item);
+                    MarkBattlerForControllerExec(gActiveBattler);
+
+                    gActiveBattler = battlerId;
+                    BtlController_EmitSetMonData(BUFFER_A, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[battlerId].item), &gBattleMons[battlerId].item);
+                    MarkBattlerForControllerExec(gActiveBattler);
+
+                    *(u8 *)((u8 *)(&gBattleStruct->choicedMove[battlerId]) + 0) = 0;
+                    *(u8 *)((u8 *)(&gBattleStruct->choicedMove[battlerId]) + 1) = 0;
+
+                    gPotentialItemEffectBattler = battlerId;
+                    BattleScriptPushCursor();
+                    gBattlescriptCurrInstr = BattleScript_StickyBarbTransfer;
                     effect = ITEM_EFFECT_OTHER;
                 }
                 break;

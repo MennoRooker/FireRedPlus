@@ -3621,6 +3621,9 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         gBattleMovePower = (4505 * gBattleMovePower) / 4096;
     if (attackerHoldEffect == HOLD_EFFECT_LIFE_ORB)
         gBattleMovePower = (5324 * gBattleMovePower) / 4096;
+    // Metronome item: +20% per consecutive successful use of the same move, up to double power
+    if (attackerHoldEffect == HOLD_EFFECT_METRONOME && gLastResultingMoves[battlerIdAtk] == move)
+        gBattleMovePower = gBattleMovePower * (100 + attackerHoldEffectParam * gDisableStructs[battlerIdAtk].metronomeItemCounter) / 100;
     if (attacker->ability == ABILITY_STRONG_JAW && IsBitingMove(move))
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_PIXILATE
