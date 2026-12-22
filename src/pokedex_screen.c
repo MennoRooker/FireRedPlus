@@ -1064,6 +1064,9 @@ void DexScreen_LoadResources(void)
     SetVBlankCallback(NULL);
     ResetPaletteFade();
     ResetSpriteData();
+    // Overworld palette tags would otherwise stay allocated and can leave no
+    // free OBJ slots for the type icon palettes.
+    FreeAllSpritePalettes();
     ResetTasks();
     ScanlineEffect_Stop();
     ResetBgsAndClearDma3BusyFlags(TRUE);
