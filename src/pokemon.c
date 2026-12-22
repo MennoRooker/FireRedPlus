@@ -7008,6 +7008,22 @@ static const u16 sRegionalVariantFamilies[][REGIONAL_VARIANT_FAMILY_SIZE] =
     {SPECIES_BRAVIARY, SPECIES_BRAVIARY_HISUI},
 };
 
+STATIC_ASSERT(ARRAY_COUNT(sRegionalVariantFamilies) <= REGIONAL_BASE_UNSEEN_FLAG_BYTES * 8, RegionalBaseUnseenFlagsTooSmall);
+
+// Family index of a base species, or -1 if it has no regional variants
+s16 GetRegionalVariantFamilyIndex(u16 baseSpecies)
+{
+    u16 familyIdx;
+
+    for (familyIdx = 0; familyIdx < ARRAY_COUNT(sRegionalVariantFamilies); familyIdx++)
+    {
+        if (sRegionalVariantFamilies[familyIdx][0] == baseSpecies)
+            return familyIdx;
+    }
+
+    return -1;
+}
+
 u16 GetRegionalVariantSpecies(u16 species)
 {
     u16 familyIdx, speciesIdx;

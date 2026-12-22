@@ -90,7 +90,7 @@ struct PokedexScreenData
     u16 numOwnedKanto;
     u16 numSeenNational;
     u16 numOwnedNational;
-    u16 dexRegionalVariantSpecies;
+    u16 registeredSpecies; // species shown after registering a catch
     u8 listTypeIconSpriteIds[NUM_DEX_LIST_TYPE_ICONS];
     u8 areaTypeIconSpriteIds[NUM_DEX_AREA_TYPE_ICONS];
     bool8 listTypeIconsActive;
@@ -146,6 +146,7 @@ static u16 DexScreen_GetDexCount(u8 caseId, bool8 whichDex);
 static void DexScreen_PrintControlInfo(const u8 *src);
 static u16 DexScreen_GetRegionalVariantTarget(u16 species, bool8 next);
 static u16 DexScreen_GetFirstSeenRegionalVariant(u16 species);
+static bool8 DexScreen_IsSpeciesOrVariantSeen(u16 species);
 static u16 DexScreen_GetNextSeenRegionalVariantForHabitat(u16 species);
 static void DexScreen_ResetCategoryPageSpeciesVariant(u8 slot);
 bool8 DexScreen_DrawMonPicInCategoryPage(u16 species, u8 slot, u8 numSlots);
@@ -1832,6 +1833,8 @@ static void DexScreen_UpdateListTypeIcons(void)
 
         // Same positions as the icons ItemPrintFunc_OrderedListMenu used to blit
         y = sWindowTemplate_OrderedListMenu.tilemapTop * 8 + sListMenuTemplate_OrderedListMenu.upText_Y + row * yMultiplier;
+        if (seen && GetRegionalVariantSpecies(species) != SPECIES_NONE)
+            species = DexScreen_GetFirstSeenRegionalVariant(species);
         type1 = gSpeciesInfo[species].types[0];
         type2 = gSpeciesInfo[species].types[1];
         DexScreen_SetListTypeIcon(row * 2, seen, type1, x + 0x78, y);
@@ -2617,7 +2620,7 @@ static bool32 DexScreen_TryScrollCategoryMonsVertical(u8 direction)
         for (slot = 0; slot < gDexCategories[sPokedexScreenData->category].page[page].count; slot++)
         {
             species = gDexCategories[sPokedexScreenData->category].page[page].species[slot];
-            if (DexScreen_CanShowMonInDex(species) && DexScreen_GetSetPokedexFlag(species, FLAG_GET_SEEN, TRUE))
+            if (DexScreen_CanShowMonInDex(species) && DexScreen_IsSpeciesOrVariantSeen(species))
             {
                 if (page == sPokedexScreenData->pageNum && visiblePos == sPokedexScreenData->categoryCursorPosInPage)
                     currentIndex = seenIndex;
@@ -2653,7 +2656,7 @@ static bool32 DexScreen_TryScrollCategoryMonsVertical(u8 direction)
         for (slot = 0; slot < gDexCategories[sPokedexScreenData->category].page[page].count; slot++)
         {
             targetSpecies = gDexCategories[sPokedexScreenData->category].page[page].species[slot];
-            if (DexScreen_CanShowMonInDex(targetSpecies) && DexScreen_GetSetPokedexFlag(targetSpecies, FLAG_GET_SEEN, TRUE))
+            if (DexScreen_CanShowMonInDex(targetSpecies) && DexScreen_IsSpeciesOrVariantSeen(targetSpecies))
             {
                 if (seenIndex == targetIndex)
                 {
@@ -2798,6 +2801,9 @@ s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecie
 {
     u16 species = nationalDexNo;
     bool8 isRegionalVariant = FALSE;
+    s16 familyIdx = -1;
+    u8 *baseUnseen = NULL;
+    u8 baseUnseenMask = 0;
     u8 index;
     u8 bit;
     u8 mask;
@@ -2809,7 +2815,15 @@ s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecie
 
     if (indexIsSpecies)
     {
-        isRegionalVariant = GetRegionalBaseSpecies(species) != SPECIES_NONE;
+        u16 baseSpecies = GetRegionalBaseSpecies(species);
+
+        isRegionalVariant = baseSpecies != SPECIES_NONE;
+        familyIdx = GetRegionalVariantFamilyIndex(isRegionalVariant ? baseSpecies : species);
+        if (familyIdx >= 0)
+        {
+            baseUnseen = &SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->pokedexRegionalBaseUnseen[familyIdx / 8];
+            baseUnseenMask = 1 << (familyIdx % 8);
+        }
         nationalDexNo = SpeciesToNationalPokedexNum(nationalDexNo);
     }
 
@@ -2844,6 +2858,14 @@ s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecie
         }
         break;
     case FLAG_SET_SEEN:
+        // A variant seen first leaves its base form unseen until it is encountered itself
+        if (baseUnseen != NULL)
+        {
+            if (!isRegionalVariant)
+                *baseUnseen &= ~baseUnseenMask;
+            else if (!(*pokedexSeen & mask))
+                *baseUnseen |= baseUnseenMask;
+        }
         *pokedexSeen |= mask;
         if (isRegionalVariant)
         {
@@ -2870,6 +2892,10 @@ s8 DexScreen_GetSetPokedexFlag(u16 nationalDexNo, u8 caseId, bool8 indexIsSpecie
         if (!(*formSeen & formMask))
             retVal = 0;
     }
+
+    if (!isRegionalVariant && baseUnseen != NULL && caseId == FLAG_GET_SEEN && retVal
+     && (*baseUnseen & baseUnseenMask))
+        retVal = 0;
 
     if (indexIsSpecies && caseId == FLAG_GET_SEEN && retVal && GetBaseFormSeenBit(species)
      && !(SAVE_BLOCK1_EXTRA_STORAGE(gSaveBlock1Ptr)->pokedexBaseFormsSeen & GetBaseFormSeenBit(species)))
@@ -2933,6 +2959,25 @@ static u16 DexScreen_GetRegionalVariantTarget(u16 species, bool8 next)
     }
 
     return SPECIES_NONE;
+}
+
+// Category pages list base species; show them once any variant in the family is seen
+static bool8 DexScreen_IsSpeciesOrVariantSeen(u16 species)
+{
+    if (DexScreen_GetSetPokedexFlag(species, FLAG_GET_SEEN, TRUE))
+        return TRUE;
+    if (DexScreen_IsSeparateFormFamily(species))
+        return FALSE;
+
+    species = GetRegionalVariantSpecies(species);
+    while (species != SPECIES_NONE)
+    {
+        if (DexScreen_GetSetPokedexFlag(species, FLAG_GET_SEEN, TRUE))
+            return TRUE;
+        species = GetRegionalVariantSpecies(species);
+    }
+
+    return FALSE;
 }
 
 static u16 DexScreen_GetFirstSeenRegionalVariant(u16 species)
@@ -4322,7 +4367,7 @@ static u8 DexScreen_IsPageUnlocked(u8 categoryNum, u8 pageNum)
         if (i < count)
         {
             species = gDexCategories[categoryNum].page[pageNum].species[i];
-            if (DexScreen_CanShowMonInDex(species) == TRUE && DexScreen_GetSetPokedexFlag(species, FLAG_GET_SEEN, TRUE))
+            if (DexScreen_CanShowMonInDex(species) == TRUE && DexScreen_IsSpeciesOrVariantSeen(species))
                 return TRUE;
         }
     }
@@ -4376,7 +4421,7 @@ void DexScreen_CreateCategoryPageSpeciesList(u8 categoryNum, u8 pageNum)
     for (i = 0; i < count; i++)
     {
         species = gDexCategories[categoryNum].page[pageNum].species[i];
-        if (DexScreen_CanShowMonInDex(species) == TRUE && DexScreen_GetSetPokedexFlag(species, FLAG_GET_SEEN, TRUE))
+        if (DexScreen_CanShowMonInDex(species) == TRUE && DexScreen_IsSpeciesOrVariantSeen(species))
         {
             sPokedexScreenData->pageSpecies[sPokedexScreenData->numMonsOnPage] = DexScreen_GetFirstSeenRegionalVariant(species);
             sPokedexScreenData->numMonsOnPage++;
@@ -4439,7 +4484,7 @@ static u8 DexScreen_LookUpCategoryBySpecies(u16 species)
                     sPokedexScreenData->categoryCursorPosInPage = posInPage;
                     return FALSE;
                 }
-                if (DexScreen_CanShowMonInDex(dexSpecies) == TRUE && DexScreen_GetSetPokedexFlag(dexSpecies, FLAG_GET_SEEN, TRUE))
+                if (DexScreen_CanShowMonInDex(dexSpecies) == TRUE && DexScreen_IsSpeciesOrVariantSeen(dexSpecies))
                     posInPage++;
             }
         }
@@ -4475,6 +4520,11 @@ u8 DexScreen_RegisterMonToPokedex(u16 species)
     DexScreen_LoadResources();
     gTasks[sPokedexScreenData->taskId].func = Task_DexScreen_RegisterMonToPokedex;
     DexScreen_LookUpCategoryBySpecies(species);
+    // Only regional variant families switch entries; other forms keep showing the page species
+    if (GetRegionalBaseSpecies(species) != SPECIES_NONE || GetRegionalVariantFamilyIndex(species) >= 0)
+        sPokedexScreenData->registeredSpecies = species;
+    else
+        sPokedexScreenData->registeredSpecies = SPECIES_NONE;
 
     return sPokedexScreenData->taskId;
 }
@@ -4507,6 +4557,13 @@ static void Task_DexScreen_RegisterMonToPokedex(u8 taskId)
         break;
     case 3:
         DexScreen_CreateCategoryListGfx(TRUE);
+        // Show the variant that was just caught, not the family's first seen one
+        if (sPokedexScreenData->registeredSpecies != SPECIES_NONE
+         && sPokedexScreenData->pageSpecies[sPokedexScreenData->categoryCursorPosInPage] != sPokedexScreenData->registeredSpecies)
+        {
+            sPokedexScreenData->pageSpecies[sPokedexScreenData->categoryCursorPosInPage] = sPokedexScreenData->registeredSpecies;
+            DexScreen_DrawMonPicInCategoryPage(sPokedexScreenData->registeredSpecies, sPokedexScreenData->categoryCursorPosInPage, sPokedexScreenData->numMonsOnPage);
+        }
         PutWindowTilemap(0);
         PutWindowTilemap(1);
 
@@ -4547,7 +4604,10 @@ static void Task_DexScreen_RegisterMonToPokedex(u8 taskId)
         }
         break;
     case 7:
-        sPokedexScreenData->dexSpecies = DexScreen_GetFirstSeenRegionalVariant(sPokedexScreenData->pageSpecies[sPokedexScreenData->categoryCursorPosInPage]);
+        if (sPokedexScreenData->registeredSpecies != SPECIES_NONE)
+            sPokedexScreenData->dexSpecies = sPokedexScreenData->registeredSpecies;
+        else
+            sPokedexScreenData->dexSpecies = DexScreen_GetFirstSeenRegionalVariant(sPokedexScreenData->pageSpecies[sPokedexScreenData->categoryCursorPosInPage]);
         sPokedexScreenData->state = 8;
         break;
     case 8:
