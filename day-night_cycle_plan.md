@@ -17,13 +17,13 @@ Visual work at the front of implementation:
 
 ## Target gameplay clock
 - Buckets (in-game time, final real-time lengths):
-  - Morning: **06:00-10:00** (8 min, visual only; gameplay = day)
-  - Day: **10:00-19:00** (18 min)
-  - Evening: **19:00-21:00** (4 min, visual only; gameplay = day)
-  - Night: **21:00-06:00** (18 min)
+  - Morning: **06:00-10:00** (16 min, visual only; gameplay = day)
+  - Day: **10:00-19:00** (36 min)
+  - Evening: **19:00-21:00** (8 min, visual only; gameplay = day)
+  - Night: **21:00-06:00** (36 min)
 - Time speed: `DAY_NIGHT_TIME_SCALE` in `src/day_night.c`
-  - Final: **30** (1 real minute = 30 in-game minutes, 48 real minutes per day)
-  - Test profile: **300** (1 real second = 5 in-game minutes, ~4.8 real minutes per day)
+  - Final: **15** (1 real minute = 15 in-game minutes, 96 real minutes per day)
+  - Test profile: **150** (1 real second = 2.5 in-game minutes, ~9.6 real minutes per day)
 - New save starts at **10:00 day** (`DAY_NIGHT_START_SECONDS`).
 - Sun popup at 06:00 (morning = day mechanics), moon popup at 21:00 (top right, `src/day_night_popup.c`).
 
@@ -62,7 +62,7 @@ Use the current short test cycle for fast validation:
   - defeat tracker
   - recoil tracker (Basculegion path)
 
-## What to test when switching to 48-minute target cycle
+## What to test when switching to 96-minute target cycle
 - Bucket boundaries exactly at:
   - 04:00, 10:00, 18:00, 21:00
 - Evening is visual-only (gameplay still day).

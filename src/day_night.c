@@ -10,10 +10,10 @@
 #include "constants/rgb.h"
 
 // In-game clock: in-game seconds that pass per real (playtime) second.
-// 30  -> 1 real minute = 30 in-game minutes (48 real minutes per day).
-// 300 -> test profile, 1 real second = 5 in-game minutes (~4.8 real minutes per day).
+// 15  -> 1 real minute = 15 in-game minutes (96 real minutes per day).
+// 150 -> test profile, 1 real second = 2.5 in-game minutes (~9.6 real minutes per day).
 // Must divide 86400.
-#define DAY_NIGHT_TIME_SCALE        30
+#define DAY_NIGHT_TIME_SCALE        15
 #define DAY_NIGHT_SECONDS_PER_DAY   86400
 #define DAY_NIGHT_START_SECONDS     (10 * 3600) // New game starts at 10:00
 
