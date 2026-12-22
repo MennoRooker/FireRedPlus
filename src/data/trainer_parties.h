@@ -307,7 +307,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_BugCatcherSammy[] = {
     {
         .iv = 0,
         .lvl = 7,
-        .species = SPECIES_WURMPLE,
+        .species = SPECIES_SPINARAK,
     },
     {
         .iv = 0,
@@ -871,7 +871,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterCalvin[] = {
     {
         .iv = 0,
         .lvl = 12,
-        .species = SPECIES_STARLY,
+        .species = SPECIES_SPEAROW,
     },
     {
         .iv = 0,
@@ -941,11 +941,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_BugCatcherKent[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_LassIris[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_LassIris[] = {
     {
         .iv = 0,
         .lvl = 14,
         .species = SPECIES_CLEFAIRY,
+        .moves = {MOVE_DISARMING_VOICE, MOVE_SING, MOVE_DEFENSE_CURL, MOVE_DOUBLE_SLAP},
     },
 };
 
