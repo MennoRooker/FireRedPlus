@@ -2509,3 +2509,9 @@ Gen 4 held items:
   CalculateBaseDamage adds 20% per count, max x2.
 - Power Herb: VARIOUS_TRY_POWER_HERB + `trypowerherb <secondTurn>` macro after the charging turn of Razor Wind, Sky Attack,
   Solar Beam, Skull Bash, Fly/Dig/Dive, Shadow/Phantom Force and Geomancy (not Sky Drop or Bounce).
+
+Trainer EVs:
+- All trainer mons now have EVs, lvl * 4 in total (macros in include/battle.h, documented in PERSONALITIES.md).
+- Regular trainers (and the early rival) use EV_EVEN, Team Rocket grunts/admins use EVS_RECKLESS (40% Atk, 40% SpAtk, 20% Speed).
+- Gym leaders, Giovanni, late rival, Elite Four and Champion have an EVS(...) spread per mon, based on moves, nature and base stats.
+- scripts/apply_trainer_evs.py: adds missing EVs by trainer class; `--check` lists missing EVs and macros that don't match .lvl.
