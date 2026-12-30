@@ -2175,6 +2175,27 @@ one another.
 - Round 2 new E4
 - Bugsy with Volcarona
 
+The Unown in Tanoby ruins should actually reward the player
+with an encounter with a legenday/mythical pokémon. This and
+the Waterfall issue of Icefall cave need to be addressed in 
+the end-game. I also want the braille scripts to relate to
+Sinnoh somehow. It mentions: "Let the two glittering stones;
+one in red, one in blue; connect to the past. Two friends, 
+sharing power, open a window to a new world that glows. 
+The next world waits for you."
+This relates to trading with Hoenn, but I think it makes 
+more sense for this to be about Sinnoh's Palkia and Dialga.
+
+Tanoby ruins should house Mew.
+
+E4 rematches:
+- Bugsy
+- Bruno
+- Agatha
+- Steven
+- Paul
+
+
 
 TO DO:
 x Force SET mode

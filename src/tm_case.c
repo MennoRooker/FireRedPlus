@@ -1596,13 +1596,13 @@ static void PrintMoveInfo(u16 itemId)
     else
     {
         // Draw type icon
-        // Move info window is at tile (7, 13); the icon's top-left is (0, 0) in it.
+        // Move info window is at tile (7, 13); the icon's left edge is 8px left of it to fit the category icon.
         move = ItemIdToBattleMoveId(itemId);
         if (sTMCaseDynamicResources->typeIconSpriteId != MAX_SPRITES)
-            SetTypeIconSprite(sTMCaseDynamicResources->typeIconSpriteId, gBattleMoves[move].type, 7 * 8 + 16, 13 * 8 + 6);
-        // Category icon right of the power/accuracy values, between their rows.
+            SetTypeIconSprite(sTMCaseDynamicResources->typeIconSpriteId, gBattleMoves[move].type, 7 * 8 + 8, 13 * 8 + 6);
+        // Category icon right of the type icon.
         if (sTMCaseDynamicResources->categoryIconSpriteId != MAX_SPRITES)
-            SetCategoryIconSprite(sTMCaseDynamicResources->categoryIconSpriteId, gBattleMoves[move].category, 7 * 8 + 33, 13 * 8 + 24);
+            SetCategoryIconSprite(sTMCaseDynamicResources->categoryIconSpriteId, gBattleMoves[move].category, 7 * 8 + 32, 13 * 8 + 6);
 
         // Print power
         if (gBattleMoves[move].power < 2)

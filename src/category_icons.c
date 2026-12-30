@@ -24,6 +24,34 @@ static const struct OamData sOamData_CategoryIcon =
     .paletteNum = 0
 };
 
+// Doubles the 16x16 icon within a 32x32 sprite area.
+static const struct OamData sOamData_CategoryIconDoubleSize =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0
+};
+
+static const union AffineAnimCmd sCategoryIconAffineAnim_DoubleSize[] =
+{
+    AFFINEANIMCMD_FRAME(0x200, 0x200, 0, 0),
+    AFFINEANIMCMD_END
+};
+
+static const union AffineAnimCmd *const sCategoryIconAffineAnimTable_DoubleSize[] =
+{
+    sCategoryIconAffineAnim_DoubleSize,
+};
+
 static const union AnimCmd sCategoryIconAnim_Physical[] =
 {
     ANIMCMD_FRAME(DAMAGE_CATEGORY_PHYSICAL * CATEGORY_ICON_TILES, 0),
@@ -90,7 +118,22 @@ u8 CreateCategoryIconSprite(u8 subpriority)
     return spriteId;
 }
 
-// x, y is the centre of the 16x16 sprite.
+// Created hidden. Uses an OAM matrix, so call FreeSpriteOamMatrix before destroying it.
+u8 CreateDoubleSizeCategoryIconSprite(u8 subpriority)
+{
+    struct SpriteTemplate template = sSpriteTemplate;
+    u8 spriteId;
+
+    template.oam = &sOamData_CategoryIconDoubleSize;
+    template.affineAnims = sCategoryIconAffineAnimTable_DoubleSize;
+    spriteId = CreateSprite(&template, 0, 0, subpriority);
+
+    if (spriteId != MAX_SPRITES)
+        HideCategoryIconSprite(spriteId);
+    return spriteId;
+}
+
+// x, y is the centre of the sprite.
 void SetCategoryIconSprite(u8 spriteId, u8 category, s16 x, s16 y)
 {
     struct Sprite *sprite = &gSprites[spriteId];
