@@ -8,7 +8,10 @@
 
 static void Task_SmoothBlendLayers(u8 taskId);
 
-static const u8 sMonPosAttributes[][PSA_MON_ATTR_COUNT] = {
+// Used for species that have no entry in sMonPosAttributes
+static const u8 sDefaultMonPosAttributes[PSA_MON_ATTR_COUNT] = {25, 20, 40, 25, 36};
+
+static const u8 sMonPosAttributes[NUM_SPECIES_WITH_FORMS - 1][PSA_MON_ATTR_COUNT] = {
                                   // TMHM_X, TMHM_Y, Y_OFFSET, ITEM_X, ITEM_Y
     [SPECIES_BULBASAUR       - 1] = {22, 27, 48, 22, 41},
     [SPECIES_IVYSAUR         - 1] = {20, 27, 48, 21, 42},
@@ -400,6 +403,33 @@ static const u8 sMonPosAttributes[][PSA_MON_ATTR_COUNT] = {
     [SPECIES_DEOXYS          - 1] = {26,  9, 40, 26, 23},
 #endif
     [SPECIES_CHIMECHO        - 1] = {29, 12,  8, 28, 26},
+    [SPECIES_UNOWN_B         - 1] = {31, 18,  8, 30, 28},
+    [SPECIES_UNOWN_C         - 1] = {32, 23,  8, 31, 33},
+    [SPECIES_UNOWN_D         - 1] = {28, 25,  8, 27, 35},
+    [SPECIES_UNOWN_E         - 1] = {33, 25,  8, 32, 35},
+    [SPECIES_UNOWN_F         - 1] = {27, 19,  8, 26, 29},
+    [SPECIES_UNOWN_G         - 1] = {32, 22,  8, 31, 33},
+    [SPECIES_UNOWN_H         - 1] = {32, 25,  8, 31, 35},
+    [SPECIES_UNOWN_I         - 1] = {32, 25,  8, 31, 35},
+    [SPECIES_UNOWN_J         - 1] = {32, 22,  8, 31, 32},
+    [SPECIES_UNOWN_K         - 1] = {29, 26,  8, 28, 36},
+    [SPECIES_UNOWN_L         - 1] = {32, 22,  8, 31, 31},
+    [SPECIES_UNOWN_M         - 1] = {32, 28,  8, 31, 38},
+    [SPECIES_UNOWN_N         - 1] = {32, 26,  8, 31, 35},
+    [SPECIES_UNOWN_O         - 1] = {32, 26,  8, 31, 35},
+    [SPECIES_UNOWN_P         - 1] = {32, 22,  8, 31, 32},
+    [SPECIES_UNOWN_Q         - 1] = {29, 22,  8, 28, 32},
+    [SPECIES_UNOWN_R         - 1] = {32, 21,  8, 31, 31},
+    [SPECIES_UNOWN_S         - 1] = {32, 25,  8, 31, 35},
+    [SPECIES_UNOWN_T         - 1] = {32, 30,  8, 31, 40},
+    [SPECIES_UNOWN_U         - 1] = {32, 23,  8, 31, 33},
+    [SPECIES_UNOWN_V         - 1] = {30, 30,  8, 29, 40},
+    [SPECIES_UNOWN_W         - 1] = {32, 29,  8, 31, 39},
+    [SPECIES_UNOWN_X         - 1] = {32, 25,  8, 31, 35},
+    [SPECIES_UNOWN_Y         - 1] = {32, 21,  8, 31, 31},
+    [SPECIES_UNOWN_Z         - 1] = {32, 25,  8, 31, 35},
+    [SPECIES_UNOWN_EMARK     - 1] = {32, 33,  8, 32, 43},
+    [SPECIES_UNOWN_QMARK     - 1] = {32, 35,  8, 32, 45},
 };
 
 void AddTextPrinterParameterized3(u8 windowId, u8 fontId, u8 x, u8 y, const u8 * color, s8 speed, const u8 * str)
@@ -627,9 +657,12 @@ u8 Menu2_GetMonPosAttribute(u16 species, u32 personality, u8 attributeId)
             break;
         }
     }
-    if (species != SPECIES_NONE && attributeId < PSA_MON_ATTR_COUNT)
+    if (species != SPECIES_NONE && species < NUM_SPECIES_WITH_FORMS && attributeId < PSA_MON_ATTR_COUNT)
     {
         species--;
+        // Y_OFFSET can legitimately be 0, ITEM_Y can't
+        if (sMonPosAttributes[species][PSA_MON_ATTR_ITEM_Y_POS] == 0)
+            return sDefaultMonPosAttributes[attributeId];
         if (sMonPosAttributes[species][attributeId] != 0xFF)
             return sMonPosAttributes[species][attributeId];
     }
