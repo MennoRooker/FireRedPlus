@@ -6,6 +6,7 @@
 #include "move_tutor.h"
 #include "party_menu.h"
 #include "pokemon.h"
+#include "shards.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/move_tutors.h"
@@ -16,29 +17,12 @@
 // Scripts: EventScript_RunMoveTutor in data/scripts/move_tutors.inc.
 // List menu: LISTMENU_MOVE_TUTOR in src/field_specials.c.
 
-enum
-{
-    SHARD_RED,
-    SHARD_BLUE,
-    SHARD_YELLOW,
-    SHARD_GREEN,
-    SHARD_COUNT
-};
-
 struct TutorMoveCost
 {
     u8 shards[SHARD_COUNT];
 };
 
 #include "data/move_tutors.h"
-
-static const u16 sShardItems[SHARD_COUNT] =
-{
-    [SHARD_RED]    = ITEM_RED_SHARD,
-    [SHARD_BLUE]   = ITEM_BLUE_SHARD,
-    [SHARD_YELLOW] = ITEM_YELLOW_SHARD,
-    [SHARD_GREEN]  = ITEM_GREEN_SHARD,
-};
 
 static const u8 sText_Red[] = _("RED");
 static const u8 sText_Blue[] = _("BLUE");
@@ -205,7 +189,7 @@ bool8 CanAffordMoveTutorMove(void)
     for (i = 0; i < SHARD_COUNT; i++)
     {
         if (sTutorMoveCosts[tutorMove].shards[i] != 0
-         && !CheckBagHasItem(sShardItems[i], sTutorMoveCosts[tutorMove].shards[i]))
+         && !CheckBagHasItem(gShardItems[i], sTutorMoveCosts[tutorMove].shards[i]))
             return FALSE;
     }
     return TRUE;
@@ -222,6 +206,6 @@ void PayMoveTutorMove(void)
     for (i = 0; i < SHARD_COUNT; i++)
     {
         if (sTutorMoveCosts[tutorMove].shards[i] != 0)
-            RemoveBagItem(sShardItems[i], sTutorMoveCosts[tutorMove].shards[i]);
+            RemoveBagItem(gShardItems[i], sTutorMoveCosts[tutorMove].shards[i]);
     }
 }

@@ -100,6 +100,15 @@ EventScript_UseRockSmash::
 	end
 
 EventScript_RockSmashNoEncounter::
+	specialvar VAR_RESULT, TryGetRockSmashShard
+	goto_if_eq VAR_RESULT, ITEM_NONE, EventScript_RockSmashEnd
+	giveitem VAR_RESULT
+	goto_if_eq VAR_RESULT, TRUE, EventScript_RockSmashEnd
+	msgbox Text_TooBadBagFull
+	releaseall
+	end
+
+EventScript_RockSmashEnd::
 	releaseall
 	end
 

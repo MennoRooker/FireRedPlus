@@ -9,6 +9,73 @@ CeladonCity_DepartmentStore_4F_EventScript_Youngster::
 	msgbox CeladonCity_DepartmentStore_4F_Text_CanRunAwayWithPokeDoll, MSGBOX_NPC
 	end
 
+@ VAR_0x8008 = shard the player gives, VAR_0x8009 = shard the player gets.
+@ MULTICHOICE_SHARDS is in item id order, so the item is ITEM_RED_SHARD + choice.
+CeladonCity_DepartmentStore_4F_EventScript_ShardTrader::
+	lock
+	faceplayer
+	msgbox CeladonCity_DepartmentStore_4F_Text_ShardTraderIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeladonCity_DepartmentStore_4F_EventScript_ShardTraderDeclined
+	goto CeladonCity_DepartmentStore_4F_EventScript_ShardTraderChooseGive
+	end
+
+CeladonCity_DepartmentStore_4F_EventScript_ShardTraderChooseGive::
+	message CeladonCity_DepartmentStore_4F_Text_WhichShardToGive
+	waitmessage
+	multichoice 0, 0, MULTICHOICE_SHARDS, FALSE
+	goto_if_ge VAR_RESULT, 4, CeladonCity_DepartmentStore_4F_EventScript_ShardTraderDeclined
+	copyvar VAR_0x8008, VAR_RESULT
+	addvar VAR_0x8008, ITEM_RED_SHARD
+	bufferitemname STR_VAR_1, VAR_0x8008
+	checkitem VAR_0x8008, 2
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_DepartmentStore_4F_EventScript_ShardTraderNotEnough
+	goto CeladonCity_DepartmentStore_4F_EventScript_ShardTraderChooseGet
+	end
+
+CeladonCity_DepartmentStore_4F_EventScript_ShardTraderChooseGet::
+	message CeladonCity_DepartmentStore_4F_Text_WhichShardToGet
+	waitmessage
+	multichoice 0, 0, MULTICHOICE_SHARDS, FALSE
+	goto_if_ge VAR_RESULT, 4, CeladonCity_DepartmentStore_4F_EventScript_ShardTraderDeclined
+	copyvar VAR_0x8009, VAR_RESULT
+	addvar VAR_0x8009, ITEM_RED_SHARD
+	goto_if_eq VAR_0x8009, VAR_0x8008, CeladonCity_DepartmentStore_4F_EventScript_ShardTraderSameShard
+	bufferitemname STR_VAR_2, VAR_0x8009
+	msgbox CeladonCity_DepartmentStore_4F_Text_ConfirmShardTrade, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeladonCity_DepartmentStore_4F_EventScript_ShardTraderDeclined
+	checkitemspace VAR_0x8009
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_DepartmentStore_4F_EventScript_ShardTraderNoRoom
+	removeitem VAR_0x8008, 2
+	additem VAR_0x8009
+	playfanfare MUS_OBTAIN_ITEM
+	message CeladonCity_DepartmentStore_4F_Text_TradedShards
+	waitmessage
+	waitfanfare
+	msgbox CeladonCity_DepartmentStore_4F_Text_TradeMoreShards, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, CeladonCity_DepartmentStore_4F_EventScript_ShardTraderChooseGive
+	goto CeladonCity_DepartmentStore_4F_EventScript_ShardTraderDeclined
+	end
+
+CeladonCity_DepartmentStore_4F_EventScript_ShardTraderNotEnough::
+	msgbox CeladonCity_DepartmentStore_4F_Text_NotEnoughShards
+	goto CeladonCity_DepartmentStore_4F_EventScript_ShardTraderChooseGive
+	end
+
+CeladonCity_DepartmentStore_4F_EventScript_ShardTraderSameShard::
+	msgbox CeladonCity_DepartmentStore_4F_Text_SameShard
+	goto CeladonCity_DepartmentStore_4F_EventScript_ShardTraderChooseGet
+	end
+
+CeladonCity_DepartmentStore_4F_EventScript_ShardTraderNoRoom::
+	msgbox CeladonCity_DepartmentStore_4F_Text_NoRoomForShard
+	release
+	end
+
+CeladonCity_DepartmentStore_4F_EventScript_ShardTraderDeclined::
+	msgbox CeladonCity_DepartmentStore_4F_Text_ComeBackWithShards
+	release
+	end
+
 CeladonCity_DepartmentStore_4F_EventScript_FloorSign::
 	msgbox CeladonCity_DepartmentStore_4F_Text_FloorSign, MSGBOX_SIGN
 	end

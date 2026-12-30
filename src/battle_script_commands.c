@@ -28,6 +28,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_util.h"
+#include "shards.h"
 #include "constants/battle_anim.h"
 #include "constants/battle_move_effects.h"
 #include "constants/battle_script_commands.h"
@@ -7522,6 +7523,20 @@ static void Cmd_various(void)
             gBattleCommunication[0] = 1;
         }
         break;
+    case VARIOUS_GIVE_TRAINER_SHARD: // Hikers and Ruin Maniacs
+    {
+        u8 quantity;
+        u16 shard = GetTrainerShardReward(gTrainers[gTrainerBattleOpponent_A].trainerClass, &quantity);
+
+        gBattleCommunication[0] = 0;
+        if (shard != ITEM_NONE && AddBagItem(shard, quantity))
+        {
+            PREPARE_ITEM_BUFFER(gBattleTextBuff1, shard)
+            gBattleCommunication[MULTISTRING_CHOOSER] = (quantity > 1) ? B_MSG_RECEIVED_SHARDS : B_MSG_RECEIVED_SHARD;
+            gBattleCommunication[0] = 1;
+        }
+        break;
+    }
     case VARIOUS_CHECK_BELCH: // Belch only works once the user has eaten a held Berry this battle
         gBattleCommunication[0] = (gAteBerryFlags(GetBattlerSide(gActiveBattler)) & gBitTable[gBattlerPartyIndexes[gActiveBattler]]) != 0;
         break;

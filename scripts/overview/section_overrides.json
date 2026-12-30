@@ -613,7 +613,25 @@
     },
     "Two Island": {
       "hideEncounters": true,
-      "hideMoveTutors": [0, 1, 2]
+      "hideMoveTutors": [0, 1, 2],
+      "manualItems": [
+        {
+          "itemToken": "ITEM_RED_SHARD",
+          "quantity": 1
+        },
+        {
+          "itemToken": "ITEM_BLUE_SHARD",
+          "quantity": 1
+        },
+        {
+          "itemToken": "ITEM_YELLOW_SHARD",
+          "quantity": 1
+        },
+        {
+          "itemToken": "ITEM_GREEN_SHARD",
+          "quantity": 1
+        }
+      ]
     },
     "Cape Brink": {
       "mapToken": "TWO_ISLAND_CAPE_BRINK",

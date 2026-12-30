@@ -192,8 +192,8 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route9_EventScript_ItemBurnHeal",
-      "flag": "FLAG_HIDE_ROUTE9_BURN_HEAL"
+      "script": "Route9_EventScript_ItemGreenShard",
+      "flag": "FLAG_HIDE_ROUTE9_GREEN_SHARD"
     }
   ],
   "warp_events": [],

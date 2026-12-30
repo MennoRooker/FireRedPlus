@@ -1302,6 +1302,12 @@
 	various \battler, VARIOUS_WAIT_FANFARE
 	.endm
 
+	@ Hikers and Ruin Maniacs hand over shards when beaten; jumps if there is nothing to give
+	.macro givetrainershard failptr:req
+	various BS_ATTACKER, VARIOUS_GIVE_TRAINER_SHARD
+	jumpifbyte CMP_EQUAL, gBattleCommunication, 0, \failptr
+	.endm
+
 @ Gen 4+ move-effect macros
 	@ Power Herb: after the charging turn, consume the herb and run the attack turn immediately
 	.macro trypowerherb secondturnptr:req

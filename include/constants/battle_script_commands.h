@@ -147,6 +147,7 @@
 #define VARIOUS_TRY_METAL_BURST                 66
 #define VARIOUS_TRY_ILLUSION_OFF                67
 #define VARIOUS_TRY_POWER_HERB                  68
+#define VARIOUS_GIVE_TRAINER_SHARD              69
 
 // Cmd_manipulatedmg
 #define DMG_CHANGE_SIGN            0

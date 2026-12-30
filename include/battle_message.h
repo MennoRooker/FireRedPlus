@@ -232,6 +232,7 @@ extern const u8 *const gPokeblockWasTooXStringTable[];
 extern const u8 *const gRefereeStringsTable[];
 extern const u8 *const gStatNamesTable2[];
 
+extern const u16 gTrainerShardStringIds[];
 extern const u16 gMissStringIds[];
 extern const u16 gTrappingMoves[];
 

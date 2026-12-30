@@ -523,6 +523,15 @@ static const struct MenuAction sMultichoiceList_TrainerTowerMode[] = {
     { gOtherText_Exit }
 };
 
+// Same order as the shard item ids, see CeladonCity_DepartmentStore_4F_EventScript_ShardTrader
+static const struct MenuAction sMultichoiceList_Shards[] = {
+    { gText_RedShard },
+    { gText_BlueShard },
+    { gText_YellowShard },
+    { gText_GreenShard },
+    { gOtherText_Exit }
+};
+
 static const struct MenuAction sMultichoiceList_Exit[] = {
     { gOtherText_Exit }
 };
@@ -593,6 +602,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] = {
     [MULTICHOICE_62]                                         = MULTICHOICE(sMultichoiceList_62),
     [MULTICHOICE_JOIN_OR_LEAD]                               = MULTICHOICE(sMultichoiceList_JoinOrLead),
     [MULTICHOICE_TRAINER_TOWER_MODE]                         = MULTICHOICE(sMultichoiceList_TrainerTowerMode),
+    [MULTICHOICE_SHARDS]                                     = MULTICHOICE(sMultichoiceList_Shards),
 };
 
 // From Cool to Berries goes unused

@@ -473,8 +473,10 @@
 #define STRINGID_PKMNBURNEDBYITEM                  469
 #define STRINGID_PKMNBADLYPOISONEDBYITEM           470
 #define STRINGID_PKMNCHARGEDBYITEM                 471
+#define STRINGID_PLAYERRECEIVEDSHARD               472
+#define STRINGID_PLAYERRECEIVEDSHARDS              473
 
-#define BATTLESTRINGS_COUNT     472
+#define BATTLESTRINGS_COUNT     474
 
 // This is the string id that gBattleStringsTable starts with.
 // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,
@@ -499,6 +501,10 @@
 #define B_MSG_DEFENDER_STAT_FELL 1
 #define B_MSG_STAT_WONT_DECREASE 2
 #define B_MSG_STAT_FELL_EMPTY    3
+
+// gTrainerShardStringIds
+#define B_MSG_RECEIVED_SHARD   0
+#define B_MSG_RECEIVED_SHARDS  1
 
 // gMissStringIds
 #define B_MSG_MISSED       0

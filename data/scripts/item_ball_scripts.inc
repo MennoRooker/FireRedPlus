@@ -102,8 +102,8 @@ Route9_EventScript_ItemTM40::
 	finditem ITEM_TM40
 	end
 
-RocketHideout_B1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+RocketHideout_B1F_EventScript_ItemRedShard::
+	finditem ITEM_RED_SHARD
 	end
 
 RocketHideout_B1F_EventScript_ItemMegaPotion::
@@ -146,8 +146,8 @@ RocketHideout_B4F_EventScript_ItemCalcium::
 	finditem ITEM_CALCIUM
 	end
 
-PokemonTower_3F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+PokemonTower_3F_EventScript_ItemBlueShard::
+	finditem ITEM_BLUE_SHARD
 	end
 
 PokemonTower_4F_EventScript_ItemSpellTag::
@@ -242,8 +242,8 @@ SilphCo_4F_EventScript_ItemMuscleBand::
 	finditem ITEM_MUSCLE_BAND
 	end
 
-SilphCo_4F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+SilphCo_4F_EventScript_ItemYellowShard::
+	finditem ITEM_YELLOW_SHARD
 	end
 
 SilphCo_4F_EventScript_ItemFullHeal::
@@ -314,8 +314,8 @@ PokemonMansion_1F_EventScript_ItemCarbos::
 	finditem ITEM_CARBOS
 	end
 
-PokemonMansion_1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+PokemonMansion_1F_EventScript_ItemRedShard::
+	finditem ITEM_RED_SHARD
 	end
 
 PokemonMansion_2F_EventScript_ItemCalcium::
@@ -434,8 +434,8 @@ Route11_EventScript_ItemEscapeRope::
 	finditem ITEM_ESCAPE_ROPE
 	end
 
-Route9_EventScript_ItemBurnHeal::
-	finditem ITEM_BURN_HEAL
+Route9_EventScript_ItemGreenShard::
+	finditem ITEM_GREEN_SHARD
 	end
 
 RockTunnel_1F_EventScript_ItemHardStone::
@@ -446,8 +446,8 @@ RockTunnel_1F_EventScript_ItemPearl::
 	finditem ITEM_PEARL
 	end
 
-RockTunnel_1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+RockTunnel_1F_EventScript_ItemYellowShard::
+	finditem ITEM_YELLOW_SHARD
 	end
 
 RockTunnel_B1F_EventScript_ItemRevive::
@@ -502,8 +502,8 @@ SafariZone_North_EventScript_ItemQuickClaw::
 	finditem ITEM_QUICK_CLAW
 	end
 
-SeafoamIslands_1F_EventScript_ItemIceHeal::
-	finditem ITEM_ICE_HEAL
+SeafoamIslands_1F_EventScript_ItemBlueShard::
+	finditem ITEM_BLUE_SHARD
 	end
 
 SeafoamIslands_B1F_EventScript_ItemWaterStone::
@@ -558,16 +558,16 @@ SixIsland_OutcastIsland_EventScript_ItemPPUp::
 	finditem ITEM_PP_UP
 	end
 
-SixIsland_WaterPath_EventScript_ItemElixir::
-	finditem ITEM_ELIXIR
+SixIsland_WaterPath_EventScript_ItemGreenShard::
+	finditem ITEM_GREEN_SHARD
 	end
 
 SixIsland_WaterPath_EventScript_ItemDragonScale::
 	finditem ITEM_DRAGON_SCALE
 	end
 
-SixIsland_RuinValley_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+SixIsland_RuinValley_EventScript_ItemYellowShard::
+	finditem ITEM_YELLOW_SHARD
 	end
 
 SixIsland_RuinValley_EventScript_ItemHPUp::
@@ -582,8 +582,8 @@ SevenIsland_SevaultCanyon_EventScript_ItemKingsRock::
 	finditem ITEM_KINGS_ROCK
 	end
 
-SevenIsland_SevaultCanyon_EventScript_ItemMaxElixir::
-	finditem ITEM_MAX_ELIXIR
+SevenIsland_SevaultCanyon_EventScript_ItemRedShard::
+	finditem ITEM_RED_SHARD
 	end
 
 SevenIsland_SevaultCanyon_EventScript_ItemNugget::
@@ -594,8 +594,8 @@ ThreeIsland_BerryForest_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
-ThreeIsland_BerryForest_EventScript_ItemFullHeal::
-	finditem ITEM_FULL_HEAL
+ThreeIsland_BerryForest_EventScript_ItemGreenShard::
+	finditem ITEM_GREEN_SHARD
 	end
 
 ThreeIsland_BerryForest_EventScript_ItemBottleCap::
@@ -614,8 +614,8 @@ MtEmber_Exterior_EventScript_ItemCharcoal::
 	finditem ITEM_CHARCOAL
 	end
 
-FourIsland_IcefallCave_1F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+FourIsland_IcefallCave_1F_EventScript_ItemBlueShard::
+	finditem ITEM_BLUE_SHARD
 	end
 
 FourIsland_IcefallCave_1F_EventScript_ItemIcyRock::

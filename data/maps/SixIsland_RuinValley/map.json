@@ -243,8 +243,8 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SixIsland_RuinValley_EventScript_ItemFullRestore",
-      "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE"
+      "script": "SixIsland_RuinValley_EventScript_ItemYellowShard",
+      "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_YELLOW_SHARD"
     },
     {
       "type": "object",

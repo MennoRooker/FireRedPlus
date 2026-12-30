@@ -72,6 +72,8 @@ static const u8 sText_PkmnAvoidedAttack[] = _("{B_DEF_NAME_WITH_PREFIX} avoided\
 static const u8 sText_ItDoesntAffect[] = _("It doesn't affect\n{B_DEF_NAME_WITH_PREFIX}…");
 static const u8 sText_AttackerFainted[] = _("{B_ATK_NAME_WITH_PREFIX}\nfainted!\p");
 static const u8 sText_TargetFainted[] = _("{B_DEF_NAME_WITH_PREFIX}\nfainted!\p");
+static const u8 sText_PlayerReceivedShard[] = _("{B_PLAYER_NAME} received a {B_BUFF1}\nfrom {B_TRAINER1_CLASS} {B_TRAINER1_NAME}!\p");
+static const u8 sText_PlayerReceivedShards[] = _("{B_PLAYER_NAME} received 2 {B_BUFF1}S\nfrom {B_TRAINER1_CLASS} {B_TRAINER1_NAME}!\p");
 static const u8 sText_PlayerGotMoney[] = _("{B_PLAYER_NAME} got ¥{B_BUFF1}\nfor winning!\p");
 static const u8 sText_PlayerWhiteout[] = _("{B_PLAYER_NAME} is out of\nusable POKéMON!\p");
 static const u8 sText_PlayerPanicked[] = _("{B_PLAYER_NAME} panicked and lost ¥{B_BUFF1}…\p… … … …\p{B_PLAYER_NAME} whited out!{PAUSE_UNTIL_PRESS}");
@@ -1069,6 +1071,14 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_PKMNBURNEDBYITEM - BATTLESTRINGS_TABLE_START] = sText_PkmnBurnedByItem,
     [STRINGID_PKMNBADLYPOISONEDBYITEM - BATTLESTRINGS_TABLE_START] = sText_PkmnBadlyPoisonedByItem,
     [STRINGID_PKMNCHARGEDBYITEM - BATTLESTRINGS_TABLE_START] = sText_PkmnChargedByItem,
+    [STRINGID_PLAYERRECEIVEDSHARD - BATTLESTRINGS_TABLE_START] = sText_PlayerReceivedShard,
+    [STRINGID_PLAYERRECEIVEDSHARDS - BATTLESTRINGS_TABLE_START] = sText_PlayerReceivedShards,
+};
+
+const u16 gTrainerShardStringIds[] =
+{
+    [B_MSG_RECEIVED_SHARD]  = STRINGID_PLAYERRECEIVEDSHARD,
+    [B_MSG_RECEIVED_SHARDS] = STRINGID_PLAYERRECEIVEDSHARDS
 };
 
 const u16 gMissStringIds[] =

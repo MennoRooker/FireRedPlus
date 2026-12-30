@@ -464,4 +464,5 @@ gSpecials::
 	def_special BufferMoveTutorMoveAndCost
 	def_special CanAffordMoveTutorMove
 	def_special PayMoveTutorMove
+	def_special TryGetRockSmashShard
 gSpecialsEnd::

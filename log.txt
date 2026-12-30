@@ -2536,3 +2536,14 @@ Trainer EVs:
 - Regular trainers (and the early rival) use EV_EVEN, Team Rocket grunts/admins use EVS_RECKLESS (40% Atk, 40% SpAtk, 20% Speed).
 - Gym leaders, Giovanni, late rival, Elite Four and Champion have an EVS(...) spread per mon, based on moves, nature and base stats.
 - scripts/apply_trainer_evs.py: adds missing EVs by trainer class; `--check` lists missing EVs and macros that don't match .lvl.
+
+Shard distribution:
+- Renewable hidden shards are unchanged. Repeatable sources live in src/shards.c (weights per color, all tables add up to 100).
+- Rock Smash: EventScript_RockSmashNoEncounter -> special TryGetRockSmashShard, 40% chance, color weights per map section
+  (sRockSmashShardWeights). Rocks use temp flags, so they are back after leaving the map.
+- Hikers (1) and Ruin Maniacs (2 of one color): `givetrainershard` / VARIOUS_GIVE_TRAINER_SHARD after the prize money in
+  BattleScript_LocalTrainerBattleWonGotMoney, also for rematches. Skipped when the bag is full.
+- Shard trader: CeladonCity_DepartmentStore_4F_EventScript_ShardTrader, 2 for 1, MULTICHOICE_SHARDS (in shard item id order).
+- Item balls turned into shards (flag numbers unchanged): Red: Rocket Hideout B1F, Pokemon Mansion 1F, Sevault Canyon.
+  Blue: Pokemon Tower 3F, Seafoam 1F, Icefall Cave 1F. Yellow: Rock Tunnel 1F, Silph Co 4F, Ruin Valley.
+  Green: Route 9, Berry Forest, Water Path.

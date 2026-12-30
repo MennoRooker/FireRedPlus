@@ -4521,6 +4521,9 @@ BattleScript_LocalTrainerBattleWon::
 BattleScript_LocalTrainerBattleWonGotMoney::
 	printstring STRINGID_PLAYERGOTMONEY
 	waitmessage B_WAIT_TIME_LONG
+	givetrainershard BattleScript_PayDayMoneyAndPickUpItems
+	printfromtable gTrainerShardStringIds
+	waitmessage B_WAIT_TIME_LONG
 BattleScript_PayDayMoneyAndPickUpItems::
 	givepaydaymoney
 	pickup
