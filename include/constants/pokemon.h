@@ -116,6 +116,11 @@
 #define TYPE_FAIRY          18
 #define NUMBER_OF_MON_TYPES 19
 
+// Move damage categories (physical/special split)
+#define DAMAGE_CATEGORY_PHYSICAL 0
+#define DAMAGE_CATEGORY_SPECIAL  1
+#define DAMAGE_CATEGORY_STATUS   2
+
 // Pokemon egg groups
 #define EGG_GROUP_NONE         0
 #define EGG_GROUP_MONSTER      1
@@ -186,7 +191,7 @@
 #define MAX_STAT_STAGE    12
 
 // Shiny odds
-#define SHINY_ODDS 8 // Actual probability is SHINY_ODDS/65536
+#define SHINY_ODDS 32 // Actual probability is SHINY_ODDS/65536
 
 #define MAX_LEVEL 100
 
@@ -324,6 +329,11 @@
 #define EVO_CONDITION_RECOIL_DAMAGE_GE    19 // Deferred in FireRedPlus.
 #define EVO_CONDITION_DEFEAT_X_WITH_ITEMS 20 // Deferred in FireRedPlus.
 #define EVO_CONDITION_BAG_ITEM_COUNT      21 // Deferred in FireRedPlus.
+#define EVO_CONDITION_KNOWS_MOVE_TYPE     22
+
+// Params for EVO_CONDITION_REGION / EVO_CONDITION_NOT_REGION
+#define EVO_REGION_KANTO 0
+#define EVO_REGION_SEVII 1
 
 #define EVO_TIME_DAY   0
 #define EVO_TIME_NIGHT 1

@@ -12,6 +12,7 @@
 #include "battle.h"
 #include "fieldmap.h"
 #include "field_specials.h"
+#include "item.h"
 #include "region_map.h"
 #include "task.h"
 #include "battle_tower.h"
@@ -32,12 +33,14 @@
 #include "party_menu.h"
 #include "dynamic_placeholder_text_util.h"
 #include "new_menu_helpers.h"
+#include "move_tutor.h"
 #include "constants/songs.h"
 #include "constants/items.h"
 #include "constants/maps.h"
 #include "constants/region_map_sections.h"
 #include "constants/moves.h"
 #include "constants/menu.h"
+#include "constants/move_tutors.h"
 #include "constants/event_objects.h"
 #include "constants/metatile_labels.h"
 
@@ -46,6 +49,7 @@ static EWRAM_DATA u16 sElevatorScroll = 0;
 static EWRAM_DATA u16 sElevatorCursorPos = 0;
 static EWRAM_DATA struct ListMenuItem * sListMenuItems = NULL;
 static EWRAM_DATA u16 sListMenuLastScrollPosition = 0;
+static EWRAM_DATA u8 sMoveTutorCostWindowId = 0;
 static EWRAM_DATA u8 sPCBoxToSendMon = 0;
 static EWRAM_DATA u8 sBrailleTextCursorSpriteID = 0;
 
@@ -62,6 +66,9 @@ static void Task_ElevatorShake(u8 taskId);
 static void AnimateElevatorWindowView(u16 nfloors, bool8 direction);
 static void Task_AnimateElevatorWindowView(u8 taskId);
 static void Task_CreateScriptListMenu(u8 taskId);
+static u8 CountOwnedFossils(void);
+static void CreateFossilListMenuItems(void);
+static u8 CreateMoveTutorListMenuItems(void);
 static void CreateScriptListMenu(void);
 static void ScriptListMenuMoveCursorFunction(s32 nothing, bool8 is, struct ListMenu * used);
 static void Task_ListMenuHandleInput(u8 taskId);
@@ -1244,6 +1251,29 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_MOVE_TUTOR:
+        {
+            u8 tutorMoves[MOVE_TUTOR_MAX_MOVES];
+            task->data[1] = MoveTutor_GetMoveList(gSpecialVar_0x8006, tutorMoves) + 1; // +1 for Exit
+        }
+        task->data[0] = min(task->data[1], 5);
+        task->data[2] = 1;
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = (task->data[0] * 7 + 3) / 4;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
+    case LISTMENU_FOSSILS:
+        task->data[1] = CountOwnedFossils() + 1; // +1 for Exit
+        task->data[0] = min(task->data[1], 5);
+        task->data[2] = 1;
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = (task->data[0] * 7 + 3) / 4;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1327,6 +1357,73 @@ static const u8 *const sListMenuLabels[][12] = {
     }
 };
 
+static const u16 sFossilItems[] = {
+    ITEM_HELIX_FOSSIL,
+    ITEM_DOME_FOSSIL,
+    ITEM_OLD_AMBER,
+    ITEM_ROOT_FOSSIL,
+    ITEM_CLAW_FOSSIL,
+    ITEM_SKULL_FOSSIL,
+    ITEM_ARMOR_FOSSIL,
+    ITEM_COVER_FOSSIL,
+    ITEM_PLUME_FOSSIL,
+};
+
+static u8 CountOwnedFossils(void)
+{
+    u8 i;
+    u8 count = 0;
+
+    for (i = 0; i < NELEMS(sFossilItems); i++)
+    {
+        if (CheckBagHasItem(sFossilItems[i], 1))
+            count++;
+    }
+    return count;
+}
+
+bool8 HasFossilToRevive(void)
+{
+    return CountOwnedFossils() != 0;
+}
+
+// The list index of each entry is its item ID, which ends up in VAR_RESULT
+static void CreateFossilListMenuItems(void)
+{
+    u8 i;
+    u8 count = 0;
+
+    for (i = 0; i < NELEMS(sFossilItems); i++)
+    {
+        if (CheckBagHasItem(sFossilItems[i], 1))
+        {
+            sListMenuItems[count].label = ItemId_GetName(sFossilItems[i]);
+            sListMenuItems[count].index = sFossilItems[i];
+            count++;
+        }
+    }
+    sListMenuItems[count].label = gOtherText_Exit;
+    sListMenuItems[count].index = 0x7F; // Same result as pressing B
+}
+
+// The list index of each entry is its TUTOR_MOVE_* id, which ends up in VAR_RESULT
+static u8 CreateMoveTutorListMenuItems(void)
+{
+    u8 i;
+    u8 count;
+    u8 tutorMoves[MOVE_TUTOR_MAX_MOVES];
+
+    count = MoveTutor_GetMoveList(gSpecialVar_0x8006, tutorMoves);
+    for (i = 0; i < count; i++)
+    {
+        sListMenuItems[i].label = gMoveNames[GetTutorMove(tutorMoves[i])];
+        sListMenuItems[i].index = tutorMoves[i];
+    }
+    sListMenuItems[count].label = gOtherText_Exit;
+    sListMenuItems[count].index = 0x7F; // Same result as pressing B
+    return count;
+}
+
 static void Task_CreateScriptListMenu(u8 taskId)
 {
     struct WindowTemplate template;
@@ -1342,11 +1439,18 @@ static void Task_CreateScriptListMenu(u8 taskId)
         sListMenuLastScrollPosition = 0;
     sListMenuItems = AllocZeroed(task->data[1] * sizeof(struct ListMenuItem));
     CreateScriptListMenu();
+    if (gSpecialVar_0x8004 == LISTMENU_FOSSILS)
+        CreateFossilListMenuItems();
+    else if (gSpecialVar_0x8004 == LISTMENU_MOVE_TUTOR)
+        CreateMoveTutorListMenuItems();
     mwidth = 0;
     for (i = 0; i < task->data[1]; i++)
     {
-        sListMenuItems[i].label = sListMenuLabels[gSpecialVar_0x8004][i];
-        sListMenuItems[i].index = i;
+        if (gSpecialVar_0x8004 != LISTMENU_FOSSILS && gSpecialVar_0x8004 != LISTMENU_MOVE_TUTOR)
+        {
+            sListMenuItems[i].label = sListMenuLabels[gSpecialVar_0x8004][i];
+            sListMenuItems[i].index = i;
+        }
         width = GetStringWidth(FONT_NORMAL, sListMenuItems[i].label, 0);
         if (width > mwidth)
             mwidth = width;
@@ -1357,6 +1461,15 @@ static void Task_CreateScriptListMenu(u8 taskId)
     template = SetWindowTemplateFields(0, task->data[2], task->data[3], task->data[4], task->data[5], 15, 0x038);
     task->data[13] = windowId = AddWindow(&template);
     SetStdWindowBorderStyle(task->data[13], 0);
+    sMoveTutorCostWindowId = WINDOW_NONE;
+    if (gSpecialVar_0x8004 == LISTMENU_MOVE_TUTOR)
+    {
+        // Shard cost of the highlighted move, to the right of the list
+        template = SetWindowTemplateFields(0, task->data[2] + task->data[4] + 2, task->data[3], 10, 8, 15, 0x038 + task->data[4] * task->data[5]);
+        sMoveTutorCostWindowId = AddWindow(&template);
+        SetStdWindowBorderStyle(sMoveTutorCostWindowId, 0);
+        PutWindowTilemap(sMoveTutorCostWindowId);
+    }
     sFieldSpecialsListMenuTemplate.totalItems = task->data[1];
     sFieldSpecialsListMenuTemplate.maxShowed = task->data[0];
     sFieldSpecialsListMenuTemplate.windowId = task->data[13];
@@ -1389,11 +1502,13 @@ static void CreateScriptListMenu(void)
     sFieldSpecialsListMenuTemplate.cursorKind = 0;
 }
 
-static void ScriptListMenuMoveCursorFunction(s32 nothing, bool8 is, struct ListMenu * used)
+static void ScriptListMenuMoveCursorFunction(s32 itemIndex, bool8 onInit, struct ListMenu * used)
 {
     u8 taskId;
     struct Task *task;
     PlaySE(SE_SELECT);
+    if (sMoveTutorCostWindowId != WINDOW_NONE)
+        MoveTutor_PrintCost(sMoveTutorCostWindowId, itemIndex);
     taskId = FindTaskIdByFunc(Task_ListMenuHandleInput);
     if (taskId != 0xFF)
     {
@@ -1443,6 +1558,12 @@ static void Task_DestroyListMenu(u8 taskId)
     Task_ListMenuRemoveScrollIndicatorArrowPair(taskId);
     DestroyListMenuTask(task->data[14], NULL, NULL);
     Free(sListMenuItems);
+    if (sMoveTutorCostWindowId != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrameToTransparent(sMoveTutorCostWindowId, TRUE);
+        RemoveWindow(sMoveTutorCostWindowId);
+        sMoveTutorCostWindowId = WINDOW_NONE;
+    }
     ClearStdWindowAndFrameToTransparent(task->data[13], TRUE);
     FillWindowPixelBuffer(task->data[13], PIXEL_FILL(0));
     ClearWindowTilemap(task->data[13]);
@@ -2214,13 +2335,40 @@ static const u8 sCapeBrinkCompatibleSpecies[] = {
     SPECIES_BLASTOISE
 };
 
-bool8 CapeBrinkGetMoveToTeachLeadPokemon(void)
+// The first starter-line mon in the party (any Gen 1-5 starter) can be taught its type's Pledge move
+static u8 CapeBrinkGetPledgeMoveToTeach(void)
+{
+    u8 i;
+    u8 pledge;
+    u16 species;
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL);
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            continue;
+        pledge = MoveTutor_GetStarterPledge(species);
+        if (pledge != TUTOR_MOVE_COUNT)
+        {
+            gSpecialVar_0x8005 = pledge;
+            gSpecialVar_0x8007 = i;
+            StringCopy(gStringVar1, gSpeciesNames[species]);
+            StringCopy(gStringVar2, gMoveNames[GetTutorMove(pledge)]);
+            return CAPE_BRINK_PLEDGE_MOVE;
+        }
+    }
+    return CAPE_BRINK_NO_STARTER;
+}
+
+u8 CapeBrinkGetMoveToTeachLeadPokemon(void)
 {
     // Returns:
     //   8005 = Move tutor index
     //   8006 = Num moves known by lead mon
-    //   8007 = Index of lead mon
-    //   to specialvar = whether a move can be taught in the first place
+    //   8007 = Index of lead mon (party index of the starter for a Pledge move)
+    //   to specialvar = CAPE_BRINK_ULTIMATE_MOVE if the lead is a max friendship Kanto starter,
+    //                   else CAPE_BRINK_PLEDGE_MOVE if any starter is in the party,
+    //                   else CAPE_BRINK_NO_STARTER
     u8 tutorMonId = 0;
     u8 numMovesKnown = 0;
     u8 leadMonSlot = GetLeadMonIndex();
@@ -2235,7 +2383,7 @@ bool8 CapeBrinkGetMoveToTeachLeadPokemon(void)
         }
     }
     if (i == NELEMS(sCapeBrinkCompatibleSpecies) || GetMonData(&gPlayerParty[leadMonSlot], MON_DATA_FRIENDSHIP) != 255)
-        return FALSE;
+        return CapeBrinkGetPledgeMoveToTeach();
     if (tutorMonId == 0)
     {
         StringCopy(gStringVar2, gMoveNames[MOVE_FRENZY_PLANT]);
@@ -2260,7 +2408,7 @@ bool8 CapeBrinkGetMoveToTeachLeadPokemon(void)
     if (GetMonData(&gPlayerParty[leadMonSlot], MON_DATA_MOVE4) != MOVE_NONE)
         numMovesKnown++;
     gSpecialVar_0x8006 = numMovesKnown;
-    return TRUE;
+    return CAPE_BRINK_ULTIMATE_MOVE;
 }
 
 bool8 HasLearnedAllMovesFromCapeBrinkTutor(void)

@@ -312,6 +312,41 @@ static void GetSlotWildMon(const struct WildPokemonInfo * info, u8 area, u8 slot
     }
 }
 
+// Whether a time-of-day override puts the species on the header's map, in an area the
+// map has encounters for. Used for the Pokedex area screen.
+bool8 IsSpeciesInWildEncounterOverrides(const struct WildPokemonHeader * header, u16 species)
+{
+    const struct WildEncounterOverride * override;
+    const struct WildPokemonInfo * info;
+
+    for (override = sWildEncounterOverrides; override->species != SPECIES_NONE; override++)
+    {
+        if (override->species != species
+         || override->mapGroup != header->mapGroup
+         || override->mapNum != header->mapNum)
+            continue;
+
+        switch (override->area)
+        {
+        case WILD_AREA_LAND:
+            info = header->landMonsInfo;
+            break;
+        case WILD_AREA_WATER:
+            info = header->waterMonsInfo;
+            break;
+        case WILD_AREA_ROCKS:
+            info = header->rockSmashMonsInfo;
+            break;
+        default:
+            info = header->fishingMonsInfo;
+            break;
+        }
+        if (info != NULL)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static u16 GetSlotWildMonSpecies(const struct WildPokemonInfo * info, u8 area, u8 slot)
 {
     struct WildPokemon wildMon;

@@ -33,6 +33,8 @@
 #include "battle_interface.h"
 #include "mon_markings.h"
 #include "pokemon_storage_system.h"
+#include "type_icons.h"
+#include "category_icons.h"
 #include "constants/sound.h"
 
 // needs conflicting header to match (curIndex is s8 in the function, but has to be defined as u8 here)
@@ -123,6 +125,11 @@ static u8 PokeSum_BufferOtName_IsEqualToCurrentOwner(struct Pokemon * mon);
 static const u8 *PokeSum_BufferFlavorPreferenceString(struct Pokemon *mon);
 static void PokeSum_PrintAbilityNameAndDesc(void);
 static void PokeSum_DrawMoveTypeIcons(void);
+static void PokeSum_ShowTypeIcon(u8 slot, u8 type, s16 x, s16 y);
+static void PokeSum_HideTypeIcons(void);
+static void PokeSum_HideCategoryIcon(void);
+static void PokeSum_CreateTypeIconSprites(void);
+static void PokeSum_DestroyTypeIconSprites(void);
 static void PokeSum_DestroySprites(void);
 static void PokeSum_FlipPages_HandleBgHofs(void);
 static void SwapMonMoveSlots(void);
@@ -146,6 +153,16 @@ enum {
     STAT_DISPLAY_IVS   = 1,
     STAT_DISPLAY_EVS   = 2,
 };
+
+#define TAG_PSS_TYPE_ICONS 0xB4 // tile tag; palettes use 0xB4 - 0xB6
+#define TAG_PSS_CATEGORY_ICON 0xB8 // tile and palette tag
+#define TAG_PSS_PAL_RESERVE 0xC0 // placeholder palette tags 0xC0 - 0xCF
+#define PSS_MON_PIC_PAL_SLOT 12
+#define NUM_MON_TYPE_ICONS 2
+#define NUM_MOVE_TYPE_ICONS 5
+#define NUM_TYPE_ICON_SPRITES (NUM_MON_TYPE_ICONS + NUM_MOVE_TYPE_ICONS)
+#define TYPE_ICON_MON_SPRITE(i) (i)
+#define TYPE_ICON_MOVE_SPRITE(i) (NUM_MON_TYPE_ICONS + (i))
 
 struct PokemonSummaryScreenData
 {
@@ -222,6 +239,8 @@ struct PokemonSummaryScreenData
     s16 ALIGNED(4) flipPagesBgHofs; /* 0x324C */
 
     u16 moveTypes[5]; /* 0x3250 */
+    u8 typeIconSpriteIds[NUM_TYPE_ICON_SPRITES];
+    u8 categoryIconSpriteId;
     u16 moveIds[5]; /* 0x325A */
     u8 ALIGNED(4) numMoves; /* 0x3264 */
     u8 ALIGNED(4) isSwappingMoves; /* 0x3268 */
@@ -2431,6 +2450,9 @@ static u8 PokeSum_HandleCreateSprites(void)
     case 8:
         PokeSum_CreateMonIconSprite();
         break;
+    case 9:
+        PokeSum_CreateTypeIconSprites();
+        break;
     default:
         PokeSum_CreateMonPicSprite();
         return TRUE;
@@ -2442,6 +2464,11 @@ static u8 PokeSum_HandleCreateSprites(void)
 
 static void PokeSum_Setup_SpritesReset(void)
 {
+    u8 i;
+
+    for (i = 0; i < NUM_TYPE_ICON_SPRITES; i++)
+        sMonSummaryScreen->typeIconSpriteIds[i] = MAX_SPRITES;
+    sMonSummaryScreen->categoryIconSpriteId = MAX_SPRITES;
     ResetSpriteData();
     ResetPaletteFade();
     FreeAllSpritePalettes();
@@ -2470,14 +2497,19 @@ static void PokeSum_Setup_InitGpu(void)
 
     DeactivateAllTextPrinters();
 
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON | DISPCNT_WIN1_ON);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
 
     PokeSum_UpdateWin1ActiveFlag(sMonSummaryScreen->curPageIndex);
 
-    SetGpuReg(REG_OFFSET_WININ, (WININ_WIN0_OBJ | WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_BG3) << 8);
+    // WIN1 clips sprites (the mon pic) to the left pane area; WIN0 lets
+    // sprites (type icons) show anywhere in the right pane below the header.
+    SetGpuReg(REG_OFFSET_WININ, ((WININ_WIN0_OBJ | WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_BG3) << 8)
+                              | (WININ_WIN0_OBJ | WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_BG3));
     SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3);
     SetGpuReg(REG_OFFSET_WIN1V, 32 << 8 | 135);
     SetGpuReg(REG_OFFSET_WIN1H, 2 << 8 | 240);
+    SetGpuReg(REG_OFFSET_WIN0V, 16 << 8 | 160);
+    SetGpuReg(REG_OFFSET_WIN0H, 120 << 8 | 240);
 
     SetBgTilemapBuffer(1, sMonSummaryScreen->bg1TilemapBuffer);
     SetBgTilemapBuffer(2, sMonSummaryScreen->bg2TilemapBuffer);
@@ -2719,6 +2751,7 @@ static void PokeSum_PrintMoveName(u8 i)
 
 static void PokeSum_PrintBottomPaneText(void)
 {
+    PokeSum_HideCategoryIcon();
     FillWindowPixelBuffer(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], 0);
 
     switch (sMonSummaryScreen->curPageIndex)
@@ -3019,10 +3052,19 @@ static void PokeSum_PrintExpPoints_NextLv(void)
 
 static void PokeSum_PrintSelectedMoveStats(void)
 {
+    PokeSum_HideCategoryIcon();
+
     if (sMoveSelectionCursorPos < 5)
     {
         if (sMonSummaryScreen->mode != PSS_MODE_SELECT_MOVE && sMoveSelectionCursorPos == 4)
             return;
+
+        // Bottom pane window is at tile (0, 7); centred between the Power and Accuracy rows.
+        if (sMonSummaryScreen->moveIds[sMoveSelectionCursorPos] != MOVE_NONE
+         && sMonSummaryScreen->categoryIconSpriteId != MAX_SPRITES)
+            SetCategoryIconSprite(sMonSummaryScreen->categoryIconSpriteId,
+                                  gBattleMoves[sMonSummaryScreen->moveIds[sMoveSelectionCursorPos]].category,
+                                  100, 56 + 14);
 
         AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], FONT_NORMAL,
                                      57, 1,
@@ -3073,22 +3115,83 @@ static void PokeSum_PrintAbilityNameAndDesc(void)
 
 }
 
+// x, y: top-left of the 12 pixel tall icon in screen coordinates
+static void PokeSum_ShowTypeIcon(u8 slot, u8 type, s16 x, s16 y)
+{
+    SetTypeIconSprite(sMonSummaryScreen->typeIconSpriteIds[slot], type, x + 16, y + 6);
+}
+
+static void PokeSum_HideTypeIcons(void)
+{
+    u8 i;
+
+    for (i = 0; i < NUM_TYPE_ICON_SPRITES; i++)
+    {
+        if (sMonSummaryScreen->typeIconSpriteIds[i] != MAX_SPRITES)
+            HideTypeIconSprite(sMonSummaryScreen->typeIconSpriteIds[i]);
+    }
+    PokeSum_HideCategoryIcon();
+}
+
+static void PokeSum_HideCategoryIcon(void)
+{
+    if (sMonSummaryScreen->categoryIconSpriteId != MAX_SPRITES)
+        HideCategoryIconSprite(sMonSummaryScreen->categoryIconSpriteId);
+}
+
+static void PokeSum_CreateTypeIconSprites(void)
+{
+    u8 i;
+
+    // The mon pic loads its palette into OBJ slot 12 without a tag.
+    ReserveUntaggedSpritePaletteSlots(1 << PSS_MON_PIC_PAL_SLOT, TAG_PSS_PAL_RESERVE);
+    LoadTypeIconGfx(TAG_PSS_TYPE_ICONS, TAG_PSS_TYPE_ICONS);
+    for (i = 0; i < NUM_TYPE_ICON_SPRITES; i++)
+    {
+        sMonSummaryScreen->typeIconSpriteIds[i] = CreateTypeIconSprite(TYPE_MYSTERY, 0, 0, 2);
+        HideTypeIconSprite(sMonSummaryScreen->typeIconSpriteIds[i]);
+    }
+    LoadCategoryIconGfx(TAG_PSS_CATEGORY_ICON, TAG_PSS_CATEGORY_ICON);
+    sMonSummaryScreen->categoryIconSpriteId = CreateCategoryIconSprite(2);
+}
+
+static void PokeSum_DestroyTypeIconSprites(void)
+{
+    u8 i;
+
+    for (i = 0; i < NUM_TYPE_ICON_SPRITES; i++)
+    {
+        if (sMonSummaryScreen->typeIconSpriteIds[i] != MAX_SPRITES)
+            DestroySprite(&gSprites[sMonSummaryScreen->typeIconSpriteIds[i]]);
+        sMonSummaryScreen->typeIconSpriteIds[i] = MAX_SPRITES;
+    }
+    FreeTypeIconGfx(TAG_PSS_TYPE_ICONS, TAG_PSS_TYPE_ICONS);
+
+    if (sMonSummaryScreen->categoryIconSpriteId != MAX_SPRITES)
+        DestroySprite(&gSprites[sMonSummaryScreen->categoryIconSpriteId]);
+    sMonSummaryScreen->categoryIconSpriteId = MAX_SPRITES;
+    FreeCategoryIconGfx(TAG_PSS_CATEGORY_ICON, TAG_PSS_CATEGORY_ICON);
+}
+
 static void PokeSum_DrawMoveTypeIcons(void)
 {
     u8 i;
 
     FillWindowPixelBuffer(sMonSummaryScreen->windowIds[5], 0);
 
+    for (i = 0; i < NUM_MOVE_TYPE_ICONS; i++)
+        HideTypeIconSprite(sMonSummaryScreen->typeIconSpriteIds[TYPE_ICON_MOVE_SPRITE(i)]);
+
     for (i = 0; i < 4; i++)
     {
         if (sMonSummaryScreen->moveIds[i] == MOVE_NONE)
             continue;
 
-        BlitMenuInfoIcon(sMonSummaryScreen->windowIds[5], sMonSummaryScreen->moveTypes[i] + 1, 3, GetMoveNamePrinterYpos(i));
+        PokeSum_ShowTypeIcon(TYPE_ICON_MOVE_SPRITE(i), sMonSummaryScreen->moveTypes[i], 120 + 3, 16 + GetMoveNamePrinterYpos(i));
     }
 
     if (sMonSummaryScreen->mode == PSS_MODE_SELECT_MOVE)
-        BlitMenuInfoIcon(sMonSummaryScreen->windowIds[5], sMonSummaryScreen->moveTypes[4] + 1, 3, GetMoveNamePrinterYpos(4));
+        PokeSum_ShowTypeIcon(TYPE_ICON_MOVE_SPRITE(4), sMonSummaryScreen->moveTypes[4], 120 + 3, 16 + GetMoveNamePrinterYpos(4));
 }
 
 static void PokeSum_PrintPageHeaderText(u8 curPageIndex)
@@ -3383,6 +3486,8 @@ static void PokeSum_RemoveWindows(u8 curPageIndex)
 {
     u8 i;
 
+    PokeSum_HideTypeIcons();
+
     for (i = 0; i < 7; i++)
         RemoveWindow(sMonSummaryScreen->windowIds[i]);
 
@@ -3505,15 +3610,21 @@ static void PokeSum_DrawPageProgressTiles(void)
 
 static void PokeSum_PrintMonTypeIcons(void)
 {
+    u8 i;
+
+    for (i = 0; i < NUM_MON_TYPE_ICONS; i++)
+        HideTypeIconSprite(sMonSummaryScreen->typeIconSpriteIds[TYPE_ICON_MON_SPRITE(i)]);
+
     switch (sMonSummaryScreen->curPageIndex)
     {
     case PSS_PAGE_INFO:
         if (!sMonSummaryScreen->isEgg)
         {
-            BlitMenuInfoIcon(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], sMonSummaryScreen->monTypes[0] + 1, 47, 35);
+            // right pane window is at tile (15, 2)
+            PokeSum_ShowTypeIcon(TYPE_ICON_MON_SPRITE(0), sMonSummaryScreen->monTypes[0], 120 + 47, 16 + 35);
 
             if (sMonSummaryScreen->monTypes[0] != sMonSummaryScreen->monTypes[1])
-                BlitMenuInfoIcon(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], sMonSummaryScreen->monTypes[1] + 1, 83, 35);
+                PokeSum_ShowTypeIcon(TYPE_ICON_MON_SPRITE(1), sMonSummaryScreen->monTypes[1], 120 + 83, 16 + 35);
         }
         break;
     case PSS_PAGE_SKILLS:
@@ -3522,10 +3633,11 @@ static void PokeSum_PrintMonTypeIcons(void)
         break;
     case PSS_PAGE_MOVES_INFO:
         FillWindowPixelBuffer(sMonSummaryScreen->windowIds[6], 0);
-        BlitMenuInfoIcon(sMonSummaryScreen->windowIds[6], sMonSummaryScreen->monTypes[0] + 1, 0, 3);
+        // window 6 is at tile (6, 4)
+        PokeSum_ShowTypeIcon(TYPE_ICON_MON_SPRITE(0), sMonSummaryScreen->monTypes[0], 48 + 0, 32 + 3);
 
         if (sMonSummaryScreen->monTypes[0] != sMonSummaryScreen->monTypes[1])
-            BlitMenuInfoIcon(sMonSummaryScreen->windowIds[6], sMonSummaryScreen->monTypes[1] + 1, 36, 3);
+            PokeSum_ShowTypeIcon(TYPE_ICON_MON_SPRITE(1), sMonSummaryScreen->monTypes[1], 48 + 36, 32 + 3);
 
         PutWindowTilemap(sMonSummaryScreen->windowIds[6]);
         break;
@@ -4032,6 +4144,7 @@ static void Task_InputHandler_SelectOrForgetMove(u8 taskId)
         sMonSummaryScreen->selectMoveInputHandlerState = 2;
         break;
     case 5:
+        PokeSum_HideCategoryIcon();
         FillWindowPixelBuffer(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], 0);
         AddTextPrinterParameterized4(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], FONT_NORMAL,
                                      7, 42,
@@ -4998,6 +5111,7 @@ static void PokeSum_DestroySprites(void)
     DestroyMonStatusIconObj();
     DestroyPokerusIconObj();
     DestroyShinyStarObj();
+    PokeSum_DestroyTypeIconSprites();
     ResetSpriteData();
 }
 
@@ -5304,14 +5418,14 @@ static void Task_PokeSum_SwitchDisplayedPokemon(u8 taskId)
 
 static void PokeSum_UpdateWin1ActiveFlag(u8 curPageIndex)
 {
-    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN1_ON);
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
 
     switch (curPageIndex)
     {
     case PSS_PAGE_INFO:
     case PSS_PAGE_SKILLS:
     case PSS_PAGE_MOVES:
-        SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_WIN1_ON);
+        SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
         break;
     default:
         break;

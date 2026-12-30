@@ -45,4 +45,3 @@ All Gen 4+ animations load the sprite graphics they use and pass at least as man
 | `MOVE_FIRE_FANG` / `MOVE_THUNDER_FANG` / `MOVE_ICE_FANG` | Custom 75/100/20 statline. |
 | `MOVE_POISON_FANG` | Aligned to the custom fang-style behaviour. |
 | Ghost types | Escape all trapping (Mean Look, Arena Trap, Shadow Tag, Fairy Lock), as in Gen 6+. |
-| Physical/special split | Type-based (Gen 3 style), with Dark and Dragon physical and Ghost special. |

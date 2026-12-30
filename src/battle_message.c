@@ -449,9 +449,9 @@ const u8 *const gStatNamesTable[] = {
     sText_HP2,
     sText_Attack2,
     sText_Defense2,
-    sText_Speed,
     sText_SpAtk2,
     sText_SpDef2,
+    sText_Speed,
     sText_Accuracy,
     sText_Evasiveness
 };
@@ -597,6 +597,12 @@ static const u8 sText_GravityEnds[] = _("GRAVITY returned to normal!");
 static const u8 sText_TailwindEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nTAILWIND petered out!");
 static const u8 sText_LuckyChantEnds[] = _("{B_ATK_NAME_WITH_PREFIX}'s side's\nLUCKY CHANT wore off!");
 static const u8 sText_PkmnNoLongerFloating[] = _("{B_ATK_NAME_WITH_PREFIX}'s electromagnetism\nwore off!");
+static const u8 sText_PkmnRaisedStatWithAbility[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\nraised its {B_BUFF2}!");
+static const u8 sText_PkmnHurtByItsItem[] = _("{B_ATK_NAME_WITH_PREFIX} is hurt by\nits {B_LAST_ITEM}!");
+static const u8 sText_ItemLatchedOntoPkmn[] = _("The {B_LAST_ITEM} latched\non to {B_ATK_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnBurnedByItem[] = _("{B_ATK_NAME_WITH_PREFIX} was burned\nby the {B_LAST_ITEM}!");
+static const u8 sText_PkmnBadlyPoisonedByItem[] = _("{B_ATK_NAME_WITH_PREFIX} was badly\npoisoned by the {B_LAST_ITEM}!");
+static const u8 sText_PkmnChargedByItem[] = _("{B_ATK_NAME_WITH_PREFIX} became fully\ncharged due to {B_LAST_ITEM}!");
 static const u8 sText_IllusionWoreOff[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s\nillusion wore off!");
 static const u8 sText_DefogBlewAway[] = _("{B_ATK_NAME_WITH_PREFIX} blew away\n{B_BUFF1}!");
 
@@ -1057,6 +1063,12 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_PKMNNOLONGERFLOATING - BATTLESTRINGS_TABLE_START] = sText_PkmnNoLongerFloating,
     [STRINGID_DEFOGBLEWAWAY - BATTLESTRINGS_TABLE_START] = sText_DefogBlewAway,
     [STRINGID_ILLUSIONWOREOFF - BATTLESTRINGS_TABLE_START] = sText_IllusionWoreOff,
+    [STRINGID_PKMNRAISEDSTATWITHABILITY - BATTLESTRINGS_TABLE_START] = sText_PkmnRaisedStatWithAbility,
+    [STRINGID_PKMNHURTBYITSITEM - BATTLESTRINGS_TABLE_START] = sText_PkmnHurtByItsItem,
+    [STRINGID_ITEMLATCHEDONTOPKMN - BATTLESTRINGS_TABLE_START] = sText_ItemLatchedOntoPkmn,
+    [STRINGID_PKMNBURNEDBYITEM - BATTLESTRINGS_TABLE_START] = sText_PkmnBurnedByItem,
+    [STRINGID_PKMNBADLYPOISONEDBYITEM - BATTLESTRINGS_TABLE_START] = sText_PkmnBadlyPoisonedByItem,
+    [STRINGID_PKMNCHARGEDBYITEM - BATTLESTRINGS_TABLE_START] = sText_PkmnChargedByItem,
 };
 
 const u16 gMissStringIds[] =

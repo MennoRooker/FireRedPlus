@@ -3,17 +3,14 @@ Text_DoubleEdgeTeach::
     .string "having battled your way through\l"
     .string "VICTORY ROAD so courageously.\p"
     .string "In recognition of your feat,\n"
-    .string "I'll teach you DOUBLE-EDGE.\p"
-    .string "Would you like me to teach that\n"
-    .string "technique?$"
+    .string "I'll teach you a powerful move.\p"
+    .string "I know DOUBLE-EDGE and a few\n"
+    .string "other moves fit for the LEAGUE.\p"
+    .string "Would you like me to teach one?$"
 
 Text_DoubleEdgeDeclined::
-    .string "I'll teach you the technique\n"
+    .string "I'll teach you a technique\n"
     .string "anytime.$"
-
-Text_DoubleEdgeWhichMon::
-    .string "Which POKéMON should I teach\n"
-    .string "DOUBLE-EDGE?$"
 
 Text_DoubleEdgeTaught::
     .string "Keep that drive going for the\n"

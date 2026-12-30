@@ -73,3 +73,28 @@ static const struct TrainerMonItemCustomMovesNatureAbility sParty_LeaderExample[
 
 - `abilitySlot` is 0/1 slot index, not ability ID. This preserves FRLG-accurate behavior.
 - Explicit `nature` takes precedence over the original personality seeding (name/gender bias). If you need specific gender outcomes, set them via species constraints or adjust manually.
+
+# Trainer Pokémon EVs
+
+Every trainer Pokémon gets `lvl * 4` EVs in total. The macros are in `include/battle.h` and take the Pokémon's level:
+
+| Macro | Field | Used for |
+|---|---|---|
+| `EV_EVEN(lvl)` | `.ev` | Regular trainers: the same amount in every stat |
+| `EVS_RECKLESS(lvl)` | `.evs` | Team Rocket grunts and admins: 40% Atk, 40% SpAtk, 20% Speed |
+| `EVS(lvl, hp, atk, def, spAtk, spDef, speed)` | `.evs` | Gym leaders, Giovanni, late rival, Elite Four, Champion: percentages chosen per Pokémon |
+
+```
+.ev = EV_EVEN(25),                    // 16 in every stat
+.evs = EVS_RECKLESS(25),              // 40 Atk, 40 SpAtk, 20 Speed
+.evs = EVS(31, 20, 0, 0, 40, 0, 40),  // 24 HP, 48 SpAtk, 48 Speed
+```
+
+- Use either `.ev` or `.evs`. If both are set, `.evs` wins.
+- Shares are rounded down to a multiple of 4, so a few EVs can be left over.
+- `.evSpread` ignores the level: it always divides 510 EVs over the selected stats.
+
+After adding trainers or changing levels, run from the repo root:
+
+- `python3 scripts/apply_trainer_evs.py` adds EVs to regular and Team Rocket Pokémon that have none yet.
+- `python3 scripts/apply_trainer_evs.py --check` lists missing EVs (including bosses) and macros whose level differs from `.lvl`.

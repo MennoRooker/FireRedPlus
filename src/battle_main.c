@@ -3420,6 +3420,7 @@ static void HandleTurnActionSelectionState(void)
                 case B_ACTION_SWITCH:
                     *(gBattleStruct->battlerPartyIndexes + gActiveBattler) = gBattlerPartyIndexes[gActiveBattler];
                     if (!IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_GHOST)
+                     && !HoldsShedShell(gActiveBattler)
                      && (gBattleMons[gActiveBattler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION)
                       || gStatuses3[gActiveBattler] & STATUS3_ROOTED
                       || gFieldStatuses & STATUS_FIELD_FAIRY_LOCK))
@@ -3427,6 +3428,7 @@ static void HandleTurnActionSelectionState(void)
                         BtlController_EmitChoosePokemon(BUFFER_A, PARTY_ACTION_CANT_SWITCH, 6, ABILITY_NONE, gBattleStruct->battlerPartyOrders[gActiveBattler]);
                     }
                     else if (!IS_BATTLER_OF_TYPE(gActiveBattler, TYPE_GHOST)
+                          && !HoldsShedShell(gActiveBattler)
                           && ((i = ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_SHADOW_TAG))
                            || ((i = ABILITY_ON_OPPOSING_FIELD(gActiveBattler, ABILITY_ARENA_TRAP))
                                && IsBattlerGrounded(gActiveBattler))
@@ -3685,6 +3687,8 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         speedBattler1 = UINT_MAX;
     if (holdEffect == HOLD_EFFECT_CHOICE_SCARF)
         speedBattler1 = (speedBattler1 * 150) / 100;
+    if (holdEffect == HOLD_EFFECT_IRON_BALL)
+        speedBattler1 /= 2;
     // Tailwind doubles speed for the user's side
     if (gSideStatuses[GET_BATTLER_SIDE(battler1)] & SIDE_STATUS_TAILWIND)
         speedBattler1 *= 2;
@@ -3716,6 +3720,8 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         speedBattler2 = UINT_MAX;
     if (holdEffect == HOLD_EFFECT_CHOICE_SCARF)
         speedBattler2 = (speedBattler2 * 150) / 100;
+    if (holdEffect == HOLD_EFFECT_IRON_BALL)
+        speedBattler2 /= 2;
     // Tailwind doubles speed for battler2's side
     if (gSideStatuses[GET_BATTLER_SIDE(battler2)] & SIDE_STATUS_TAILWIND)
         speedBattler2 *= 2;
@@ -3725,6 +3731,21 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         u32 tmp = speedBattler1;
         speedBattler1 = speedBattler2;
         speedBattler2 = tmp;
+    }
+    // Lagging Tail: the holder moves last in its priority bracket, even under Trick Room
+    if (GetBattlerHoldEffect(battler1) == HOLD_EFFECT_LAGGING_TAIL
+     && GetBattlerHoldEffect(battler2) != HOLD_EFFECT_LAGGING_TAIL)
+    {
+        speedBattler1 = 0;
+        if (speedBattler2 == 0)
+            speedBattler2 = 1;
+    }
+    else if (GetBattlerHoldEffect(battler2) == HOLD_EFFECT_LAGGING_TAIL
+          && GetBattlerHoldEffect(battler1) != HOLD_EFFECT_LAGGING_TAIL)
+    {
+        speedBattler2 = 0;
+        if (speedBattler1 == 0)
+            speedBattler1 = 1;
     }
     if (ignoreChosenMoves)
     {

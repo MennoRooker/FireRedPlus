@@ -125,6 +125,19 @@ def _vs_seeker_icon_url_for_stage(stage: int, asset_url) -> str:
     return asset_url(VS_SEEKER_ICON_PATH)
 
 
+def _recolored_mon_front_png_bytes(file_path: Path, pal_path: Path) -> bytes:
+    """Base sprite with a form's JASC palette applied (palette-swap forms)."""
+    image = Image.open(file_path).convert("P")
+    lines = pal_path.read_text(encoding="utf-8").split()[3:]
+    colors = [int(v) for v in lines[:48]]
+    image.putpalette(colors + [0] * (768 - len(colors)))
+    if image.height > image.width:
+        image = image.crop((0, 0, image.width, image.width))
+    buffer = BytesIO()
+    image.save(buffer, format="PNG", transparency=0)
+    return buffer.getvalue()
+
+
 def _normalized_mon_front_png_bytes(file_path: Path) -> Optional[bytes]:
     """Return a cleaned-up copy of a Pokemon front pic, or None if it is fine as-is.
 
@@ -134,7 +147,11 @@ def _normalized_mon_front_png_bytes(file_path: Path) -> Optional[bytes]:
     """
     image = Image.open(file_path)
     needs_crop = image.height > image.width
-    needs_transparency = image.mode == "P" and image.info.get("transparency") is None
+    transparency = image.info.get("transparency")
+    if isinstance(transparency, (bytes, bytearray)):
+        # tRNS alpha table: index 0 is only transparent if its alpha is 0
+        transparency = 0 if transparency and transparency[0] == 0 else None
+    needs_transparency = image.mode == "P" and transparency is None
     if not needs_crop and not needs_transparency:
         return None
     if needs_crop:
@@ -183,6 +200,12 @@ class AssetResolver:
         return resolved
 
     def _data_url_for(self, rel_path: str) -> str:
+        if "?pal=" in rel_path:
+            sprite_rel, pal_rel = rel_path.split("?pal=", 1)
+            raw = _recolored_mon_front_png_bytes(ROOT / sprite_rel, ROOT / pal_rel)
+            self._embedded_paths.add(rel_path)
+            self._embedded_bytes += len(raw)
+            return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
         raw_path = ROOT / rel_path
         actual_path = raw_path
         if not raw_path.is_file():
@@ -198,7 +221,7 @@ class AssetResolver:
             actual_path = fallback_path
 
         raw = actual_path.read_bytes()
-        if rel_path.startswith("graphics/pokemon/") and actual_path.name == "front.png":
+        if (rel_path.startswith("graphics/pokemon/") and actual_path.name == "front.png") or rel_path.startswith("graphics/types/"):
             normalized = _normalized_mon_front_png_bytes(actual_path)
             if normalized is not None:
                 raw = normalized
@@ -264,16 +287,18 @@ def render_template(content: str, replacements: Dict[str, str]) -> str:
     return content
 
 
-def render_type_icon_css(type_icons: Dict[str, Dict[str, int]]) -> str:
+def render_type_icon_css(type_icons: Dict[str, Dict[str, object]], asset_url) -> str:
     lines = []
     for type_token, spec in sorted(type_icons.items()):
         lines.append(
-            f".type-{type_token} {{ width:{spec['w']}px; height:{spec['h']}px; background-position:-{spec['x']}px -{spec['y']}px; }}"
+            f".type-{type_token} {{ width:{spec['w']}px; height:{spec['h']}px; "
+            f"background-image:url(\"{asset_url(spec['path'])}\"); "
+            f"background-position:-{spec['x']}px -{spec['y']}px; }}"
         )
     return "\n".join(lines)
 
 
-def render_type_icons_html(type_tokens: List[str], type_icons: Dict[str, Dict[str, int]]) -> str:
+def render_type_icons_html(type_tokens: List[str], type_icons: Dict[str, Dict[str, object]]) -> str:
     icons = []
     for type_token in type_tokens:
         if type_token in type_icons:
@@ -281,7 +306,7 @@ def render_type_icons_html(type_tokens: List[str], type_icons: Dict[str, Dict[st
     return "".join(icons)
 
 
-def render_move_rows(moves: List[Dict[str, object]], type_icons: Dict[str, Dict[str, int]], templates: Dict[str, str]) -> str:
+def render_move_rows(moves: List[Dict[str, object]], type_icons: Dict[str, Dict[str, object]], templates: Dict[str, str]) -> str:
     if not moves:
         return "<div class='move-row'><span>-</span></div>"
 
@@ -350,7 +375,7 @@ def _npc_icon_data_url(gfx_token: str) -> str:
     return f"data:image/png;base64,{payload}"
 
 
-def render_mon_card(mon: Dict[str, object], type_icons: Dict[str, Dict[str, int]], asset_url, templates: Dict[str, str]) -> str:
+def render_mon_card(mon: Dict[str, object], type_icons: Dict[str, Dict[str, object]], asset_url, templates: Dict[str, str]) -> str:
     nature_effect = str(mon.get("natureEffect", ""))
     item_name = str(mon.get("itemName", "-"))
     item_icon_html = ""
@@ -379,7 +404,7 @@ def render_mon_card(mon: Dict[str, object], type_icons: Dict[str, Dict[str, int]
     )
 
 
-def render_trainer_card(trainer: Dict[str, object], type_icons: Dict[str, Dict[str, int]], asset_url, templates: Dict[str, str]) -> str:
+def render_trainer_card(trainer: Dict[str, object], type_icons: Dict[str, Dict[str, object]], asset_url, templates: Dict[str, str]) -> str:
     mons_html = "".join(render_mon_card(mon, type_icons, asset_url, templates) for mon in trainer["mons"])
     trainer_card_class = "trainer-card--major" if trainer.get("isMajor") else "trainer-card--compact"
     trainer_theme = str(trainer.get("theme", "default")).strip().lower()
@@ -568,7 +593,7 @@ def render_encounters(encounters: Dict[str, object], asset_url, templates: Dict[
 
 def render_trainer_cards(
     section: Dict[str, object],
-    type_icons: Dict[str, Dict[str, int]],
+    type_icons: Dict[str, Dict[str, object]],
     asset_url,
     templates: Dict[str, str],
 ) -> str:
@@ -700,6 +725,45 @@ def render_shops_panel(shops: List[Dict[str, object]], has_trainers: bool) -> st
     )
 
 
+def _render_tutor_move_list(tutor_moves: List[Dict[str, object]], asset_url) -> str:
+    # One column per move: name on top, shard costs side by side below it
+    lines: List[str] = []
+    for tutor_move in tutor_moves:
+        if not isinstance(tutor_move, dict):
+            continue
+        move_name = html.escape(str(tutor_move.get("moveName", "")))
+        cost_parts: List[str] = []
+        for cost in tutor_move.get("costs", []) or []:
+            if not isinstance(cost, dict):
+                continue
+            cost_name = str(cost.get("itemName", "")).strip()
+            cost_count = int(cost.get("count", 1) or 1)
+            cost_icon_path = str(cost.get("iconPath", "")).strip()
+            cost_palette_path = str(cost.get("palettePath", "")).strip()
+            cost_icon_html = ""
+            if cost_icon_path:
+                cost_icon_html = (
+                    f"<img class='tutor-payment-icon' src='{html.escape(render_item_icon(cost_icon_path, cost_palette_path, asset_url))}' "
+                    f"alt='{html.escape(cost_name)}' title='{html.escape(cost_name)}'>"
+                )
+            cost_parts.append(
+                "<span class='tutor-payment-option'>"
+                f"{cost_icon_html}<span>{html.escape(f'{cost_count}x')}</span>"
+                "</span>"
+            )
+        costs_html = "".join(cost_parts) if cost_parts else "<span class='tutor-payment-option'>Free</span>"
+        note = str(tutor_move.get("note", "")).strip()
+        note_html = f"<span class='tutor-notes'>{html.escape(note)}</span>" if note else ""
+        lines.append(
+            "<div class='tutor-move-line'>"
+            f"<span class='tutor-move'>{move_name}</span>"
+            f"<div class='tutor-move-costs'>{costs_html}</div>"
+            f"{note_html}"
+            "</div>"
+        )
+    return f"<div class='tutor-move-list'>{''.join(lines)}</div>"
+
+
 def render_move_tutors_panel(move_tutors: List[Dict[str, object]], has_trainers: bool, asset_url) -> str:
     if not move_tutors:
         return ""
@@ -713,10 +777,13 @@ def render_move_tutors_panel(move_tutors: List[Dict[str, object]], has_trainers:
         if not npc_icon_src and npc_icon_path:
             npc_icon_src = asset_url(npc_icon_path)
         npc_label = npc_gfx_token or "Move tutor NPC"
+        npc_icon_class = "tutor-npc-icon"
+        if npc_gfx_token == "OBJ_EVENT_GFX_LITTLE_GIRL":
+            npc_icon_class += " tutor-npc-icon--small"
         npc_icon_html = "<span class='tutor-npc-icon tutor-npc-icon--empty' aria-hidden='true'></span>"
         if npc_icon_src:
             npc_icon_html = (
-                f"<img class='tutor-npc-icon' src='{html.escape(npc_icon_src)}' "
+                f"<img class='{npc_icon_class}' src='{html.escape(npc_icon_src)}' "
                 f"alt='{html.escape(npc_label)}' title='{html.escape(npc_label)}'>"
             )
         payment_options = tutor.get("paymentOptions")
@@ -764,6 +831,18 @@ def render_move_tutors_panel(move_tutors: List[Dict[str, object]], has_trainers:
 
         notes = str(tutor.get("notes", "")).strip()
         notes_html = f"<span class='tutor-notes'>{html.escape(notes)}</span>" if notes else ""
+        tutor_moves = tutor.get("moves")
+        if isinstance(tutor_moves, list) and tutor_moves:
+            rows.append(
+                "<div class='tutor-row'>"
+                f"{npc_icon_html}"
+                "<div class='tutor-content'>"
+                f"{_render_tutor_move_list(tutor_moves, asset_url)}"
+                f"{notes_html}"
+                "</div>"
+                "</div>"
+            )
+            continue
         rows.append(
             "<div class='tutor-row'>"
             f"{npc_icon_html}"
@@ -947,7 +1026,7 @@ def render_trade_gifts_panel(trade_gifts: List[Dict[str, object]], has_trainers:
     )
 
 
-def render_section(section: Dict[str, object], type_icons: Dict[str, Dict[str, int]], asset_url, templates: Dict[str, str]) -> str:
+def render_section(section: Dict[str, object], type_icons: Dict[str, Dict[str, object]], asset_url, templates: Dict[str, str]) -> str:
     encounters = section.get("encounters")
     items = section.get("items")
     shops = section.get("shops")
@@ -1023,7 +1102,7 @@ def render_section(section: Dict[str, object], type_icons: Dict[str, Dict[str, i
     )
 
 
-def render_sections_html(sections: List[Dict[str, object]], type_icons: Dict[str, Dict[str, int]], asset_url, templates: Dict[str, str]) -> str:
+def render_sections_html(sections: List[Dict[str, object]], type_icons: Dict[str, Dict[str, object]], asset_url, templates: Dict[str, str]) -> str:
     return "\n".join(render_section(section, type_icons, asset_url, templates) for section in sections)
 
 
@@ -1266,8 +1345,7 @@ def render_html(model: Dict[str, object], out_path: Path, embed_assets: bool = T
     }
 
     css = read_overview_source("static", "overview.css")
-    css = css.replace("__TYPE_ICON_URL__", asset_url("graphics/interface/menu_info.png"))
-    css = "\n".join((css, render_type_icon_css(model["typeIcons"])))
+    css = "\n".join((css, render_type_icon_css(model["typeIcons"], asset_url)))
     map_render_data = build_map_render_data(model["sections"], asset_url)
     map_render_data_json = json.dumps(map_render_data, separators=(",", ":")).replace("</", "<\\/")
     map_render_script = read_overview_source("static", "overview_map_renderer.js")

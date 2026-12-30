@@ -132,6 +132,8 @@ extern u8 gStringVar4[];
 
 #define DEX_FLAGS_NO ROUND_BITS_TO_BYTES(NUM_SPECIES)
 #define REGIONAL_FORM_FLAG_BYTES ROUND_BITS_TO_BYTES(NUM_SPECIES_WITH_FORMS - NUM_SPECIES)
+// One bit per regional variant family (sRegionalVariantFamilies in pokemon.c)
+#define REGIONAL_BASE_UNSEEN_FLAG_BYTES 8
 // Keep the vanilla-sized arrays in their original saveblock positions.
 #define DEX_FLAGS_VANILLA_NO 52
 #define DEX_FLAGS_EXTRA_NO (DEX_FLAGS_NO - DEX_FLAGS_VANILLA_NO)
@@ -786,7 +788,10 @@ struct SaveBlock1ExtraStorage // overlays unused_348C
     struct ItemSlot bagPocket_Berries[BAG_BERRIES_CAPACITY];
     u8 pokedexRegionalFormsSeen[REGIONAL_FORM_FLAG_BYTES];
     u8 pokedexBaseFormsSeen; // BASE_FORM_SEEN_* bits, see pokedex_screen.c
-    u8 unused[43 - REGIONAL_FORM_FLAG_BYTES];
+    // Set when a family's regional variant was seen before its base form. Inverted
+    // so older saves (all zero) keep showing base forms they have already registered.
+    u8 pokedexRegionalBaseUnseen[REGIONAL_BASE_UNSEEN_FLAG_BYTES];
+    u8 unused[43 - REGIONAL_FORM_FLAG_BYTES - REGIONAL_BASE_UNSEEN_FLAG_BYTES];
 };
 STATIC_ASSERT(sizeof(struct SaveBlock1ExtraStorage) == 400, SaveBlock1ExtraStorageSize);
 STATIC_ASSERT(sizeof(struct SaveBlock2ExtraStorage) == 0x400, SaveBlock2ExtraStorageSize);

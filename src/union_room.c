@@ -48,6 +48,7 @@
 #include "constants/field_weather.h"
 #include "constants/trainer_card.h"
 #include "constants/union_room.h"
+#include "type_icons.h"
 #include "sloopsvc.h"
 
 // States for Task_RunUnionRoom
@@ -279,6 +280,9 @@ static u32 ConvPartnerUnameAndGetWhetherMetAlready(struct RfuPlayer *);
 static s32 UnionRoomGetPlayerInteractionResponse(struct RfuPlayerList *, u8, u8, u32);
 static void ItemPrintFunc_Unused(u8, u32, u8);
 static void TradeBoardListMenuItemPrintFunc(u8, u32, u8);
+static void CreateTradeBoardTypeIcons(void);
+static void UpdateTradeBoardTypeIcons(u8 listMenuId);
+static void DestroyTradeBoardTypeIcons(void);
 static s32 GetIndexOfNthTradeBoardOffer(struct RfuPlayer *, s32);
 static s32 GetUnionRoomPlayerGender(s32, struct RfuPlayerList *);
 static s32 IsRequestedTradeInPlayerParty(u32, u32);
@@ -298,6 +302,18 @@ static u8 GetActivePartnersInfo(struct WirelessLink_URoom *);
 static void ViewURoomPartnerTrainerCard(u8 *, struct WirelessLink_URoom *, bool8);
 
 #include "data/union_room.h"
+
+// Trade board type icons are sprites, one per visible list row.
+// The list's print func records which type it drew for each item; the
+// sprites are then placed from the list's scroll position every frame.
+#define TAG_TRADE_BOARD_TYPE_ICONS 0x2B10 // tile tag; palettes use 0x2B10 - 0x2B12
+#define TRADE_BOARD_TYPE_NONE 0xFF
+#define TRADE_BOARD_ITEM_SLOT(itemId) ((u8)((itemId) - LIST_HEADER))
+
+static EWRAM_DATA u8 sTradeBoardTypeIconSpriteIds[5] = {0};
+// Item ids run from LIST_HEADER (-3) to 8 (Exit)
+#define TRADE_BOARD_NUM_ITEM_SLOTS (8 - LIST_HEADER + 1)
+static EWRAM_DATA u8 sTradeBoardItemTypes[TRADE_BOARD_NUM_ITEM_SLOTS] = {0};
 
 // These are functions in Emerald but inlined in FireRed
 
@@ -3977,17 +3993,21 @@ static s32 TradeBoardMenuHandler(u8 *state, u8 *mainWindowId, u8 *listMenuId, u8
         DrawStdWindowFrame(*mainWindowId, FALSE);
         gMultiuseListMenuTemplate = *menuTemplate;
         gMultiuseListMenuTemplate.windowId = *mainWindowId;
+        CreateTradeBoardTypeIcons();
         *listMenuId = ListMenuInit(&gMultiuseListMenuTemplate, 0, 1);
+        UpdateTradeBoardTypeIcons(*listMenuId);
         CopyWindowToVram(*mainWindowId, TRUE);
         (*state)++;
         break;
     case 1:
         input = ListMenu_ProcessInput(*listMenuId);
+        UpdateTradeBoardTypeIcons(*listMenuId);
         if (JOY_NEW(A_BUTTON | B_BUTTON))
         {
             // Exit or B button
             if (input == 8 || JOY_NEW(B_BUTTON))
             {
+                DestroyTradeBoardTypeIcons();
                 DestroyListMenuTask(*listMenuId, NULL, NULL);
                 ClearStdWindowAndFrame(*mainWindowId, TRUE);
                 RemoveWindow(*mainWindowId);
@@ -4000,6 +4020,7 @@ static s32 TradeBoardMenuHandler(u8 *state, u8 *mainWindowId, u8 *listMenuId, u8
                 idx = GetIndexOfNthTradeBoardOffer(list->players, input);
                 if (idx >= 0)
                 {
+                    DestroyTradeBoardTypeIcons();
                     DestroyListMenuTask(*listMenuId, NULL, NULL);
                     ClearStdWindowAndFrame(*mainWindowId, TRUE);
                     RemoveWindow(*mainWindowId);
@@ -4345,7 +4366,77 @@ static void ItemPrintFunc_Unused(u8 windowId, u32 itemId, u8 y)
 {
 }
 
-static void TradeBoardPrintItemInfo(u8 windowId, u8 y, struct RfuGameData * data, const u8 * playerName, u8 colorIdx)
+static void CreateTradeBoardTypeIcons(void)
+{
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sTradeBoardItemTypes); i++)
+        sTradeBoardItemTypes[i] = TRADE_BOARD_TYPE_NONE;
+
+    LoadTypeIconGfx(TAG_TRADE_BOARD_TYPE_ICONS, TAG_TRADE_BOARD_TYPE_ICONS);
+    for (i = 0; i < ARRAY_COUNT(sTradeBoardTypeIconSpriteIds); i++)
+    {
+        sTradeBoardTypeIconSpriteIds[i] = CreateTypeIconSprite(TYPE_MYSTERY, 0, 0, 0);
+        if (sTradeBoardTypeIconSpriteIds[i] != MAX_SPRITES)
+        {
+            // The board window is opaque, so draw above BG0.
+            gSprites[sTradeBoardTypeIconSpriteIds[i]].oam.priority = 0;
+            HideTypeIconSprite(sTradeBoardTypeIconSpriteIds[i]);
+        }
+    }
+}
+
+static void UpdateTradeBoardTypeIcons(u8 listMenuId)
+{
+    u16 scroll, row;
+    u8 i, type, yMultiplier;
+    s16 x, y;
+
+    ListMenuGetScrollAndRow(listMenuId, &scroll, &row);
+    yMultiplier = GetFontAttribute(sListMenuTemplate_TradeBoard.fontId, FONTATTR_MAX_LETTER_HEIGHT) + sListMenuTemplate_TradeBoard.itemVerticalPadding;
+
+    for (i = 0; i < ARRAY_COUNT(sTradeBoardTypeIconSpriteIds); i++)
+    {
+        if (sTradeBoardTypeIconSpriteIds[i] == MAX_SPRITES)
+            continue;
+
+        type = TRADE_BOARD_TYPE_NONE;
+        if (scroll + i < ARRAY_COUNT(sListMenuItems_TradeBoard))
+        {
+            u8 slot = TRADE_BOARD_ITEM_SLOT(sListMenuItems_TradeBoard[scroll + i].index);
+            if (slot < TRADE_BOARD_NUM_ITEM_SLOTS)
+                type = sTradeBoardItemTypes[slot];
+        }
+
+        if (type == TRADE_BOARD_TYPE_NONE)
+        {
+            HideTypeIconSprite(sTradeBoardTypeIconSpriteIds[i]);
+        }
+        else
+        {
+            // Icon top-left is (68, y) in the main window at tile (1, 5).
+            x = sWindowTemplate_TradingBoardMain.tilemapLeft * 8 + 68 + 16;
+            y = sWindowTemplate_TradingBoardMain.tilemapTop * 8 + sListMenuTemplate_TradeBoard.upText_Y + i * yMultiplier + 6;
+            SetTypeIconSprite(sTradeBoardTypeIconSpriteIds[i], type, x, y);
+            gSprites[sTradeBoardTypeIconSpriteIds[i]].oam.priority = 0;
+        }
+    }
+}
+
+static void DestroyTradeBoardTypeIcons(void)
+{
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sTradeBoardTypeIconSpriteIds); i++)
+    {
+        if (sTradeBoardTypeIconSpriteIds[i] != MAX_SPRITES)
+            DestroySprite(&gSprites[sTradeBoardTypeIconSpriteIds[i]]);
+        sTradeBoardTypeIconSpriteIds[i] = MAX_SPRITES;
+    }
+    FreeTypeIconGfx(TAG_TRADE_BOARD_TYPE_ICONS, TAG_TRADE_BOARD_TYPE_ICONS);
+}
+
+static void TradeBoardPrintItemInfo(u8 windowId, u8 y, struct RfuGameData * data, const u8 * playerName, u8 colorIdx, u8 itemSlot)
 {
     u8 levelStr[4];
     u16 species = data->tradeSpecies;
@@ -4359,7 +4450,7 @@ static void TradeBoardPrintItemInfo(u8 windowId, u8 y, struct RfuGameData * data
     }
     else
     {
-        BlitMenuInfoIcon(windowId, type + 1, 68, y);
+        sTradeBoardItemTypes[itemSlot] = type; // drawn as a sprite by UpdateTradeBoardTypeIcons
         PrintUnionRoomText(windowId, FONT_NORMAL, gSpeciesNames[species], 118, y, colorIdx);
         ConvertIntToDecimalStringN(levelStr, level, STR_CONV_MODE_LEFT_ALIGN, 3);
         PrintUnionRoomText(windowId, FONT_NORMAL, levelStr, GetStringRightAlignXOffset(2, levelStr, 218), y, colorIdx);
@@ -4373,11 +4464,14 @@ static void TradeBoardListMenuItemPrintFunc(u8 windowId, u32 itemId, u8 y)
     s32 i, j;
     u8 playerName[RFU_USER_NAME_LENGTH];
 
+    if (TRADE_BOARD_ITEM_SLOT(itemId) < ARRAY_COUNT(sTradeBoardItemTypes))
+        sTradeBoardItemTypes[TRADE_BOARD_ITEM_SLOT(itemId)] = TRADE_BOARD_TYPE_NONE;
+
     if (itemId == LIST_HEADER && y == sListMenuTemplate_TradeBoard.upText_Y)
     {
         gameData = GetHostRfuGameData();
         if (gameData->tradeSpecies != SPECIES_NONE)
-            TradeBoardPrintItemInfo(windowId, y, gameData, gSaveBlock2Ptr->playerName, 5);
+            TradeBoardPrintItemInfo(windowId, y, gameData, gSaveBlock2Ptr->playerName, 5, TRADE_BOARD_ITEM_SLOT(itemId));
     }
     else
     {
@@ -4390,7 +4484,7 @@ static void TradeBoardListMenuItemPrintFunc(u8 windowId, u32 itemId, u8 y)
             if (j == itemId + 1)
             {
                 CopyAndTranslatePlayerName2(playerName, leader->playerList->players[i]);
-                TradeBoardPrintItemInfo(windowId, y, &leader->playerList->players[i].rfu.data, playerName, UR_COLOR_TRADE_BOARD_OTHER);
+                TradeBoardPrintItemInfo(windowId, y, &leader->playerList->players[i].rfu.data, playerName, UR_COLOR_TRADE_BOARD_OTHER, TRADE_BOARD_ITEM_SLOT(itemId));
                 break;
             }
         }

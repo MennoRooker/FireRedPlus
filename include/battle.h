@@ -182,6 +182,28 @@ struct TrainerMonItemCustomMovesNatureAbility
     u8 ivs[NUM_STATS];
 };
 
+// Trainer mon EVs. A mon gets lvl * 4 EVs in total, see PERSONALITIES.md.
+// Shares are percentages of that total, rounded down to a multiple of 4.
+#define EV_BUDGET(lvl)     ((lvl) * 4)
+#define EV_SHARE(lvl, pct) ((EV_BUDGET(lvl) * (pct) / 100) & ~3)
+
+// For .ev: the same amount in every stat
+#define EV_EVEN(lvl)       ((EV_BUDGET(lvl) / NUM_STATS) & ~3)
+
+// For .evs: percentages per stat, together at most 100
+#define EVS(lvl, hp, atk, def, spAtk, spDef, speed) \
+{                                                   \
+    EV_SHARE(lvl, hp),                              \
+    EV_SHARE(lvl, atk),                             \
+    EV_SHARE(lvl, def),                             \
+    EV_SHARE(lvl, spAtk),                           \
+    EV_SHARE(lvl, spDef),                           \
+    EV_SHARE(lvl, speed),                           \
+}
+
+// Team Rocket: all offense
+#define EVS_RECKLESS(lvl)  EVS(lvl, 0, 40, 0, 40, 0, 20)
+
 #define NO_ITEM_DEFAULT_MOVES(party) { .NoItemDefaultMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = 0
 #define NO_ITEM_CUSTOM_MOVES(party) { .NoItemCustomMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = F_TRAINER_PARTY_CUSTOM_MOVESET
 #define ITEM_DEFAULT_MOVES(party) { .ItemDefaultMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = F_TRAINER_PARTY_HELD_ITEM
@@ -262,6 +284,7 @@ struct DisableStruct
     /*0x19*/ u8 rechargeTimer;
     /*0x1A*/ u8 spiderWebTrapTimer;
     /*0x1B*/ u8 isEscapePreventionUserDependent;
+    /*0x1C*/ u8 metronomeItemCounter; // consecutive successful uses of gLastResultingMoves (Metronome item)
 };
 
 extern struct DisableStruct gDisableStructs[MAX_BATTLERS_COUNT];
@@ -611,10 +634,9 @@ extern struct BattleStruct *gBattleStruct;
         typeArg = gBattleMoves[move].type;                            \
 }
 
-#define IS_TYPE_PHYSICAL(moveType) \
-    ((moveType < TYPE_MYSTERY && moveType != TYPE_GHOST) || (moveType == TYPE_DRAGON) || (moveType == TYPE_DARK))
-#define IS_TYPE_SPECIAL(moveType) \
-    ((moveType > TYPE_MYSTERY && moveType != TYPE_DRAGON && moveType != TYPE_DARK) || (moveType == TYPE_GHOST))
+#define IS_MOVE_PHYSICAL(move) (gBattleMoves[move].category == DAMAGE_CATEGORY_PHYSICAL)
+#define IS_MOVE_SPECIAL(move)  (gBattleMoves[move].category == DAMAGE_CATEGORY_SPECIAL)
+#define IS_MOVE_STATUS(move)   (gBattleMoves[move].category == DAMAGE_CATEGORY_STATUS)
 
 #define TARGET_TURN_DAMAGED ((gSpecialStatuses[gBattlerTarget].physicalDmg != 0 || gSpecialStatuses[gBattlerTarget].specialDmg != 0))
 

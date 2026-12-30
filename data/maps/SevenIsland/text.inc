@@ -4,14 +4,12 @@ Text_SwordsDanceTeach::
     .string "I'll get stronger and stronger.\p"
     .string "Yep, stronger and stronger…\p"
     .string "How would you like to learn a move\n"
-    .string "like that? It's SWORDS DANCE.$"
+    .string "like that?\p"
+    .string "I know SWORDS DANCE, and a move\n"
+    .string "that rides the wind out here.$"
 
 Text_SwordsDanceDeclined::
     .string "Well, that's fine, too.$"
-
-Text_SwordsDanceWhichMon::
-    .string "All right, pick which POKéMON\n"
-    .string "I should teach it to.$"
 
 Text_SwordsDanceTaught::
     .string "If only we could keep getting\n"

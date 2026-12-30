@@ -89,16 +89,13 @@ Text_SubstituteTeach::
     .string "KANGASKHAN's belly pouch.\p"
     .string "But only POKéMON can use the\n"
     .string "technique SUBSTITUTE…\p"
-    .string "Want me to teach SUBSTITUTE to\n"
-    .string "one of your POKéMON?$"
+    .string "Want me to teach SUBSTITUTE or\n"
+    .string "another sneaky move to one of\l"
+    .string "your POKéMON?$"
 
 Text_SubstituteDeclined::
     .string "Oh, really?\n"
-    .string "SUBSTITUTE seems so fun…$"
-
-Text_SubstituteWhichMon::
-    .string "Which POKéMON wants to learn\n"
-    .string "SUBSTITUTE?$"
+    .string "They all seem so fun…$"
 
 Text_SubstituteTaught::
     .string "Boy, what I'd give to crawl inside\n"

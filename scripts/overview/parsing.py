@@ -143,12 +143,49 @@ def parse_nature_constants() -> Dict[int, str]:
     return out
 
 
-def parse_species_names() -> Dict[str, str]:
+@lru_cache(maxsize=1)
+def parse_species_aliases() -> Dict[str, str]:
+    """Map alias tokens (e.g. SPECIES_BURMY_PLANT -> SPECIES_BURMY) from species.h to the species they stand for."""
+    text = read_text("include/constants/species.h")
+    aliases = dict(re.findall(r"^#define\s+(SPECIES_[A-Z0-9_]+)\s+(SPECIES_[A-Z0-9_]+)\s*$", text, re.M))
+    resolved: Dict[str, str] = {}
+    for alias in aliases:
+        target = aliases[alias]
+        seen = {alias}
+        while target in aliases and target not in seen:
+            seen.add(target)
+            target = aliases[target]
+        resolved[alias] = target
+    return resolved
+
+
+def canonical_species_token(token: str) -> str:
+    """Resolve a species alias to the token the data tables are keyed by; other tokens pass through."""
+    token = token.strip()
+    return parse_species_aliases().get(token, token)
+
+
+def parse_species_in_game_names() -> Dict[str, str]:
+    """Map SPECIES_* tokens to the raw gSpeciesNames strings (e.g. "TOXICROAK"), as hashed by CreateNPCTrainerParty."""
     text = read_text("src/data/text/species_names.h")
-    out: Dict[str, str] = {}
-    for key, name in re.findall(r"\[(SPECIES_[A-Z0-9_]+)\]\s*=\s*_(\"[^\"]*\")", text):
-        out[key] = strip_macro_string(f"_({name})")
-    return out
+    in_game: Dict[str, str] = {}
+    for key, name in re.findall(r"\[(SPECIES_[A-Z0-9_]+)\]\s*=\s*_\(\"([^\"]*)\"\)", text):
+        in_game[key] = name
+    return in_game
+
+
+def parse_species_names() -> Dict[str, str]:
+    """Map SPECIES_* tokens to display names. Forms share their base species' name."""
+    in_game = parse_species_in_game_names()
+
+    # The base species is the shortest token that shares the in-game name
+    base_for_name: Dict[str, str] = {}
+    for key, name in in_game.items():
+        current = base_for_name.get(name)
+        if current is None or len(key) < len(current):
+            base_for_name[name] = key
+
+    return {key: pretty_token(base_for_name[name], "SPECIES_") for key, name in in_game.items()}
 
 
 def parse_move_names() -> Dict[str, str]:
@@ -200,7 +237,7 @@ def parse_level_up_learnsets_by_species() -> Dict[str, List[Dict[str, object]]]:
     pointers_text = read_text("src/data/pokemon/level_up_learnset_pointers.h")
 
     moves_by_symbol: Dict[str, List[Dict[str, object]]] = {}
-    learnset_re = re.compile(r"static const u16\s+(s[A-Za-z0-9_]+)\[\]\s*=\s*\{(.*?)\n\};", re.S)
+    learnset_re = re.compile(r"static const u(?:16|32)\s+(s[A-Za-z0-9_]+)\[\]\s*=\s*\{(.*?)\n\};", re.S)
     move_re = re.compile(r"LEVEL_UP_MOVE\(\s*(\d+)\s*,\s*(MOVE_[A-Z0-9_]+)\s*\)")
 
     for symbol, body in learnset_re.findall(learnsets_text):
@@ -260,7 +297,8 @@ def parse_move_types() -> Dict[str, str]:
 def parse_species_info_types_and_abilities() -> Dict[str, Dict[str, object]]:
     text = read_text("src/data/pokemon/species_info.h")
     out: Dict[str, Dict[str, object]] = {}
-    start_re = re.compile(r"^\s*\[(SPECIES_[A-Z0-9_]+)\]\s*=\s*\{\s*$", re.M)
+    # Entries look like `[SPECIES_BULBASAUR /* 1 */] =` with the opening brace on the next line
+    start_re = re.compile(r"^\s*\[(SPECIES_[A-Z0-9_]+)\s*(?:/\*.*?\*/)?\s*\]\s*=\s*\{", re.M)
 
     for match in start_re.finditer(text):
         species = match.group(1)
@@ -609,7 +647,7 @@ def parse_shops_by_section_map_token() -> Dict[str, List[Dict[str, object]]]:
             r"setvar\s+VAR_TEMP_1,\s*(SPECIES_[A-Z0-9_]+)\s*\n\s*setvar\s+VAR_TEMP_2,\s*(\d+)",
             scripts_text,
         ):
-            mon_offers[token] = int(cost_s)
+            mon_offers[canonical_species_token(token)] = int(cost_s)
 
         if tm_offers:
             out.setdefault(section_token, []).append(
@@ -657,46 +695,50 @@ def parse_shops_by_section_map_token() -> Dict[str, List[Dict[str, object]]]:
     return out
 
 
-MOVETUTOR_MOVE_TOKEN: Dict[str, str] = {
-    "MOVETUTOR_MEGA_PUNCH": "MOVE_MEGA_PUNCH",
-    "MOVETUTOR_SWORDS_DANCE": "MOVE_SWORDS_DANCE",
-    "MOVETUTOR_MEGA_KICK": "MOVE_MEGA_KICK",
-    "MOVETUTOR_BODY_SLAM": "MOVE_BODY_SLAM",
-    "MOVETUTOR_DOUBLE_EDGE": "MOVE_DOUBLE_EDGE",
-    "MOVETUTOR_COUNTER": "MOVE_COUNTER",
-    "MOVETUTOR_SEISMIC_TOSS": "MOVE_SEISMIC_TOSS",
-    "MOVETUTOR_MIMIC": "MOVE_MIMIC",
-    "MOVETUTOR_METRONOME": "MOVE_METRONOME",
-    "MOVETUTOR_SOFT_BOILED": "MOVE_SOFT_BOILED",
-    "MOVETUTOR_DREAM_EATER": "MOVE_DREAM_EATER",
-    "MOVETUTOR_THUNDER_WAVE": "MOVE_THUNDER_WAVE",
-    "MOVETUTOR_EXPLOSION": "MOVE_EXPLOSION",
-    "MOVETUTOR_ROCK_SLIDE": "MOVE_ROCK_SLIDE",
-    "MOVETUTOR_SUBSTITUTE": "MOVE_SUBSTITUTE",
-    "MOVETUTOR_FRENZY_PLANT": "MOVE_FRENZY_PLANT",
-    "MOVETUTOR_BLAST_BURN": "MOVE_BLAST_BURN",
-    "MOVETUTOR_HYDRO_CANNON": "MOVE_HYDRO_CANNON",
-}
+SHARD_ITEM_TOKENS: List[str] = ["ITEM_RED_SHARD", "ITEM_BLUE_SHARD", "ITEM_YELLOW_SHARD", "ITEM_GREEN_SHARD"]
 
-MOVETUTOR_PAYMENT_ITEM: Dict[str, str] = {
-    "MOVETUTOR_DOUBLE_EDGE": "ITEM_RED_SHARD",
-    "MOVETUTOR_ROCK_SLIDE": "ITEM_RED_SHARD",
-    "MOVETUTOR_EXPLOSION": "ITEM_RED_SHARD",
-    "MOVETUTOR_MEGA_PUNCH": "ITEM_RED_SHARD",
-    "MOVETUTOR_MEGA_KICK": "ITEM_RED_SHARD",
-    "MOVETUTOR_BODY_SLAM": "ITEM_RED_SHARD",
-    "MOVETUTOR_BLAST_BURN": "ITEM_RED_SHARD",
-    "MOVETUTOR_DREAM_EATER": "ITEM_BLUE_SHARD",
-    "MOVETUTOR_HYDRO_CANNON": "ITEM_BLUE_SHARD",
-    "MOVETUTOR_THUNDER_WAVE": "ITEM_YELLOW_SHARD",
-    "MOVETUTOR_SEISMIC_TOSS": "ITEM_YELLOW_SHARD",
-    "MOVETUTOR_COUNTER": "ITEM_YELLOW_SHARD",
-    "MOVETUTOR_METRONOME": "ITEM_YELLOW_SHARD",
-    "MOVETUTOR_SOFT_BOILED": "ITEM_GREEN_SHARD",
-    "MOVETUTOR_SUBSTITUTE": "ITEM_GREEN_SHARD",
-    "MOVETUTOR_SWORDS_DANCE": "ITEM_GREEN_SHARD",
-    "MOVETUTOR_FRENZY_PLANT": "ITEM_GREEN_SHARD",
-}
+
+@lru_cache(maxsize=1)
+def parse_move_tutor_data() -> tuple[Dict[str, List[int]], Dict[str, List[str]]]:
+    """Reads src/data/move_tutors.h.
+
+    Returns (costs, lists):
+      costs: TUTOR_MOVE_* -> [red, blue, yellow, green] shard counts
+      lists: MOVE_TUTOR_* -> [TUTOR_MOVE_*, ...] in menu order
+    """
+    text = read_text("src/data/move_tutors.h")
+    costs: Dict[str, List[int]] = {}
+    for token, values in re.findall(r"\[(TUTOR_MOVE_[A-Z0-9_]+)\]\s*=\s*\{([^{}]*)\}", text):
+        costs[token] = [int(v) for v in re.findall(r"\d+", values)][:4]
+    list_by_symbol: Dict[str, List[str]] = {}
+    for symbol, body in re.findall(r"static const u8 (sMoveTutorList_\w+)\[\]\s*=\s*\{(.*?)\};", text, re.S):
+        list_by_symbol[symbol] = re.findall(r"TUTOR_MOVE_[A-Z0-9_]+", body)
+    lists: Dict[str, List[str]] = {}
+    for tutor_token, symbol in re.findall(r"\[(MOVE_TUTOR_[A-Z0-9_]+)\]\s*=\s*(sMoveTutorList_\w+)", text):
+        lists[tutor_token] = list_by_symbol.get(symbol, [])
+    return costs, lists
+
+
+def _tutor_move_entry(tutor_move: str, move_names: Dict[str, str], item_names: Dict[str, str], note: str = "") -> Dict[str, object]:
+    costs, _ = parse_move_tutor_data()
+    move_token = "MOVE_" + tutor_move[len("TUTOR_MOVE_"):]
+    cost_rows: List[Dict[str, object]] = []
+    for item_token, count in zip(SHARD_ITEM_TOKENS, costs.get(tutor_move, [])):
+        if count <= 0:
+            continue
+        cost_rows.append(
+            {
+                "itemToken": item_token,
+                "itemName": item_names.get(item_token, pretty_token(item_token, "ITEM_")),
+                "count": count,
+            }
+        )
+    return {
+        "moveToken": move_token,
+        "moveName": move_names.get(move_token, pretty_token(move_token, "MOVE_")),
+        "costs": cost_rows,
+        "note": note,
+    }
 
 
 def _map_token_from_script_label_prefix(label_prefix: str) -> str:
@@ -775,21 +817,26 @@ def parse_move_tutors_by_section_map_token() -> Dict[str, List[Dict[str, object]
             return "", ""
         return gfx_token, _npc_gfx_png_path(gfx_token)
 
+    _, tutor_lists = parse_move_tutor_data()
     tutor_by_target_label: Dict[str, Dict[str, object]] = {}
     for label, body in tutor_blocks.items():
-        tutor_match = re.search(r"setvar\s+VAR_0x8005,\s*(MOVETUTOR_[A-Z_]+)", body)
-        if tutor_match:
-            tutor_token = tutor_match.group(1)
-            move_token = MOVETUTOR_MOVE_TOKEN.get(tutor_token, "")
-            payment_item = MOVETUTOR_PAYMENT_ITEM.get(tutor_token, "ITEM_NONE")
-            tutor_by_target_label[label] = {
-                "moveToken": move_token,
-                "moveName": move_names.get(move_token, pretty_token(move_token, "MOVE_")) if move_token else "Move Tutor",
-                "paymentItemToken": payment_item,
-                "paymentItemName": item_names.get(payment_item, pretty_token(payment_item, "ITEM_")) if payment_item != "ITEM_NONE" else "",
-                "paymentCount": 1,
-                "notes": "",
-            }
+        tutor_match = re.search(r"setvar\s+VAR_0x8006,\s*(MOVE_TUTOR_[A-Z_]+)", body)
+        if not tutor_match:
+            continue
+        tutor_moves = tutor_lists.get(tutor_match.group(1), [])
+        if not tutor_moves:
+            continue
+        moves = [_tutor_move_entry(tutor_move, move_names, item_names) for tutor_move in tutor_moves]
+        tutor_by_target_label[label] = {
+            # The first move is the tutor's vanilla move; used for sorting and dedupe
+            "moveToken": moves[0]["moveToken"],
+            "moveName": moves[0]["moveName"],
+            "paymentItemToken": "ITEM_NONE",
+            "paymentItemName": "",
+            "paymentCount": 1,
+            "moves": moves,
+            "notes": "",
+        }
 
     tutor_by_target_label["EventScript_MimicTutor"] = {
         "moveToken": "MOVE_MIMIC",
@@ -797,6 +844,20 @@ def parse_move_tutors_by_section_map_token() -> Dict[str, List[Dict[str, object]
         "paymentItemToken": "ITEM_POKE_DOLL",
         "paymentItemName": item_names.get("ITEM_POKE_DOLL", "Poke Doll"),
         "paymentCount": 1,
+        "moves": [
+            {
+                "moveToken": "MOVE_MIMIC",
+                "moveName": move_names.get("MOVE_MIMIC", "Mimic"),
+                "costs": [
+                    {
+                        "itemToken": "ITEM_POKE_DOLL",
+                        "itemName": item_names.get("ITEM_POKE_DOLL", "Poke Doll"),
+                        "count": 1,
+                    }
+                ],
+                "note": "",
+            }
+        ],
         "notes": "",
     }
 
@@ -832,14 +893,14 @@ def parse_move_tutors_by_section_map_token() -> Dict[str, List[Dict[str, object]
             source_labels = [
                 label_name
                 for label_name, body in label_blocks.items()
-                if re.search(rf"\bgoto\s+{re.escape(target_label)}\b", body)
+                if re.search(rf"\bgoto(?:_if_\w+)?\s+(?:[^,\n]+,\s*)*{re.escape(target_label)}\b", body)
             ]
             for source_label in source_labels:
                 if source_label in map_npc_gfx_by_script.get(map_token, {}):
                     return source_label
             return source_labels[0] if source_labels else ""
 
-        for target in re.findall(r"\bgoto\s+([A-Za-z0-9_]*Tutor)\b", scripts_text):
+        for target in re.findall(r"\bgoto(?:_if_\w+)?\s+(?:[^,\n]+,\s*)*([A-Za-z0-9_]*Tutor)\b", scripts_text):
             meta = tutor_by_target_label.get(target)
             if not meta:
                 continue
@@ -929,27 +990,29 @@ def parse_move_tutors_by_section_map_token() -> Dict[str, List[Dict[str, object]
         cape_brink_script_label = next(iter(cape_brink_script_map.keys()))
     cape_brink_gfx_token, cape_brink_icon_path = _resolve_npc_for_script("TWO_ISLAND_CAPE_BRINK_HOUSE", cape_brink_script_label)
 
-    starter_rows = [
-        ("MOVE_FRENZY_PLANT", "ITEM_GREEN_SHARD", "Lead Venusaur with max friendship"),
-        ("MOVE_BLAST_BURN", "ITEM_RED_SHARD", "Lead Charizard with max friendship"),
-        ("MOVE_HYDRO_CANNON", "ITEM_BLUE_SHARD", "Lead Blastoise with max friendship"),
+    cape_brink_moves = [
+        _tutor_move_entry("TUTOR_MOVE_FRENZY_PLANT", move_names, item_names, "Lead Venusaur with max friendship"),
+        _tutor_move_entry("TUTOR_MOVE_BLAST_BURN", move_names, item_names, "Lead Charizard with max friendship"),
+        _tutor_move_entry("TUTOR_MOVE_HYDRO_CANNON", move_names, item_names, "Lead Blastoise with max friendship"),
+        _tutor_move_entry("TUTOR_MOVE_GRASS_PLEDGE", move_names, item_names, "Otherwise: first starter in party is Grass"),
+        _tutor_move_entry("TUTOR_MOVE_FIRE_PLEDGE", move_names, item_names, "Otherwise: first starter in party is Fire"),
+        _tutor_move_entry("TUTOR_MOVE_WATER_PLEDGE", move_names, item_names, "Otherwise: first starter in party is Water"),
     ]
-    for move_token, payment_item, notes in starter_rows:
-        key = (cape_brink_section, "TWO_ISLAND_CAPE_BRINK_HOUSE", move_token, payment_item)
-        if key in seen:
-            continue
+    key = (cape_brink_section, "TWO_ISLAND_CAPE_BRINK_HOUSE", "MOVE_FRENZY_PLANT", "ITEM_NONE")
+    if key not in seen:
         seen.add(key)
         out.setdefault(cape_brink_section, []).append(
             {
                 "locationLabel": cape_brink_location,
                 "npcGfxToken": cape_brink_gfx_token,
                 "npcIconPath": cape_brink_icon_path,
-                "moveToken": move_token,
-                "moveName": move_names.get(move_token, pretty_token(move_token, "MOVE_")),
-                "paymentItemToken": payment_item,
-                "paymentItemName": item_names.get(payment_item, pretty_token(payment_item, "ITEM_")),
+                "moveToken": "MOVE_FRENZY_PLANT",
+                "moveName": "Ultimate moves",
+                "paymentItemToken": "ITEM_NONE",
+                "paymentItemName": "",
                 "paymentCount": 1,
-                "notes": notes,
+                "moves": cape_brink_moves,
+                "notes": "Any Gen 1-5 starter can learn the Pledge of its type",
             }
         )
 
@@ -990,8 +1053,8 @@ def parse_trade_gift_pokemon_by_section_map_token() -> Dict[str, List[Dict[str, 
         if not received_match:
             continue
         trade_defs[trade_token] = {
-            "receivedSpeciesToken": received_match.group(1),
-            "requestedSpeciesToken": requested_match.group(1) if requested_match else "",
+            "receivedSpeciesToken": canonical_species_token(received_match.group(1)),
+            "requestedSpeciesToken": canonical_species_token(requested_match.group(1)) if requested_match else "",
             "traderName": trader_name_match.group(1).strip() if trader_name_match else "",
         }
 
@@ -1352,15 +1415,29 @@ def parse_species_front_symbols() -> Dict[str, str]:
     }
 
 
-def parse_type_icon_specs() -> Dict[str, Dict[str, int]]:
-    text = read_text("src/list_menu.c")
-    out: Dict[str, Dict[str, int]] = {}
-    icon_re = re.compile(r"\[(TYPE_[A-Z0-9_]+)\s*\+\s*1\]\s*=\s*\{\s*(\d+)\s*,\s*(\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*\}", re.M)
-    for type_token, width_s, height_s, offset_s in icon_re.findall(text):
-        width = int(width_s)
-        height = int(height_s)
-        offset = int(offset_s, 0)
-        out[type_token] = {"w": width, "h": height, "x": (offset % 16) * 8, "y": (offset // 16) * 8}
+def parse_type_icon_specs() -> Dict[str, Dict[str, object]]:
+    """Map TYPE_* constants to their sprite icon PNG in graphics/types/.
+
+    The PNG order comes from the `type_icons :=` list in graphics_file_rules.mk,
+    which is ordered by type id (see src/type_icons.c).
+    """
+    rules = read_text("graphics_file_rules.mk")
+    list_match = re.search(r"^type_icons\s*:=\s*(.+)$", rules, re.M)
+    if not list_match:
+        return {}
+    names = list_match.group(1).split()
+
+    type_ids: Dict[int, str] = {}
+    for type_token, value_s in re.findall(r"^#define\s+(TYPE_[A-Z0-9_]+)\s+(\d+)\s*$", read_text("include/constants/pokemon.h"), re.M):
+        type_ids.setdefault(int(value_s), type_token)
+
+    out: Dict[str, Dict[str, object]] = {}
+    for type_id, name in enumerate(names):
+        type_token = type_ids.get(type_id)
+        if type_token is None:
+            continue
+        # 32x16 sprite; the icon art occupies rows 2-13
+        out[type_token] = {"w": 32, "h": 12, "x": 0, "y": 2, "path": f"graphics/types/{name}.png"}
     return out
 
 
@@ -1847,7 +1924,7 @@ def parse_party_mon(mon_block: str) -> Dict[str, object]:
         out["moves"] = []
 
     out.setdefault("lvl", "0")
-    out.setdefault("species", "SPECIES_NONE")
+    out["species"] = canonical_species_token(str(out.get("species", "SPECIES_NONE")))
     out.setdefault("nature", "")
     out.setdefault("ability", "")
     out.setdefault("heldItem", "ITEM_NONE")

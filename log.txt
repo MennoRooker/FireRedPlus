@@ -2002,7 +2002,7 @@ should move it into a mountainous region.
 
 Thing that still need to be implemented in expand-pokedex:
 - Up the height on LR button hints
-- Gen 4+ descriptions
+x Gen 4+ descriptions
 - Per-variant cries, map data and descriptions
 - Variant distinctions on habitat pages
 - Gen 6+ evos in habitat pages (if relevant)
@@ -2045,6 +2045,156 @@ their base cry; gen 4+ mons have no cry until cries are ported.
 
 Upped Wild Charge BP to 120 and adding Wave Crash into the game
 so that the water types have access to their recoil move.
+
+Still need to do:
+- Morning
+- Bill NatDex scene
+- Remove Oak NatDex scene
+
+Shellos West:
+- Pallet Town
+- Cinnabar Island
+- Route 21
+- Route 17
+- One Island
+- Four Island
+- Seven Island
+
+Shellos East:
+- Route 12
+- Route 13
+- Route 14
+- Route 15
+- Three Island
+- Five Island
+- Six Island
+
+Burmy Sandy should only be in caves. Burmy should have 
+different entries in the habitatsection in the pokedex. 
+That means it doesn't need to cycle between sprites. I'll 
+put Mothim with the plant cloak for posterity.
+
+With Night encounters taking up enough complexity as it is
+I want to not add morning overrides or morning logic in 
+general. That being said, I do intend to have visual cues
+in place for what time of day it is. After night time it
+should not go to full brightness just yet. Only after some
+more minutes of playtime do we get into the regular colors.
+Same goes for twilight colors right before Night.
+I also want to add a top-right banner with Day/Night icons
+that indicate when it is day or night during transition or
+when leaving a building after a transition.
+I think the Scarlet/Violet day/night/morning timings make
+most sense.
+
+With Bill/Celio giving the NatDex we can also give gen 5+
+cave encounters in Victory Road and Cerulean Cave.
+
+I want to give the player an obscure way to get more of the
+Kanto starters. I am thinking of removing them from all 
+wild areas and only allowing the player to trade Kanto
+starter for Kanto starter. That way if you picked a starter
+you can breed it and trade that Kanto starter for another.
+
+We need seasonal logic for Deerling/Sawsbuck as well or we 
+can just leave it be.
+
+I think I want to change move tutors to teach several moves
+each. That way we can port the tutor moves from the expan-
+sion without needing to do a huge change in the logic of
+the game. All current move tutors still teach the exact
+moves they teach in vanilla and we can therefore distinguish
+them thusly. For some tutors I already have an idea of what
+other moves I want them to teach:
+
+DREAM EATER (Viridian City)
++ Dark Pulse
++ Dragon Pulse
++ Gunk Shot
++ Zen Headbutt
+
+MEGA KICK (Route 4)
++ Blaze Kick
++ Jump Kick
++ Hi Jump Kick
++ Low Kick
+
+MEGA PUNCH (Route 4)
++ Ice Punch
++ Thunder Punch
++ Fire Punch
++ Drain Punch
+
+ROCK SLIDE (Rock Tunnel)
++ Drill Run
++ Air Cutter
++ Seed Bomb
+
+COUNTER (Celadon City)
++ Sucker Punch
+
+THUNDER WAVE (Silph Co.)
++ Icy Wind
++ Heal Bell
++ Recycle
++ Roost
+
+METRONOME (Cinnabar Island)
++ Knock Off
++ Pain Split
++ Skill Swap
+
+STARTER MOVES (Cape Brink)
++ Fire Pledge (Any fire starter in party)
++ Grass Pledge (Any grass starter in party)
++ Water Pledge (Any water starter in party)
+
+DOUBLE EDGE (Victory Road)
++ Flare Blitz
++ Draco Meteor
++ Outrage
++ Earth Power
+
+I think having different prices makes sense. Having the kick
+and punch moves be only 1 shard at that point of the game is
+a bit ridiculous so there should be several shards given by
+the player like in Platinum. These prices should be displayed
+horizontally in the overview with different shard color under
+one another.
+
+- Add Body Press probably
+- Liam Shieldon instead of Sandslash
+- Brock Bonsly instead of Geodude
+- Brock mentions fossils in general
+- Shieldon Bulldoze
+- Add Bulldoze to tutors (Ember)
+- No sudowoodo for Erika probably
+- Gallade to Sabrina
+- Leader Giovanni
+- Giovanni can have gen 5+
+- Round 2 new E4
+- Bugsy with Volcarona
+
+The Unown in Tanoby ruins should actually reward the player
+with an encounter with a legenday/mythical pokémon. This and
+the Waterfall issue of Icefall cave need to be addressed in 
+the end-game. I also want the braille scripts to relate to
+Sinnoh somehow. It mentions: "Let the two glittering stones;
+one in red, one in blue; connect to the past. Two friends, 
+sharing power, open a window to a new world that glows. 
+The next world waits for you."
+This relates to trading with Hoenn, but I think it makes 
+more sense for this to be about Sinnoh's Palkia and Dialga.
+
+Tanoby ruins should house Mew.
+
+E4 rematches:
+- Bugsy
+- Bruno
+- Agatha
+- Steven
+- Paul
+
 
 
 TO DO:
@@ -2150,6 +2300,7 @@ x Damp Rock
 x Heat Rock
 x Smooth Rock
 x Icy Rock
+/ Honey
 / Rocky Helmet
 / Assault Vest
 / Big Root
@@ -2160,27 +2311,7 @@ x Icy Rock
 / Light Clay
 
 MOVES TO ADD:
-x Quiver Dance
-x Bulldoze
-x Ice Fang
-x Thunder Fang
-x Fire Fang
-- Iron Head
-- X-Scissor
-- Bug Bite
-- Air Slash
-- Close Combat
-- Brave Bird/Dragon Ascent
-- Aurora Veil
-- Poison Jab
-- Rock Polish (Erika's sudowoodo)
-- Freeze Dry
-- Dark Pulse
-- Focus Blast
-- Aura Sphere
-- Draco Meteor
-- Dragon Pulse
-- High Horsepower
+- Body Press
 
 ABILITIES TO ADD:
 x Snow Warning
@@ -2270,3 +2401,138 @@ Time-based wild encounters:
   toggle in the "Wild Encounters" heading (state saved per section). Overview mon sprites are now looked up by species token
   instead of by position in front_pic_table.h, which had gone out of sync since forms were added.
 - First use: Route 1 at night, Rattata slots 1/3/9 -> Alolan Rattata, Zigzagoon slot 11 -> Galarian Zigzagoon.
+
+Wild encounter redistribution (branch redistribution):
+- Habitat audit against pokedex_categories.h; Cave mons moved out of routes/buildings, sea mons out of inland water, non-cave mons
+  out of Victory Road/Rock Tunnel/Cerulean Cave (vanilla exceptions kept: Pokemon Tower ghosts, Mansion fire mons, Paras in Mt. Moon).
+- Gen 4 mons and regional forms of Gen 1-4 mons distributed over Kanto/Sevii; Gen 5+ (and Gen 5 regional forms) over Sevii 4-7.
+  Legendaries, Paradox mons, fossils, breeding-only babies and hard-to-obtain finals are not wild.
+- Dark/Ghost types and darker regional forms (Alolan Rattata/Meowth/Persian/Grimer/Muk/Marowak, Galarian Zigzagoon/Linoone/Corsola,
+  Hisuian Qwilfish/Zorua, ...) added as night overrides in wild_encounter_overrides.json.
+- LeafGreen wild tables are now an exact copy of FireRed. Edit the *_FireRed tables and run scripts/mirror_leafgreen_encounters.py
+  (--check reports differences); LG exclusives were merged into the shared tables.
+- Planned: National Dex given by Bill and Celio on the first Sevii arrival (instead of after the Champion) so Gen 5+ can appear on
+  all Sevii Islands; evolution methods for regional/new evos that have none yet (e.g. Ninetales-A, Kleavor, Sylveon).
+- Shellos/Gastrodon West: Pallet, Cinnabar, Route 17, Route 21, One/Four/Seven Island; East: Routes 12-15, Three/Five/Six Island.
+  Both are on land (where the map has grass) and in surf/fishing slots. New water tables for Three, Six and Seven Island.
+- Burmy Sandy is cave-only (Mt. Moon B2F, Rock Tunnel B1F). Overview lists Burmy/Shellos/Gastrodon by base name, sprites show the form.
+- Gen 5 mons placed on Sevii 1-3 (Kindle Road, Mt. Ember, Treasure Beach, Cape Brink, Bond Bridge, Berry Forest, island waters),
+  ahead of the National Dex scene moving to the first Sevii arrival.
+
+Sprite type icons:
+- Type icons are now OBJ sprites instead of tiles blitted into text windows, so every type gets its own colours (the shared
+  text window palette had no room for Fairy and forced two-tone Fire/Fighting/Dragon icons).
+- Shared module src/type_icons.c / include/type_icons.h: LoadTypeIconGfx(tileTag, palTag) loads graphics/types/type_icons.4bpp.lz
+  (one 32x16 frame per type, built from graphics/types/<type>.png in type-id order, see type_icons in graphics_file_rules.mk) and
+  3 palettes (move_types_{1,2,3}.pal, tags palTag..palTag+2, same type grouping as expansion). CreateTypeIconSprite /
+  SetTypeIconSprite / HideTypeIconSprite / FreeTypeIconGfx. Icon art sits in rows 2-13 (12px, same as the old icons), so the
+  sprite centre is (iconX + 16, iconY + 6).
+- Art from pokeemerald-expansion with the solid 4th-from-top/bottom rows removed so the icons are 12px tall.
+- ReserveUntaggedSpritePaletteSlots(mask, placeholderTag): screens that LoadPalette straight into fixed OBJ slots (summary mon
+  pic = 12, dex slots 0-4) must claim those slots first, or the tag allocator hands them to the icon palettes.
+- Converted: summary screen (info + moves pages), Move Relearner, Union Room trade board, TM Case, Pokedex numerical/characteristic
+  list and area page. Scrolling lists (dex, trade board) place their sprites every frame from the list's scroll position, since
+  list scrolling shifts window pixels without reprinting every row.
+- Type frames removed from graphics/interface/menu_info.png and sMenuInfoIcons; only the caught ball and TYPE/POWER/ACCURACY/PP/EFFECT
+  labels are still blitted. The overview (scripts/overview) now uses graphics/types/*.png as well.
+
+Trainer redistribution (up to Leader Blaine):
+- Gen 4 mons and regional forms of Gen 1-4 mons added to trainer parties in src/data/trainer_parties.h, from the start of the FRLG
+  parties up to and including sParty_LeaderBlaine. Only .species was changed; parties with custom .moves were left alone entirely,
+  as were trainers whose rematch parties have custom moves (Luca, Susie, Alicia, Ruben, Jaxon).
+- Swaps target the most overused families (Pidgey/Spearow -> Starly line, Chatot, Honchkrow; Rattata/Ekans/Zubat/Koffing/Grimer ->
+  Bidoof, Stunky line, Croagunk, regional forms; Poliwag/Tentacool/Staryu -> Buizel, Shellos/Gastrodon, Finneon/Lumineon, Qwilfish-H).
+- Rematch parties swap the same slot to the matching evolution. Trainers with only 1-2 mons got an extra Gen 4 mon matching their class.
+- No Gen 5, custom 650+ or Gen 5 regional forms before Sevii.
+- Rematch parties (up to Blaine) now gain mons as you rematch: usually +1 at the first rematch tier and +1-2 at the post-League /
+  post-Sapphire tiers (max 6), and a mon added at one tier carries over (evolved) into the later tiers. Gen 5 and custom 650+ species only
+  appear in AfterLeague/AfterSapphire rematches, since those come after the National Dex. Custom-move additions use moves that are
+  legal from the species' level-up (incl. pre-evolutions), TM/HM, tutor or egg learnsets.
+- Restored the commented-out Gen 4 placeholders in rematches (Gliscor, Magmortar, Probopass, Lickilicky x2, Rhyperior) with real movesets.
+  Herman's post-Sapphire Weavile became Sneasler to follow his Sneasel-H. Mark's post-Sapphire Ampharos had no moves; it has a moveset now.
+
+Summary moves page type icon fix:
+- The first move's type icon on the Moves page was clipped to its bottom row, because sprites are only drawn inside
+  WIN1 (y 32-135, vanilla mon pic clipping) and that icon starts at y 21. A WIN0 over the right pane (x 120-240, y 16-160) with OBJ
+  enabled now lets the type icons show there; WIN0 is toggled together with WIN1 in PokeSum_UpdateWin1ActiveFlag.
+
+Physical/special split:
+- struct BattleMove has a new u8 category field (DAMAGE_CATEGORY_PHYSICAL/SPECIAL/STATUS = 0/1/2, include/constants/pokemon.h).
+  IS_TYPE_PHYSICAL/IS_TYPE_SPECIAL were replaced by IS_MOVE_PHYSICAL(move)/IS_MOVE_SPECIAL(move)/IS_MOVE_STATUS(move) in
+  include/battle.h. Call sites: CalculateBaseDamage (damage branch, type-boost items, Muscle Band/Wise Glasses, Toxic/Flare Boost),
+  Hustle in Cmd_accuracycheck, Counter/Mirror Coat damage tracking in Cmd_datahpupdate (uses gCurrentMove; status-category damage
+  now counts as neither), Weak Armor. Moves that change type (Hidden Power, Weather Ball, Normalize/Pixilate) keep their table category.
+- Categories filled by scripts/import_move_categories_from_expansion.py (reads ../pokeemerald-expansion/src/data/moves_info.h,
+  inserts .category after .type, can be re-run; --check lists moves that changed side vs. the old type split).
+- AI: new command get_move_category_from_result (0x52, was nullsub) used by the Counter/Mirror Coat scoring. The fallback that
+  guesses from the target's own types (AI_CV_Counter_PhysicalTypeList / AI_CV_MirrorCoat_SpecialTypeList) is unchanged.
+- Category icons: graphics/interface/category_icons.png (from expansion, 16x48, Physical/Special/Status frames). Module
+  src/category_icons.c / include/category_icons.h, same pattern as type_icons. Shown in the Summary move details
+  (PokeSum_PrintSelectedMoveStats), TM Case (PrintMoveInfo) and Move Relearner (PrintMoveInfo).
+
+Multi-move tutors:
+- Every shard tutor (except Mimic, paid with a Poke Doll) now sells a list of moves, each with its own price in shards (red/blue/
+  yellow/green counts, Platinum's prices halved; vanilla moves still cost 1 shard). Lists and prices in src/data/move_tutors.h
+  (sMoveTutorLists indexed by MOVE_TUTOR_* from include/constants/move_tutors.h, sTutorMoveCosts indexed by TUTOR_MOVE_*).
+- TUTOR_MOVE_* 0-14 vanilla, 15-17 ultimates (still checked by species in CanLearnTutorMove), 18+ new moves. TUTOR_MOVE_COUNT is
+  the real count (62); the tutor learnsets are a u64 bitfield (TUTOR_LEARNSET/TUTOR like TMHM_LEARNSET), so the cap is 64 moves.
+- Learnset bits for the new moves are generated by scripts/import_tutor_learnsets_from_expansion.py: TM/tutor moves from any
+  expansion porymoves file, or level-up/egg moves of the species or its pre-evolutions in this project. Pledges: Gen 1-5 starter
+  lines only. Vanilla bits are never touched; new-move bits are recomputed on every run.
+- Flow: tutor intro (YES/NO) -> list menu of moves (LISTMENU_MOVE_TUTOR, side window shows the highlighted move's shard cost) ->
+  cost confirm -> shard check -> party menu (ABLE/NOT ABLE) -> pay. Shared script EventScript_RunMoveTutor / EventScript_TeachTutorMove
+  in data/scripts/move_tutors.inc, specials BufferMoveTutorMoveAndCost (STR_VAR_1 = cost, STR_VAR_2 = move), CanAffordMoveTutorMove,
+  PayMoveTutorMove in src/move_tutor.c.
+- Cape Brink: lead Venusaur/Charizard/Blastoise at max friendship -> ultimate move as before. Otherwise the first Gen 1-5 starter
+  (regional forms count) in the party -> "I was just mistaken" followed by an offer of its type's Pledge (1 matching shard); any
+  starter of that type can be chosen in the party menu. No starter -> "I was just mistaken" only.
+- Overview: one row per tutor with all its moves, costs stacked per shard colour (read from src/data/move_tutors.h).
+
+Day/night morning and evening:
+- Clock is now in-game seconds from playtime seconds: DAY_NIGHT_TIME_SCALE in-game seconds per real second (30 = final 48 real
+  minutes per day, 300 = test profile ~4.8 minutes). A new game starts at 10:00 (DAY_NIGHT_START_SECONDS).
+- Visual phases: morning 06-10, day 10-19, evening 19-21, night 21-06. Gameplay (GetDayNightTimeOfDay, encounters, evolutions)
+  only sees night 21-06; morning and evening count as day.
+- Tint is a 20-step circular track with keyframes in 1/256 units: day (step 0, untinted), evening (4, night colour at 32/256),
+  night (10, RGB(8,10,20) at 80/256), morning (16, light cool haze RGB(22,28,31) at 48/256). Steps between keyframes crossfade the two
+  tinted results. Steps only move forward and keep advancing indoors. Colours are modelled on Platinum's outdoor lighting
+  (res/field/lighting/lighting_set_000.json in pokeplatinum) for the cool pale-blue morning; Platinum's orange evening did
+  not suit GBA palettes, so evening is a lighter night tint.
+- Sun/moon popup: src/day_night_popup.c, a 32x32 sprite (graphics/day_night/{sun,moon}.png, popup.pal) that drops down in the
+  top-right when night (21:00) or morning (06:00, day mechanics) starts. Queued in RAM if the player is indoors and shown once they are outdoors and
+  the fade-in has finished; dropped again if the clock comes back round to the phase the player
+  last saw outdoors. Dismissed together with the map name popup. DayNight_ForgetObjPaletteSlot keeps it untinted.
+
+Gen 4+ dex descriptions:
+- The 281 species that still used gDummyPokedexText (Gen 4, Gen 5 and the custom Gen 6+ entries) now have flavor text,
+  ported from pokeemerald-expansion and condensed by hand to the FRLG layout (3 lines of max 228 px with FONT_NORMAL;
+  the window is 240 px wide, but fuller lines touch the frame).
+  The same text is used in pokedex_text_fr.h and pokedex_text_lg.h.
+- scripts/import_dex_text_from_expansion.py: `draft` pulls and reflows expansion text, `apply` inserts a hand-edited draft
+  for a dex range and repoints pokedex_entries.h, `reflow` rewraps ported texts to the target width,
+  `check` validates line count and pixel width of all dex texts.
+
+Gen 4 held items:
+- 12 items appended after the fossils so existing saves keep their item IDs: ITEM_EXPERT_BELT (379) .. ITEM_TOXIC_ORB (390),
+  ITEMS_COUNT 391, HOLD_EFFECT_EXPERT_BELT (87) .. HOLD_EFFECT_TOXIC_ORB (98). Icons copied from pokeemerald-expansion
+  (palettes extracted with gbagfx png -> pal), Fling powers from the expansion. Not distributed yet (price placeholder 4000).
+- Expert Belt: Cmd_typecalc, x1.2 when gTypeEffectivenessMultiplier >= 20 (after Freeze-Dry).
+- Zoom Lens: accuracy x1.2 next to Wide Lens when the target has already moved this turn (GetBattlerTurnOrderNum).
+- Iron Ball: halves speed in GetWhoStrikesFirst and counts in IsBattlerForcedGrounded (Ground moves hit Flying/Levitate).
+- Lagging Tail: holder's speed forced to 0 after the Trick Room swap in GetWhoStrikesFirst, so it moves last in its bracket.
+- Grip Claw: binding moves set STATUS2_WRAPPED_TURN(7) instead of 3-6.
+- Shed Shell: HoldsShedShell() skips the trapping checks for switching (party switch, jumpifcantswitch, AI ShouldSwitch), not for running.
+- Black Sludge / Sticky Barb: ITEMEFFECT_NORMAL end of turn (Black Sludge heals Poison types 1/16, otherwise 1/8 damage like
+  Sticky Barb; Magic Guard blocks the damage). Sticky Barb moves to an item-less attacker on contact (ITEMEFFECT_ON_DAMAGE_TARGET).
+- Flame Orb / Toxic Orb: new ENDTURN_ORBS step (last per-battler end-turn step) -> ItemBattleEffects(ITEMEFFECT_ORBS).
+  Flung Orbs burn / badly poison the target.
+- Metronome: DisableStruct.metronomeItemCounter counts consecutive successful uses (reset on fail/miss/other move/switch),
+  CalculateBaseDamage adds 20% per count, max x2.
+- Power Herb: VARIOUS_TRY_POWER_HERB + `trypowerherb <secondTurn>` macro after the charging turn of Razor Wind, Sky Attack,
+  Solar Beam, Skull Bash, Fly/Dig/Dive, Shadow/Phantom Force and Geomancy (not Sky Drop or Bounce).
+
+Trainer EVs:
+- All trainer mons now have EVs, lvl * 4 in total (macros in include/battle.h, documented in PERSONALITIES.md).
+- Regular trainers (and the early rival) use EV_EVEN, Team Rocket grunts/admins use EVS_RECKLESS (40% Atk, 40% SpAtk, 20% Speed).
+- Gym leaders, Giovanni, late rival, Elite Four and Champion have an EVS(...) spread per mon, based on moves, nature and base stats.
+- scripts/apply_trainer_evs.py: adds missing EVs by trainer class; `--check` lists missing EVs and macros that don't match .lvl.

@@ -5,16 +5,14 @@ Text_DreamEaterTeach::
     .string "a DROWZEE eating my dream.\p"
     .string "And…\n"
     .string "I learned how to eat dreams…\p"
+    .string "And all sorts of other strange\n"
+    .string "moves, too…\p"
     .string "Oogh, this is too spooky!\p"
-    .string "Let me teach it to a POKéMON so\n"
+    .string "Let me teach one to a POKéMON so\n"
     .string "I can forget about it!$"
 
 Text_DreamEaterDeclined::
     .string "…Snore…$"
-
-Text_DreamEaterWhichMon::
-    .string "Which POKéMON wants to learn\n"
-    .string "DREAM EATER?$"
 
 Text_DreamEaterTaught::
     .string "…ZZZ…\n"

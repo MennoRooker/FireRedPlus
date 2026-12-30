@@ -242,6 +242,7 @@ struct BattleMove
     u16 effect;
     u8 power;
     u8 type;
+    u8 category;
     u8 accuracy;
     u8 pp;
     u8 secondaryEffectChance;
@@ -410,6 +411,7 @@ u16 SpeciesToNationalPokedexNum(u16 species);
 u16 GetRegionalVariantSpecies(u16 species);
 u16 GetPreviousRegionalVariantSpecies(u16 species);
 u16 GetRegionalBaseSpecies(u16 species);
+s16 GetRegionalVariantFamilyIndex(u16 baseSpecies);
 u16 GetLearnsetSpecies(u16 species);
 u16 HoennToNationalOrder(u16 hoennNum);
 void DrawSpindaSpots(u16 species, u32 personality, u8 *dest, bool8 isFrontPic);

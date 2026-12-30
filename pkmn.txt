@@ -162,6 +162,9 @@ WATER -> WATER/PSYCHIC
 - JYNX
 defL	35 -> 55
 
+- GYARADOS
+WATER/FLYING -? WATER/DRAGON
+
 - OMASTAR
 atk:	60 -> 80
 
@@ -184,9 +187,11 @@ Pressure -> Pressure/Drought
 Overgrow -> Overgrow/Chlorophyll
 
 - BAYLEAF
+!Evolves into MEGANIUM at lvl 34
 Overgrow -> Overgrow/Chlorophyll
 
 - MEGANIUM
+spatk:	83 -> 93
 Overgrow -> Overgrow/Chlorophyll
 
 - CYNDAQUIL
@@ -202,6 +207,7 @@ Blaze -> Blaze/Flash Fire
 Torrent -> Torrent/Strong Jaw
 
 - CROCONAW
+!Evolves into FERALIGATR at lvl 36
 Torrent -> Torrent/Strong Jaw
 
 - FERALIGATR
@@ -523,6 +529,9 @@ GROUND -> GROUND/FIRE
 - RAYQUAZA
 spd:	95 -> 115
 
+- GROTLE
+!Evolves into TORTERRA at lvl 36
+
 - KRICKETOT
 def:	51 -> 63
 spdef:	51 -> 63
@@ -606,9 +615,64 @@ hp:	76 -> 116
 def:	90 -> 110
 
 
+NEW EVOLUTION METHODS
 
+- PIKACHU
+!Evolves into RAICHU (Alola) with a Thunder Stone on the Sevii Islands
 
+- SANDSHREW (Alola)
+!Evolves into SANDSLASH (Alola) at lvl 22 in Icefall Cave
 
+- VULPIX (Alola)
+!Evolves into NINETALES (Alola) with a Moon Stone in Icefall Cave
 
+- MEOWTH (Alola)
+!Evolves into PERSIAN (Alola) at lvl 28
 
+- EXEGGCUTE
+!Evolves into EXEGGUTOR (Alola) with a Leaf Stone on Treasure Beach
 
+- CUBONE
+!Evolves into MAROWAK (Alola) at lvl 28 at night
+
+- KOFFING
+!Evolves into WEEZING (Galar) at lvl 35 in Celadon City or the Pokémon Mansion
+
+- SLOWPOKE (Galar)
+!Evolves into SLOWBRO (Galar) at lvl 37
+!Evolves into SLOWKING (Galar) at lvl 37 while holding a King's Rock
+
+- QUILAVA
+!Evolves into TYPHLOSION (Hisui) at lvl 36 in Lost Cave
+
+- DEWOTT
+!Evolves into SAMUROTT at lvl 36
+!Evolves into SAMUROTT (Hisui) at lvl 36 in Icefall Cave
+
+- RUFFLET
+!Evolves into BRAVIARY (Hisui) at lvl 54 in Sevault Canyon
+
+- PETILIL
+!Evolves into LILLIGANT (Hisui) with a Sun Stone in Pattern Bush
+
+- DARUMAKA (Galar)
+!Evolves into DARMANITAN (Galar) at lvl 35
+
+- QWILFISH (Hisui)
+!Evolves into OVERQWIL when leveling up while knowing Poison Jab
+
+- SNEASEL (Hisui)
+!Evolves into SNEASLER when leveling up during the day while holding a Razor Claw
+
+- SCYTHER
+!Evolves into KLEAVOR when leveling up while holding a Razor Claw
+
+- GIRAFARIG
+!Evolves into FARIGIRAF at lvl 32
+
+- DUNSPARCE
+!Evolves into DUDUNSPARCE when leveling up while knowing Drill Run
+
+- EEVEE
+!Evolves into SYLVEON when leveling up with high friendship while knowing a Fairy-type move
+!Evolves into LEAFEON when leveling up in Viridian Forest

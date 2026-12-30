@@ -5,6 +5,12 @@
 #include "event_data.h"
 #include "overworld.h"
 #include "task.h"
+#include "bike.h"
+#include "event_object_movement.h"
+#include "field_effect.h"
+#include "field_effect_helpers.h"
+#include "field_player_avatar.h"
+#include "constants/field_effects.h"
 
 COMMON_DATA u8 gQuestLogState = 0;
 COMMON_DATA u8 gQuestLogPlaybackState = 0;
@@ -378,9 +384,71 @@ void GetQuestLogState(void)
     gSpecialVar_Result = 0;
 }
 
+// The QuestLog player sprite transitions also performed the real (non-playback)
+// avatar graphics changes, so those parts are kept here.
+static void QL_GfxTransition_Normal(void)
+{
+    struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_GFX_NORMAL));
+    ObjectEventTurn(objectEvent, objectEvent->movementDirection);
+    SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
+}
+
+static void QL_GfxTransition_Bike(void)
+{
+    struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_GFX_BIKE));
+    ObjectEventTurn(objectEvent, objectEvent->movementDirection);
+    SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_MACH_BIKE);
+    BikeClearState(0, 0);
+}
+
+static void QL_GfxTransition_Fish(void)
+{
+    struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_GFX_FISH));
+    StartSpriteAnim(&gSprites[objectEvent->spriteId], GetFishingDirectionAnimNum(objectEvent->facingDirection));
+}
+
+static void QL_GfxTransition_StartSurf(void)
+{
+    struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u8 fieldEffectId;
+
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING))
+    {
+        ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_GFX_RIDE));
+        ObjectEventTurn(objectEvent, objectEvent->movementDirection);
+        SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SURFING);
+        gFieldEffectArguments[0] = objectEvent->currentCoords.x;
+        gFieldEffectArguments[1] = objectEvent->currentCoords.y;
+        gFieldEffectArguments[2] = gPlayerAvatar.objectEventId;
+        fieldEffectId = FieldEffectStart(FLDEFF_SURF_BLOB);
+        objectEvent->fieldEffectSpriteId = fieldEffectId;
+        SetSurfBlob_BobState(fieldEffectId, BOB_PLAYER_AND_MON);
+    }
+}
+
 void QuestLogUpdatePlayerSprite(u8 state)
 {
-    (void)state;
+    switch (state)
+    {
+    case QL_PLAYER_GFX_NORMAL:
+        QL_GfxTransition_Normal();
+        break;
+    case QL_PLAYER_GFX_BIKE:
+        QL_GfxTransition_Bike();
+        break;
+    case QL_PLAYER_GFX_FISH:
+        QL_GfxTransition_Fish();
+        break;
+    case QL_PLAYER_GFX_SURF:
+        QL_GfxTransition_StartSurf();
+        break;
+    }
 }
 
 bool32 QuestLogTryRecordPlayerAvatarGfxTransition(u8 state)
@@ -391,7 +459,7 @@ bool32 QuestLogTryRecordPlayerAvatarGfxTransition(u8 state)
 
 void QuestLogCallUpdatePlayerSprite(u8 state)
 {
-    (void)state;
+    QuestLogUpdatePlayerSprite(state);
 }
 
 void QL_RecordObjects(struct QuestLogScene *scene)

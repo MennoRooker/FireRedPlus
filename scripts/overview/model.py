@@ -10,6 +10,7 @@ SectionOrderEntry = Union[str, int]
 SectionOrderPlan = List[SectionOrderEntry]
 
 from .parsing import (
+    ROOT,
     ENCOUNTER_KIND_ORDER,
     ENCOUNTER_KIND_TITLES,
     parse_charmap_single_byte_table,
@@ -35,6 +36,8 @@ from .parsing import (
     parse_ordered_trainer_front_symbols,
     parse_parties,
     parse_species_info_types_and_abilities,
+    canonical_species_token,
+    parse_species_in_game_names,
     parse_species_names,
     parse_trainer_class_names,
     parse_trainer_symbol_to_png_path,
@@ -564,6 +567,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
     parties = parties_data["parties"]
     party_section_order = parties_data["sectionOrder"]
     species_names = parse_species_names()
+    species_in_game_names = parse_species_in_game_names()
     move_names = parse_move_names()
     trainer_class_names = parse_trainer_class_names()
     move_types = parse_move_types()
@@ -761,12 +765,28 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
             return "graphics/trainers/front_pics/youngster_front_pic.png"
         return trainer_sym_to_png.get(trainer_front_syms[idx], "graphics/trainers/front_pics/youngster_front_pic.png")
 
+    def species_form_front_path(species_token: str) -> str:
+        """Forms without a front pic entry: own front.png, or the base sprite recolored with the form's palette."""
+        name = species_token[len("SPECIES_"):].lower()
+        for base_len in range(len(name), 0, -1):
+            if base_len < len(name) and name[base_len] != "_":
+                continue
+            base_dir = f"graphics/pokemon/{name[:base_len]}"
+            if not (ROOT / base_dir).is_dir():
+                continue
+            form_dir = f"{base_dir}/{name[base_len + 1:]}" if base_len < len(name) else base_dir
+            if (ROOT / form_dir / "front.png").is_file():
+                return f"{form_dir}/front.png"
+            if (ROOT / form_dir / "normal.pal").is_file() and (ROOT / base_dir / "front.png").is_file():
+                return f"{base_dir}/front.png?pal={form_dir}/normal.pal"
+        return "graphics/pokemon/question_mark/circled/front.png"
+
     def species_front_path(species_token: str) -> str:
         if species_token == "SPECIES_CASTFORM":
             return "graphics/pokemon/castform/normal/front.png"
         front_sym = mon_front_syms.get(species_token)
         if front_sym is None:
-            return "graphics/pokemon/question_mark/circled/front.png"
+            return species_form_front_path(species_token)
         return mon_sym_to_png.get(front_sym, "graphics/pokemon/question_mark/circled/front.png")
 
     def format_nature_effect(nature_token: str) -> str:
@@ -774,7 +794,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
         if not mods:
             return ""
 
-        stat_labels = ["atk", "def", "spd", "spatk", "spdef"]
+        stat_labels = ["atk", "def", "spatk", "spdef", "spd"]  # column order of sNatureStatTable
         raised = ""
         lowered = ""
         for idx, mod in enumerate(mods):
@@ -900,7 +920,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                     if not isinstance(raw_slot, dict):
                         continue
 
-                    species_token = str(raw_slot.get("speciesToken", "")).strip()
+                    species_token = canonical_species_token(str(raw_slot.get("speciesToken", "")))
                     species_name = str(raw_slot.get("speciesName", "")).strip()
                     sprite_path = str(raw_slot.get("spritePath", "")).strip()
                     if species_token:
@@ -1027,7 +1047,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                 rates = wild_encounters["ratesByType"].get(encounter_kind, [])
                 kind_time_overrides = chosen.get("timeOverrides", {}).get(encounter_kind, {})
                 for idx, mon in enumerate(kind_data.get("mons", [])):
-                    species_token = str(mon.get("species", "SPECIES_NONE"))
+                    species_token = canonical_species_token(str(mon.get("species", "SPECIES_NONE")))
                     min_level = int(mon.get("min_level", 0))
                     max_level = int(mon.get("max_level", 0))
                     slot_entry: Dict[str, object] = {
@@ -1038,7 +1058,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                     }
                     time_variants: Dict[str, Dict[str, object]] = {}
                     for time_key, override in kind_time_overrides.get(idx, {}).items():
-                        override_species = str(override.get("species", species_token))
+                        override_species = canonical_species_token(str(override.get("species", species_token)))
                         override_min = int(override.get("min_level", 0) or min_level)
                         override_max = int(override.get("max_level", 0) or max_level)
                         time_variants[time_key] = {
@@ -1215,7 +1235,6 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
         if trainer_id in {
             "TRAINER_BOSS_GIOVANNI_ROCKET_HIDEOUT",
             "TRAINER_BOSS_GIOVANNI_SILPH_CO",
-            "TRAINER_LEADER_GIOVANNI",
         }:
             trainer_class_display = "Team Rocket Boss"
 
@@ -1272,7 +1291,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
         trainer_name_hash_text = str(trainer.get("trainerName", ""))
 
         for mon in party["mons"]:
-            species_token = str(mon.get("species", "SPECIES_NONE"))
+            species_token = canonical_species_token(str(mon.get("species", "SPECIES_NONE")))
             level_s = str(mon.get("lvl", "0"))
             try:
                 mon_level = int(level_s, 10)
@@ -1288,7 +1307,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
 
             if not has_nature_ability:
                 generated_name_hash = (generated_name_hash + encode_string_for_name_hash(trainer_name_hash_text)) & 0xFFFFFFFF
-                generated_name_hash = (generated_name_hash + encode_string_for_name_hash(species_names.get(species_token, ""))) & 0xFFFFFFFF
+                generated_name_hash = (generated_name_hash + encode_string_for_name_hash(species_in_game_names.get(species_token, ""))) & 0xFFFFFFFF
                 generated_personality = (generated_personality_base + ((generated_name_hash << 8) & 0xFFFFFFFF)) & 0xFFFFFFFF
                 generated_nature = nature_constants.get(generated_personality % 25, "")
                 if not nature_token:
@@ -1331,7 +1350,7 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                 mon_obj["itemIconPath"] = ""
                 mon_obj["itemPalettePath"] = ""
             else:
-                item_name = item_names.get(item_token, pretty_token(item_token, "ITEM_"))
+                item_name = re.sub(r"^((?:TM|HM)\d{2}) - .*$", r"\1", item_names.get(item_token, pretty_token(item_token, "ITEM_")))
                 mon_obj["itemName"] = "-" if item_name and set(item_name) == {"?"} else item_name
 
                 icon_entry = item_icon_table.get(item_token, {})
@@ -1578,7 +1597,23 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                         }
                     )
 
-        return aggregate_item_entries(section_items)
+        items = aggregate_item_entries(section_items)
+
+        # pinItemsLast: move the listed item tokens after the other visible items
+        # (hidden entries still render last). Items are otherwise sorted by name.
+        pin_cfg = section_overrides.get(section_name, {})
+        pin_tokens = pin_cfg.get("pinItemsLast") if isinstance(pin_cfg, dict) else None
+        if isinstance(pin_tokens, (list, tuple)) and pin_tokens:
+            pinned = [str(t).strip() for t in pin_tokens]
+
+            def _pin_rank(item: Dict[str, object]) -> int:
+                if item.get("isHidden"):
+                    return 2
+                return 1 if str(item.get("itemToken", "")) in pinned else 0
+
+            items.sort(key=lambda item: (_pin_rank(item), pinned.index(str(item.get("itemToken", ""))) if str(item.get("itemToken", "")) in pinned else 0))
+
+        return items
 
     def section_map_token(section_name: str) -> str:
         record = resolve_section_map_record(section_name)
@@ -1724,6 +1759,28 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                     normalized_options.append(normalized_option)
                 normalized["paymentOptions"] = normalized_options
 
+            tutor_moves = normalized.get("moves")
+            if isinstance(tutor_moves, list):
+                normalized_moves: List[Dict[str, object]] = []
+                for tutor_move in tutor_moves:
+                    if not isinstance(tutor_move, dict):
+                        continue
+                    normalized_move = dict(tutor_move)
+                    normalized_costs: List[Dict[str, object]] = []
+                    for cost in tutor_move.get("costs", []) or []:
+                        if not isinstance(cost, dict):
+                            continue
+                        cost_token = str(cost.get("itemToken", "")).strip()
+                        if not cost_token:
+                            continue
+                        normalized_cost = dict(cost)
+                        normalized_cost["iconPath"] = get_item_icon_path(cost_token)
+                        normalized_cost["palettePath"] = get_item_palette_path(cost_token)
+                        normalized_costs.append(normalized_cost)
+                    normalized_move["costs"] = normalized_costs
+                    normalized_moves.append(normalized_move)
+                normalized["moves"] = normalized_moves
+
             normalized_rows.append(normalized)
 
         rows = normalized_rows
@@ -1756,12 +1813,12 @@ def build_model(section_filter: Optional[str]) -> Dict[str, object]:
                 for manual_row in manual_trade_gifts:
                     if not isinstance(manual_row, dict):
                         continue
-                    received_species_token = str(manual_row.get("receivedSpeciesToken", "")).strip()
+                    received_species_token = canonical_species_token(str(manual_row.get("receivedSpeciesToken", "")))
                     if not received_species_token:
                         continue
 
                     method = str(manual_row.get("method", "gift")).strip().lower() or "gift"
-                    requested_species_token = str(manual_row.get("requestedSpeciesToken", "")).strip()
+                    requested_species_token = canonical_species_token(str(manual_row.get("requestedSpeciesToken", "")))
                     try:
                         cost = int(manual_row.get("cost", 0) or 0)
                     except (TypeError, ValueError):

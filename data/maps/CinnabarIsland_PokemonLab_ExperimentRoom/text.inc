@@ -3,21 +3,15 @@ Text_MetronomeTeach::
     .string "I'll teach you a nifty move.\p"
     .string "Teach it to a POKéMON, and watch\n"
     .string "the fun unfold!\p"
-    .string "It's a move called METRONOME.\n"
-    .string "Does it strike your fancy?$"
+    .string "I know METRONOME and a few other\n"
+    .string "tricky moves. Strike your fancy?$"
 
 Text_MetronomeDeclined::
     .string "I tell you, it's a lot of fun!$"
 
-Text_MetronomeWhichMon::
-    .string "Okay!\n"
-    .string "Which POKéMON should I teach?$"
-
 Text_MetronomeTaught::
     .string "Tch-tch-tch!\n"
-    .string "That's the sound of a METRONOME.\p"
-    .string "It tweaks your POKéMON's brain into\n"
-    .string "using moves it doesn't even know.$"
+    .string "Now go watch the fun unfold!$"
 
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe::
     .string "Hiya!\p"

@@ -6,16 +6,13 @@ Text_BodySlamTeach::
     .string "to see who wimps out first.\p"
     .string "If you were to join us, you'd be\n"
     .string "squashed like a bug, though…\p"
-    .string "How about I teach BODY SLAM to\n"
-    .string "a POKéMON of yours instead?$"
+    .string "How about I teach BODY SLAM or\n"
+    .string "another tough move to one of your\l"
+    .string "POKéMON instead?$"
 
 Text_BodySlamDeclined::
     .string "Come again!\n"
     .string "Boing!$"
-
-Text_BodySlamWhichMon::
-    .string "Which POKéMON wants to learn how\n"
-    .string "to BODY SLAM?$"
 
 Text_BodySlamTaught::
     .string "Boioing!$"

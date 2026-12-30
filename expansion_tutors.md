@@ -5,8 +5,9 @@
 - Project source: `src/data/pokemon/tutor_learnsets.h` (`sTutorMoves` array).
 
 - Expansion tutor move universe (Gen1-6): **110**
-- Project tutor move universe: **15**
-- Missing tutor moves: **95**
+- Project tutor move universe: **62** (was 15; see `src/data/move_tutors.h`)
+- Missing tutor moves: **52** (ported ones are struck through below)
+- Blast Burn, Frenzy Plant and Hydro Cannon were already taught by the Cape Brink tutor (special-cased in `CanLearnTutorMove`).
 
 ## Shared with TM list
 - `MOVE_DARK_PULSE`
@@ -18,97 +19,97 @@
 
 ## Missing tutor moves
 - `MOVE_AFTER_YOU` (Gen 5)
-- `MOVE_AIR_CUTTER` (Gen 3)
-- `MOVE_ANCIENT_POWER` (Gen 2)
-- `MOVE_AQUA_TAIL` (Gen 4)
+- ~~`MOVE_AIR_CUTTER`~~ (Gen 3) **[ported]**
+- ~~`MOVE_ANCIENT_POWER`~~ (Gen 2) **[ported]**
+- ~~`MOVE_AQUA_TAIL`~~ (Gen 4) **[ported]**
 - `MOVE_BIND` (Gen 1)
-- `MOVE_BLAST_BURN` (Gen 3)
+- ~~`MOVE_BLAST_BURN`~~ (Gen 3) **[ported]**
 - `MOVE_BLOCK` (Gen 3)
 - `MOVE_BOUNCE` (Gen 3)
 - `MOVE_BUG_BITE` (Gen 4)
 - `MOVE_COVET` (Gen 3)
-- `MOVE_DARK_PULSE` (Gen 4) **[also in TM list]**
+- ~~`MOVE_DARK_PULSE`~~ (Gen 4) **[also in TM list]** **[ported]**
 - `MOVE_DEFENSE_CURL` (Gen 1)
 - `MOVE_DIVE` (Gen 3)
-- `MOVE_DRACO_METEOR` (Gen 4)
+- ~~`MOVE_DRACO_METEOR`~~ (Gen 4) **[ported]**
 - `MOVE_DRAGON_ASCENT` (Gen 6)
-- `MOVE_DRAGON_PULSE` (Gen 4) **[also in TM list]**
-- `MOVE_DRAIN_PUNCH` (Gen 4) **[also in TM list]**
-- `MOVE_DRILL_RUN` (Gen 5)
+- ~~`MOVE_DRAGON_PULSE`~~ (Gen 4) **[also in TM list]** **[ported]**
+- ~~`MOVE_DRAIN_PUNCH`~~ (Gen 4) **[also in TM list]** **[ported]**
+- ~~`MOVE_DRILL_RUN`~~ (Gen 5) **[ported]**
 - `MOVE_DUAL_CHOP` (Gen 5)
 - `MOVE_DYNAMIC_PUNCH` (Gen 2)
-- `MOVE_EARTH_POWER` (Gen 4)
+- ~~`MOVE_EARTH_POWER`~~ (Gen 4) **[ported]**
 - `MOVE_ELECTROWEB` (Gen 5)
-- `MOVE_ENDEAVOR` (Gen 3)
-- `MOVE_ENDURE` (Gen 2)
-- `MOVE_FIRE_PLEDGE` (Gen 5)
-- `MOVE_FIRE_PUNCH` (Gen 1)
+- ~~`MOVE_ENDEAVOR`~~ (Gen 3) **[ported]**
+- ~~`MOVE_ENDURE`~~ (Gen 2) **[ported]**
+- ~~`MOVE_FIRE_PLEDGE`~~ (Gen 5) **[ported]**
+- ~~`MOVE_FIRE_PUNCH`~~ (Gen 1) **[ported]**
 - `MOVE_FLAMETHROWER` (Gen 1)
 - `MOVE_FOCUS_PUNCH` (Gen 3)
 - `MOVE_FOUL_PLAY` (Gen 5)
-- `MOVE_FRENZY_PLANT` (Gen 3)
+- ~~`MOVE_FRENZY_PLANT`~~ (Gen 3) **[ported]**
 - `MOVE_FURY_CUTTER` (Gen 2)
 - `MOVE_GASTRO_ACID` (Gen 4)
 - `MOVE_GIGA_DRAIN` (Gen 2)
-- `MOVE_GRASS_PLEDGE` (Gen 5)
+- ~~`MOVE_GRASS_PLEDGE`~~ (Gen 5) **[ported]**
 - `MOVE_GRAVITY` (Gen 4)
-- `MOVE_GUNK_SHOT` (Gen 4)
+- ~~`MOVE_GUNK_SHOT`~~ (Gen 4) **[ported]**
 - `MOVE_HEADBUTT` (Gen 1)
-- `MOVE_HEAL_BELL` (Gen 2)
-- `MOVE_HEAT_WAVE` (Gen 3)
-- `MOVE_HELPING_HAND` (Gen 3)
-- `MOVE_HYDRO_CANNON` (Gen 3)
+- ~~`MOVE_HEAL_BELL`~~ (Gen 2) **[ported]**
+- ~~`MOVE_HEAT_WAVE`~~ (Gen 3) **[ported]**
+- ~~`MOVE_HELPING_HAND`~~ (Gen 3) **[ported]**
+- ~~`MOVE_HYDRO_CANNON`~~ (Gen 3) **[ported]**
 - `MOVE_HYPER_VOICE` (Gen 3)
 - `MOVE_ICE_BEAM` (Gen 1)
-- `MOVE_ICE_PUNCH` (Gen 1)
-- `MOVE_ICY_WIND` (Gen 2)
+- ~~`MOVE_ICE_PUNCH`~~ (Gen 1) **[ported]**
+- ~~`MOVE_ICY_WIND`~~ (Gen 2) **[ported]**
 - `MOVE_IRON_DEFENSE` (Gen 3)
-- `MOVE_IRON_HEAD` (Gen 4)
-- `MOVE_IRON_TAIL` (Gen 2)
-- `MOVE_KNOCK_OFF` (Gen 3)
+- ~~`MOVE_IRON_HEAD`~~ (Gen 4) **[ported]**
+- ~~`MOVE_IRON_TAIL`~~ (Gen 2) **[ported]**
+- ~~`MOVE_KNOCK_OFF`~~ (Gen 3) **[ported]**
 - `MOVE_LAST_RESORT` (Gen 4)
-- `MOVE_LOW_KICK` (Gen 1)
+- ~~`MOVE_LOW_KICK`~~ (Gen 1) **[ported]**
 - `MOVE_MAGIC_COAT` (Gen 3)
 - `MOVE_MAGIC_ROOM` (Gen 5)
 - `MOVE_MAGNET_RISE` (Gen 4)
 - `MOVE_MUD_SLAP` (Gen 2)
 - `MOVE_NIGHTMARE` (Gen 2)
 - `MOVE_OMINOUS_WIND` (Gen 4)
-- `MOVE_OUTRAGE` (Gen 2)
-- `MOVE_PAIN_SPLIT` (Gen 2)
+- ~~`MOVE_OUTRAGE`~~ (Gen 2) **[ported]**
+- ~~`MOVE_PAIN_SPLIT`~~ (Gen 2) **[ported]**
 - `MOVE_PSYCH_UP` (Gen 2)
-- `MOVE_RECYCLE` (Gen 3) **[also in TM list]**
+- ~~`MOVE_RECYCLE`~~ (Gen 3) **[also in TM list]** **[ported]**
 - `MOVE_RELIC_SONG` (Gen 5)
 - `MOVE_ROLE_PLAY` (Gen 3)
 - `MOVE_ROLLOUT` (Gen 2)
-- `MOVE_ROOST` (Gen 4) **[also in TM list]**
+- ~~`MOVE_ROOST`~~ (Gen 4) **[also in TM list]** **[ported]**
 - `MOVE_SECRET_SWORD` (Gen 5)
-- `MOVE_SEED_BOMB` (Gen 4)
+- ~~`MOVE_SEED_BOMB`~~ (Gen 4) **[ported]**
 - `MOVE_SHOCK_WAVE` (Gen 3)
 - `MOVE_SIGNAL_BEAM` (Gen 3)
-- `MOVE_SKILL_SWAP` (Gen 3)
+- ~~`MOVE_SKILL_SWAP`~~ (Gen 3) **[ported]**
 - `MOVE_SKY_ATTACK` (Gen 1)
-- `MOVE_SLEEP_TALK` (Gen 2)
-- `MOVE_SNATCH` (Gen 3)
+- ~~`MOVE_SLEEP_TALK`~~ (Gen 2) **[ported]**
+- ~~`MOVE_SNATCH`~~ (Gen 3) **[ported]**
 - `MOVE_SNORE` (Gen 2)
 - `MOVE_SPITE` (Gen 2)
-- `MOVE_STEALTH_ROCK` (Gen 4) **[also in TM list]**
+- ~~`MOVE_STEALTH_ROCK`~~ (Gen 4) **[also in TM list]** **[ported]**
 - `MOVE_STRING_SHOT` (Gen 1)
-- `MOVE_SUCKER_PUNCH` (Gen 4)
-- `MOVE_SUPERPOWER` (Gen 3)
+- ~~`MOVE_SUCKER_PUNCH`~~ (Gen 4) **[ported]**
+- ~~`MOVE_SUPERPOWER`~~ (Gen 3) **[ported]**
 - `MOVE_SUPER_FANG` (Gen 1)
 - `MOVE_SWAGGER` (Gen 2)
 - `MOVE_SWIFT` (Gen 1)
-- `MOVE_SYNTHESIS` (Gen 2)
-- `MOVE_TAILWIND` (Gen 4)
+- ~~`MOVE_SYNTHESIS`~~ (Gen 2) **[ported]**
+- ~~`MOVE_TAILWIND`~~ (Gen 4) **[ported]**
 - `MOVE_THUNDERBOLT` (Gen 1)
-- `MOVE_THUNDER_PUNCH` (Gen 1)
+- ~~`MOVE_THUNDER_PUNCH`~~ (Gen 1) **[ported]**
 - `MOVE_TRICK` (Gen 3)
 - `MOVE_TWISTER` (Gen 2)
 - `MOVE_UPROAR` (Gen 3)
 - `MOVE_VACUUM_WAVE` (Gen 4)
-- `MOVE_WATER_PLEDGE` (Gen 5)
+- ~~`MOVE_WATER_PLEDGE`~~ (Gen 5) **[ported]**
 - `MOVE_WATER_PULSE` (Gen 3)
 - `MOVE_WONDER_ROOM` (Gen 5)
 - `MOVE_WORRY_SEED` (Gen 4)
-- `MOVE_ZEN_HEADBUTT` (Gen 4)
+- ~~`MOVE_ZEN_HEADBUTT`~~ (Gen 4) **[ported]**

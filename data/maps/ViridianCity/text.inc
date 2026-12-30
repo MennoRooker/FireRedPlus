@@ -142,8 +142,7 @@ ViridianCity_Text_SwitchedShoesWithRunningShoes::
     .string "RUNNING SHOES.$"
 
 ViridianCity_Text_ExplainRunningShoes::
-    .string "Press the B Button to run.\n"
-    .string "But only where there's room to run!$"
+    .string "Press the B Button to run.$"
 
 ViridianCity_Text_TakeOldRodToo::
     .string "You know what?\n"

@@ -287,11 +287,11 @@
 #define ITEM_REAPER_CLOTH 253
 #define ITEM_RAZOR_CLAW 254
 #define ITEM_RAZOR_FANG 255
-#define ITEM_HONEY 256
 
-// ????????
-#define ITEM_101 257
-#define ITEM_102 258
+// Sinnoh items
+#define ITEM_HONEY 256
+#define ITEM_SKULL_FOSSIL 257
+#define ITEM_ARMOR_FOSSIL 258
 
 // Key items
 #define ITEM_MACH_BIKE 259
@@ -479,7 +479,23 @@
 #define ITEM_BUGSYS_NET 375
 #define ITEM_REPEL 376
 
-#define ITEMS_COUNT 377
+// Additional items
+#define ITEM_COVER_FOSSIL 377
+#define ITEM_PLUME_FOSSIL 378
+#define ITEM_EXPERT_BELT 379
+#define ITEM_POWER_HERB 380
+#define ITEM_ZOOM_LENS 381
+#define ITEM_METRONOME 382
+#define ITEM_IRON_BALL 383
+#define ITEM_LAGGING_TAIL 384
+#define ITEM_BLACK_SLUDGE 385
+#define ITEM_GRIP_CLAW 386
+#define ITEM_STICKY_BARB 387
+#define ITEM_SHED_SHELL 388
+#define ITEM_FLAME_ORB 389
+#define ITEM_TOXIC_ORB 390
+
+#define ITEMS_COUNT 391
 
 #define ITEM_TO_BERRY(itemId)(((itemId - FIRST_BERRY_INDEX) + 1))
 #define MAIL_NONE 0xFF
