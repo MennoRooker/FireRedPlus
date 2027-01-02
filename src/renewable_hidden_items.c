@@ -113,8 +113,8 @@ static const struct RenewableHiddenItemData sRenewableHiddenItems[] = {
             NO_ITEM
         },
         .common = {
-            NO_ITEM,
-            NO_ITEM,
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_GREEN_SHARD),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_YELLOW_SHARD),
             NO_ITEM,
             NO_ITEM,
             NO_ITEM,
@@ -137,18 +137,18 @@ static const struct RenewableHiddenItemData sRenewableHiddenItems[] = {
             NO_ITEM
         },
         .uncommon = {
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_POTION),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_RED_SHARD),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_ANTIDOTE),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_PARALYZE_HEAL),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_AWAKENING),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_BURN_HEAL),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_ICE_HEAL),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_BLUE_SHARD),
             NO_ITEM,
             NO_ITEM
         },
         .common = {
-            NO_ITEM,
-            NO_ITEM,
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_RED_SHARD),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_BLUE_SHARD),
             NO_ITEM,
             NO_ITEM,
             NO_ITEM,
@@ -195,12 +195,12 @@ static const struct RenewableHiddenItemData sRenewableHiddenItems[] = {
         .mapGroup = MAP_GROUP(MAP_MT_MOON_B1F),
         .mapNum = MAP_NUM(MAP_MT_MOON_B1F),
         .rare = {
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM_2),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_RED_SHARD),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_BLUE_SHARD),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM_2),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_BLUE_SHARD),
+            NO_ITEM,
+            NO_ITEM,
+            NO_ITEM,
             NO_ITEM,
             NO_ITEM
         },
@@ -215,12 +215,12 @@ static const struct RenewableHiddenItemData sRenewableHiddenItems[] = {
             NO_ITEM
         },
         .common = {
-            NO_ITEM,
-            NO_ITEM,
-            NO_ITEM,
-            NO_ITEM,
-            NO_ITEM,
-            NO_ITEM,
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM_2),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_RED_SHARD),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM_2),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_MT_MOON_B1F_BLUE_SHARD),
             NO_ITEM,
             NO_ITEM
         }
